@@ -1,0 +1,386 @@
+% Alternative route from the estimates through prop:narrow to the
+% susceptibility bubble. Uses the bond derivative eq:dchi and its proof
+% from endpoint.tex. The deductions here do not use lem:endpoint, TVwave,
+% Dlimit or the pointwise inversion of spatial.tex. The charge comparison
+% follows the weighted-label construction of notes/averaged-endpoint.tex.
+% The cut argument includes both detector estimates needed on the full
+% lattice. The general reduced-domain detector used later by flow.tex
+% must still be supplied separately.
+\subsection{One capped quadratic test for the susceptibility bubble}
+\label{sec:capped-endpoint}
+
+We give a route to the bubble coefficient that uses one bounded
+endpoint test at second order, and only a fourth moment in the
+differential argument. The cap keeps one sample of the endpoint
+difference visible far outside a cut. Its height depends on the sharp
+length, for which the preliminary spin estimates already control
+both the tail and a shell of positive mass.
+
+Take $T/2=j+400H$, $H=j^{1/100}$, $\eta=H/T\asymp T^{-0.99}$.
+Write $q=q_\infty(t)$, $V=X-Y$ and
+\[
+ \mu=\operatorname{av}_e q^{-1}\Q_e(V\in\cdot,A_\infty),\qquad
+ \rho_0=\operatorname{Law}(Z-Z'),\qquad
+ \rho_1=\operatorname{av}_e\Q_e(V\in\cdot),\qquad \nu=\mu-\rho_1 .
+\]
+Here the average is over all eight signed coordinate directions,
+$Z,Z'$ are independent with law $G/\chi$, and $\Q_e$ has independent
+weighted terminals at roots $0,e$. These letters denote measures
+only in this subsection. Put
+\[
+ P_t=L_*T^{1/50},\qquad
+         \Phi_t(v)=\min\{1,v_1^2/P_t^2\}.
+\]
+In particular, the test is fixed when making the comparison at a
+given temperature. There is no differentiation of the cap.
+
+\begin{proposition}\label{prop:capped-endpoint}
+Use the preliminary spin bounds, the exact current identities,
+the annular comparison and path estimates of
+\cref{sec:crossings,sec:gap}, \cref{thm:gap} and the estimates
+of \cref{prop:price,prop:narrow}. Then
+\begin{align}
+ \mu(f)&\le (1+C\eta)\rho_1(f)+\mathcal E
+                          &&(0\le f\le1),\label{eq:cap-first}\\
+ |\nu(\Phi_t)|&\lesssim\eta^2 .\label{eq:cap-second}
+\end{align}
+Given these two estimates, the preliminary spin bounds and the
+identity \eqref{eq:dchi} suffice to give, for some $0<D_*<\infty$,
+\begin{align}
+ D=\frac{M_2}{\chi^2}&=D_*+O(T^{-3/5}),&
+ \frac{M_4}{\chi^3}&\lesssim1,\label{eq:cap-D}\\
+ \frac{\dd B}{\dd\log\chi}
+    &=b_*+O(T^{-0.49}),&
+ B&=b_*T\big(1+O(T^{-0.49})\big),\qquad
+ b_*=\frac1{4\pi^2D_*^2}.\label{eq:cap-bubble}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+\emph{The early cut.}
+Let $s=r_{-4}$. The same-temperature bounds used below are
+\[
+  q_s=q(1+O(\eta)),\qquad w_j(t)+w_{j'}(t)\lesssim B^{-1},
+                   \quad j'=j-70H .
+\]
+Indeed the inequalities \eqref{eq:globalrough}, \eqref{eq:qroughstep}
+can be iterated at this temperature as in \cref{prop:narrow}.
+Each backward step increases the constant in the narrow window
+by a bounded amount. This requires no critical comparison for $w$.
+For $A_s$ and a bounded endpoint test apply \eqref{eq:bettercov}
+at $n=2r$, $N=r_6$. A weighted terminal outside $\Lambda_{N+2}$
+is read as the unique odd vertex there of its current. The cost
+for a nearer terminal is $O((N+3)^2/\chi)$ by \eqref{eq:mms}.
+Since $A_\infty\subset A_s$, dividing by $q\gtrsim T^{-1}$
+proves \eqref{eq:cap-first}. In particular $\|\nu\|\lesssim\eta$
+because $\nu$ has mass zero.
+
+\emph{Two separated roots.}
+Take $a=-b=\lfloor r_{50}\rfloor e_2$, and let $\PP_2$
+be the law from $a,b$ with two weighted terminals.
+Write $N(f)=\E_2[f(V)\ind_{\{a\link b\}}]$ and
+$g=\Phi_t-\rho_0(\Phi_t)$. We prove
+\begin{equation}\label{eq:cap-far}
+         N(1)\lesssim\eta,\qquad |N(g)|\lesssim\eta^2 .
+\end{equation}
+Only $1,1+g,1-g$ need one-sided comparisons.
+
+Mark the contribution of $z$ in the lexicographic deletion
+of the first supplemented component in \eqref{eq:exchangeI}.
+Switching the visit at $z$ by \eqref{eq:one}, with the test
+of the sum retained, gives
+\[
+ N(f)=\sum_z G(a,z)G(b,z)\,\E^{za,z*} C_f,\quad
+ C_f=C(P,z;h^{b,z},\chi^{-1}f(X-\cdot)),
+ \qquad h^{b,z}=\ind_{\{\cdot=b\}}/G(z,b).
+\]
+Here $P$ is the sum component at $z$ and the weighted terminal
+$X$ in the expectation is kept as a label. In fact the two
+legs of the first marked component are $G(a,z),G(z,X)$,
+and dividing the latter by $\chi$ gives the law of $X-z$.
+The factor $G(b,z)$ compensates exactly for $h^{b,z}$.
+We have $|C_g|\le C_1\le1$ by \eqref{eq:hole}.
+
+Keep $z$ with $r_{20}\le |z-u|\le t^{-1/2}T^{100}$ and
+$G(z,u)\ge j^{-8}\langle z-u\rangle^{-2}$ for $u=a,b$.
+Omitted weights sum to $O(T^{-6})$. Indeed the two near balls
+cost $O(r_{20}^2/r_{30}^2)$, a small leg costs
+$O(j^{-8}\sqrt{TB})$ by Cauchy--Schwarz on the truncated region,
+and \eqref{eq:sharpdecay} controls the tails. These deterministic
+legs meet the admissibility condition with fixed parameters since
+their logarithmic lengths are comparable to $j$.
+
+At a retained $z$ fix $P,X$ and use \eqref{eq:chargeexact}.
+The diagonal term vanishes as $b\ne z$. Let $L_f$ be the
+bond integral with only the earlier holes through radius $r$
+about $z$, disconnection at $s$, and weight $f(X-Y)$ on the
+starred terminal $Y$ of the contact pair. For $0\le f\le2$,
+\[
+                   C_f\le L_f+\mathcal E .
+\]
+Indeed relax disconnection, then use \eqref{eq:sgdom} and
+\cref{lem:partgap} from $s$ to $r-2$, fixing $Y$ before
+restoring holes. Adding newly permitted terminals has the
+correct sign. The unused total masses are bounded by the
+full ones with the same normalisers, and the bond integral
+costs at most a fixed factor. Applying this inequality to
+$1\pm g$ gives the signed bound
+\begin{equation}\label{eq:cap-signed}
+                   |C_g-L_g|\le L_1-C_1+\mathcal E .
+\end{equation}
+
+For $f=1,g$, apply \eqref{eq:gap} at $2r,r_6$ centred on $z$
+to each contact current. Only the inner graph is reduced,
+including the bonds of interpolated strength. A deleted
+neighbour gives zero on both sides. The inner test is local
+disconnection. The exterior test reads $Y$ as above with $X$
+fixed, and the reference roots are $z$. The deterministic
+terminal $b$ has exterior mass one in the full normalisation
+at $z$. Thus
+\[
+ L_f=U_j(P-z)\,\E_{Z'} f(X-z-Z')+\mathcal E .
+\]
+Next localise the part of $P$ through radius $r$ using paths
+through $r_2$ by \cref{sec:gap}(ii). Apply \eqref{eq:gap} at
+$r_2,r_6$ to the full currents $za,z*$, this time reading $X$
+in the exterior. The bounded inner test $U_j$ costs at most
+$16\beta$ and both inner terminals become weighted. Undoing
+the localisation gives
+\[
+       \E^{za,z*} L_f=w_j(t)\rho_0(f)+\mathcal E .
+\]
+In particular the reference term for $g$ is zero. Both labels
+are translated by the same $z$. Neither label needs a lower
+bound on its correlation. Each transmission used a product
+of an inner and an exterior test, with no independence imposed
+on the actual marked law.
+
+By \eqref{eq:sharpconv},
+$\sum_z G(a,z)G(b,z)\lesssim B\eta$, proving the first part
+of \eqref{eq:cap-far}. For the signed bound it remains to
+estimate the mean of $L_1-C_1$. Apply \cref{prop:price}(i)
+with $E=\Lambda_r$, $s_1=s$, $l_1=r_{-8}$,
+$s_2=l_2=\infty$, then (ii) with additional range $\Lambda_r^c$.
+The deterministic legs are $a-z,b-z$, one per pair, separated
+by at least $r_{30}$, and all finite boundaries are at most $r$.
+The prefactor is $Cw_{j'}(t)/B\lesssim B^{-2}$. After multiplication
+by $G(a,z)G(b,z)$, each deterministic normaliser occurs at most
+once in any product of \eqref{eq:costsum}. Consequently the summed
+deficit is at most
+\[
+ \frac C{B^2}\sum_{|d|>r_{-8}}G(d)^2
+    \sum_{z\ \mathrm{retained}}
+      [G(a,z)+G(a,z+d)][G(b,z)+G(b,z+d)] +\mathcal E .
+\]
+For fixed $d$, the inner sum is $O(B\eta)$ by \eqref{eq:sharpconv}.
+Use the distance to one untranslated pole if present and
+$|a-b|\ge r_{30}$ otherwise. The outer sum of squares is also
+$O(B\eta)$ by \eqref{eq:sharpshell}. This proves the second
+part of \eqref{eq:cap-far} by \eqref{eq:cap-signed}. The
+factor $w_{j'}(t)$ has been kept before the sum over $z$.
+Without its bound this calculation would only give $O(B\eta^2)$.
+
+\emph{Returning to an adjacent pair.}
+Use law $1$ from $0,e$ and law $2$ as above. Set
+$E_1=A_s$, $E_2$ the whole space, $p_i=\PP_i(E_i)$.
+Take two successive cuts with radii
+\[
+ \begin{split}
+ (m,l,M,R)&=(r_{80},r_{85},r_{90},r_{95}),\\
+ (m',l',M',R')&=(r_{110},r_{115},r_{120},r_{125}).
+ \end{split}
+\]
+Let $O$ mean that a path in each single current from $m$ to $l$
+is joined to the other in the sum, all paths at radii at least
+$m$. In $O'$ keep all three paths through radius $R'$.
+Let $O''$ denote the version of $O$ starting at $m'$ with
+upper arm radius $l'$. These tests contain no choice of roots.
+Write $D_i=E_i\setminus A_R$. Then
+\[
+             \PP_i(D_i)\lesssim p_i\eta,\qquad
+             \PP_i(O'')\lesssim\eta.
+\]
+The first claim follows from $q_s-q$ and \eqref{eq:cap-far},
+respectively. For the second, move both roots through zero
+to $a,b$ at $r_{60},r_{105}$ using \eqref{eq:rootmove}.
+The event $O''$ implies connection except for a single crossing
+off the corresponding source component. Expose that component
+and add a sourceless copy on its complement, then apply
+\cref{lem:neutral} between $m'$ and $l'$. The same reasoning
+gives $\PP_i(A_\infty\cap O)=\mathcal E$.
+
+For completeness one path argument gives both remaining inclusions
+up to negligible probability,
+\[
+        A_R\setminus A_\infty\subset O,\qquad
+        O\setminus O'\subset O'' .
+\]
+For each cut discard endpoints inside $4R'$ at cost $O((R')^2/\chi)$.
+Every segment crossing from $m$ to $R$ between those radii touches,
+through the sum in $[l,M]$, a single source component. Indeed
+it contains a crossing from $2l$ to $M/2$ there, so this follows
+simultaneously for all segments by \cref{lem:neutral}. The contact
+connects to its root in that single colour within $R$ by
+\cref{cor:detnear}. Following this path to the first hit of $m$
+also gives an arm from $m$ to $l$ joined to the segment outside
+radius $m-1$. The same statements hold at the primed cut.
+
+For the first inclusion take a connecting path between the roots.
+For the second take a connecting path in the exterior of $m-1$
+between the two single arms, which can be trimmed to first reach $l$.
+In either case look in order at excursions away from the box of
+radius $m-1$ (respectively $m'-1$) which reach $R$ (respectively
+$R'$). At least one exists. Label their initial and final crossing
+segments by the colour of the contact. In the first case the
+segment attaches to that root within $R$. In the second case
+continue the single path to radius $m$, attaching the segment
+within $[m,R']$ to a single arm of that colour from $m$ to $l$.
+Thus the label is unique on $A_R$, respectively on $(O')^c$.
+Consecutive final and initial labels agree because the intervening
+path lies inside the local region. The first and last labels are
+different. Hence one excursion carries both labels, and the two
+arms supplied at its ends give $O$, respectively $O''$.
+
+Now put $f_i=\Phi_t(V)-\E_i\Phi_t(V)$. Up to negligible errors
+the disconnection indicator is
+$(\ind_{E_i}-\ind_{D_i})\ind_{O^c}$. In the $D_i$ term replace
+$O$ by $O'$. The cost is bounded by
+\[
+ \PP_i(D_i\cap O'')+\mathcal E
+ \le \PP_i(D_i)\PP_i(O'')+\mathcal E
+ \lesssim p_i\eta^2
+\]
+by \eqref{eq:bettercov} at $R,r_{105}$. The remaining $D_i$
+term is local through $R'$, so its expectation against $f_i$
+is negligible by \eqref{eq:bettercov} at $R',r_{150}$.
+In the $E_i$ term use $2r,r_{70}$ to separate $E_i$ from the
+joint exterior test. All endpoint labels are readable at the
+indicated exterior cutoffs at negligible cost as for the early
+cut. Thus
+\[
+ \E_i[f_i\ind_{A_\infty}]
+           =-p_i\E_i[f_i\ind_O]+O(p_i\eta^2).
+\]
+The exterior expectations agree up to negligible error by
+\eqref{eq:rootmove} at $r_{60},r_{70}$, also applied to
+the centring constants. In particular
+$\E_2\Phi_t(V)=\rho_0(\Phi_t)+\mathcal E$ by taking both roots
+to zero. By \eqref{eq:cap-far},
+$\E_2[f_2\ind_{A_\infty}]=-N(g)+\mathcal E=O(\eta^2)$.
+Returning to law $1$ multiplies this bound by $p_1\asymp q$.
+This proves \eqref{eq:cap-second} on division by $q$ and
+averaging in $e$. All mixing cutoffs were below $\rho_2$,
+with logarithmic gaps at least $3H$ and fixed parameters.
+All discarded absolute errors here remain negligible after
+multiplication by $B$ or division by $q$.
+
+\emph{Removing the cap.}
+Let $z=\log\chi=T+O(\log T)$, $U=M_4/\chi^3$ and
+$\lambda=L_*^2/\chi\lesssim T$. From \eqref{eq:dchi} and
+independence in the unrestricted law,
+\begin{align*}
+ D'&=\frac1{4\chi}+\nu(v_1^2/\chi),\\
+ U'&=-3U+\mu(v_1^4/\chi^2),\\
+ \rho_1(v_1^4/\chi^2)&=2U+6D^2+3D/\chi+1/(4\chi^2).
+\end{align*}
+The prime denotes derivative in $z$. In fact $V$ has unrestricted
+law $Z-Z'-e$ averaged over $e$, with the directional second
+and fourth powers of $e_1$ both averaging to $1/4$.
+
+Pointwise $|\nu|\le(1+q^{-1})\rho_1\lesssim T\rho_1$.
+If $|V_1|>P_t$, one of $Z,Z'$ has supremum norm at least
+$P_t/3$, and the larger norm controls $|V_1|$. Summing
+\eqref{eq:sharpdecay} on shells, the integral over this tail
+of $v_1^{2k}/\chi^k$ against $\mu+\rho_1$ is at most
+$C_k T\lambda^{k+1}e^{-cT^{1/50}}$ for $k=1,2$.
+Consequently \eqref{eq:cap-first} applies to the fourth power
+after truncation at $P_t^4/\chi^2$, a polynomial cost. We get
+\[
+ U'\le-\tfrac12 U+C(1+D^2),\qquad
+ |D'|\lesssim\chi^{-1}+\lambda T^{1/25}\eta^2+\mathcal E .
+\]
+For the second inequality use exactly \eqref{eq:cap-second} and
+the tail just bounded. The shell $L_*/64\le v_1\le L_*/32$,
+$|v|\le L_*/32$ has at least $cL_*^4$ sites and each contributes
+at least $cL_*^2/T$ to $M_4$ by \eqref{eq:coarselow}.
+Thus $\lambda^3\lesssim T U$, and
+\[
+             |D'|\lesssim T^{-8/5}(1+U^{1/3}),
+       \qquad -1.98+1/25+1/3<-8/5 .
+\]
+On any interval $[z_0,Z_0]$ with fixed sufficiently large $z_0$,
+integrating the inequality for $U$ gives
+$\sup U\lesssim1+(\sup D)^2$. Integrating the absolute bound for
+$D'$ now gives $\sup D\lesssim 1+(\sup D)^{2/3}$, with constants
+independent of $Z_0$. Both quantities are bounded. Moreover
+$D\gtrsim1$ since $\PP(|Z|\le c\sqrt\chi)\lesssim c^2$ for fixed
+small $c$ by \eqref{eq:mms} and $\E\|Z\|_2^2=4\chi D$.
+Integration on the remaining half-line proves \eqref{eq:cap-D}.
+
+\emph{From the averaged law to the bubble.}
+Use $\partial_\chi G(v)=\mu(v)$ from \eqref{eq:dchi}, with the
+same two-product dominator on compact subcritical intervals.
+Thus $B'=2\chi\sum_vG(v)\mu(v)$. The unrestricted law satisfies
+\[
+ \rho_1(v)=\chi^{-2}\operatorname{av}_e\sum_xG(x)G(x-v-e)
+ \lesssim\chi^{-2}(1+\log_+(\chi/\langle v\rangle^2)).
+\]
+Indeed balls of radius $|v+e|/3$ about the two poles cost $O(1)$
+in the convolution using \eqref{eq:mms} and $S_d\lesssim d^2$,
+as does the rest through radius $2|v+e|$. Beyond, sum the
+inverse fourth power through $\sqrt\chi$, then bound one leg
+by $C/\chi$ and sum the other. For $|v|\le4$ use $B\lesssim T$.
+Summing dyadic shells gives
+\[
+ \chi\sum_{|v|\le h}G(v)\rho_1(v)
+ \lesssim(h^2/\chi)(1+\log(\chi/h^2)),\qquad 1\le h\le\sqrt\chi .
+\]
+Take $h_0=\sqrt\chi/T^2$, $h=\sqrt\chi/T^{1/4}$.
+Up to $h_0$ the error against $|\nu|$ is $O(T^{-3}\log T)$ by
+the pointwise bound above. From $h_0$ to $h$ use
+$|\nu|\le\mu+\rho_1$ and \eqref{eq:cap-first} with the tested
+weight $\chi G\le CT^4$. This costs $O(T^{-1/2}\log T)$.
+Farther out use $\|\nu\|\lesssim\eta$ and
+$\chi G\lesssim T^{1/2}$. By absolute summability and Fourier
+inversion with $c(k)=\tfrac14\sum_{i=1}^4\cos k_i$,
+\[
+ B'=2\int_{[-\pi\sqrt\chi,\pi\sqrt\chi]^4}c(p/\sqrt\chi)
+        \left(\frac{\widehat G(p/\sqrt\chi)}\chi\right)^3
+           \frac{\dd p}{(2\pi)^4}+O(T^{-0.49}).
+\]
+
+For the matching fix $k$ and put $u=\|k\|_2^2>0$,
+$J=\log(1/u)$, $s=u\chi$, $y=u\widehat G(k)$. Take $\gamma=0.49$.
+On $J^{-\gamma}/2\le s\le2J^\gamma$ we have $T\sim J$ uniformly.
+By \eqref{eq:dchi} and $\|\nu\|\lesssim\eta$,
+$\dd y/\dd s=c(k)(y/s)^2+O(J^{-0.99})$.
+At small $s$, $y/s=1-Ds/2+O(s^2)$ by symmetry and bounded $U$.
+Thus $1/y-1/s=D_*/2+O(J^{-\gamma})$ at the left endpoint,
+and $y\ge s/2$ up to a fixed small $s_0$. Beyond $s_0$ the
+total possible decrease is $O(J^{\gamma-0.99})$, since $c(k)\ge0$.
+Integrating the derivative of $1/y-1/s$ costs at most
+$C(uJ^\gamma+J^{\gamma-0.99})$, so the same estimate holds
+throughout the interval.
+
+Now take $T^{-\gamma}\le\|p\|_2^2\le T^\gamma$, $k=p/\sqrt\chi$.
+Then $J\sim T$ and the matching applies uniformly, giving
+$(1+D_*\|p\|_2^2/2)^{-1}$ for the normalised Fourier transform
+up to relative error $O(T^{-\gamma})$. The cubic integrand
+is bounded by $C\min(1,\|p\|_2^{-6})$ by \eqref{eq:mms}.
+The two tails cost $O(T^{-2\gamma})$ and $O(T^{-\gamma})$,
+and $1-c(k)=O(T^\gamma/\chi)$ on the retained range.
+Consequently the limiting value of $B'$ is
+\[
+ \frac{2\cdot2\pi^2}{(2\pi)^4}
+    \int_0^\infty \frac{r^3\,\dd r}{(1+D_*r^2/2)^3}
+          =\frac1{4\pi^2D_*^2}
+\]
+with error $O(T^{-\gamma})$. Integration in $z$ gives
+\eqref{eq:cap-bubble}.
+\end{proof}
+
+Only a first-order bound was used for general endpoint tests.
+At second order the estimate is for one specified cap at each
+temperature. The comparison is averaged before the moment
+equations are used. This argument supplies no second-order
+variation estimate from knowledge of the cap alone.

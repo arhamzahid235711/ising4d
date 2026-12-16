@@ -1,0 +1,88 @@
+\subsection{A direct derivative for the interaction}
+\label{sec:iderv}
+
+A deletion decreases the interaction mass. This fact is needed when
+a random component is removed before testing an encounter. The
+two-current proof below keeps the labels of one differentiated bond.
+It gives the sign for the fourth cumulant without using the coefficient
+theory of the higher cumulants.
+
+\begin{proposition}\label{prop:iderv}
+On a finite zero-field ferromagnetic graph $D$, let $uv$ be the bond
+whose strength varies. The other couplings are held fixed.
+Write $X=(x,b,y)$, and in a sum over $j\in X$ use $k,l$ for the
+other two entries. All entries, including $p,u,v$, are labelled
+and may coincide. With the two assignments $(s,t)=(u,v),(v,u)$,
+\begin{align}
+ \partial_{J_{uv}} I_D(p,x;b,y)
+   = \sum_{(s,t)}\sum_K W_D^{ps}(K)
+    \bigg[ I_{D-K}(t,x;b,y)
+     +\sum_{j\in X} G_{D-K}(t,j) A_K^D(k,l)\bigg].
+ \label{eq:iderv}
+\end{align}
+Every summand is nonnegative. In particular, decreasing any set of
+couplings or deleting any set of vertices can only decrease $I$,
+also in free limits with fixed terminal weights that are nonnegative.
+\end{proposition}
+
+\begin{proof}
+Write $g(L)=\av{\sigma_L}_D$ for a list $L$ with repetitions and
+use a dot for differentiation in $J_{uv}$. Thus
+$\dot g(L)=g(Luv)-g(L)g(uv)$. From \eqref{eq:Idef},
+\begin{align*}
+ 2\dot I_D(p,x;b,y) &=2\sum_{j\in X}\dot g(pj)g(kl)-E,\\
+ E &=g(pXuv)-g(pX)g(uv)
+         +\sum_{j\in X}\big[g(pjuv)g(kl)-g(pj)g(kluv)\big].
+\end{align*}
+In this subtraction the products of three correlations cancel.
+The first sum, before multiplication by two, is by
+\eqref{eq:bondrule} and \eqref{eq:Jdef}
+\[
+       \sum_{(s,t)}\sum_K W_D^{ps}(K)
+             \sum_{j\in X}G_{D-K}(t,j)g(kl).
+\]
+
+To evaluate $E$, take the mass $\cW_D^{pXuv,\varnothing}$.
+Write $[i\sim j]$ for connection in the sum and $[B]$ for any
+indicator. Switching one pair at a time gives $E$ as the integral of
+\[
+    1-[u\sim v]+\sum_{j\in X}\big([k\sim l]-[p\sim j]\big).
+\]
+Let $B_{st}$ require that among the six labelled occurrences the
+component of $p$ contains precisely $p,s$. We claim the indicator
+expression equals
+\begin{equation}\label{eq:sixmarks}
+ \sum_{(s,t)} [B_{st}]\left(1+\sum_{j\in X}[t\sim j]\right).
+\end{equation}
+Indeed, if $p\sim x$, the two indicators involving $b$ and the two
+involving $y$ cancel, leaving $[b\sim y]-[u\sim v]$. This vanishes
+by parity of the number of labels per component. The same argument
+works for either other entry of $X$. In the remaining case $p$
+meets exactly one of $u,v$, say $s$. For the four remaining labels
+$[k\sim l]=[t\sim j]$, again by parity. This proves
+\eqref{eq:sixmarks}, also for repeated sites.
+
+On $B_{st}$ expose the component $K$ of $p$. Its internal counts
+have sources $ps,\varnothing$ and all crossing counts vanish.
+The complementary counts have sources $tX,\varnothing$.
+Their mass, with the normaliser on $D-K$, is multiplied by
+$W_D^{ps}(K)$, since the latter already includes two sourceless
+partition functions on the complement divided by the corresponding
+ones on $D$. The indicators of $t\sim j$ can each be switched on
+that complement. Thus
+\[
+ E=\sum_{(s,t)}\sum_K W_D^{ps}(K)
+ \left[g_{D-K}(tX)+\sum_{j\in X}G_{D-K}(t,j)G_{D-K}(k,l)\right],
+\]
+where every product containing a deleted labelled vertex has value
+zero, even with repetitions. Using \eqref{eq:Idef} once more gives
+\eqref{eq:iderv}.
+
+Positivity follows from \eqref{eq:Idef} and Griffiths. Integrate
+along the line segment between two ordered coupling profiles.
+For a vertex deletion first erase the incident couplings. If a
+designated site disappears the claimed inequality instead follows
+from $I_D\ge0$. For fixed sites \eqref{eq:Idef} passes to the free
+limit by spin convergence. The weighted statement follows by
+nonnegative summation with unchanged weights.
+\end{proof}

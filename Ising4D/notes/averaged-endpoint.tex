@@ -1,0 +1,127 @@
+% Optional insertion immediately after the proof of lem:endpoint.
+\subsection{Keeping the two endpoint labels weighted}
+\label{sec:weighted-difference}
+
+Here is an alternative proof of \cref{lem:endpoint} which requires
+deterministic terminal estimates only for the two original roots
+and only one such terminal in each pair. It is useful also before
+comparison to criticality. In this proof put
+\[
+ h_t(a,b)=w_j(t)\sum_z G(a,z)G(b,z),\qquad
+               \rho_0=\operatorname{Law}(Z-Z').
+\]
+We prove \eqref{eq:plusend} and \eqref{eq:TVend} with $h_t$.
+Use $w_{j'}(t)\lesssim1/B$ for the lower bound. On narrow pairs
+this estimate follows from the two same-temperature iterations in
+\cref{prop:narrow}, with $j'=j-70H$. At general temperatures in the
+window it follows from \eqref{eq:wupper}. The optional replacement
+of $h_t$ by $h$ costs at most $B\,|w_j(t)-w(j)|$.
+
+\paragraph{One endpoint at a time.}
+Take $0\le f\le1$ on $\Z^4$. At each site $z$ sum out the two
+endpoints in \eqref{eq:commonshift}, retaining the actual terminal
+$X$ of the arm from $z$ as a label in the charge. Thus
+\begin{equation}\label{eq:labelled-charge}
+ \mathcal N_{ab}(f)=
+ \sum_z G(a,z)G(b,z)
+      \E^{za,z*} C\big(P,z;h^{b,z},\,\chi^{-1} f(X-\cdot)\big).
+\end{equation}
+Here $\PP^{za,z*}$ uses two independent currents with their usual
+full masses divided by $G(a,z)$ and $\chi$. In the second current
+$X$ has distribution $\pi_t(\cdot-z)$. The normalised charge lies
+in $[0,1]$ by \eqref{eq:hole}. Impose the good-leg conditions of
+\cref{lem:endpoint} only on $a-z,b-z$. Specifically these two
+displacements have lengths from $r_{20}$ to $t^{-1/2}T^{100}$
+and satisfy the lower threshold $j^{-M}$ times the
+inverse-square kernel. The summed discarded mass is negligible
+since the near balls cost $O(r_{20}^2/r_{30}^2)$, each small
+leg costs $O(j^{-M}\sqrt{TB})$ by Cauchy--Schwarz, and
+\eqref{eq:sharpdecay} treats the far tails. Take $M$ large
+after fixing the desired accuracy.
+
+Fix a retained $z$, and for now fix $P,X$. Use the bond integral
+\eqref{eq:chargeexact} translated to $z$. Its diagonal term
+vanishes since $b\ne z$. For an upper bound relax disconnection
+to radius $r_{-4}$. Restore every earlier hole beyond $r$ about
+$z$, keeping the disconnection test. For each assigned endpoint
+$Y$ of the weighted current apply \eqref{eq:sgdom} in
+$\Lambda_{r_{-4}}+z$ and \cref{lem:partgap} out to radius $r-2$.
+The nonnegative weight $f(X-Y)$ is fixed in this comparison.
+Adding any newly admissible terminals can only increase the
+upper bound. The logarithmic cost is negligible uniformly, and
+after summation the masses are bounded by those on the full
+graph. Write $L(P,X;f)$ for this relaxed and restored integral.
+
+The label $Y$ can be tested on the exterior edges about $z$ at
+$N=r_6$, except at a cost $O((N+3)^2/\chi)$ for each contact
+current with that label. Indeed if $|Y-z|>N+2$ it is the unique
+odd vertex beyond that radius, since all incident edges there
+belong to the exterior. Otherwise use an arbitrary label on failure,
+and bound the exceptional mass on the full graph. These statements
+apply to both choices of the root $z$ or $z+e$ and to the full
+exterior law used next. Apply \eqref{eq:gap} with
+$n=2r$, $N=r_6$ to the contact currents with terminals $b,*$.
+Only the inner graph is reduced. Its reductions include the
+interpolated surviving bonds. If the neighbour is deleted both
+integrands are zero. Both exterior masses from $z$ are one with
+the prescribed normalisers. The inner test is exactly the local
+disconnection, with two weighted terminals, and $Y-z$ in the
+exterior factor has law $\pi_t$ up to the error just estimated.
+Consequently, uniformly in $P,X,f$,
+\[
+ L(P,X;f)=U_j(P-z)\,\E_{Z'}f(X-z-Z')+\mathcal E .
+\]
+Here $P-z=\{v-z:v\in P\}$. The error is additive even when a
+reduced-graph mass vanishes. In this application of \eqref{eq:gap}
+the inner test and exterior label test occur as a product.
+
+Localise $P$ within radius $r$ by paths up to $r_2$ about $z$
+using \cref{sec:gap}(ii). Apply \eqref{eq:gap} to both full
+arms $za,z*$ with $n=r_2$, $N=r_6$, reading $X$ from the
+exterior just as for $Y$. This time the inner test is bounded
+by $16\beta$ and the exterior function of $X$ is bounded by one.
+The two inner arms become weighted and the exterior label $X-z$
+has law $\pi_t$. Undo localisation on the inner mean to get
+\begin{equation}\label{eq:labelled-factor}
+             \E^{za,z*} L(P,X;f)=w_j(t)\rho_0(f)+\mathcal E.
+\end{equation}
+All mixing gaps used here are at least $3H$ for large $j$ and
+all test cutoffs are below $\rho_2$. The full normalisers for
+$a,b$ are centred at $z$. The two labels require neither
+separation from each other nor lower bounds on $G(X-z),G(Y-z)$.
+
+Combining \eqref{eq:labelled-charge} and
+\eqref{eq:labelled-factor} and summing the negligible errors
+at cost at most $B$ gives
+\[
+ \sup_{0\le f\le1}\big(\mathcal N_{ab}(f)-h_t(a,b)\rho_0(f)\big)
+          =\mathcal E.
+\]
+The common centre has disappeared by the identity
+$X-Y=(X-z)-(Y-z)$ for every choice of labels.
+
+\paragraph{The missing mass.}
+Set $f=1$ in \eqref{eq:labelled-factor}, start from its left
+side and undo the two relaxations. Use \cref{prop:price}(i)
+with $s_1=r_{-4}$, $l_1=r_{-8}$, $s_2=l_2=\infty$ and
+$E=\Lambda_r$, followed by part (ii) with additional range
+$\Lambda_r^c$. The first pair has terminals $a,*$ and the
+contact pair $b,*$, in coordinates centred at $z$. The two
+deterministic terminals have separation at least $r_{30}$
+and the only finite boundaries are at most $r$. After multiplication
+by $G(a,z)G(b,z)$ and summation the total loss is at most
+\[
+ \frac{C}{B^2}\sum_{|d|>r_{-8}}G(d)^2
+    \sum_{z\ {\rm retained}}
+      [G(a,z)+G(a,z+d)] [G(b,z)+G(b,z+d)] + \mathcal E .
+\]
+Indeed each nonstar denominator cancels at most once in
+\eqref{eq:costsum}. As in \cref{lem:endpoint}, the inner sum
+is $O(B\theta_j)$ uniformly in $d$ by \eqref{eq:sharpconv}.
+In the term with two translated arguments use $|a-b|\ge r_{30}$,
+and in each other term use the imposed distance to one
+untranslated pole. The squared tail costs $O(B\theta_j)$ by
+\eqref{eq:sharpshell}. The omitted $z$ have negligible mass
+also under $h_t$ by boundedness of $w_j(t)$. Thus the total
+deficit is $O(\theta_j^2)$. Adding twice the upper positive
+part gives the stated variation estimate.

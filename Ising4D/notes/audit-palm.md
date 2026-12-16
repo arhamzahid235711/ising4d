@@ -150,6 +150,126 @@ More precisely `normalized_step` assumes $w(\Lambda_U)\le a$, $a>0$, $w(\Lambda_
 \]
 The $904$ includes $36\cdot5^2$ from the far pairs and $2^2$ from replacing $P_L$ by $P_r$ in the independent product. Choosing a polynomial cap and paying a superpolynomial mixing error would make the last two cap terms negligible. Verification of the actual mixing and mesh hypotheses remains separate from the one-step calculation.
 
+### The discrete evolution and arbitrary inner cutoff in Lean
+
+Consider a fixed finite terminal radius $U$, with $a=w(\Lambda_U)>0$. Write $P_r(s)=\mathbb E e^{-s X_r/a}$ in this paragraph, $Q_r(s)=\int_0^s P_r(u)\,du$, and $v_r=w(\Lambda_r)/a$. For each fixed finite observation $A$ the random count lies in $\{0,\ldots,|A|\}$. [PalmCalculus](../formal/PalmCalculus.lean) groups the countable component expectation into this finite sum before differentiating. A primitive of $e^{-sx/a}$ is $a(1-e^{-sx/a})/x$ when $x>0$ and $s$ at $x=0$. Integrating an error uses the mean value theorem, including at $s=0$.
+
+With $z$ the next radius after $r$, $\Delta=v_z-v_r$, and the previous one-step conventions, [PalmEvolution](../formal/PalmEvolution.lean) gives the simultaneous bounds
+\[
+\begin{aligned}
+ |P_r-P_z-P_r\Delta Q_r|&\le b(1+s)^2,\\
+ |Q_r-Q_z-\Delta Q_r^2/2|&\le b(1+s)^3,\qquad
+ b=2w(D)/a+\delta+M\delta+288/M+1808(d/a)^2 .
+\end{aligned}
+\]
+The first uses the integral of the marked estimate. The second integrates the first by $(Q_r^2/2)'=Q_r P_r$.
+
+The comparison curves are $p(v,s)=(1+vs/2)^{-2}$ and $q(v,s)=s/(1+vs/2)$. [PalmCurve](../formal/PalmCurve.lean) uses $h=\Delta q(v,s)/2$. The next curve values are $p/(1+h)^2$ and $q/(1+h)$, giving the same bounds with $b=\Delta^2$. If $\Delta s\le1$ the primitive update contracts on $[0,s]$. The mixed term in the first comparison is controlled by telescoping with $\phi(v)=v/(1+vs/2)$,
+\[
+ \Delta p(v,s)=(1+h)(\phi(v+\Delta)-\phi(v))
+                   \le 2(\phi(v+\Delta)-\phi(v)).
+\]
+Thus [PalmStability](../formal/PalmStability.lean) propagates
+\[
+ |Q_r-q(v_r,s)|\le e(1+s)^3,\qquad
+ |P_r-p(v_r,s)|\le e[(1+s)^2+2\phi(v_r)(1+s)^3]
+\]
+by increasing $e$ by $b+\Delta^2$. The bracket is at most $5(1+s)^2$ when $v_r\le1$. At the starting radius one may set $e=v_r$. Indeed both transforms lie between $1-v_rs$ and one, and their primitives between $s-v_rs^2$ and $s$. This avoids the second-order Taylor estimate at the first two positive clock thresholds. The second moment for the marked comparison is still needed.
+
+Here are all mesh conditions in [PalmMesh](../formal/PalmMesh.lean). Use a nondecreasing sequence of radii $R_0,\ldots,R_{n+1}=U$ with a constant extension allowed beyond $n+1$. In the paper these are $r_1,\ldots,r_N$ with $n=N-2$. For $0<d\le a$, $nd\le a$, write $\tau=d/a$, and require $w(\Lambda_{R_1})\le3d$. At each triple $L,r,z=R_i,R_{i+1},R_{i+2}$ with $0\le i<n$ require the two consecutive mean increments at most $2d$, the next doubling increment $w(\Lambda_{2z}\setminus\Lambda_z)\le d$, $w(D)\le a\tau^2$, and joint count variation at most $\tau^4$. Take $M=\tau^{-2}$, so that $b\le2100\tau^2$. Each step increases $e$ by at most $2104\tau^2$. Up to the endpoint $e\le 2107\tau$ for $2s\tau\le1$. For larger $s$ the trivial bound by one suffices. This proves for every $s\ge0$, $1\le j\le n+1$,
+\[
+     |P_{R_j}(s)-p(v_{R_j},s)|\le10535\tau(1+s)^2.
+\]
+In particular the last radius has $v_U=1$. The named premise `Mesh` contains the five inequalities on each consecutive triple. It cannot be inferred from the lattice definitions alone.
+
+[The annulus result](../formal/PalmAnnulus.lean) adds one whole-exterior comparison of joint count variation at most $\tau$ for $R_i,R_{i+1},U$ at each $i<n$. With $Z=X_U-X_{R_{i+1}}$ this gives $|P_{R_{i+1}}\mathbb E e^{-sZ/a}-P_U|\le4s\tau+\tau$ by replacing the inner observation by the previous one and then restoring it. Divide the difference by the **deterministic** $p(v_{R_{i+1}},s)$ after substitution. This costs at most $(1+s)^2$. Between mesh points the transform and its reference curve each change by at most $s$ times the change in mean fraction. For $r\le R_1$ omit the entire inner part at cost at most $3s\tau$. In the convention of `eq:annular`, `mesh_annular_visits` concludes for every $r\le U$ and $u\ge0$,
+\[
+ \left|\mathbb E e^{-u(X_U-X_r)/(2\overline B_U)}
+       -\left(\frac{1+u\overline B_r/\overline B_U}{1+u}\right)^2\right|
+       \le 21100\tau(1+2u)^4 .
+\]
+These finite-radius conclusions are conditional on the stated mesh estimates. No critical equivalent for either bubble is assumed. The choice of the mesh, the spin inputs used to bound its spacings and the quantitative current comparison remain separate analytic obligations.
+
+### From the annulus transform to the reciprocal
+
+[PalmTail](../formal/PalmTail.lean) and [PalmIteration](../formal/PalmIteration.lean) use a second, much coarser set of radii. For $0\le\sigma<2$ choose $D>4$ with $120D^\sigma\le D^2$. At levels $w_i=bD^i$ choose $R_i\le r_i\le R_{i+1}$ and put $a'=a_{R_{i+1}}$. The other four premises of `TailMesh` at each $i<n$ are
+\[
+ a'\ge w_{i+1},\qquad
+ 4D a_{r_i}\le9a',\qquad
+ |\mathbb E e^{-DZ_i/a'}-p_{\rm ann}(a_{r_i}/a',D)|\le D^{-2},\qquad
+ \mathrm{TV}(X_{R_i},Z_i)\le c/w_{i+1}^2,
+\]
+where $Z_i=X_{R_{i+1}}-X_{r_i}$, $p_{\rm ann}(v,s)=((1+vs/2)/(1+s/2))^2$, and TV again means the distance between the joint law and the product of its own marginals. For $1\le u\le w_i$ the exponential test gives $\mathbb P(Z_i\le u)\le3(19+1)/D^2$. For the induction bound $C(u/w_{i+1})^\sigma$, the previous probability times $60/D^2$ costs half that bound. The additive error costs at most the other half provided $2c\le C$. The initial step and $u>w_i$ need $b^\sigma,D^\sigma\le C$. When $R_n\le U$ and $0<a\le D w_n$, the resulting bound is $C D^\sigma (u/a)^\sigma$ for $X_U$ at every $u>0$, including $u<1$ by the common root.
+
+[PalmMoment](../formal/PalmMoment.lean) works on any countable probability space with $X\ge1$ on the support. From $\mathbb P(X\le u)\le C'(u/a)^\sigma$ one obtains
+\[
+ \mathbb E (a/X)^p\le 1+\frac{C'2^p}{1-2^{p-\sigma}}
+ \qquad(0\le p<\sigma)
+\]
+by a finite dyadic sum ending beyond $a$. The bound transfers to another positive count $Y$ if the small-count probabilities for $u\ge1$ increase by at most $\delta a^{-\sigma}$, replacing $C'$ by $C'+\delta$. Applications to other laws must still establish this error. Conditioning on a rare event does not preserve this premise automatically.
+
+[PalmReciprocal](../formal/PalmReciprocal.lean) uses the primitive directly. At $a=a_U\ge1$ and $s=a^{1/4}$ the excess of $\mathbb E[a/X_U]$ over $Q_U(s)$ is at most $s^{1-p}B$ for $1\le p\le2$ with $\mathbb E[(a/X_U)^p]\le B$. Here $B$ denotes the moment bound only. The mesh primitive error is at most $2107\tau(1+s)^3$ and $2-s/(1+s/2)\le4/s$. If $\epsilon\ge0$, $p\ge2-4\epsilon$ and $\tau\le H a^{-1+\epsilon}$, the error of $2\overline B_U\mathbb E[1/X_U]$ from one is bounded by $(B+16856H+4)a^{-1/4+\epsilon}/2$.
+
+[PalmFull](../formal/PalmFull.lean) and [PalmInfinity](../formal/PalmInfinity.lean) keep the same probability law. Let $T=B_\infty-B_U$ now denote the ordinary spin bubble tail. Then $a_\infty-a\le4T$. Switching the transform to the full count and full clock costs at most $8sT/a$ in addition to the finite bound. The annular analogue costs at most $12sT/a_\infty$, uniformly in the inner cutoff, by truncating that cutoff to $\min(r,U)$. For the reciprocal, a first moment alone does not suffice after multiplication by $a$. Compare the two primitives first at the common clock $a$, paying at most $s^2(a_\infty-a)/a$. The two discarded tails cost at most $2s^{1-p}B$ since $X_\infty\ge X_U$. Under $4T\le a$ and $4T/a\le H a^{-1+\epsilon}$, `full_reciprocal_rate` gives
+\[
+ \left|2\overline B_\infty\,\mathbb E[1/X_\infty]-1\right|
+ \le (3B+16858H+4)a^{-1/4+\epsilon}.
+\]
+These are finite-parameter inequalities. Their uniform use near criticality requires the declared error budgets and a mesh satisfying the geometric premises.
+
+### Deriving the two meshes on the actual lattice
+
+The extra modules now supply the two mesh constructions above. They do not assume the mean increment or annular transform at any chosen radius. Fix $0<\epsilon<1$, let $A$ be the pointwise infrared constant and $C$ the constant in the ordinary slide
+\[
+ (B_r-B_L)\log L\le C B_L(\log r-\log L),\qquad 2\le L\le r/2.
+\]
+Use $a_r=4\overline B_r$ throughout. [PalmGrowth](../formal/PalmGrowth.lean) proves that with
+$K=\max(324,2500A^2,(2/\log 2)2500A^2,4C)$
+one has $a_1\le K$, $a_{2r}-a_r\le K$ for $r\ge1$, and both
+\[
+ a_r-a_L\le K\log(r/L), \qquad (a_r-a_L)\log L\le K a_L\log(r/L)
+\]
+in the range of the slide. [PalmClock](../formal/PalmClock.lean) takes the first integer satisfying the threshold or reaching $U$. At every threshold $x\in(K,a_U]$ the mass lies in $[x,x+K]$. On the fine mesh the final radius is exactly $U$. For $N=\lfloor a_U^{1-\epsilon}\rfloor\ge2$ use $n=N-2$, $d=a_U/N\ge a_U^\epsilon$, $d/a_U\le2a_U^{-1+\epsilon}$. If $4K\le d$, successive mean jumps are between $d/2$ and $2d$, forcing more than a doubling.
+
+In [PalmGap](../formal/PalmGap.lean), $J=\log r$, $D=\min(\log(r/L),J/2)$, $G_0=2+8K$. Suppose $a_L\le2a$, $a^\epsilon\le d\le a$ and $a_r-a_L\ge d/2$. Then $a^\epsilon\le G_0 D$ and $a^\epsilon J\le a G_0 D$. This gives $J^\epsilon\le G_0D$ by splitting at $J=a$. The sole joint count discrepancy assumed in `PowerMix` is
+\[
+ \mathrm{TV}(X_L,X_z-X_r)\le (G_0 J)^{-4/\epsilon}
+\]
+for all $2\le L$, $2L\le r\le z\le U$ with $J\ge M$ and $J^\epsilon\le G_0 D$. Here $M$ is fixed uniformly in temperature. The displayed error costs at most $a^{-4}$. The explicit lower restrictions on $a$ in [PalmWidth](../formal/PalmWidth.lean) are
+\[
+ \max(1,8000 A^2)\le a,\qquad
+ \max(4K,G_0M)\le a^\epsilon,\qquad
+ 4G_0/\epsilon\le a^{\epsilon/2},\qquad 2\le a^{1-\epsilon}.
+\]
+These hold eventually. The log inequality $\log a\le a^{\epsilon/2}/(\epsilon/2)$ gives $a^2L\le r$, hence the strip cost at most $1/a$. [PalmGrid](../formal/PalmGrid.lean) applies these estimates at $a=a_U$ for both a single shell and the whole exterior. The transform and arbitrary-inner-cutoff errors are at most $21070 a^{-1+\epsilon}(1+s)^2$ and $42200 a^{-1+\epsilon}(1+s)^4$ respectively.
+
+For the coarse ladder use ratio $D_0>4$ and level $v=bD_0^i$. [PalmLadder](../formal/PalmLadder.lean) takes the first passages of $v,2v,D_0v$. The same gap proof applies with $a=d=v$, giving variation $v^{-4}\le D_0^2/(D_0v)^2$. The first level $b$ must satisfy the previous lower restrictions and $42200(1+D_0)^4D_0^2\le b^{1-\epsilon}$. This gives the required annular error at $s=D_0$ for all steps. Below level $b$ an empty ladder and the trivial probability bound work. In [PalmPower](../formal/PalmPower.lean) the constants in the uniform tail, moment and reciprocal theorems precede temperature and final cutoff in the quantifiers. The full reciprocal additionally requires the two explicit tail inequalities above. No extra change-of-law estimate is built into any ladder.
+
+### Reducing joint count variation to the geometric inputs
+
+The following are all the current comparisons at the point of use. Write $U^2\le H\chi$, $H>0$, with $U\le\rho$ in the manuscript. Fix $p\ge0$, a log threshold $B$ and $c>0$. All observations and finite windows are under the actual free infinite current. A finite window here does not impose a free boundary on the observed counts.
+
+* On two starred arms from the origin, charge any missed member of $\Lambda_L$ when paths are required to stay inside $\Lambda_l$. The required probability for $2\le L<l\le U$ is at most $H(\log l)^p(L/l)^{1/2}+Hl^2/\chi$. This is the use of `cor:detnear` with both terminals outside $\Lambda_{4l}$, plus the cost of discarding near terminals.
+* Charge any exterior site in $\Lambda_z\setminus\Lambda_r$ off the root component but connected to $\Lambda_m$. For $m\ge1$, $\log m\ge B$ and $32m\le r\le z\le U$ the bound needed is $H(\log r)^p(m/r)^2$. This is the use of `lem:neutral` in the complement.
+* For one weighted arm with root zero and $2\le l<N\le U$, $\log N\ge B$, $D'=\min(\log(N/l),(\log N)/2)$ and $(\log N)^\epsilon\le5G_0D'$, require $H\exp(-c(D')^{1/4})$ for the joint discrepancy of the inside and both-endpoints-outside restrictions against their product. Only the case of `eq:bettercov` on the full graph with ordinary weighted terminal is used. The test is arbitrary signed and bounded by one. It need not observe the terminal.
+
+[PalmScales](../formal/PalmScales.lean) takes $l=\lfloor r e^{-3D/4}\rfloor$, $N=\lfloor r e^{-D/2}/2\rfloor$, $m=2N$. The even choice changes the manuscript radius by at most one and avoids a second floor. For $D\ge40$ it proves all the ordering conditions, $\log N\ge J/2$, $D'\ge D/5$, $\log(l/L)\ge D/5$ and $\log(r/m)\ge D/2$. [PalmExterior](../formal/PalmExterior.lean) proves that the detector observes only allowed exterior bonds. In [PalmDecay](../formal/PalmDecay.lean), [PalmMix](../formal/PalmMix.lean) and [PalmArmGap](../formal/PalmArmGap.lean) let $q=4/\epsilon+1$. Above a uniform log threshold, the three costs are bounded by $(H+H^2)J^{-q}$, $HJ^{-q}$ and $H2^qJ^{-q}$ respectively. This uses $J^p e^{-D/10}\le J^{-q}$ and the power gap. After the four-arm product and both restorations of the marginal laws, the factor is $4H2^q+8(H+H^2+H)$. Increasing the log threshold absorbs this factor and $G_0^{4/\epsilon}$. The statement `local_to_inputs` now leaves precisely the three comparisons just listed, spin summability, the pointwise and sliding spin bounds and $U^2\le H\chi$. Their proofs remain separate obligations.
+
+[The sliding susceptibility estimate](../formal/PalmSlide.lean) $S_m/m^2\le T S_l/l^2$ for $1\le l\le m$ is the input of Aizenman–Duminil-Copin v4, Theorem 5.6, (5.24), in four dimensions. Its factor $1/\beta$ belongs in $T$ and is uniformly bounded on $[\beta_c/2,\beta_c]$. [PalmSpin](../formal/PalmSpin.lean) uses the lattice MMS proof directly. Averaging over $\Lambda_{\lfloor m/4\rfloor}$ and iterating Cauchy–Schwarz in a shell gives both spin bounds above. [A separate note](sliding-rp.tex) gives a real-space derivation of the sliding susceptibility itself by reflection positivity. It uses signed pairs of boundary labels and exact double telescoping. The comparison is an existing theorem, and no claim of novelty of its proof is made.
+
+### Real-space infrared and gradient estimates on the actual lattice
+
+[The reflection argument](sliding-rp.tex) is now formalized using [signed spin reflection positivity](../formal/Reflection.lean) and [lattice MMS](../formal/MMS.lean). All reflections used for the signed quadratic forms pass through sites. Each signed pair has the same displacement length on the two sides of its centre. The self-terms are normal differences. The mixed term is a transverse second difference and can have either sign. [SlidingPairs](../formal/SlidingPairs.lean), [SlidingPlanes](../formal/SlidingPlanes.lean), [SlidingSum](../formal/SlidingSum.lean) and [SlidingDiff](../formal/SlidingDiff.lean) bound its absolute value by averaging the reflecting plane with triangular weights. The double sum telescopes exactly. [SlidingTransverse](../formal/SlidingTransverse.lean) uses sign symmetry in the polarization identity to keep only one axial and one diagonal term.
+
+[SlidingShell](../formal/SlidingShell.lean) and [SlidingTail](../formal/SlidingTail.lean) sum the transverse derivative in finite slices, using $U=\sup_{k\ge1}S_{kr}/(kr)^2$ in the tail. [SlidingConvex](../formal/SlidingConvex.lean) and [SlidingRange](../formal/SlidingRange.lean) compare the resulting two-layer difference to a long secant. [SlidingAbsorb](../formal/SlidingAbsorb.lean) takes $M=10^4$, $L=10^{18}$ to absorb the error. [SlidingInfrared](../formal/SlidingInfrared.lean) uses subcritical summability only to start the supremum estimate, then applies left continuity to finite spin sums. Its theorems `actual`, `slide` and `infrared` now supply the sliding susceptibility, the ordinary bubble slide and the pointwise critical majorant with no spectral or additional analytical hypothesis. The constants are intentionally crude. No assertion about a sharp Fourier equivalent follows from this argument.
+
+[SlidingFirst](../formal/SlidingFirst.lean) uses the two-step axial telescoping argument suggested in the spatial audit. For $x_i=m\ge1$ and any transverse coordinates, $m(G(x)-G(x+e_i))\le15G(\lfloor m/2\rfloor e_1)$. [SlidingUnit](../formal/SlidingUnit.lean) transfers to a step in an arbitrary direction by reflecting across the coordinate diagonal. [SlidingGradient](../formal/SlidingGradient.lean) sums along a shortest path inside the displacement box and proves `eq:grad` in the exact global form
+\[
+ \exists C>0\ \forall\,0\le\beta\le\beta_c,\quad
+ 4|x|\le |z|\ \Longrightarrow\
+ |G_\beta(z-x)-G_\beta(z)|(1+|z|)^3\le C |x|.
+\]
+
 ### Earlier argument by paired differentiation
 
 The [inverse-only route](minimal-inverse.tex) needs the kernel of two marked sites and the root. There is a finite-graph proof for exactly three labelled visits $o,p,q$ that avoids the all-order coefficient induction. Write $\Phi_{D}[A]$ for the derivative of $\Phi_D$ at the list of labels $A$, at zero field. In the duplication identity for $\Phi_{D,xy}$ differentiate at $o,o,p,p,q,q$. For every even nonempty sublist in that differentiation the coefficient of $\Phi_D-\Phi_{D-K}$ is nonnegative by elementary formulas and Griffiths. Indeed a pair gives $G$. A sublist of size four has a repeated label, and the full list has three repeated labels. The identity $\Phi_{,aa}=1+\Phi_{,a}^2$ gives
@@ -902,6 +1022,10 @@ The inverse-only approach provides some $d_0>1$, possibly very close to one. The
 
 ## 8. Evidence and remaining dependencies
 
+* Pinned Lake builds of the fourteen sliding and gradient modules through `Ising4D.formal.SlidingGradient` exited 0, as did four local full-type and transitive-axiom audits. All 93 public theorems and 17 definitions used only `propext`, `Classical.choice` and `Quot.sound` or subsets. Four definitions reported no axioms. A temporary integrated manuscript with `notes/sliding-rp.tex` after `lemmas.tex` compiled with `latexmk -pdf -interaction=nonstopmode -halt-on-error`, exit 0, 135 pages, with the previously missing external references resolved in context.
+* The pinned Lake builds of the five modules through `PalmGrid`, two through `PalmPower`, five through `PalmArmGap` and two through `PalmSpin` all exited 0. The first `PalmPower` type audit started before its object file had finished building and exited 1. After the build four full type, definition and transitive axiom audits exited 0. All 88 public theorems and 27 definitions reported exactly `propext`, `Classical.choice`, `Quot.sound`. A stand-alone typesetting check of `notes/sliding-rp.tex` with the manuscript preamble exited 0. The external labels `eq:mms`, `eq:slide` and citation `adc` lie outside that stand-alone source.
+* Pinned Lake builds through `Ising4D.formal.PalmIteration`, `PalmMoment`, `PalmReciprocal`, and `PalmInfinity` exited 0. The three separate type, definition and transitive axiom audits covering these modules, `PalmTail` and `PalmFull` exited 0. All 52 public theorems and 14 definitions reported exactly `propext`, `Classical.choice`, `Quot.sound`.
+* `lake build Ising4D.formal.PalmMesh` and `lake build Ising4D.formal.PalmAnnulus` exited 0, including the [calculus](../formal/PalmCalculus.lean), [evolution](../formal/PalmEvolution.lean), [reference curve](../formal/PalmCurve.lean) and [stability](../formal/PalmStability.lean) modules. An initial local audit script matched a line of prose beginning with “theorem” in the header comment and exited 1. Restricting that local extractor to declarations within a namespace corrected it. The two full type, definition and axiom runs exited 0 with 57 public theorems and 15 definitions. All but `radius_bracket` reported exactly `propext`, `Classical.choice`, `Quot.sound`. That lemma reported none.
 * `lake build Ising4D.formal.PalmErrors` exited 0. A separate audit for its 10 public theorems and 4 definitions exited 0. All reported only `propext`, `Classical.choice`, `Quot.sound`.
 * `lake build Ising4D.formal.PalmDetector` and `lake build Ising4D.formal.PalmGlobal` exited 0. A local declaration audit of [PalmCylinder](../formal/PalmCylinder.lean), [PalmWeights](../formal/PalmWeights.lean), [PalmSplit](../formal/PalmSplit.lean), [PalmArms](../formal/PalmArms.lean), [PalmDetector](../formal/PalmDetector.lean) and [PalmGlobal](../formal/PalmGlobal.lean) covered 68 public theorems and 29 definitions, structures and abbreviations. The two Lean audit runs exited 0. There were 93 declarations with exactly `propext`, `Classical.choice`, `Quot.sound`, two with proper nonempty subsets and two with no axioms.
 * `lake build Ising4D.formal.PalmStep` passed on the same toolchain, including [PalmStrip](../formal/PalmStrip.lean) and [PalmEstimate](../formal/PalmEstimate.lean). A local audit of 60 public theorems and 12 public definitions and abbreviations exited 0. All 72 reported exactly `propext`, `Classical.choice`, `Quot.sound`. The explicit `CountTV` and mesh premises of the last result are mathematical hypotheses.

@@ -1,0 +1,185 @@
+% Optional insertion after proofs/spatial.tex. This proof uses no
+% critical pointwise asymptotic or recurrence in bubble time.
+\subsection{A direct calculation of the bubble coefficient}
+\label{sec:spectralbubble}
+
+For the temperature conversion one may compute the bubble directly
+from a derivative. This gives a separate check of the normalisation
+and avoids inverting the near-critical Fourier transform pointwise.
+The singular test in that derivative requires care near coincident
+endpoints.
+
+\begin{proposition}[Spectral bubble calculation]\label{prop:spectralbubble}
+Use the model of \cref{sec:problem}, the subcritical spin bounds in
+\cref{sec:inputs,sec:currents} and the differentiation identity
+\eqref{eq:dchi}. Write $V=X-Y$ and
+\[
+ \rho(v)=\operatorname{av}_e\Q_e(V=v),\qquad
+ \nu(v)=\operatorname{av}_e\big[q^{-1}\Q_e(V=v,A_\infty)\big]-\rho(v),
+\]
+where $q=q_\infty(t)$ and the average is over the eight signed
+coordinate vectors. Assume, for some fixed $0<\delta\le1$,
+$\lambda>0$ and $D_*\in(0,\infty)$, uniformly for all sufficiently
+small $t>0$,
+\[
+ \sum_v|\nu(v)|\lesssim T^{-1-\delta},\qquad
+ M_4/\chi^3\lesssim1,\qquad D=D_*+O(T^{-\lambda}).
+\]
+Then with $b_*=(4\pi^2 D_*^2)^{-1}$ and
+$E(T)=T^{-\lambda}+T^{-\delta/2}\sqrt{\log T}$,
+\begin{align}
+ \frac{\dd B}{\dd\log\chi}&=b_*+O(E(T)),&
+ B&=b_* T\big(1+O(E(T))\big),\label{eq:spectralbubble}\\
+ B_{\exp j}^\circ&=2b_*j\big(1+O(E(j))\big).\notag
+\end{align}
+In particular \eqref{eq:TVwave}, \eqref{eq:unifmom} and
+\eqref{eq:Dlimit} suffice, with $\delta=0.98$, $\lambda=1/2$
+and $E(T)=O(T^{-0.48})$.
+\end{proposition}
+
+\begin{proof}
+\emph{Differentiating the square sum.}
+Use $\chi$ as time, since $\partial_\beta\chi=8q\chi^2>0$
+near criticality by \eqref{eq:Fprime} and \eqref{eq:upper}.
+For each site use its indicator in \eqref{eq:dchi}. Thus
+$\partial_\chi G(v)=\rho(v)+\nu(v)$ and
+\begin{equation}\label{eq:spectralder}
+ \frac{\dd B}{\dd\log\chi}
+   =2\chi\sum_v G(v)(\rho(v)+\nu(v)).
+\end{equation}
+Differentiation of the sum is justified on each compact
+subcritical interval near $\beta_c$. Indeed $G(v)\le1$ and
+the two products bounding the bond derivative at the upper end
+of the interval give a summable dominator after summing over
+bonds and over $v$. The factor $\chi$ in \eqref{eq:spectralder}
+comes from changing the independent variable to $\log\chi$.
+
+Put $\log_+ u=\max(0,\log u)$ and recall
+$\langle v\rangle=1+|v|$ in the lattice supremum norm.
+Under $\Q_e$, $X$ and $Y-e$ are independent with law $G/\chi$.
+It follows that
+\begin{equation}\label{eq:spectralrho}
+ \rho(v)=\chi^{-2}\operatorname{av}_e
+                 \sum_x G(x)G(x-v-e)
+ \lesssim \chi^{-2}\big(1+\log_+(\chi/\langle v\rangle^2)\big).
+\end{equation}
+For $|v|\ge 4$ put $l=|v+e|\asymp|v|$. The two balls of radius
+$l/3$ around the poles cost $O(1)$ in the convolution, by
+$S_l\lesssim l^2$ and the inverse-square bound on the other leg.
+The remainder up to distance $2l$ costs $O(1)$ by the same
+pointwise bound on both legs. From there to $\sqrt\chi$, when this
+range is present, sum $O(|x|^{-4})$. In the remaining exterior
+use $G(x)\lesssim 1/\chi$ and sum the other leg. For $|v|<4$
+use Cauchy--Schwarz and $B\lesssim1+\log\chi$.
+Consequently for $1\le d\le\sqrt\chi$,
+\[
+ \sum_{|v|\le d}G(v)\rho(v)\lesssim
+   \chi^{-2} d^2\big(1+\log(\chi/d^2)\big).
+\]
+Indeed shell $2^{-i-1}d<|v|\le2^{-i}d$ costs at most
+$C\chi^{-2}4^{-i}d^2(1+\log(\chi/d^2)+i)$ and $v=0$
+is covered as well.
+
+There are two controls on the signed term in \eqref{eq:spectralder}.
+Pointwise $|\nu|\le (1+q^{-1})\rho$ and $q^{-1}\lesssim T$
+by \eqref{eq:upper}. Far from zero one can instead use total
+variation. With $d^2=\chi T^{-1-\delta/2}/\sqrt{\log T}$, these
+two estimates in their respective ranges give
+\begin{align*}
+ \chi\sum_v G(v)|\nu(v)|
+  &\lesssim T\frac{d^2}{\chi}\big(1+\log(\chi/d^2)\big)
+                     +\frac{\chi}{d^2}T^{-1-\delta}\\
+  &\lesssim T^{-\delta/2}\sqrt{\log T}.
+\end{align*}
+The cutoff tends to infinity and is below $\sqrt\chi$ by
+$\chi\ge (8t)^{-1}$. In particular a bounded-test estimate has
+only been applied after truncating the singularity. By
+\eqref{eq:spectralrho} the main term is
+\begin{equation}\label{eq:spectralcube}
+ 2\chi\sum_v G(v)\rho(v)
+    =\frac{2}{\chi}\operatorname{av}_e (G^3)(0,e).
+\end{equation}
+Here $G^3$ denotes the third matrix power, or equivalently the
+third convolution power of the displacement kernel.
+
+\emph{Matching on a bounded range of powers of $T$.}
+Let $C(\chi,k)=\widehat G(k)$, $u=\|k\|_2^2$,
+$c(k)=\frac14\sum_{i=1}^4\cos k_i$.
+Independence of the unrestricted terminals and \eqref{eq:dchi}
+for the cosine give
+\[
+ \partial_\chi C(\chi,k)
+   =c(k)(C(\chi,k)/\chi)^2+O(T^{-1-\delta})
+\]
+uniformly. Fix $k$ with $u>0$ small, let $J=\log(1/u)$,
+$s=u\chi$, $y(s)=uC(s/u,k)$ and
+$\lambda_0=\min(\lambda,1/2)$. We claim
+\begin{equation}\label{eq:spectralmatch}
+ \frac1{y(s)}=\frac1s+\frac{D_*}2+O(J^{-\lambda_0})
+       \quad\left(\tfrac12J^{-1/2}\le s\le 2J^{1/2}\right).
+\end{equation}
+Throughout this interval $T\sim J$ since
+$\log\chi=T+O(\log T)$. Coordinate symmetry, sign symmetry and
+the fourth moment bound give the expansion
+\[
+  y(s)=s\big(1-Ds/2+O(s^2)\big)
+\]
+by Taylor's inequality for the cosine. Indeed the random vector
+with law $G/\chi$ has covariance $D\chi$ times the identity
+and fourth Euclidean moment $O(\chi^2)$. Thus
+\eqref{eq:spectralmatch} holds at the lower endpoint $s_0$, and
+$y(s)\ge s/2$ up to a fixed small positive $s_1$.
+For $s\ge s_1$ in the interval, $y'(s)\ge -C J^{-1-\delta}$
+since $c(k)>0$, so $y(s)$ stays bounded below by a positive
+constant. Now
+\[
+ \left|\left(\frac1{y(s)}-\frac1s\right)'\right|
+   \lesssim \frac{u}{s^2}+\frac{J^{-1-\delta}}{\min(1,s)^2}.
+\]
+The integrated bound
+$O(u/s_0+J^{-1-\delta}(s_0^{-1}+J^{1/2}))$ proves
+\eqref{eq:spectralmatch}.
+
+\emph{The integrable Fourier kernel.}
+By absolute summability and Fourier inversion for the convolution
+in \eqref{eq:spectralcube}, with $p=\sqrt\chi\,k$, we have
+\[
+ \frac1\chi\operatorname{av}_e(G^3)(0,e)=
+ \int_{[-\pi\sqrt\chi,\pi\sqrt\chi]^4}
+ c(p/\sqrt\chi)
+ \left(\frac{\widehat G(p/\sqrt\chi)}{\chi}\right)^3
+      \frac{\dd p}{(2\pi)^4}.
+\]
+The powers of $\chi$ cancel since $\dd k=\chi^{-2}\dd p$.
+For $T^{-1/2}\le\|p\|_2^2\le T^{1/2}$ we have $J\sim T$,
+$s=\|p\|_2^2$ in \eqref{eq:spectralmatch}. Hence
+\[
+ \frac{\widehat G(p/\sqrt\chi)}{\chi}
+     =\frac{1+O(T^{-\lambda_0})}{1+D_*\|p\|_2^2/2}
+\]
+uniformly there, and $c(p/\sqrt\chi)=1+O(T^{1/2}/\chi)$.
+On the whole cube the integrand is bounded in modulus by
+$C\min(1,\|p\|_2^{-6})$ by \eqref{eq:mms}. This integrable
+majorant also bounds the limiting kernel on all of $\R^4$.
+The small ball costs $O(T^{-1})$ and the exterior of the matching
+range costs $O(T^{-1/2})$. Therefore the integral equals
+\[
+ \frac{2\pi^2}{(2\pi)^4}\int_0^\infty
+       \frac{r^3\,\dd r}{(1+D_*r^2/2)^3}
+      +O(T^{-\lambda_0})
+     =\frac{1}{8\pi^2 D_*^2}+O(T^{-\lambda_0}),
+\]
+using $\int_0^\infty x(1+x)^{-3}\dd x=1/2$.
+
+The factor two in \eqref{eq:spectralcube} gives the claimed
+coefficient in \eqref{eq:spectralbubble}. Integrate in $\log\chi$,
+using $\log\chi=T+O(\log T)$ and
+$\int_2^T E(z)\,\dd z\lesssim T E(T)$, since $\delta/2\le1/2$.
+For the critical bubble take $T/2=j+400j^{1/100}$.
+By \eqref{eq:temperatureG}, $B_{\exp j}^\circ-B_{\exp j}$
+is $O(t(1+T)e^{2j})$. By the infrared bound the bubble from
+$\exp j$ to $t^{-1/2}T^2$ costs $O(j^{1/100}+\log T)$,
+and the remaining tail costs $O(T^{-3})$ by
+\eqref{eq:upper}. These errors and the replacement of $T$ by $2j$
+are absorbed by $O(j E(j))$. This proves the final assertion.
+\end{proof}

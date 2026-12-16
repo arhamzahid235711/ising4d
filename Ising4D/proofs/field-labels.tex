@@ -1,0 +1,123 @@
+\subsection{A coefficient comparison on subgraphs}
+\label{sec:fieldlabels}
+
+We need to bound the cost of several visits to a current component,
+even when earlier explorations have erased some bonds. We give a
+labelled switching proof of the coefficient comparison of
+Camia--Jiang--Newman \cite{cjnerr}. The proof uses a finite change
+of a single coupling. It also works on a disconnected graph.
+
+On a finite graph $D$ write
+\[
+ F_D(f)=\av{e^{i f^\top\sigma}}_D,\qquad
+ \Phi_D=-\log F_D,\qquad L_x=\partial_{f_x}\Phi_D,\qquad
+ R_K=F_{D\setminus K}/F_D .
+\]
+Use the branch at zero and set every field on a deleted site to zero.
+All equalities may be read coefficient by coefficient at $f=0$.
+Write $P[A]$ for the derivative of a function $P$ in a finite list
+of occurrences $A$. Each occurrence has a label and a site.
+The sites may coincide. Thus $P[\varnothing]=P(0)$ and
+\[
+ (PQ)[A]=\sum_{A_1\sqcup A_2=A}P[A_1]Q[A_2].
+\]
+Since $F_D(0)=1$, division by $F_D$ uses only finitely many terms
+at each order. Our main identity is
+\begin{equation}\label{eq:cjn}
+ \Phi_{D,xy}=\partial_{f_y} L_x
+    =\sum_K W_D^{xy}(K)R_K^2,\qquad
+ R_K^2=\exp\{2(\Phi_D-\Phi_{D\setminus K})\}.
+\end{equation}
+
+\paragraph{Switch a field label.}
+Start with the real generating function
+$g_D(h)=\av{\exp(h^\top\sigma)}_D$ and use subscripts after a comma
+for derivatives. We claim
+\begin{equation}\label{eq:labelledfield}
+ g_{D,xy}g_D-g_{D,x}g_{D,y}
+     =\sum_K W_D^{xy}(K) g_{D\setminus K}^2 .
+\end{equation}
+Fix a list $A$. Allocate its labels between the two currents, keeping
+the uncoloured labelled total fixed. A label toggles the source
+parity at its site in the current to which it is allocated.
+In the first product, $x,y$ are both additional sources in colour one.
+In the second, $x$ is in colour one and $y$ in colour two.
+Let $K$ be the component of $y$ in the total.
+
+If $K$ meets a label from $A$, take the first such occurrence
+in a fixed order. Change its allocation and toggle between the
+colours along a fixed path in the total from its site to $y$.
+Use the empty path if its site is $y$. Both the label and the path
+are selected before looking at any colour. The operation exchanges
+the two products and is an involution preserving the factorial
+weights. These terms cancel.
+
+If $K$ misses all labels, the second product is impossible by
+parity in colour two, and in the first $K$ must contain $x$.
+No bond across $K$ is occupied. Summing the internal counts gives
+the coefficient $W_D^{xy}(K)$ with two empty-source partition
+functions on the complement, and the remaining factors are
+derivatives of $g_{D\setminus K}$ in the respective lists.
+A single occurrence on a deleted site would set the derivative
+to zero, even if its parity were cancelled by another occurrence
+there. This gives exactly the right side of \eqref{eq:labelledfield}.
+Putting $h=if$ changes the left side to
+$-F_{D,xy}F_D+F_{D,x}F_{D,y}$. Division by $F_D^2$ proves
+\eqref{eq:cjn}, also for $x=y$ and the singleton component.
+
+\paragraph{Control the signs without differentiating an inequality.}
+Write $L^K_x=\partial_{f_x}\Phi_{D\setminus K}$, with value zero for
+$x\in K$. For any two labelled sites define
+\[
+ H_{uv}=G_D(u,v)-\Phi_{D,uv}+L_uL_v
+       =G_D(u,v)+F_{D,uv}/F_D .
+\]
+This is $\partial_{J_{uv}}\Phi_D$ for a variable bond. The formula
+also gives $H_{uu}=0$. We have
+$\partial_{f_x}R_K=R_K(L_x-L^K_x)$. Apply this rule in
+\eqref{eq:cjn} to compute the third derivative of $\Phi$ in
+two ways, first with the pair $uw$ and then with $vw$.
+In their average the terms with $L_v,L_u$ cancel the derivative
+of $L_uL_v$ in $H$. Consequently
+\begin{align}
+ \partial_{f_w}H_{uv}
+ &=\sum_K W_D^{uw}(K)R_K^2 L^K_v
+   +\sum_K W_D^{vw}(K)R_K^2 L^K_u .
+ \label{eq:cjnH}
+\end{align}
+Here $H_{uv}(0)=0$.
+
+Increase the bond $uv$ by $s\ge0$ and denote the new functions by
+primes. Multiplication of the spin weight by
+$\cosh s+\sigma_u\sigma_v\sinh s$ gives
+\begin{align}
+ F'_D&=F_D(1-aH_{uv}),\qquad
+ a=\frac{\sinh s}{\cosh s+G_D(u,v)\sinh s}\ge0,\notag\\
+ (1-aH_{uv})(L'_x-L_x)&=a\partial_{f_x}H_{uv}.
+ \label{eq:bondsecant}
+\end{align}
+The second equality follows by taking the logarithmic derivative
+of the first. Its denominator has constant term one.
+
+Induct simultaneously over \emph{all} nonnegative couplings on the
+fixed vertex and bond sets. Suppose the coefficients of $L_x,R_K$
+are nonnegative through order $n$. The assertion at zero holds
+because $L_x(0)=0$ and $R_K(0)=1$. In $L^K_x$ one can erase all
+incident couplings and then exclude every label on $K$, so the
+same assertion holds there. By \eqref{eq:cjnH} the coefficients of
+$H$ are nonnegative through order $n+1$.
+Use $(1-aH)^{-1}=\sum_{j\ge0}(aH)^j$ in \eqref{eq:bondsecant}.
+This gives $L'_x-L_x$ coefficientwise nonnegative through order
+$n$. Turning on one bond at a time now gives $L_x-L^K_x\ge0$
+through that order. If the derivative uses a deleted site, the
+second term is zero and the original sign hypothesis suffices.
+Thus $\partial_{f_x}R_K=R_K(L_x-L^K_x)$ and \eqref{eq:cjn}
+advance both assertions to order $n+1$.
+
+In particular all coefficients of $\Phi_D$ and $H$ are nonnegative.
+Odd orders of $\Phi_D$ vanish by global spin reversal. Equivalently
+$(-1)^{k-1}\kappa_{2k,D}$ is entrywise nonnegative and increasing
+in each coupling. Adding vertices preserves the comparison by
+first adjoining isolated spins. Every fixed cumulant passes to
+the free limit since it is a polynomial in finitely many spin
+correlations.

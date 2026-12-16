@@ -1,0 +1,124 @@
+% Optional insertion after notes/spatial-bridge.tex and notes/spectral-bubble.tex.
+% Uses the moment part of the former, and the spectral formulae of the latter.
+\subsection{Computing the bubble with only the cosine estimate}
+\label{sec:cosine-bubble}
+
+There is a way to combine the two preceding calculations which avoids
+both a total-variation estimate and pointwise spatial inversion. The
+difficulty is the singular weight $\chi G(v)$ near coincident
+endpoints in \eqref{eq:spectralder}. Positivity of the conditional
+endpoint law controls the cost of smoothing this weight.
+
+\begin{corollary}\label{cor:cosine-bubble}
+Under the hypotheses of \cref{prop:cosine-bridge}, take
+$E(T)=T^{-\delta/2}\sqrt{\log T}$. Then
+\begin{align*}
+ \frac{\dd B}{\dd\log\chi}&=b_*+O(E(T)),&
+ B&=b_*T(1+O(E(T))),&
+ B^\circ_{\exp j}&=2b_*j(1+O(E(j))).
+\end{align*}
+Only the moment conclusions of \cref{prop:cosine-bridge} are needed
+in addition to \eqref{eq:cosine-defect} and the preliminary inputs.
+\end{corollary}
+
+\begin{proof}
+With $\rho,\nu$ as in \cref{prop:spectralbubble}, write
+$\mu=\rho+\nu$ for the conditional difference law averaged over
+directions. It is a positive probability measure. Set
+\[
+ \sigma=T^{-1-\delta},\qquad
+ h^2=\chi T^{-1-\delta/2}(\log T)^{-1/2},\qquad
+ K=T/\sqrt\chi .
+\]
+We have $h\to\infty$, $h/\sqrt\chi\to0$ and
+$Kh\ge T^{1/4}(\log T)^{-1/4}$. By evenness and
+\eqref{eq:cosine-defect}, $|\widehat\nu(k)|\le C\sigma$ on
+$\|k\|_2\le K$, while $|\widehat\nu|\le2$ everywhere.
+
+\paragraph{A bound on the mass of a ball.}
+For $h\le r\le\sqrt\chi$,
+\begin{equation}\label{eq:cosine-ball}
+   (\mu+\rho)(\Lambda_r)
+     \lesssim \frac{r^4}{\chi^2}
+                   \big(1+\log(\chi/r^2)\big)+\sigma .
+\end{equation}
+Indeed choose a fixed smooth nonnegative function $f$ on $\R^4$ equal
+to one on the unit cube and zero outside the cube of radius two.
+Fourier inversion yields
+\[
+ \left|\sum_v f(v/r)\nu(v)\right|
+ \le \int_{\R^4}|\widehat f(p)|\,|\widehat\nu(-p/r)|
+                       \frac{\dd p}{(2\pi)^4}
+ \lesssim \sigma+(Kr)^{-12}\lesssim \sigma .
+\]
+Use rapid decay on $\|p\|_2>Kr$ and $\|\nu\|\le2$ to justify
+the interchange. Positivity gives
+$\mu(\Lambda_r)\le\sum_v f(v/r)\rho(v)+O(\sigma)$.
+Now apply \eqref{eq:spectralrho} and sum in dyadic shells up to $2r$,
+using the bound one if $r\ge\sqrt\chi/2$. This proves
+\eqref{eq:cosine-ball}.
+
+\paragraph{Smoothing the weight.}
+Choose a fixed nonnegative even smooth function $\psi$ supported on
+the unit cube with positive integral. For $v\in\Z^4$ put
+\[
+  K_h(v)=\psi(v/h)\Big/\sum_{w\in\Z^4}\psi(w/h),
+   \qquad G_h=G*K_h .
+\]
+The denominator is comparable with $h^4$. On $[-\pi,\pi]^4$,
+$|\widehat K_h(k)|\le C_l(1+h\|k\|_2)^{-l}$ for every fixed positive
+integer $l$. Indeed $l$ lattice differences in the largest frequency
+coordinate have $\ell^1$ norm $O_l(h^{-l})$, and
+$|1-e^{ik_i}|\gtrsim |k_i|$ there. By the infrared bound and
+Fourier inversion for the convolution,
+\begin{align*}
+ \chi\left|\sum_v G_h(v)\nu(v)\right|
+ &\lesssim \chi\int_{[-\pi,\pi]^4}
+     \frac{|\widehat\nu(k)|}{\|k\|_2^2(1+h\|k\|_2)^{20}}\,\dd k\\
+ &\lesssim \frac{\chi}{h^2}\big(\sigma+(Kh)^{-18}\big)
+ \lesssim E(T).
+\end{align*}
+All sums and integrals here are justified by $\chi<\infty$ and the
+finite masses. The factor $\chi/h^2$ is essential.
+
+\paragraph{Removing the smoothing.}
+For $|v|\le4h$, $G_h(v)\lesssim h^{-2}$ by $S_{5h}\lesssim h^2$.
+On this ball we use only $|\nu|\le(1+q^{-1})\rho\lesssim T\rho$.
+By \eqref{eq:spectralrho}, summing shells down to the origin,
+\[
+  \chi\sum_{|v|\le4h}(G(v)+G_h(v))|\nu(v)|
+   \lesssim \frac{T h^2}{\chi}\big(1+\log(\chi/h^2)\big)
+   \lesssim E(T).
+\]
+For $|v|>4h$ the first difference estimate \eqref{eq:grad} gives
+$|G(v)-G_h(v)|\lesssim h|v|^{-3}$. On dyadic shells
+$r/2<|v|\le r$ with $8h\le r\le\sqrt\chi$, use
+$|\nu|\le\mu+\rho$ and \eqref{eq:cosine-ball}. The cost per shell is
+at most
+\[
+ C\left[\frac{hr}{\chi}\big(1+\log(\chi/r^2)\big)
+            +\frac{\chi h\sigma}{r^3}\right].
+\]
+Summing from $r=8h$ by factors of two costs
+$O(h/\sqrt\chi+\chi\sigma/h^2)$. The remaining region has
+$|v|\ge\sqrt\chi/2$ and costs $O(h/\sqrt\chi)$ by $\|\nu\|\le2$.
+Thus
+\begin{equation}\label{eq:cosine-singular}
+          \chi\left|\sum_v G(v)\nu(v)\right|\lesssim E(T).
+\end{equation}
+This bounds the signed integral. We have not bounded the integral
+of $\chi G$ against the variation by this order.
+
+\paragraph{Completion.}
+In \eqref{eq:spectralder} use \eqref{eq:cosine-singular} for the error,
+leaving \eqref{eq:spectralcube}. The moment conclusions
+\eqref{eq:cosine-D} with $\epsilon=\delta/2$ and
+$M_4/\chi^3\lesssim1$ suffice for the proof of
+\eqref{eq:spectralmatch} with $\lambda_0=\delta/2$.
+In fact on $\tfrac12J^{-1/2}\le s\le 2J^{1/2}$ we have
+$\sqrt{s}=\sqrt\chi\|k\|_2\le T$, since $J\sim T$. Thus the
+only frequency estimate used in that matching proof follows
+from \eqref{eq:cosine-defect}. The integrable Fourier majorant,
+radial integral and two bubble comparisons in the proof of
+\cref{prop:spectralbubble} now apply unchanged.
+\end{proof}

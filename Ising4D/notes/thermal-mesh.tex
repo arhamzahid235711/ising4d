@@ -1,0 +1,260 @@
+% Optional insertion after notes/pre-spatial.tex and notes/quadratic-loss.tex.
+% The scale comparison inputs are still conditional.
+\subsection{From two temperatures to an absolute amplitude}
+\label{sec:thermalmesh}
+
+The lower bound \eqref{eq:visitlower} allows a shorter way to solve
+the two scale equations. The useful variables are $1/g$ and
+$\log(q_\infty^3/g)$. In the first, the leading increment is
+three times the increment of the spin bubble. In the second, the
+linear terms cancel. The comparison can be made directly between
+two subcritical temperatures. We give the matching argument as well,
+since one additive error is divided by $g$, another by $q_\infty$,
+and the powers in these divisions matter.
+
+\begin{proposition}[A fixed mesh in log temperature]\label{prop:thermalmesh}
+Use the hypotheses of \cref{prop:prespatial}, with
+\eqref{eq:visitlower} and the estimates leading to
+\cref{prop:narrow}. The proof below specifies the local temperature
+comparisons needed. For each fixed
+\[
+     0<\gamma<\frac{\kappa}{1+\kappa},\qquad
+     \epsilon=\frac{(1-\alpha)\gamma}{1+\gamma},\qquad
+             \alpha=1/100 ,
+\]
+there is a constant $0<Q<\infty$, independent of $\gamma$, such that
+\begin{align}
+ \frac{q_\infty^3}{g}&=3Q^3+O(T^{-\epsilon}),&
+ \frac{1}{g}&=3B+O(B^{1-\epsilon}),\label{eq:thermalratios}\\
+ q_\infty B^{1/3}&=Q+O(B^{-\epsilon}),&
+ Bg&=\tfrac13+O(B^{-\epsilon}).\label{eq:thermalrates}
+\end{align}
+The same rate in the bubble holds for
+$t\chi/B^{1/3}\to(8Q)^{-1}$ and $q_n^\circ(B_n^\circ)^{1/3}\to Q$.
+Alternatively, using \cref{prop:quadraticloss} for the simultaneous
+losses, the same conclusions hold with $\gamma=1$ and
+$\epsilon=99/200$. In this version the local inverse moment
+in the scale comparison need only be of order one.
+These are estimates in bubble
+time except for the first ratio in \eqref{eq:thermalratios}.
+They require no lower bound of order $T$ for $B$.
+\end{proposition}
+
+\begin{proof}
+We first sharpen the exponent in the two scale estimates and
+then track the errors in using them at a second temperature.
+
+\paragraph{Higher moments in the simultaneous loss estimate.}
+For $\gamma=1$ use the argument following
+\cref{prop:quadraticloss} and proceed to the temperature comparison
+below. Here is a separate improvement if one retains the original
+simultaneous-hit estimates.
+In the notation of \cref{prop:prespatial}, put
+$Y_P=\sum_{v\in P}^{\rm retained}G(a,v)$. For each fixed integer
+$k\ge2$,
+\[
+                      \E Y_P^k\le C_k L_0^k .
+\]
+Indeed use \eqref{eq:pathmu} for $P\sim\mu_0$. For the supplemented
+arm apply \eqref{eq:manyvisit} and sum its weighted terminal first.
+Both bounds give paths through the $k$ variables and the root $0$.
+Remove leaves other than $0$, summing each leaf $v$ against
+$G(a,v)G(v,u)$ where $u$ is the adjacent vertex. This costs
+$C L_0$ uniformly in $u$ by \eqref{eq:prespatialleaf} after
+translation since $|v-a|\ge r$. The sums include repeated marks.
+Thus H\"older gives
+$\mathcal M_L(\ind_{H'})\le C_k L_0\theta^{1-1/k}$ using
+$\PP(H')\lesssim\theta$. In the next H\"older step with
+\eqref{eq:prespatialmarks} this yields
+$\theta^{1+(1-1/k)\kappa/(1+\kappa)}$.
+The connected-pair estimate already gives
+$\theta^{1+\kappa/(1+\kappa)}$ from
+$\mathcal M_U(\ind_{I_0})\lesssim L_0^2/B$. Choose $k$ large enough.
+Hence \eqref{eq:prespatialthermal} and \eqref{eq:prespatialquartic}
+hold with the new $\gamma$ as all other retained errors are
+$O(\theta^2+\eta)$ or smaller.
+
+\paragraph{Which critical transfers are needed.}
+For $j$ fixed and large let $s=r_{-4}$, $y=\lfloor r_{10}\rfloor e_1$,
+$H=j^\alpha$. For any two temperatures $t_1,t_2$ in
+\eqref{eq:window}, we have
+\begin{align}
+ |B_r(t_1)-B_r(t_2)|+|q_s(t_1)-q_s(t_2)|
+                   +|w_j(t_1)-w_j(t_2)|=\mathcal E .
+ \label{eq:collar}
+\end{align}
+The three quantities can also be compared to $b_j,q(j),w(j)$.
+We detail sufficient estimates for these assertions.
+
+The spin term costs $C t(1+T)S_r^\circ=\mathcal E$ at
+each temperature by \eqref{eq:temperatureG}. Both $y$ and
+$y-e$ for a neighbour $e$ satisfy the deterministic endpoint
+threshold, with $G^\circ(y)\gtrsim r_{10}^{-2}/j$ by
+\eqref{eq:coarselow}. The change of $G(y)$ relative to
+$G^\circ(y)$ costs $O(t(1+T)j r_{10}^2)=\mathcal E$. The
+bounded displacement of the root changes the full normaliser
+by a relative $O(j/r_{10})$ by \eqref{eq:grad}.
+
+In $q_s$ change each weighted endpoint to $y$ with normaliser
+$G(y)$ by \eqref{eq:gap} at $n=2r$, $N=r_6$, integrating
+the exterior of full mass one. For $w_j$ first localise
+membership of $P$ in $\Lambda_r$ to paths up to $r_2$ by
+\cref{sec:gap}(ii). Fix those holes and the interpolation
+fraction $u/\beta$. Change the contact terminals to $y$ at the
+same $n,N$ as for $q_s$, with only inner reductions. A deleted
+neighbour gives zero on both sides. For each fixed $P$ the resulting
+test after bond integration is bounded by
+$16\beta_c(1+\mathcal E)$ by Griffiths with the full normalisers.
+Change the two arms forming $P$ to terminals $y$ using
+\eqref{eq:betterend} at $r_2,r_6$. There is no global disconnection
+test with these coincident terminals.
+
+At this point every test is on the edges inside $\Lambda_{r_2}$.
+Use the same source pair $py$, $p=0$ or a neighbour, at the two
+temperatures. All coupling fractions are fixed for each comparison.
+It suffices to apply \cref{lem:tempTV} with $N=r_{11}$, even on a
+hole graph. More explicitly, use the free collar $R=r_{20}$.
+The cost in \cref{lem:partgap} is at most
+$C j^{16} e^{-36H}$ up to a fixed factor for rounding.
+The change of total mass divided by $G^\circ(y)$ on cutting to that
+collar is $O(j^9 e^{-20H})$ by \eqref{eq:exitbox}.
+The ratio and the mass change bound both signs of the difference.
+In the finite box the squared Hellinger distance is at most
+\[
+       C \big(t j^2 r_{10}^2+t^2 j r_{20}^4\big)
+\]
+on comparison to criticality by the computation in
+\cref{lem:tempTV}. The same estimate with the larger $t$
+suffices for the two subcritical temperatures directly.
+All bounds are uniform in the holes and $u/\beta$.
+The masses are bounded by a constant, so Cauchy--Schwarz
+gives negligible variation. Telescope over the contact currents
+first with $P$ fixed, then over the two forming $P$. Replacing the
+bond prefactor $\beta$ costs $O(t)$.
+For the critical interpretation of $q_s$, after this comparison
+send the deterministic endpoints to infinity by
+\eqref{eq:betterend} as in \cref{sec:avoidance}. Compare $y$ and
+any larger fixed endpoints at $n=2r$, $N=r_6$ before taking
+$t\downarrow0$. The constants are uniform since at criticality
+\eqref{eq:coarselow} holds for all large endpoints. This proves
+\eqref{eq:collar} and the critical version. One may keep $y$
+finite throughout when comparing only two subcritical laws.
+
+\paragraph{The cost of stopping early.}
+Use $q=q_\infty(t)$ and $a_0=1-\alpha$. For $T/2=j+400H$,
+the last shells cost $O(B T^{-a_0})$ by
+\eqref{eq:sharpshell} and the tail beyond $t^{-1/2}T^2$.
+This estimate remains valid if $j$ is replaced a fixed number of
+times by $j'=j-70H$ with the powers recomputed at each step.
+Indeed each replacement only adds $O(H)$ shells. Put
+$\lambda=T^{-a_0}$. The two bounds from \cref{prop:price}
+used for \eqref{eq:globalrough} and \eqref{eq:qroughstep}
+specialise to
+\[
+ \begin{split}
+  -\mathcal E\ \le\ w_j(t)-g(t)&\le C\lambda w_{j'}(t)+\mathcal E,\\
+       0\le q_s(t)-q&\le C\lambda q_{s'}(t)+\mathcal E,\qquad
+       s'=\exp(j'-4(j')^\alpha).
+ \end{split}
+\]
+Here every terminal is weighted, the disconnection extension uses
+$l_1=r_{-8}$ and $s_2=l_2=\infty$, and the extra holes in the
+first line are beyond radius $r$. The diagonal term in
+\eqref{eq:chargeexact} is $1/\chi^2$.
+From \eqref{eq:visitlower}, \eqref{eq:meanmeet} and
+\eqref{eq:gbound}, $c\le Bg\le C$.
+For just the upper bound one can use the marked inequality
+$g\le \E(1/X)$ at the end of \cref{thm:intersections}
+and \eqref{eq:invpower}, since $X$ dominates the local count
+and $B_{r^{1/5}}\asymp B$. Also $q\gtrsim1/B$ by
+\eqref{eq:upper}. Iterating each displayed upper bound three
+times from boundedness of $w$ and $q_{s'}$ gives errors bounded
+by $C(\lambda g+\lambda^3)$ and $C(\lambda q+\lambda^3)$,
+respectively. Since $\lambda^2\lesssim1/B$, this proves
+\begin{equation}\label{eq:meshmatch}
+ w_j(t)=g(t)(1+O(\lambda)),\qquad
+ q_s(t)=q(1+O(\lambda)),\qquad
+ B_r(t)=B(1+O(\lambda)).
+\end{equation}
+The estimates hold at the earlier scales as well. In particular
+$w(j),q(j)$ are positive and bounded below by $c/b_j$ for large
+$j$. The use of \eqref{eq:visitlower} here avoids dividing an
+absolute error by a possibly smaller $g$.
+
+\paragraph{Direct increments.}
+Write $T\le T'\le 3T/2$ and evaluate primed quantities at
+$t'=e^{-T'}$, unprimed ones at $t=e^{-T}$. Keep $T/2=j+400H$,
+so both fit the comparison window, including at $j'$.
+By monotonicity and the shell estimate,
+\[
+ d=\frac{B'-B}{B}\ge0,\qquad
+       d\le C\big((T'-T)/T+\lambda\big).
+\]
+Indeed $B_r(t')=B_r(t)+\mathcal E$ and from $r$ to
+$(t')^{-1/2}(T')^2$ there are $O(T'-T+H+\log T)$ dyadic
+shells each of size $O(B'/T')$. The tail costs $O((T')^{-3})$,
+and $B'\asymp B$ follows from $B'\asymp B_r(t')$ and
+\eqref{eq:meshmatch}.
+Use the two scale estimates at $t'$ with this earlier $j$.
+By \eqref{eq:collar} and \eqref{eq:meshmatch},
+\[
+ \theta_j(t')\lesssim d+\lambda,\qquad
+     w(j)(B'-b_j)=u d+O(\lambda),\qquad u=Bg .
+\]
+The constants $w(j),q(j),b_j$ in this step can equivalently be
+$w_j(t),q_s(t),B_r(t)$ since the resulting negligible errors
+multiply at most fixed powers of $T$. In particular the comparison
+$q_{s'}(t')\lesssim q_s(t')$ used to transmit the thermal mass
+follows by the same transfer at $j,j'$ and \eqref{eq:meshmatch}.
+Hence \eqref{eq:prespatialthermal} and
+\eqref{eq:prespatialquartic} give, for $E=d^{1+\gamma}+\lambda$,
+\[
+          q'/q=1-u d+O(E),\qquad
+          g'/g=1-3u d+O(E).
+\]
+For $d$ below a fixed sufficiently small constant and $T$ large
+these ratios are bounded away from zero. Taking a reciprocal
+and logarithms, using $d^2\le E$, yields
+\begin{equation}\label{eq:directincrements}
+ \begin{split}
+  \left|(1/g'-3B')-(1/g-3B)\right|&\le C B E,\\
+  \left|\log((q')^3/g')-\log(q^3/g)\right|&\le C E .
+ \end{split}
+\end{equation}
+The first cancellation is $3ud/g=3(B'-B)$. In the second
+the two contributions of size $3ud$ cancel.
+
+\paragraph{Summation with no lower bound on a shell.}
+Let $p=(1+\gamma)/a_0$ and take $T_i=i^p$ starting at any
+sufficiently large integer. Write $B_i$ for the bubble there.
+Up to any point $T'\in[T_i,T_{i+1}]$, $d\lesssim i^{-1}$
+and $E\lesssim i^{-1-\gamma}$. The second line of
+\eqref{eq:directincrements} gives an absolutely convergent
+series, with tail $O(i^{-\gamma})=O(T_i^{-\epsilon})$.
+Its limiting log is finite. Denote its exponential by $3Q^3$.
+For the first line up to $T_n$ use $B_i\le\min(B_n,C i^p)$.
+With $m=\lfloor B_n^{1/p}\rfloor$,
+\[
+ \sum_{i<n} B_i i^{-1-\gamma}
+ \lesssim\sum_{i\le m} i^{p-1-\gamma}
+                 +B_n\sum_{i>m} i^{-1-\gamma}
+ \lesssim B_n^{1-\gamma/p}.
+\]
+The fixed initial term is absorbed since $B_n\to\infty$.
+An incomplete last interval satisfies the same bounds, by
+\eqref{eq:directincrements} and $B_n\lesssim n^p$.
+This proves \eqref{eq:thermalratios}. Taking reciprocals and
+cube roots gives \eqref{eq:thermalrates}, since $B\lesssim T$.
+
+For any large integer $n$, solve $j-4j^\alpha=\log n$ and use
+$T/2=j+400H$. The critical shell bound between $n$ and $r$ gives
+$B_n^\circ=b_j(1+O(\lambda))$. Thus the critical comparison,
+\eqref{eq:meshmatch} and \eqref{eq:thermalrates} give the same
+rate in $B_n^\circ$ for $q_n^\circ$. Finally integrate
+$F'=8q$ from zero, writing the integration variable as $xt$.
+For $e^{-H}\le x\le1$ the bubble at $xt$ differs from $B$ by
+relative $O(\lambda)$ by the direct increment bound for $d$.
+The remaining interval has length $e^{-H}$ and $q\le1$.
+Consequently $F(t)=8Qt B^{-1/3}(1+O(B^{-\epsilon}))$.
+Taking its reciprocal proves the last assertion.
+\end{proof}

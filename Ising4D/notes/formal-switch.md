@@ -128,3 +128,184 @@ For the unit nearest-neighbour model on $\mathbb Z^4$ fix $\beta\ge 0$ and assum
    The second inequality uses the even and odd exponential series shifted by one count. The factor eight counts the four coordinate steps and their reversals.
 
 The only temperature hypotheses here are nonnegativity and summability at that temperature. The bound supplies no matching upper asymptotic for $q$, no logarithmic rate, and no critical exponent.
+
+## Two consequences of exposure for the critical point
+
+On a finite graph, denote the distinguished exterior vertex by $g$. The cluster $K$ of $g$ under two sourceless currents has weight $W_D^{gg}(K)$. For any $x,a,b$,
+$$
+ \sum_{K\ni b}W_D^{gg}(K)G_{D-K}(x,a)
+ = \sum_L W_D^{xa}(L)G_{D-L}(g,b)^2
+ \le J_D(x,a;b,g).
+$$
+The equality is the marked exchange, and $0\le G_{D-L}(g,b)\le1$ supplies the inequality. The one-visit formula gives $\sum_{K\not\ni x}W_D^{gg}(K)=1-G_D(x,g)^2$. Consequently any common lower bound $\kappa$ for the sum of $G_{D-K}(x,a)$ over oriented bonds from $a\notin K$ to $b\in K$, valid for every $K$ containing $g$ but missing $x$, gives a lower bound $\kappa(1-G_D(x,g)^2)$ for the full bond response sum. [GhostExit.lean](../formal/GhostExit.lean) proves these steps in `ghost_exit_le`, `ghost_avoid` and `ghost_lower`. The lower bound on the exit sum itself is a separate premise there.
+
+For plus exterior conditions on a finite lattice set $S\ni0$, identify the exterior endpoints of its boundary bonds with $g$. In the first-exit estimate take $C=\{g\}$, $x=0$, $a=g$. The far factor is one, and removing $g$ leaves the free spin correlation in $S$ by [WiredSubgraph.lean](../formal/WiredSubgraph.lean). Thus [SummablePlus.lean](../formal/SummablePlus.lean) proves
+$$
+ M^+_S(\beta)\le \tanh(\beta)
+   \sum_{u\in S,v\notin S,\,u\sim v}G_S(0,u).
+$$
+On $S=\Lambda_{r+1}$ the near endpoints are in $\Lambda_{r+1}\setminus\Lambda_r$, with multiplicity at most eight. Summability of the infinite free $G$ makes this shell sum vanish. Antitonicity in the plus volume extends convergence to all growing sets in `plusMag_tendsto_zero`.
+
+## From finite-edge counts to an infinite-volume measure
+
+The following gives a direct route to the free-box limits of [the current definitions in lemmas.tex](../lemmas.tex). It supplies joint total-variation convergence at **fixed** observation windows, without a rate in their size.
+
+Fix $\beta\ge0$. Take a finite set $H$ of labelled lattice edges, an assignment $k\in\mathbb N^H$ and a source mask $A$. For a finite vertex set $D$ carrying all the edges of $H$, summing over the other counts gives
+$$
+ \mathcal W_D^A[n|_H=k]
+ = w_H(k)\frac{Z_{D\setminus H}^{A+\partial k}}{Z_D^\varnothing}
+ = \frac{w_H(k) G_{D\setminus H}(A+\partial k)}
+ {\sum_{j\in\mathbb N^H}w_H(j)G_{D\setminus H}(\partial j)}.
+$$
+Here $D\setminus H$ retains all vertices and deletes just the **edges** in $H$. The denominator in the last quotient is $Z_D^\varnothing/Z_{D\setminus H}^\varnothing$. Its $j=0$ term is one.
+
+* [Restriction.lean](../formal/Restriction.lean) proves the tested raw identity `observedRaw_restrict` on an arbitrary finite edge set. The map to the observed counts and the zero-extended complement is injective. Any pair outside its image has zero complement weight. Each term splits into the two factorial weights with the boundary shifted by $\partial k$.
+* [CurrentLimit.lean](../formal/CurrentLimit.lean) defines the last quotient as `finiteLaw` and its limit as `law` in `IsingLattice.Cylinder`. The exterior spin correlations are monotone in $D$ and bounded by one. The exponential series $\sum_k w_H(k)=\exp(\beta |H|)$ dominates the count sums.
+* [Cylinder.lean](../formal/Cylinder.lean) proves the identification with actual finite current tests in `finiteLaw_test`. The limit has mass $G(A)$ in `law_total`. The theorem `finiteLaw_tv` sums the absolute marginal discrepancy over all counts. For $H\subset K$, `test_project` proves agreement of the limit marginals on every bounded test. [PairCylinder.lean](../formal/PairCylinder.lean) proves convergence for an arbitrary bounded function of two observed count vectors. The second-current integral is a function of the first counts and can vary with $D$.
+* [DiscreteExtension.lean](../formal/DiscreteExtension.lean) proves the projective extension theorem needed here. Given $\varepsilon>0$, choose a summable family of positive budgets $\delta_e$ with total less than $\varepsilon$. Use each single-edge marginal to choose $N_e$ with mass less than $\delta_e$ above $N_e$. The product of the finite intervals $[0,N_e]\cap\mathbb N$ is compact. A decreasing sequence of cylinders with empty intersection must eventually miss it because each cylinder is closed. A cylinder missing it is contained in the union of the excess events on its **own finite set** of coordinates. Its content is bounded by their budget sum. Thus the cylinder content is continuous at the empty set and admits a countably additive extension.
+* [CurrentMeasure.lean](../formal/CurrentMeasure.lean) applies this theorem and proves uniqueness. The measure $\mu_\beta^A$ on all edge counts has total mass $G_\beta(A)$. When this is positive, `probability` divides by it. The product of two of these **unnormalised** measures has precisely the tested window masses of `pairTest`.
+
+## Why the disconnection limits agree
+
+The event of a path $a\leftrightarrow b$ in a double current is global. Cylinder convergence on its own would leave open the possibility of connections escaping the boxes. At a fixed summable temperature, [LocalDisconnection.lean](../formal/LocalDisconnection.lean) and [LocalTail.lean](../formal/LocalTail.lean) give the following independent check.
+
+Let $D$ be the observation volume and $S$ the ambient volume. Hold $a,x,b,y$ fixed and use the two source pairs $ax,by$. If a path from $a$ to $b$ is missed by $D$, its component visits some $z\in S\setminus D$. Switch $a,z$ on that visit and drop the connection constraint. The first source becomes $xz$, and the other correlation is at most one. Thus the mass of the discrepancy is at most
+$$
+ \sum_{z\in S\setminus D}G_S(x,z)
+ \le \chi-\sum_{z\in D}G(z-x).
+$$
+This vanishes as $D$ exhausts the lattice, uniformly in $S$. The fixed-terminal bound alone cannot be summed over $x,y$. The summable product $G(x-a)G(y-b)$ dominates both endpoint integrands and justifies the separate sum limit in [LocalQ.lean](../formal/LocalQ.lean). Its `finiteLocalQ_joint` permits simultaneous exhaustion by any cofinal ambient and observation volumes. Finite sums retain the full $\chi^2$ denominator and discard any absent terminal, including coincident ones.
+
+[Direction.lean](../formal/Direction.lean) uses coordinate permutations of the entire finite volume to get the equality of the four positive directions in the limit. Exchanging the two pairs and translating proves reversal of the bond. These transformations also act on the endpoint test, which is why the equality on arbitrary directions in `q_fixed` uses the constant test. The decreasing box probabilities have limit $q$ in `qInfinity_eq`.
+
+[GlobalDisconnection.lean](../formal/GlobalDisconnection.lean) proves that a global connection uses a finite path, hence is detected in some box. Continuity from above gives
+$$
+ (\mu_\beta^{ax}\otimes\mu_\beta^{by})[a\not\leftrightarrow b]=J_\beta(a,x;b,y).
+$$
+[StarLaw.lean](../formal/StarLaw.lean) proves that $\chi^{-1}\sum_x\mu_\beta^{ax}$ is a probability measure, equal to mixing source probabilities with endpoint weights $G(x-a)/\chi$. Endpoints of zero weight contribute zero. For two independent draws rooted at $0,e$ with $\|e\|_1=1$, `star_avoidWindow` identifies $q_R$ with the actual box disconnection probability and `star_avoid` identifies $q$ with the full disconnection probability. These arguments give no uniform tail as $\beta\uparrow\beta_c$.
+
+## Components, parity and conditioning at a fixed temperature
+
+[CurrentParity.lean](../formal/CurrentParity.lean) uses the complete star of each lattice vertex. Its boundary bit is a finite-edge test, so it equals the prescribed source bit almost surely by the finite-volume identity. Intersect these events over the countable lattice. This works for every $\beta\ge0$.
+
+Let $A$ be supported on a finite set $P$ of sites. Switch $a,z$ when connected in a double current of masks $A,B$. The finite-volume unnormalised mass is bounded by
+$$
+ G_D(A+az)G_D(B+az)
+ \le G_D(A+az)
+ \le \sum_{u\in P\cup\{a\}}G(z-u).
+$$
+For the last inequality, add a sourceless current. The component of $z$ for sources $(A+a)+z$ contains a site of $P\cup\{a\}$, since otherwise it has odd parity. The cut used in [Pairing.lean](../formal/Pairing.lean) is finite even when the surrounding vertex type is infinite. A union bound and a switch from $z$ to the chosen site give the estimate. If $z$ already lies in that set its contribution is one.
+
+Now fix $\beta\ge0$ with $\chi<\infty$. Exponential summability of $G$ implies the same for every translate. Indeed $e^{p|z|_1}\le e^{p|u|_1}e^{p|z-u|_1}$. Thus the mass that the component of $a$ leaves $\Lambda_r$ is bounded by $Ce^{-pr}$ uniformly in the ambient finite volume and in $B$, where $C,p$ depend on $\beta,P,a$. [ClusterTail.lean](../formal/ClusterTail.lean) proves this before any normalisation. [InfiniteCluster.lean](../formal/InfiniteCluster.lean) passes the bound to the actual current measure by taking the increasing union of finite-window hits. The double current has only finite components almost surely. So does the single current, by adding a sourceless supplement of mass one. [InfiniteParity.lean](../formal/InfiniteParity.lean) reads a finite closed cut on the union of its incident stars. The parity sum is even, so a single current with sources $a,x$ connects them almost surely.
+
+For finitely many fixed roots $R$ allow **any joint event** determined by the two colours on every edge touching their components in the total. This includes boundary bonds of zero count. The Lean predicate ReadsComponents specifies this class. If the components stay inside $\Lambda_r$, that event is determined by a count vector on $\Lambda_{r+1}$, since any configuration agreeing there has the same explored data. Use the same count test on the finite pair padded by zero and on the infinite pair. The error is the sum of two escape bounds and the joint total variation on this fixed window. Sending the ambient volume to infinity after the cutoff choice proves uniform convergence over the entire class in [PaddedPair.lean](../formal/PaddedPair.lean), [CylinderTV.lean](../formal/CylinderTV.lean) and [ComponentTV.lean](../formal/ComponentTV.lean). [ReadPaths.lean](../formal/ReadPaths.lean) checks path tests allowing a prescribed set of forbidden edges or a restriction to a single colour.
+
+The normalised version [ComponentProbability.lean](../formal/ComponentProbability.lean) identifies a positive limiting source correlation with the existence of one finite configuration of positive weight. Thus both finite source normalisers in an admissible pair are eventually positive. If $X_D=G_D(A)G_D(B)$ and $X=G(A)G(B)>0$, write $M_D,M$ for the unnormalised pair measures and $P_D,P$ for the source probabilities. For every event $U$,
+$$
+ X|P_D(U)-P(U)|\le |X_D-X|+|M_D(U)-M(U)|.
+$$
+This proves uniform convergence over explored events in the source probabilities for **fixed** masks, roots and summable temperature. The cost $1/X$ remains explicit. No estimate for growing separations, critical mixing or small survival probabilities follows from this fixed-parameter argument.
+
+## The two bridge factors
+
+Consider oriented bond $e=(u,v)$ in a finite graph. With sources $a,x$ and $\varnothing$, require positive total count at $e$. Delete **all** copies of $e$. The oriented bridge test requires $a\leftrightarrow u$, $v\leftrightarrow x$ and $a\not\leftrightarrow v$ afterwards. It ignores both deleted counts.
+
+* If the first count were even, its odd-count support alone would connect $a,x$ off the bond. If the second count were odd, deleting it would force a second-current connection of $u,v$ off the bond. Both contradict the cut. Thus the first count is odd and the second even.
+* [MarkedCount.lean](../formal/MarkedCount.lean) removes a selected count by exchanging it with a zero auxiliary count. Under this permutation the source is shifted by exactly the parity of the selected count at both endpoints. The remaining weight has its ordinary factorial factor and both original normalisers.
+* [BridgeMass.lean](../formal/BridgeMass.lean) then switches $v,x$ in the total with $e$ empty. Conversely, currents of sources $a,u$ and $v,x$ with the two pairs separated force $e$ empty and satisfy the entire cut test. The unnormalised mass is $\sinh(J_e)\cosh(J_e)\,J_D(a,u;v,x)$ for a support bridge. Requiring exactly one copy in the total selects counts $(1,0)$, giving $J_e\,J_D(a,u;v,x)$ instead. The formulas include parallel bonds, zero couplings and coincidences of the source labels.
+* [LatticeBridge.lean](../formal/LatticeBridge.lean) proves both identities for events of the actual independent infinite currents by the component convergence theorem. The explored roots may be taken to be $a,v$ and one fixed endpoint of the bond. Multiplicities are read on the bond itself, while the cut uses paths off it.
+* In [Bridge.lean](../formal/Bridge.lean) and [Arrivals.lean](../formal/Arrivals.lean) each support mark charges its destination $v$. It is distinct from $a$ and belongs to the single first-current component. Otherwise a first-current path avoiding $v$ could also avoid any bond incident to $v$. Two distinct arrivals at $v$ are impossible. The off-first-bond component of $a$ misses $v$, so its path to the first near endpoint can avoid the second bond as well. Following the occupied first bond now reaches $v$ off the second, contradicting the second cut.
+
+## From support bridges to a lower bound on the interaction
+
+Keep the assumptions $\beta\ge0$ and $\sum_x G(x)=\chi<\infty$. In [MarkedStar.lean](../formal/MarkedStar.lean) the sampled endpoint $X$ remains a coordinate of the probability space. Its joint mass with the two currents on the fibre $X=x$ is
+$$
+ \chi^{-1} M^{ax}\otimes M^{\varnothing}.
+$$
+Here $M^{ax}$ is divided by the sourceless partition function and has mass $G(x-a)$. The joint probability in equation (onepiv) is therefore $\chi^{-1}\sinh\beta\cosh\beta\sum_x J(a,u;v,x)$. This formula handles zero-weight endpoints directly. For a single copy the coefficient changes to $\beta/\chi$.
+
+For the first current rooted at zero, let $K$ be its component of zero. Each arrival charges a distinct member of $K\setminus\{0\}$. For a fixed signed direction $d$ and destination $v$ use translation by $d-v$ to convert $J(0,v-d;v,x)$ to $J(d-v,0;d,x+d-v)$. Reverse the first pair by symmetry. The map $(v,x)\mapsto(d-v,x+d-v)$ is a bijection. Summing over $v,x$ therefore gives $\chi^2 q$ for each $d$. The eight directions in [SingleSize.lean](../formal/SingleSize.lean) give
+$$
+ \mathbb E|K|\ \ge\ 1+4\chi\sinh(2\beta)q.
+$$
+For an upper bound add a sourceless supplement. [SingleVisits.lean](../formal/SingleVisits.lean) projects the one- and two-visit estimates onto the infinite lattice, then sums over the endpoint. In particular
+$$
+ \mathbb P(x\in K)\le G(x),\qquad
+ \mathbb P(x,x+d\in K)\le [G(x)+G(x+d)]G(d)
+$$
+for all sites $x,d$. Thus $4\sinh(2\beta)q\le 1-\chi^{-1}$.
+
+The interaction of two independent **single** weighted currents is the probability that their roots are connected in their sum. [CouplingG.lean](../formal/CouplingG.lean) identifies its sum over the second root with $\chi^2 g$, where
+$$
+ g=\chi^{-4}\sum_{x,b,y} [G(x)G(y-b)-J(0,x;b,y)].
+$$
+Absolute summability follows from the summed response estimate. The bracket also equals minus one half of the fourth spin cumulant. [SingleLaw.lean](../formal/SingleLaw.lean) gives the probability on finite sets obtained from $K$, including translation covariance. [SingleOverlap.lean](../formal/SingleOverlap.lean) applies the implication that two translated components with positive overlap have connected roots in the sum. Paths alternating between colours need no converse implication.
+
+Consequently [Pivotal.lean](../formal/Pivotal.lean) discharges each premise of IsingOverlap.pivotal_bound on this law with the membership indicator as profile. The bubble in this step is $B=\sum_xG(x)^2$, the ordinary spin bubble. The resulting proposition (pivlower) holds for the actual lattice observables whenever $0<\beta<\beta_c$,
+$$
+ 4Bg \ \ge\ (\chi^{-1}+4\sinh(2\beta)q)^4 \ \ge\ (8\beta q)^4.
+$$
+This gives $g>0$ and, on any interval $\gamma\le\beta<\beta_c$ with $\gamma>0$, $Bg\ge(8\gamma)^4 q^4/4$. To use this inequality for a recurrence in different variables still requires the estimates relating those variables to $B,g,q$.
+
+## An upper bound from two ordinary hits
+
+Let $\nu_a$ be the ordinary component law of a weighted current from $a$ with an independent sourceless supplement. Write $\mu_z$ for the marked two-arm law. For finite $Q$ the two laws satisfy
+$$
+ \mu_z(Q)=\chi^{-1}\mathbf1_{\{z\in Q\}}\sum_{b\in Q}\nu_b(Q).
+$$
+The ingredients here are the ordinary-to-marked transport in [ArmTransport.lean](../formal/ArmTransport.lean) and the full-lattice division by $\chi$ in each terminal weight.
+
+For any translation-covariant score $0\le f(P,Q,z)\le1$, [DoubleMark.lean](../formal/DoubleMark.lean) proves the exact identity
+$$
+ \sum_b\sum_P\nu_0(P)\sum_Q\nu_b(Q)
+       \sum_{z\in P\cap Q} f(P,Q,z)
+   =\chi^2 \sum_{P,Q}\mu_0(P)\mu_0(Q) f(P,Q,0).
+$$
+First fix $P,Q$ and sum the second root over $Q$ at each common site. This replaces $\nu_b$ by $\chi\mu_z$. The remaining score averaged over $Q$ is bounded by one and still covariant, so moving the first mark to zero gives the other factor $\chi$. For the rearrangements at fixed $P$, the root sum is bounded by $\chi |P|$. The outer average is then finite by $\sum_P\nu_0(P)|P|=\chi$.
+
+Choose $f=1/|P\cap Q|$, with value zero on an empty intersection. The inner sum becomes the indicator of a hit. [OrdinaryResponse.lean](../formal/OrdinaryResponse.lean) identifies the interaction at separation $b$ with the average response of the $b$ row to deletion of $P$, under $\nu_0$. This response is at most $\nu_b(Q\cap P\ne\varnothing)$. Dividing the sum by $\chi^2$ proves the bound in [ReciprocalUpper.lean](../formal/ReciprocalUpper.lean)
+$$
+ g\le\mathbb E_{\mu_0\otimes\mu_0}\frac1{|P\cap Q|}
+ \le\mathbb E_{\mu_0\otimes\mu_0}\frac1{|P\cap Q\cap\Lambda_U|}.
+$$
+The last two denominators are at least one almost surely. The second counts common sites in a box using unrestricted paths. Passing to paths constrained to a window and estimating the resulting negative moment are separate steps.
+
+## Switching on infinitely many bonds
+
+In [InfiniteSwitch.lean](../formal/InfiniteSwitch.lean) fix $\beta\ge0$, two binary source masks $A,B$, a forbidden edge set $I$ and vertices $a,b$. Test a pair of currents by any measurable function invariant under redistributions preserving the total and the first counts on $I$. Restrict both product measures to the event that $a,b$ are joined in the total off $I$. The entire law of the test is unchanged under $(A,B)\mapsto(A+ab,B+ab)$.
+
+To prove this, first require the path to stay in a fixed finite set of edges. A finite-window test of the preserved counts together with this event is a cylinder. In every finite ambient graph extend missing counts by zero and switch off $I$ in the designated path window. Pass to the free limit at fixed windows. Now let the path window increase. A connecting path is finite, so the union gives precisely the required event. The two restricted laws on the preserved data agree on every finite projection and therefore coincide. A measurable reconstruction puts every free edge unit into the second colour. Composing an invariant test with this reconstruction shows that it factors through the preserved data. This result keeps the two product masses unnormalised and requires no summability. Both infinite measures here use the same full-lattice coupling.
+
+## The coefficient identity before division
+
+There is a direct current proof of equation (cjn) in [CJNFields.lean](../formal/CJNFields.lean) and [CJNSwitch.lean](../formal/CJNSwitch.lean). Work initially with real fields. Label every occurrence of a derivative by a distinct element of $S$, even at repeated sites. The zero-field derivative of the moment generating function $g$ is the spin correlation with parity mask $\sum_{i\in S}\mathbf1_{l(i)}$. The Leibniz product sums over subsets $A\subset S$ assigned to the first current. In this notation the identity is
+$$
+ g_{xy}g-g_xg_y
+   =\sum_K W^{xy}(K)\,g_{D\setminus K}^2.
+$$
+Deleting a site kills every field occurrence there, including two occurrences that would cancel in a parity mask.
+
+Fix the component $K$ of $y$ in the uncoloured total. If some label $i$ of $S$ is in $K$, use that same label for every allocation and colouring at this $K$. Switch $y,l(i)$, and toggle membership of $i$ in $A$. This matches the two products at fixed $K$ by an involution. If all labels avoid $K$, the split product is impossible because its second colour has an odd cut. The first product requires $x\in K$ by the same parity argument. Exposing $K$ leaves the product on its complement with factor $W^{xy}(K)$, by the closed-component factorisation. Summing proves the identity with no division by a formal series. Substituting imaginary fields and dividing by the full partition factors are the subsequent algebraic steps.
+
+## Many visits with a single factorial budget
+
+[ActualVisit.lean](../formal/ActualVisit.lean) combines the labelled coefficient proof with a finite combinatorial reduction. For $p$ labelled sites, possibly equal to one another or to either endpoint, let
+$$
+ V(z)=\sum_{K\supset\{z_1,\ldots,z_p\}}W^{ay}(K),\qquad
+ L_\pi(z)=G(a,z_{\pi(1)})\cdots G(z_{\pi(p)},y).
+$$
+Use $L_\varnothing=G(a,y)$ for $p=0$. For any finite list of assignments $z(\omega)$ with weights $m(\omega)\ge0$, **one order** $\pi$ suffices for the entire weighted sum,
+$$
+ \sum_\omega m(\omega)V(z(\omega))
+ \ \le\ (2p+1)!\sum_\omega m(\omega)L_\pi(z(\omega)).
+$$
+The pointwise estimate is the special case of a single assignment. Replacing its chain by the sum over all permutations proves (manyvisit). Applying that weaker version before summing the locations would cost another factorial. The displayed formulation allows separate weights for each occurrence and even a non-product measure.
+
+Here is a short way to keep the split connected. Distinguish the $2p+2$ occurrence labels. The external partition pairs the endpoints, then the two labels of each marker. The internal partition starts as one block, representing one coefficient. Each internal block has positive even size. Two labels are connected if every colouring constant on each block of both partitions gives them the same colour. This formulation replaces the choice of an Euler tour.
+
+1. At a block $A$ to be split, omit its colouring constraint. Choose $i\in A$. The resulting exterior component of $i$ is a union of external pairs. It meets every other internal block either everywhere or nowhere. Subtracting those whole even blocks shows it meets $A$ evenly, so it also contains some $j\in A$ with $j\ne i$. Every split assigning $i,j$ to opposite children preserves connectivity, since they must still have the same colour. See [CJNLinks.lean](../formal/CJNLinks.lean).
+2. Pay $(|A|-1)!$ per block. The possible assignments of the other $n=|A|-2$ labels have total child cost $\sum_{r=0}^n\binom nr r!(n-r)!=(n+1)!$, already including the zero terms with an odd child. Thus the product of costs pays for all terminal terms, also when the choice of the next block and its two labels depends on the earlier splits. [CJNChainCount.lean](../formal/CJNChainCount.lean) and [CJNResolve.lean](../formal/CJNResolve.lean) prove this simultaneously for all assignments.
+3. At a terminal pairing, start at the first endpoint and follow the internal pair. A direct arrival at the second endpoint ends the entire connected circuit. Otherwise take the marker at the other end of this pair. Remove that internal pair and the marker, moving the initial endpoint to the far side of the marker. A colouring on the remainder extends by colouring both removed labels with the final endpoint colour. Connectivity therefore persists. See [CJNCircuit.lean](../formal/CJNCircuit.lean) and [CJNOrder.lean](../formal/CJNOrder.lean).
+4. Each terminal pairing gives an order independent of site assignments. Choose an order maximizing its weighted chain sum. This pays for every terminal pairing within the initial factorial budget. [PointwiseVisit.lean](../formal/PointwiseVisit.lean) implements this maximization. For a common one-site weight, [CJNAssignment.lean](../formal/CJNAssignment.lean), [CJNChain.lean](../formal/CJNChain.lean) and [ManyVisit.lean](../formal/ManyVisit.lean) identify the chain with the recursive ordered kernel directly.
+
+The coefficient hypotheses of the reduction are recorded in [CJNRules.lean](../formal/CJNRules.lean). The actual spin input comes from [CJNSplit.lean](../formal/CJNSplit.lean). The lower estimate there retains $2^p$. The simpler upper bound above uses only $2^p\ge1$.

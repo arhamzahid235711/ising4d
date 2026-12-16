@@ -1,0 +1,289 @@
+% Optional insertion after proofs/spatial.tex. All labels below are new.
+% The proof uses only the early spin bounds and the exact identity (dchi).
+% No appeal to the conclusions of Section 14 or to a higher-order appendix.
+\subsection{A sufficient condition using bounded Fourier tests}
+\label{sec:cosine-bridge}
+
+The spatial argument can be separated from the geometry of the encounter.
+For this purpose it suffices to control the response to a bounded cosine
+on a shrinking set of frequencies. A point at which care is needed is
+the passage to the second moment. A very small amount of mass very far
+from the origin could, in principle, dominate this moment. We control
+this possibility by using the spin lower bound on one shell of the
+sharp length and the differential equation for a higher moment.
+
+Write $\operatorname{av}_e$ for the mean over the eight signed coordinate
+vectors. Recall that $\Q_e$ has independent weighted terminals $X,Y$
+from $0,e$, and $A_\infty$ is disconnection of these roots in the sum.
+For $q=\Q_e(A_\infty)$ define the signed measure
+\[
+ \nu(v)=\operatorname{av}_e\left[
+   q^{-1}\Q_e(X-Y=v,A_\infty)-\Q_e(X-Y=v)\right].
+\]
+It is even by inversion. The normalisation uses the actual infinite-volume
+probability $q$ at the subcritical temperature.
+
+\begin{proposition}[Spatial amplitude from a cosine estimate]
+\label{prop:cosine-bridge}
+Consider the model of \cref{sec:problem}. Suppose that for some fixed
+$0<\delta\le1$ and all sufficiently small $t>0$,
+\begin{equation}\label{eq:cosine-defect}
+ \sup_{\|k\|_2\le T/\sqrt\chi}
+ \left|\sum_v\cos(k\cdot v)\nu(v)\right|
+ \le C T^{-1-\delta}.
+\end{equation}
+Then there is $D_*\in(0,\infty)$ such that, for every $0<\epsilon<\delta$,
+\begin{equation}\label{eq:cosine-D}
+ D=\frac{M_2}{\chi^2}=D_*+O_\epsilon(T^{-\delta+\epsilon}),\qquad
+ \left|\frac{\dd D}{\dd\log\chi}\right|
+              \lesssim_\epsilon T^{-1-\delta+\epsilon}.
+\end{equation}
+For every fixed integer $m\ge1$, $M_{2m}\lesssim_m\chi^{m+1}$.
+For each fixed $p\in\R^4$,
+\[
+ \frac{\widehat G(p/\sqrt\chi)}{\chi}\longrightarrow
+                 (1+D_*\|p\|_2^2/2)^{-1}.
+\]
+With $\theta=\delta/20$ and $b_*=(4\pi^2D_*^2)^{-1}$,
+\begin{align*}
+ G^\circ(x)&=\frac{1+O((\log\|x\|_2)^{-\theta})}
+                  {2\pi^2D_*\|x\|_2^2}
+                  &&(\|x\|_2\to\infty),\\
+ B&=b_*T(1+O(T^{-\theta})),&
+ B^\circ_{\exp j}&=2b_*j(1+O(j^{-\theta})).
+\end{align*}
+\end{proposition}
+
+The hypothesis follows from \eqref{eq:TVwave} with $\delta=0.98$.
+The implication below only uses \eqref{eq:cosine-defect}, the preliminary
+spin estimates in \cref{sec:inputs,sec:currents} and the exact
+differentiation identity \eqref{eq:dchi}. In particular there is no
+assumption of a rate for $t\chi$ beyond $1/8\le t\chi\lesssim T$.
+
+\begin{proof}
+\emph{Control of large distances.}
+Use $z=\log\chi$ as time. The bounds \eqref{eq:Fprime}, \eqref{eq:upper}
+give $z=T+O(\log T)$ and $q\gtrsim T^{-1}$, so this parametrisation is
+valid for all large $z$. Put $L=L_*$ and
+\[
+ U_m=\chi^{-m-1}M_{2m},\qquad U_0=1,\qquad U_1=D,\qquad
+ \lambda=L^2/\chi .
+\]
+We have $1\lesssim\lambda\lesssim T$ by the two sharp-length bounds
+for $\chi$ and \eqref{eq:bcompare}. More importantly, for each fixed
+$m\ge1$,
+\begin{equation}\label{eq:sharp-shell-moment}
+             \lambda^{m+1}\lesssim_m T U_m .
+\end{equation}
+In fact restrict the sum for $M_{2m}$ to the sites with
+$L/64\le x_1\le L/32$, $|x|\le L/32$. Their number is at least $cL^4$
+for large $L$, and \eqref{eq:coarselow} bounds each $G(x)$ from below
+by $c/(L^2\log L)$, with $\log L\lesssim T$. Also $D\gtrsim1$.
+Indeed for $Z$ of law $G/\chi$, $\PP(|Z|\le a\sqrt\chi)\lesssim a^2$
+for fixed $a>0$ and all large $\chi$ by \eqref{eq:mms}. Choose $a$
+small and use $\E\|Z\|_2^2=4\chi D$.
+
+For fixed $m$ put $E_m=\chi^{-m}\sum_v v_1^{2m}\nu(v)$. We first prove
+that for every $A>0$,
+\begin{equation}\label{eq:cosine-moment}
+  |E_m|\lesssim_{m,A} T^{-1-\delta}(\log T)^{4m}\lambda^m+T^{-A}.
+\end{equation}
+Take $P=L(\log T)^2$. The variation of $\nu$ is dominated by
+$(1+1/q)$ times the averaged unrestricted difference law. The difference
+in each unrestricted law is distributed as $Z-Z'-e$ for independent
+copies $Z,Z'$. If its Euclidean norm exceeds $P$, the larger of
+$\|Z\|_2,\|Z'\|_2$ is at least $P/3$ and dominates the norm up to a
+constant. Thus the integral of $(\|v\|_2/\sqrt\chi)^{2m}$ over this
+tail against $|\nu|$ is at most
+\[
+ C_m T\lambda^{m+1}\exp(-c(\log T)^2).
+\]
+Here we summed the exponential bound \eqref{eq:sharpdecay} on shells
+outside radius $P/6$, decreasing $c$ to absorb the polynomial factors.
+
+Let $f_m$ be smooth and compactly supported on $\R^4$, equal to
+$v_1^{2m}$ on the Euclidean unit ball and bounded in modulus by
+$\|v\|_2^{2m}$ everywhere. Then
+\[
+ E_m=\frac{P^{2m}}{\chi^m}
+      \int_{\R^4}\widehat f_m(p)\widehat\nu(-p/P)\,
+                   \frac{\dd p}{(2\pi)^4}+O_{m,A}(T^{-A}).
+\]
+The sum and integral can be interchanged since
+$\|\nu\|\le2$ and $\widehat f_m\in L^1$. For
+$\|p\|_2\le PT/\sqrt\chi$ use \eqref{eq:cosine-defect} and evenness.
+The remaining integral is smaller than every inverse power of $T$
+by rapid decay, since $P/\sqrt\chi\gtrsim(\log T)^2$.
+The prefactor grows at most polynomially in $T$.
+This gives \eqref{eq:cosine-moment} without applying a bounded-test
+estimate directly to an unbounded function.
+
+\emph{Moment equations.}
+Set $c_0=1$ and $c_l=1/4$ for integers $l\ge1$.
+For $m\ge1$ equation \eqref{eq:dchi} gives
+\begin{equation}\label{eq:cosine-hierarchy}
+ \frac{\dd U_m}{\dd z}+(m-1)U_m
+  =\sum_{\substack{r+s+l=m\\r,s<m}}
+   \frac{(2m)!\,c_l}{(2r)!(2s)!(2l)!}
+          U_r U_s \chi^{-l}+E_m .
+\end{equation}
+Here $r,s,l$ are nonnegative integers. Expand the unrestricted
+$(Z_1-Z_1'-e_1)^{2m}$, where $e_1$ is the first coordinate of $e$.
+The two terminal terms give $2U_m$, all odd powers of either terminal
+have zero expectation and the direction average of $e_1^{2l}$ is $c_l$.
+The differentiation of $\chi^{-m-1}$ supplies $-(m+1)U_m$.
+In particular
+\[
+                 \frac{\dd D}{\dd z}=\frac1{4\chi}+E_1 .
+\]
+
+For each fixed $m\ge2$ we claim
+\begin{equation}\label{eq:cosine-drift}
+ \frac{\dd U_m}{\dd z}\le-\tfrac12(m-1)U_m+C_m(1+D^m).
+\end{equation}
+First, \eqref{eq:sharp-shell-moment} and \eqref{eq:cosine-moment} bound
+$|E_m|$ by
+\[
+ C_m\left[1+T^{-1-\delta+m/(m+1)}(\log T)^{4m}
+                      U_m^{m/(m+1)}\right].
+\]
+This is bounded by any fixed positive multiple of $U_m$ plus a constant,
+as are the terms with $r=0$ or $s=0$ by $U_r\le U_m^{r/m}$.
+For $r,s\ge1$, interpolation of moments under $G/\chi$ gives
+\[
+ U_r U_s\le D^{2-b} U_m^b,\qquad
+ b=(r+s-2)/(m-1)\le(m-2)/(m-1).
+\]
+Since $2-b\le m(1-b)$, Young's inequality bounds this by
+$\epsilon' U_m+C_{m,\epsilon'}(1+D^m)$ for any $\epsilon'>0$.
+Summing the finitely many bounds with sufficiently small $\epsilon'$
+proves \eqref{eq:cosine-drift}.
+
+Fix $m\ge2$ with $1/(m+1)<\delta$ and take $z_0$ large.
+For $Z_0\ge z_0$ put $D_{\max}=\sup_{z_0\le z\le Z_0}D(z)$.
+Integrating \eqref{eq:cosine-drift} against the exponential integrating
+factor gives $\sup_{z_0\le z\le Z_0} U_m(z)\lesssim_m 1+D_{\max}^m$,
+with the fixed initial value included in the constant. But
+\eqref{eq:cosine-moment} at order one together with
+\eqref{eq:sharp-shell-moment} at order $m$ gives
+\[
+ \left|\frac{\dd D}{\dd z}\right|
+    \lesssim_m z^{-3}
+      +z^{-1-\delta+1/(m+1)}(\log z)^4 U_m^{1/(m+1)}.
+\]
+The coefficient of the last factor is integrable at infinity. Hence
+$D_{\max}\lesssim_m 1+D_{\max}^{m/(m+1)}$, uniformly in $Z_0$.
+This bounds $D$, and now \eqref{eq:cosine-drift} bounds every fixed
+$U_m$. Taking $m$ with $1/(m+1)<\epsilon$ in the last derivative
+estimate and integrating proves \eqref{eq:cosine-D}. The uniform
+positive lower bound on $D$ proves $D_*>0$.
+
+\emph{Matching small frequencies.}
+For $0<u=\|k\|_2^2\ll1$ fix $k$ while varying $\chi$. Put
+$J=\log(1/u)$, $s=u\chi$ and $y(s)=u\widehat G(k)$.
+Uniformly for
+\[
+             s_0=J^{-\delta/2}\le s\le J^{1+3\delta/5}
+\]
+we have $T\sim J$ and $\sqrt\chi\|k\|_2=\sqrt{s}\le T$.
+By \eqref{eq:dchi} and \eqref{eq:cosine-defect},
+\[
+ y'(s)=\left(\tfrac14\sum_{i=1}^4\cos k_i\right)
+                 (y(s)/s)^2+O(J^{-1-\delta}).
+\]
+For small $s$, Taylor expansion with the bounded $U_2$ gives
+$y(s)/s=1-Ds/2+O(s^2)$ by symmetry. Thus
+$1/y(s_0)-1/s_0=D_*/2+O(J^{-\delta/2})$ by \eqref{eq:cosine-D},
+and $y(s)\ge s/2$ up to a fixed small positive $s_1$.
+On the rest of the interval $y'(s)\ge-CJ^{-1-\delta}$, so the
+total possible decrease from $s_1$ is at most $CJ^{-2\delta/5}$.
+We have $y(s)\gtrsim\min(1,s)$ throughout. Consequently
+\[
+ \left|\left(\frac1y-\frac1s\right)'\right|
+   \lesssim \frac{u}{s^2}
+             +\frac{J^{-1-\delta}}{\min(1,s)^2}.
+\]
+The integral over the indicated interval is bounded by
+$C[u/s_0+J^{-1-\delta}(s_0^{-1}+J^{1+3\delta/5})]$.
+It follows that
+\begin{equation}\label{eq:cosine-match}
+        1/y(s)=1/s+D_*/2+O(J^{-2\delta/5}).
+\end{equation}
+This gives the fixed-$p$ limit by taking $s=\|p\|_2^2$ when $p\ne0$.
+At $p=0$ the ratio is one.
+
+\emph{Matching spatial distances.}
+Take $R=\|x\|_2\to\infty$, $N=\log R$, choose the temperature by
+$\chi=R^2 N^{1+\delta/4}$ and set $M=N^{\delta/20}$.
+Such a choice is possible by strict increase and divergence of $\chi$.
+Then $T\sim2N$ and $tR^2\lesssim N^{-\delta/4}$. The bond derivative
+bound gives
+\[
+ \partial_\beta G(x)\lesssim 1+\log_+(\chi/R^2).
+\]
+Indeed the convolution of the two propagators has poles separated by
+a distance comparable to $R$ up to a unit shift. Within distance $2R$
+of the poles use \eqref{eq:mms} separately in balls of radius $R/10$
+and on the remaining region, for cost $O(1)$. The shells up to
+$\max(2R,\sqrt\chi)$ cost $O(1)$ each. Beyond them bound one factor
+by $C/\chi$ and sum the other. At $\beta_c-at$ for $0<a\le1$,
+the logarithm is bounded by $C(1+\log N+|\log a|)$ by \eqref{eq:upper}
+and $1/t\le8\chi(\beta_c-t)$. Integrating gives
+\[
+  R^2|G^\circ(x)-G(x)|\lesssim N^{-\delta/4}(1+\log N).
+\]
+
+Take a smooth probability density $\psi$ supported in the Euclidean
+unit ball and set $\varphi(v)=M^4\psi(M(v-x/R))$. The gradient estimate
+\eqref{eq:grad}, the $O(M/R)$ error of the normalising Riemann sum and
+Fourier inversion give
+\[
+ R^2G(x)=R^{-2}\sum_v G(v)\varphi(v/R)+O(M^{-1})
+  =\int_{\R^4}\widehat\varphi(p)R^{-2}\widehat G(p/R)
+                   \frac{\dd p}{(2\pi)^4}+O(M^{-1}).
+\]
+Here the sum ranges over the lattice. The interchange uses
+$\chi<\infty$ and $|\widehat\varphi(p)|\le C_l(1+\|p\|_2/M)^{-l}$
+for every fixed $l$. For $M^{-1}\le\|p\|_2\le M^2$,
+$J=\log(R^2/\|p\|_2^2)\sim2N$ and
+\[
+     N^{1+3\delta/20}\le s=N^{1+\delta/4}\|p\|_2^2
+                         \le N^{1+9\delta/20}.
+\]
+This is inside the window for \eqref{eq:cosine-match}.
+Accordingly $R^{-2}\widehat G(p/R)$ equals
+$2/(D_*\|p\|_2^2)$ up to relative error $O(N^{-2\delta/5})$.
+The integrated error is $O(N^{-2\delta/5}M^4)=O(N^{-\delta/5})$.
+For $\|p\|_2<M^{-1}$ the infrared bound for both kernels costs
+$O(M^{-2})$. For $M^2<\|p\|_2\le\pi R$ use the same bound with
+the decay of $\widehat\varphi$, giving $O(M^{4-l})$.
+Beyond $\pi R$ use $R^{-2}\chi=N^{1+\delta/4}$ for the periodic
+kernel, giving $O(N^{1+\delta/4}M^l R^{4-l})$.
+Taking $l=8$ suffices. The inverse transform of $\|p\|_2^{-2}$
+against this smooth test averages $1/(4\pi^2\|v\|_2^2)$,
+by integrating the Gaussian transform over its time parameter.
+Absolute convergence follows on the frequency side from the preceding
+bounds and on the spatial side from support away from zero. Replacing
+the average by the value at $x/R$ costs $O(M^{-1})$.
+This proves the claimed critical two-point estimate.
+
+Finally summing its square gives
+$B^\circ_R=2b_*\log R+O((\log R)^{1-\theta})$.
+Indeed $\|v\|_2^{-4}$ has summable unit changes off the origin, the
+unit three-sphere has area $2\pi^2$ and changing a ball to a cube
+costs $O(1)$ at radius $R$. With $R=t^{-1/2}T^{-100}$,
+\eqref{eq:temperatureG} implies $B_R^\circ-B_R\lesssim tTR^2$.
+From $R$ to $\sqrt\chi$ there are $O(\log T)$ dyadic shells, each
+of bounded bubble mass by \eqref{eq:mms}. The tail farther out is
+at most $C\chi/\chi$. Thus $B=b_*T+O(T^{1-\theta})$.
+\end{proof}
+
+If \eqref{eq:TVwave} holds, the same proof gives a weighted estimate
+for each direction separately. On $\|X-Y\|_2\le P$ a test bounded by
+$\|X-Y\|_2^2/m_2$ is at most $C\lambda(\log T)^4$, since $m_2=\chi D$.
+For every $\epsilon>0$ the moment bounds and
+\eqref{eq:sharp-shell-moment} give $\lambda(\log T)^4\lesssim_\epsilon
+T^\epsilon$. The tail estimate in the proof applies to each
+direction. Consequently the covariance in \eqref{eq:weightedTV} is
+$O_\epsilon(qT^{-1.98+\epsilon})$. This last conclusion uses
+total variation, beyond the cosine hypothesis of the proposition.

@@ -93,3 +93,17 @@ The command `python3 -B context/build/audit.py --indexed --trust-zero --write` r
 | 104 proof projections | 21 | 0 | 0 | 83 |
 
 The first combined import during development failed with status 1 because two modules had a declaration named `IsingLattice.Cylinder.componentTest`. The names are now distinct. The next build and joint traversal succeeded, but the individual inspection script exhausted the Lean interpreter stack after 1,784 records. Lake returned 134 and Python returned 1. The driver now uses the standard axiom line to delimit records, removes the repeated `#eval` commands, bounds the batch size and sets `-s65536`. With those changes `python3 -B context/build/audit.py --baseline --trust-zero --write` returned 0. A `cmp` against the previously regenerated baseline also returned 0. The table is from a fresh run of all batches.
+
+## Real-space reflection and many-visit checkpoint
+
+To reduce repetition in the declaration inventory, the audit additionally constructs the reverse graph of direct kernel dependencies. Its edges follow Lean 4.19.0's `Lean/Util/CollectAxioms.lean`, including the type and value of opaque and theorem constants, and constructors of inductives. No new project axiom can be concealed by this optimisation since the independent union check still invokes `Lean.CollectAxioms.collect` on the full project. Per-theorem graph output identifies the subset of these axioms reaching that declaration.
+
+* `lake env lean -s65536 --trust=0 .build/ReverseTest.lean` returned 0 in the development test. The graph matched all 2,672 sets independently obtained by the direct checks in `f0ee49f`. The driver now has this test built in using [Inventory.lean](../build/Inventory.lean).
+* With that 210-module umbrella, `python3 -B context/build/audit.py --trust-zero --indexed --shared-axioms` returned 0 in 65 seconds. Every type and list matched the previously regenerated file byte for byte, with 42 new direct axiom queries.
+* `lake build Mathlib.Algebra.Ring.MinimalAxioms` returned 0. The [spectral notes](../../Ising4D/notes/audit-spatial-flow.md#reproducibility-of-the-spectral-calculation) record the five additional mathlib targets built from the same pinned sources. Two drafts initially collided under `CJNOrder`. The coefficient-order file was recovered as `JetOrder` and its importers rebuilt, leaving the unrelated circuit-order file as `CJNOrder`.
+* For all 400 modules `python3 -B context/build/audit.py --trust-zero --indexed --shared-axioms --write` returned 0. The joint build passed, the official traversal covered 8,116 safe declarations and the reverse graph gave the dependency sets of all 4,240 individually queried types. Of these, 67 were also checked directly during that run. The counts below use the graph for all entries. The full individual comparison is a separate command.
+
+| Declarations | None | `propext` | `propext` and `Quot.sound` | All three |
+|---|---:|---:|---:|---:|
+| 4,001 public theorems | 53 | 18 | 75 | 3,855 |
+| 239 proof projections | 29 | 0 | 7 | 203 |

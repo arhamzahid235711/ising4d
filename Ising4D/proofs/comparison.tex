@@ -174,106 +174,123 @@ For the moment fix $P$. Abbreviate
    a=r'\exp(-2(j')^\alpha),\qquad
    d=r'\exp(-4(j')^\alpha).
 \]
-Let $S$ be the component of zero in the first supplemented
-pair restricted to $\Lambda_a$. It is a subset of $K$ and
-also of $K_{l_1}$ in (i).
-Switching on the visit to $v$ gives the two sources
-$0v,vX$ for the first pair. What is needed from this pair is
-$S$ and the part of $K$ reached locally from $v$.
-We claim that for nonnegative tests of those two data,
-bounded by one, the measure is bounded above, up to negligible
-errors, by the following product times $k_X(v)$:
+We record the joint inequalities explicitly, with the data
+generating $P$ held fixed. Use the two roots $p,b=0,e$ in
+either order, with terminals $X,Y$, respectively. Put
+\[
+  k_{pX}=G(p,v)G(v,h^X),\qquad k_{bY}=G(b,v)G(v,h^Y).
+\]
+In the first supplemented pair let $S$ be the component of $p$
+reached inside $\Lambda_a$. In particular $S\subset K$, and
+$S\subset K_{l_1}$ in (i). Write $H_K,H_L$ for the components
+of $v$ reached within $v+\Lambda_m$ in the respective sums.
+Use $W$ here for the mass on the \emph{generating currents}:
+the sets $K,L$ alone need not determine these local paths.
+Let $\lambda$ be the unnormalised law of $S$ under
+$W_{D_0}^{p*}$, and $\nu$ the law of the analogous local
+component at $v$ under $\PP^{v*,v*}$. Set
+\[
+    M(S)=G_{D_0-S}(b,h^*)\in[0,1].
+\]
+For every joint test $0\le F\le1$ of the displayed arguments
+we claim in (i)
 \begin{align}
- &\text{the law in unnormalised mass of $S$ under }
-             \cW_{D_0}^{0*,\varnothing},
-       \qquad
-   \text{the local cluster at $v$ under }\PP^{v*,v*}.
+ &\int W_D^{pX}(\dd K)\,\ind_{\{v\in K\}}
+        \int W_{D-K_{l_1}}^{bY}(\dd L)\,\ind_{\{v\in L\}}
+                     F(S,H_K,H_L) \notag\\
+ &\quad\le k_{pX}k_{bY}
+   \left[\int M(S)F(S,H,H')\,\lambda(\dd S)
+                  \nu(\dd H)\nu(\dd H')+\mathcal E\right],
+                      \label{eq:jointpriceI}
+\end{align}
+and in (ii)
+\begin{align}
+ &\int W_D^{pX}(\dd K)\,\ind_{\{v\in K\}}\,
+             G_{D-K}(b,h^Y)F(S,H_K) \notag\\
+ &\quad\le k_{pX}
+   \left[\int M(S)F(S,H)\,\lambda(\dd S)\nu(\dd H)
+                       +\mathcal E\right].
+                       \label{eq:jointpriceII}
+\end{align}
+The bound is uniform over the retained marks and fixed data.
+Only $M(S)$, not its reciprocal, occurs.
+
+First we prove for $0\le f\le1$
+\begin{align}
+ \int W_D^{pX}(\dd K)\,\ind_{\{v\in K\}} f(S,H_K)
+    \le k_{pX}\left[\int f(S,H)\,\lambda(\dd S)\nu(\dd H)
+                                   +\mathcal E\right].
                        \label{eq:Kapprox}
 \end{align}
-Throughout, errors in such products are relative to the indicated
-full weights, and therefore summable against the other visit
-weights. In particular tests need not be products.
-For the $0v$ current this follows from the two-ball
-bound after \eqref{eq:twoballcost}: reductions beyond $r'$ have
-negligible cost at the inner test by \cref{lem:partgap}, and at
-$v$ by \eqref{eq:atv}. Use intermediate radii less than
-$r_{-30}$ in the separation. For the $vX$ current use the
-following elementary separation. Add a sourceless copy and
-swap the two on an exterior set of edges containing the test at $v$,
-keeping the inner box unchanged,
-by a deterministic subgraph of their sum with boundary $vX$.
-This is possible when the source component misses the inner
-box and no component meets both that box and the exterior
-of an intermediate radius. Indeed, for the \emph{existence} test as in
-\eqref{eq:insfull}, the union of the single components meeting
-the exterior of $\Lambda_{r_{-40}}$ supplies such a subgraph.
-Take their units in the respective colours. The resulting
-boundary is $vX$ provided both sources are exterior. The
-actual toggle is chosen from the uncoloured labelled total.
-The source hit is negligible by (i) of \cref{sec:gap}, since
-$v$ and $X$ are both beyond $r_{-21}$ apart from weighted
-endpoint errors. For $*$ use the summed estimate and discard endpoints
-inside $\Lambda_{r_{-21}}$ at cost $C r_{-21}^2/\chi$. The nonroot
-crossing is negligible by \cref{lem:neutral}. Ordinary switching
-on the unrestricted totals identifies the masses of the
-exceptions in either direction. This makes the inner current
-sourceless and separates its test from the test at $v$.
-More precisely the new inner colour has no sources, the new
-outer colour has sources $vX$, and we can drop the remaining
-constraint on the total for an upper bound. On the inner colour
-drop only the reductions beyond $r'$ by \eqref{eq:sgdom}.
-On the outer one use \eqref{eq:atv} to drop all reductions for
-the test at $v$, then the ordinary endpoint comparison there. This proves \eqref{eq:Kapprox}.
-If an intermediate denominator involves an exceptionally small
-leg, use the discarded small-leg bound above.
+Switching at $v$ to the two sources $pv,vX$ preserves both
+data, which are functions of the sum. For the $pv$ current
+use \eqref{eq:sgdom} on the union of the two test boxes
+to restore $D$ to $D_0$. Telescope the partition ratios over
+the two pieces. The logarithmic cost by \cref{lem:partgap} is at most
+\[
+ C L(a)L(r')(a/r')^2+C L(m)L(m^2)m^{-2}=\mathcal E,
+\]
+since the changes are beyond $r'/2$ from zero and $m^2/2$ from $v$.
+For the second separation use \eqref{eq:atv} or the strip
+exclusion. Now apply \cref{thm:gap} at $n=r'+2,N=r_{-40}$
+with the zero-based weight $1/G(v)$, using
+$G(p,v)/G(v)=1+\mathcal E$ on the retained legs.
+The log gap is $30H+o(1)$. The inner factor is the $D_0$
+weighted arm from $p$, and the exterior factor is the full
+$0v$ law, which we read in reverse from $v$.
 
-For (i) we must also estimate the second pair after its visit
-to $v$. Its two currents have sources $ev,vY$ on $D-K_{l_1}$.
-Given $K$, for a nonnegative local test of $L$ at $v$ we may
-upper bound this measure by
+\input{notes/survival-bridge}
+
+In (i) fix all the generating data of the first pair. Switch
+the visit of the second pair at $v$, this time on $D-K_{l_1}$.
+For the test in \eqref{eq:jointpriceI} its inner integral is at most
 \begin{equation}\label{eq:Lapprox}
-  G(e,v)G(v,h^Y)\,G_{D_0-S}(e,h^*)
-       \quad\text{times the local law under }\PP^{v*,v*},
+ k_{bY}\left[M(S)\int F(S,H_K,H')\,\nu(\dd H')+\mathcal E\right].
 \end{equation}
-to the same accuracy. Indeed drop all reductions except those
-of $D_0-S$ using \eqref{eq:sgdom} near $v$. By
-\cref{lem:partgap} the additional reductions from $K_{l_1}$
-have negligible cost since $v$ is at distance at least
-$l_1^{9/10}$ from them. Apply \cref{thm:gap} to the $ev$ current
-with no inner test, and \eqref{eq:betterend} at $v$ to the
-remaining exterior factor. The exterior comparison uses
-$G(0,v)$ in its normalisation. This differs from $G(e,v)$
-by a relative negligible error by \eqref{eq:grad} on the
-retained legs. In the $vY$ current use the
-one-ball domination directly, since its only test is at $v$.
-This proves \eqref{eq:Lapprox}.
-For (ii) there is no second marked arm from $e$.
-Instead use
+Indeed the two new sources are $bv,vY$. For $bv$ restore only
+to $D_0-S$ by \eqref{eq:sgdom} on $v+\Lambda_m$.
+The extra holes of $K_{l_1}$ are at distance at least
+$l_1^{9/10}$ from $v$ up to rounding. Thus \cref{lem:partgap}
+again costs $1+\mathcal E$. If $b$ is missing from $D_0-S$ the
+original integral vanishes. Otherwise use \cref{thm:gap} in
+the original coordinates with $n=r'+2,N=r_{-40}$ and no inner
+test. Its inner mass is exactly $M(S)$. Reverse at $v$ as
+above. For $vY$ restore the full graph directly on its test
+at $v$. For both use \eqref{eq:betterend} with $n=m,N=r^{1/5}$
+about $v$. The retained deterministic legs have length at least
+$r^{1/4}$ and the prescribed lower bound with a fixed exponent.
+The change from $G(v)$ to $G(b,v)$ costs a negligible relative
+error by \eqref{eq:grad}. This proves \eqref{eq:Lapprox}.
+The first marked measure has mass at most $k_{pX}$ by
+\eqref{eq:one} and Griffiths, so the integrated error is at most
+$\mathcal E k_{pX}k_{bY}$. Apply \eqref{eq:Kapprox} to the
+remaining joint test $M(S)\int F(S,H_K,H')\,\nu(\dd H')$.
+This proves \eqref{eq:jointpriceI}.
+
+In (ii) Griffiths and \cref{thm:gap} at the same radii give
 \begin{equation}\label{eq:eapprox}
-      G_{D-K}(e,h^Y)
-             \le G_{D_0-S}(e,h^Y)
-             \le G_{D_0-S}(e,h^*)+\mathcal E
+      G_{D-K}(b,h^Y)
+             \le G_{D_0-S}(b,h^Y)
+             \le M(S)+\mathcal E .
 \end{equation}
-by Griffiths and \cref{thm:gap}.
-All these are upper bounds obtained before any conditioning
-on the near data. In particular they require no assertion
-of independence after conditioning on a rare event.
+The exterior law here has mass one. Inserting this bound
+and using \eqref{eq:Kapprox} with $M(S)F(S,H_K)$ proves
+\eqref{eq:jointpriceII}. These are upper bounds on integrals.
+They do not compare conditional laws given $S$ or a rare event.
 
 In both estimates the remaining inner mass satisfies
 \begin{equation}\label{eq:survfactor}
-     \E_{\cW_{D_0}^{0*,\varnothing}}
-                G_{D_0-S}(e,h^*)\le
+     \int M(S)\,\lambda(\dd S)\le
                   J_{D_0}^d(h^*,h^*;e) .
 \end{equation}
-Here the expectation means integration against the stated
-mass. Indeed the component reached in $\Lambda_d$ is contained in $S$.
+Indeed the component reached in $\Lambda_d$ is contained in $S$.
 Apply \eqref{eq:adaptivesandwich} with $I=\Lambda_d$ and Griffiths.
 Keeping $D_0-S$ in the second kernel gives this earlier
 disconnection factor before any conditioning.
 
 \paragraph{The two remaining integrals.}
-For (i), insert \eqref{eq:Lapprox} followed by
-\eqref{eq:Kapprox}, using $Z_v$ as the local test at $v$.
+For (i), use \eqref{eq:jointpriceI} with
+$F(S,H,H')=1/|H\cap H'|$. The mark belongs to both sets.
 It is legitimate to retain local clusters in these computations:
 one first lifts each set mass to the pair of currents defining it,
 and then bounds the reciprocal by the one computed on the paths
@@ -297,8 +314,7 @@ For (ii) let $F_v(P)\in[0,1]$ stand for the expectation of the
 local reciprocal with the first cluster at $v$ drawn from
 $\PP^{v*,v*}$. Its other argument is the component reached
 locally from $v$ in the sum defining $P$.
-By \eqref{eq:Kapprox}, \eqref{eq:eapprox} and
-\eqref{eq:survfactor} we must bound, before exchange,
+By \eqref{eq:jointpriceII} and \eqref{eq:survfactor} we must bound, before exchange,
 \begin{equation}\label{eq:remoterow}
         \E_P U_{j'}(P)
           \left[\sum_{v\in\mathcal V\cap P} k_X(v) F_v(P)\right]

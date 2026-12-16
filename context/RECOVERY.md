@@ -64,6 +64,8 @@ The first build can fetch the pinned sources and build from source. If binary ca
 
 During concurrent work `--indexed` checks that tracked Lean sources and the umbrella agree with the Git index, uses the indexed module list, and rejects imports outside that list. This allows other drafts to stay untracked during an audit. Omit this flag for the ordinary whole-checkout test. For reproducibility perform the same check after a fresh checkout of the commit. The driver batches the individual queries in groups of 256 and requests a 64 MiB Lean stack for the inspection commands.
 
+For faster iteration, `python3 -B context/build/audit.py --trust-zero --shared-axioms` still runs every `#check` and the official joint axiom traversal. It computes each transitive axiom set by traversing the same dependencies in reverse from each axiom, cross-checking one of every 64 with `#print axioms`. See [the implementation](build/Inventory.lean) and [validation record](verification/lean-resume.md). Omit `--shared-axioms` for the default full comparison to Lean's individual axiom command. The inventories have the same format. All printed types need interpretation against the definitions and fields in the source.
+
 ## Existing experiments
 
 The environment had Python 3.12.14, NumPy 2.3.5, lxml 6.1.1 for extraction utilities, and GNU g++ 14.2.0. The finite tests use local imports. Typical invocations below are for a later research session. No new mathematical experiments were run for the checkpoint.

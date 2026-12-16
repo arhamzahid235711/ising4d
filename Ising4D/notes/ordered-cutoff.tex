@@ -1,0 +1,207 @@
+% Optional insertion after notes/connected-hit.tex.
+\subsection{One local charge bound for both halves and the cutoff}
+\label{sec:orderedcutoff}
+
+There is a way to handle the omission of nearby earlier sites in
+\eqref{eq:meanhalf} without estimating a hit in the randomly depleted
+graph. Change the order of deletion for the omission alone. This gives
+exactly the same nearby holes at every site away from the boundary.
+We also quantify the moment needed for the exterior test.
+
+Fix $\beta\ge0$ with $\chi<\infty$ and use the full weight $h^*=1/\chi$
+throughout. Write $m_F(a)=G_{F^c}(a,h^*)$ and
+$D_a(F,z)=m_F(a)-m_{F\cup\{z\}}(a)$.
+For a deterministic cutoff set $B_0$ and $P\sim\mu_0$, put
+$W=P_{<0}\setminus B_0$. In this subsection the letter $B$
+without a subscript denotes the full spin bubble.
+
+\begin{lemma}\label{lem:orderedcutoff}
+Let $Q_z$ be deterministic sets with $Q_z\subset B_0$ for $z\in B_0$.
+Suppose $0\le u(P,z)\le1$ and, for all finite $P$ and all $z\in P$,
+\begin{equation}\label{eq:chargeenvelope}
+ D_a(F,z)\le G(a,z)u(P,z)\qquad
+ \big(z\notin F,\ F\cap Q_z=P_{<z}\cap Q_z\big).
+\end{equation}
+For any deterministic $A$ set
+$L_a(A)=\E_{\mu_0}\sum_{z\in P\cap A}G(a,z)u(P,z)$.
+The mean of each ordered sum in \eqref{eq:halfpriceupper} is bounded
+by $L_a(\{z:z<0\})$ or $L_a(\{z:z>0\})$, respectively. Also
+\[
+ 0\le\E_{\mu_0}[m_W(a)-m_{P_{<0}}(a)]
+      \le L_a(B_0\cap\{z:z<0\}).
+\]
+\end{lemma}
+\begin{proof}
+Use $F=P_{<z}$ for both ordered sums.
+For the last estimate put $E=P_{<0}\cap B_0$ and delete $W$ first.
+Adding the sites of $E$ in order gives
+\[
+ m_W(a)-m_{P_{<0}}(a)
+   =\sum_{z\in E}D_a(W\cup E_{<z},z).
+\]
+When $z\in E$, the previously removed set avoids $z$.
+Inside $Q_z$ it is exactly $P_{<z}$, since $z<0$ and
+$Q_z\subset B_0$. Apply \eqref{eq:chargeenvelope}. Each summand
+is nonnegative by Griffiths.
+\end{proof}
+
+\paragraph{A finite set of retained marks.}
+Fix $K\subset A$ finite and write
+\[
+ D(K)=\sum_{z\in K}G(a,z)G(z),\quad
+ d=\sum_{z\in A\setminus K}G(a,z)G(z),\quad
+ Y(P)=\sum_{z\in K} G(a,z)\ind_{\{-z\in P\}}.
+\]
+Assume $u(P,z)\le V(P-z)$ for $z\in K\cap P$, where $|V|\le M$.
+For any $C>0$, $w\ge0$ suppose only that
+\begin{equation}\label{eq:chargecov}
+ \E_{\mu_0}[(Y\wedge C)V]\le w\E_{\mu_0}[Y\wedge C]+\delta .
+\end{equation}
+Then
+\begin{equation}\label{eq:chargeledger}
+ L_a(A)\le 2wD(K)+\delta+6MB^2/C+2d.
+\end{equation}
+Indeed \eqref{eq:two} bounds the omitted mass by $2d$ and gives
+$\E Y\le2D(K)$. At each retained mark use
+$\mu_0(P)\ind_{\{z\in P\}}=\mu_z(P)\ind_{\{0\in P\}}$
+and translate by $-z$. The retained mean is at most $\E[YV]$,
+including the old-root indicator. This works also when $V$ includes
+an additive uniform comparison error.
+For $p_{zv}=\mu_0(-z,-v\in P)$,
+\eqref{eq:palmsecondpath} gives $\sum_{z,v\in K}p_{zv}^2\le36 B^2$.
+Each of the three products has two freely summable squared legs.
+Consequently
+\[
+ \E Y^2
+ =\sum_{z,v\in K}G(a,z)G(a,v)p_{zv}
+ \le \Big(\sum_{z\in K}G(a,z)^2\Big)
+                 \Big(\sum_{z,v\in K}p_{zv}^2\Big)^{1/2}
+ \le 6B^2 .
+\]
+Use $YV\le(Y\wedge C)V+MY^2/C$ and \eqref{eq:chargecov}.
+All terms are integrable since the weighted visit sum is bounded
+by $\chi$ at each fixed temperature.
+
+\paragraph{Application conditional on the gap comparisons.}
+Take \eqref{eq:window}, $B_0=\Lambda_{r_{70}}$ and
+$r_{40}\le |a|\le r_{60}$. We give the inputs to the lemma explicitly.
+Use \eqref{eq:mms}, \eqref{eq:sharpdecay}, \eqref{eq:bcompare},
+the shell estimate after \eqref{eq:slidU}, \eqref{eq:chargeexact},
+\cref{lem:partgap,thm:gap}, the localisations of \cref{sec:gap}
+and \eqref{eq:criticalw}, \eqref{eq:wupper}.
+Set $\eta=H/T$. For each of the three choices of $A$ in
+\cref{lem:orderedcutoff}, take $K$ to be its intersection with
+the following common set of good sites. Require both $|z|,|z-a|$
+in $[r_{20},t^{-1/2}T^{100}]$, and
+$G(z-a)\ge j^{-N_0}\langle z-a\rangle^{-2}$.
+Exclude also the strip $\big||z|-r_{70}\big|\le2r$.
+The crude charge bound $D_a(F,z)\le G(a,z)$ from \eqref{eq:hole}
+gives \eqref{eq:chargeenvelope} with $u=1$, $Q_z=\varnothing$
+for sites outside this common set. For any desired accuracy $j^{-A_0}$
+the following estimates allow us to arrange $d=O(j^{-A_0})$
+by fixing $N_0$ large enough before applying the comparisons.
+\begin{itemize}
+\item The two small balls contribute $O((r_{20}/r_{40})^2)$.
+Both distances in the strip are comparable with $r_{70}$, so its
+cost is $O(r/r_{70})$ by its volume $O(r r_{70}^3)$.
+\item Beyond the large cutoff use Cauchy--Schwarz, exponential
+decay and $L_*\lesssim t^{-1/2}T$. A failed lower bound costs at
+most $O(j^{-N_0}\sqrt{BT})$ because the square sum of the truncated
+inverse-square kernel is $O(T)$.
+\end{itemize}
+For every good $z$ take $Q_z=z+\Lambda_r$ and
+\[
+ u(P,z)=\min\{1,U_j(P-z)+e_j\},\quad
+ V(P)=U_j(P)+e_j,\qquad 0\le e_j=\mathcal E.
+\]
+The strip ensures $Q_z\subset B_0$ whenever $z\in B_0$.
+Here is the required pointwise estimate for \emph{arbitrary}
+$F$ in \eqref{eq:chargeenvelope}. With $z$ translated to zero,
+use \eqref{eq:chargeexact} with holes $F-z$ and terminals
+$h^{a-z},h^*$. This formula for a prescribed hole set follows by
+the same integration at the isolated site, independently of how $F$
+was obtained. Its correction vanishes since $a\ne z$. Divide by
+the full $G(z-a)$ only in the terminal definition.
+Relax global disconnection to radius $r_{-4}$.
+On each of the two current factors restore all holes outside
+$\Lambda_r$ by \eqref{eq:sgdom}, testing inner edges up to
+$2r_{-4}$ against reductions outside $r/2$. The cost is
+$1+\mathcal E$ by \cref{lem:partgap}. Deleted terminals had
+zero mass. With only the prescribed inner holes and the incident
+strength $0\le u'\le\beta$ left, use \eqref{eq:gap} at
+$n=2r$, $N=r_6$ on the deterministic arm. The exterior factor
+has full mass one. Its remote terminal satisfies the lower
+bound with fixed constants depending on $N_0$, and $r_6<\rho_2$.
+The other arm is already weighted with mass at most one.
+The bounded disconnection test is supported in the inner region,
+and the argument applies to both assignments of the terminals.
+All errors are uniform over the fixed holes before averaging
+over $P$, the finitely many directions and the bounded bond
+integral. This proves \eqref{eq:chargeenvelope}.
+
+For \eqref{eq:chargecov} take $w=w_j(t)+e_j$ and $C=j^{A_0+3}$.
+On the two full weighted arms from zero localise the set in
+$\Lambda_r$ to paths in $\Lambda_{r_2}$. Detect the visits at $-z$
+for $z\in K$ by exterior paths reaching radius $r_{10}$, as in
+\cref{sec:gap}(iii). These two changes concern simultaneous
+agreement of the entire respective observations, each with
+exceptional probability $\mathcal E$. Apply \eqref{eq:bettercov}
+at $r_2,r_9$ to both arms. Both radii lie below $\rho_2$ and the
+logarithmic separation is $7H$. Restoring the observations costs
+$O(CM\mathcal E)$, still negligible for $M=O(1)$.
+Thus \eqref{eq:chargeledger} applies with negligible $\delta$.
+It is enough to fix $A_0\ge3$ for the following conclusions.
+
+For $A=B_0\cap\{z:z<0\}$ the two poles in $D(K)$ have distances
+between $r_{20}$ and $2r_{70}$. Cauchy--Schwarz and the shell
+estimate give $D(K)=O(B\eta)$. Hence
+\begin{equation}\label{eq:cutoffdirect}
+ 0\le\E_{\mu_0}[m_W(a)-m_{P_{<0}}(a)]\lesssim\eta.
+\end{equation}
+For either untruncated half there is a proof without a gradient
+estimate. Use integer radii $R<r_{20}$, $L\ge r_{60}$,
+$U\ge r_{90}$ rounded within one unit of these values. The two
+sets $K$ and $K-a$ lie outside $\Lambda_R$. Bound
+$2G(a,z)G(z)$ by $G(a,z)^2+G(z)^2$ and treat the two resulting
+square sums separately. For $D=K$ or $K-a$, use $G(x)=G(-x)$
+on the part $D\setminus(-D)$ to bound its square sum by
+$(B-B_R)/2$. The remaining part $D\cap(-D)$ has $|x_1|\le L$,
+where $x_1$ is the first coordinate tested by the order.
+Indeed $K$ is contained in one of the closed first-coordinate
+half-spaces, and translation by $-a$ moves its boundary by at
+most $L$. The cost in $\Lambda_U$ is at most $B_U-B_R$.
+If $G(x)\le I(1+|x|)^{-2}$, the part with $s<|x|\le 2s$
+has at most $(2L+1)(4s+1)^3$ sites and costs at most
+$125I^2(2L+1)/s$. Sum over $s=2^nU$ to obtain
+\begin{equation}\label{eq:striphalf}
+ D(K)\le (B-B_R)/2+(B_U-B_R)+250I^2(2L+1)/U .
+\end{equation}
+Thus $D(K)\le (B-b_j)/2+O(B\eta)$ by the shell estimate and
+\eqref{eq:criticalw}.
+Both means are therefore at most $p_j+O(\eta)$.
+This argument uses no inverse intersection estimate at the omission
+step. The input \eqref{eq:wupper} has its own dependencies.
+
+\paragraph{A quantitative implication.}
+Let $S_{ij}\le s$ in \eqref{eq:markedsix} with $c=0$ and full
+weighted rows. Suppose the two ordered upper bounds at each of
+$a,b$ are $p+\epsilon$, the two omissions are at most $\epsilon$,
+$P(a,0),P(b,0)\ge p-\epsilon$ and $|P(a,b)-p|\le\epsilon$, with
+$\epsilon\ge0$. By the matching identity in the proof of \eqref{eq:meanhalf},
+the full ordered sum at $a$ has mean at least $2p-2\epsilon-S_{a0}$.
+Subtract the upper bound on the later part, the central charge
+$\le G(a)$ and the omission. The mean of $1-m_W(a)$ then differs
+from $p$ by at most $4\epsilon+G(a)+S_{a0}$. The same holds at $b$.
+Since
+\[
+ J_{W^c}(a h^*,b h^*)=
+ 1-P(a,b)-(1-m_W(a))-(1-m_W(b))+R(W),
+\]
+\eqref{eq:markedsix} gives
+\begin{equation}\label{eq:threeledger}
+ \left|\E_{\mu_0}J_{W^c}(a h^*,b h^*)-(1-3p)\right|
+ \le9\epsilon+G(a)+G(b)+12s .
+\end{equation}
+Only the deterministic tail sum was split by symmetry.
+The two lower bounds for the earlier parts each used a separate
+upper estimate for the later part.

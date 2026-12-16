@@ -1,0 +1,343 @@
+% Optional insertion after proofs/comparison.tex.
+% This proof is independent of the marked depleted comparisons in that file.
+\subsection{An alternative proof by separating the tests before marking}
+\label{sec:exterior-price}
+
+We give a second route to parts (i) and (ii) of \cref{prop:price}.
+A disconnection surviving to a large radius leaves information at a
+smaller radius. We keep that information as an event on the original
+pair. A loss farther out forces a path event depending only on exterior
+counts. Separating these two tests \emph{before} choosing a common site
+will leave the surviving factor and a problem with independent
+supplemented components. In particular we will not have to compare a
+marked law in the complement of a random first component with a law
+on the full lattice.
+
+\paragraph{Two finite-graph identities.}
+Let $D$ be any finite graph with the stated nonnegative couplings.
+In a pair with sources $ax,by$, let $S_1,S_2$ be the components of
+$a,b$ in their respective single currents. A repeated terminal still
+designates its root. Let $H_0$ be a fixed set of sites. Write $F_{H_0}$
+for a connection in the sum restricted to $H_0$ from $S_1\cap H_0$
+to $S_2\cap H_0$, including a common vertex. On the pair with sources
+$ax,\varnothing$ let $K_0$ be all sites reached from $S_1\cap H_0$
+in the sum restricted to $H_0$. Let $U$ be the union of the
+\emph{whole} components of the second current meeting $K_0$. Then
+\begin{equation}\label{eq:annular-avoidance}
+ \cW_D^{ax,by}(F_{H_0})=
+ \int \big[G_D(b,y)-G_{D-U}(b,y)\big]\,
+                             \dd\cW_D^{ax,\varnothing}.
+\end{equation}
+Indeed fix the first current. With either second current, the
+specification $K_0=K$ is determined by the second counts on edges
+inside $H_0$ incident to $K$. For each candidate $K$ expose the whole
+second components meeting $K$ and their incident counts. This
+determines that specification including its internal connectivity.
+On the complement of $F_{H_0}$, the second source component avoids
+$K$, hence both $b,y$ are off the exposed union, and the exposed
+counts have empty boundary. Conversely in this exposure the
+sources $by$ can be placed in the complement with relative mass
+$G_{D-U}(b,y)$ compared with no sources. The zero convention for a
+missing terminal covers $b=y$ as well. Summing over $K$ gives the
+complementary identity. Subtract from $G_D(a,x)G_D(b,y)$.
+
+Neither $K_0$ alone nor the full sum component of $a$ may
+generally replace $U$ in this equality. For example, take a
+single bond $01$ of strength $\log 2$, $a=x=0$, $b=y=1$ and
+$H_0=\{0\}$. Both currents are sourceless. The event requires
+a positive second count and has probability
+$1-1/\cosh(\log 2)=1/5$. Deleting $K_0=\{0\}$ always gives
+zero difference. Deleting the full sum component instead gives
+the probability that at least one count is positive, namely
+$1-1/\cosh(\log 2)^2=9/25$.
+
+For a second identity let $S$ be the union of the components of $a,b$
+in the \emph{sum} of the original pair. For fixed $T_0\subset D$,
+\begin{align}
+ \cW_D^{ax,by}(S\cap T_0\ne\varnothing)
+ &\le G_D(b,y)\sum_{K:K\cap T_0\ne\varnothing}W_D^{ax}(K)
+ \notag\\[-2pt]
+ &\quad+G_D(a,x)\sum_{K:K\cap T_0\ne\varnothing}W_D^{by}(K).
+ \label{eq:set-union-hit}
+\end{align}
+Expose the union $C$ of the double sourceless components meeting
+$T_0$. The mass on the complementary event is
+$\E^{\varnothing,\varnothing}_D G_{D-C}(a,x)G_{D-C}(b,y)$
+by the same exposure. In the difference from the full product use
+$uv-u'v'\le v(u-u')+u(v-v')$ for $0\le u'\le u$, $0\le v'\le v$.
+Exposure with one source pair gives the two terms of
+\eqref{eq:set-union-hit}. This estimate counts a hit of a set once.
+No sum over all possible hit sites has yet been taken.
+
+Both statements allow terminal weights by summation. We use finite
+graphs first. At fixed subcritical temperature the infinite-volume
+passages are justified as in \cref{sec:currents}. For example, for
+unbounded $H_0$ every site reached from $S_1$ is in the full component
+of $a$, with the same exponential radius control for fixed terminals.
+Hits of unbounded sets can also first be restricted to finite parts.
+When a set is specified by an independent configuration we fix it
+before using the identities.
+
+\paragraph{Exterior witnesses.}
+Use the setup of \cref{prop:price}, including its terminal restrictions,
+and let $d=\exp(j'-4(j')^\alpha)$, $j'=j-70H$, $r'=\exp j'$.
+All probabilities of bad events on reduced graphs below are estimates
+of masses with the original full terminal weights.
+
+For (i) choose
+\[
+       l_1\ll_*m\ll_*l\ll_*M\ll_* s_1,
+\]
+for instance by dividing the logarithmic interval into four equal
+parts. Let $F_{\rm i}$ be the following event in the region
+$H_0=\{m\le|v|\le s_2\}$, without an upper bound when $s_2=\infty$.
+There is a path from radius $m$ to $l$ in each of the two single
+currents, and the two paths are connected in the sum. All three
+paths stay in $H_0$.
+Up to negligible mass,
+\begin{equation}\label{eq:price-detector}
+         A_{s_1}\setminus A_{s_2}\ \subset\ A_d\cap F_{\rm i}.
+\end{equation}
+Here is the geometric argument. Discard a weighted terminal inside
+$\Lambda_{4s_1}$ at cost $O(s_1^2/\chi)$, negligible by the gap to
+$\rho_2$. For deterministic terminals the full ratio bound in
+\cref{sec:gap} applies beyond $s_1$ by hypothesis. By
+\cref{cor:detnear}, outside negligible exceptions every vertex of
+each single source component inside $\Lambda_M$ is joined to its
+root in that single current inside $\Lambda_{s_1}$. By
+\cref{lem:neutral} every component in the sum restricted to
+$l\le|v|\le M$ crossing from $2l$ to $M/2$ meets at least one
+single source component, with negligible exception. These statements
+apply in the original graph for fixed $P,u,e$. They concern any
+failure and need no union bound over paths.
+
+Take a connecting path in $\Lambda_{s_2}$. On $A_{s_1}$ it has at
+least one excursion outside $\Lambda_{m-1}$ reaching radius $s_1$.
+Read the initial and final segments of each such excursion from
+their respective ends up to the first hit of $s_1$. Each segment
+contains the indicated middle crossing. Its component there is
+joined to a single source component within that annulus. Follow the
+single current from the contact towards its root up to the first
+hit of $m$. This supplies a path from $m$ to $l$ joined to the
+segment inside $H_0$, and continuing to the root labels the segment
+by that root inside $\Lambda_{s_1}$. This label is unique on
+$A_{s_1}$. Between successive excursions reaching $s_1$ the path
+remains in $\Lambda_{s_1}$, so the final label and next initial label
+agree. The first and last labels are the two different roots. Some
+excursion therefore has different labels at its two ends and
+witnesses $F_{\rm i}$. Also $A_{s_1}\subset A_d$.
+
+For (ii) take $m=r_{-45}$, $T_0=P\cap\mathcal V$.
+Let $F_{\rm ii}$ be a path in the sum from radius $m$ to $T_0$
+using only vertices of radius at least $m$. Counting the disjoint
+source components avoiding the additional holes as in the proof of
+\eqref{eq:addcost} gives
+\begin{align}
+ J_D-J_{D-V}
+ &\le \cW_D^{0X,eY}(A_\infty,\ S\cap V\ne\varnothing)
+ \le \cW_D^{0X,eY}(A_d,\ F_{\rm ii}).
+ \label{eq:hole-detector}
+\end{align}
+In the last inequality use the last exit to $m$ on a path from a
+root to a hit of $V$, and enlarge the hit set to $T_0$.
+In particular the order restriction on the hit has been dropped
+\emph{before} taking any inverse multiplicity.
+
+\paragraph{Transmitting the bounded tests.}
+In either case fix $P$ and use $F$ for the corresponding event.
+Restore the deleted sites at radii in $(r',r_{-55}]$, retaining all
+earlier holes inside $\Lambda_{r'}$, all original reductions beyond
+$r_{-55}$ and the interpolated bonds at zero. The mass of $A_d\cap F$
+in $D$ is at most its mass in the restored graph plus $\mathcal E$.
+Indeed use \eqref{eq:sgdom} for each colour at fixed terminals on
+the tested union of edges in $\Lambda_d$ and outside $\Lambda_{r_{-46}}$.
+Telescope the log partition cost over these two pieces by
+\cref{lem:partgap}. The changed edges lie between $r'-1$ and
+$r_{-55}+1$, separated from both pieces by logarithmic gaps at least
+$3H$ for large $j$. Each cost is negligible independently of the
+number of holes. The nonnegative test permits adding any newly
+admissible terminals. A missing neighbour in the inner graph always
+gives zero mass.
+
+Write $D_-=D_u(P_{<0}\cap\Lambda_{r'})$ and let $D_+$ have only the
+original holes beyond $r_{-55}$. Put
+\[
+ a=\lfloor r_{-60}\rfloor e_2,\qquad b=-a,\qquad
+        R_F(P)=\cW_{D_+}^{aX,bY}(F).
+\]
+Apply \cref{thm:gap} in the restored graph to the two currents,
+with $n=2r'$, $N=r_{-56}$. Here $\log(N/n)=14H+O(1)$
+and the log margin of the shifted roots is $4H+o(1)$.
+Thus the fixed root fraction may be $1/5$. Each deterministic
+terminal is at least $r_{20}$ from zero and admissible.
+For both assignments at a bond choose the exterior root $a$ for
+terminal $X$ and $b$ for $Y$, since the exterior test is invariant
+under swapping the colours. This gives
+\[
+ \cW_D^{0X,eY}(A_d,F)
+    \le J_{D_-}^{d}(h^*,h^*;e)\,R_F(P)+\mathcal E.
+\]
+All terminal normalisers remain at zero. In the full model at
+$a,b$ the corresponding masses are one for a star and
+$1+\mathcal E$ for a deterministic terminal by the gradient estimate.
+Thus all product comparisons have bounded factors even when
+a depleted mass is very small.
+
+The bond integral in the first factor gives $U_{j'}(P)$ and the
+second factor is independent of $u,e$. The latter is bounded by
+two for large $j$ and depends on $P$ only beyond $r_{-55}$, through
+the graph and possibly the set $T_0$. Localise the inner $P$ data
+to $\Lambda_{r_{-66}}$ using \cref{sec:gap}(ii).
+Read the exterior $P$ data by paths to radius $r_{-57}$ in that
+exterior as in \cref{sec:gap}(iii). The probability of any discrepancy
+is negligible. Apply \eqref{eq:bettercov} to the two full arms
+defining $P$ at $n=r_{-66}$, $N=r_{-58}$ and \eqref{eq:betterend}
+to the inner factor with the same radii, restoring the true
+memberships afterwards. Since $U_{j'}$ is bounded by $16\beta$,
+the result is
+\begin{equation}\label{eq:price-exterior-factor}
+ \E_P\int_{\rm bond}\cW_D^{0X,eY}(A_d,F)
+       \le w'\,\E_P R_F(P)+\mathcal E .
+\end{equation}
+For the variant of (i) with no holes, no bond integration and two
+weighted terminals, the same reasoning gives $q_d$ in place of $w'$.
+It then uses only full-graph mixing. In particular the surviving
+factor has been retained without conditioning on survival.
+
+\paragraph{Bounding the two exterior masses.}
+For $F_{\rm i}$ in the shifted graph, a witnessing single path
+outside its designated single source component has negligible mass.
+Indeed, condition on that component, add a second sourceless
+current on its complement and use \cref{lem:neutral} between $m,l$.
+The unused source masses are bounded by the full ones. Thus
+$F_{\rm i}$ implies $F_{H_0}$ up to a negligible exception.
+Use \eqref{eq:annular-avoidance} on $D_+$. In the resulting
+supplemented pair, $U$ lies in the full sum component $K$ of $a$.
+It lies in $\mathcal V=\Lambda_{l_2}\setminus\Lambda_{l_1}$ as well,
+except when the sourceless second current has a component joining
+$H_0$ to the exterior of $\mathcal V$. This costs negligible mass by
+\cref{lem:neutral} with a sourceless copy across either gap
+$l_1\ll_*m$ or $s_2\ll_*l_2$, omitting the latter at infinity.
+This exception is bounded for the entire current, irrespective of
+the choice of $K_0$. Equation \eqref{eq:hole} before the union bound
+therefore gives
+\begin{equation}\label{eq:price-two-independent}
+ R_{F_{\rm i}}(P)\le
+   \sum_{K,L} W_{D_+}^{aX}(K) W_{D_+}^{bY}(L)
+      \ind_{\{K\cap L\cap\mathcal V\ne\varnothing\}}+\mathcal E .
+\end{equation}
+The second component now lives on the same graph as the first.
+
+For $F_{\rm ii}$ every witnessing path crosses from $2r_{-40}$ to
+$r_{-30}/2$ between $r_{-40}$ and $r_{-30}$, since
+$\mathcal V$ lies outside $\Lambda_{r_{-20}}$. By
+\cref{lem:neutral} its component in that annulus touches a
+designated single source component, with negligible exception.
+Thus $S\cap T_0\ne\varnothing$. By \eqref{eq:set-union-hit} and
+the bounded full masses,
+\begin{align}
+ R_{F_{\rm ii}}(P)
+ &\lesssim
+   \sum_K W_{D_+}^{aX}(K)\ind_{\{K\cap P\cap\mathcal V\ne\varnothing\}}
+ \notag\\[-2pt]
+ &\qquad+
+   \sum_K W_{D_+}^{bY}(K)\ind_{\{K\cap P\cap\mathcal V\ne\varnothing\}}
+       +\mathcal E .
+ \label{eq:price-one-independent}
+\end{align}
+These two bounds hold for fixed $P$. Only the next estimates of
+their means use its law.
+
+\paragraph{Marking after the separation.}
+Mark $v$ in the indicated intersection within $\mathcal V$ and
+divide by the number of its sites there. With $m_0=r^{1/100}$,
+away from a boundary strip of $\mathcal V$ the reciprocal is at
+most $Z_v$ computed on the paths in $v+\Lambda_{m_0}$. Lift the
+component masses to their currents before using these paths.
+
+The unweighted marked bound for a single shifted arm to $X$ is
+$G(a,v)G(v,h^X)$ by \eqref{eq:one} and Griffiths, and similarly
+for $b,Y$. For $P$ it is $k_A(v)+k_{A'}(v)$ by
+\eqref{eq:set-union-hit} with $T_0=\{v\}$ or by \eqref{eq:testremote}.
+In products of these upper bounds summed over $\mathcal V$ we may
+replace $G(a,v)$ and $G(b,v)$ by $G(v)$ at negligible total cost.
+Indeed $|v|\ge r_{-20}$ up to rounding, and
+\eqref{eq:grad} gives a difference at most
+$C e^{-39H}\langle v\rangle^{-2}$. Multiplying by the other leg
+gives $C j^C e^{-39H}$ times the inverse-square envelopes of
+\eqref{eq:treelegs}. Their squared sums out to $t^{-1/2}T^{100}$
+are $O(T)$ before the polynomial prefactors. The farther tail is
+negligible by \eqref{eq:sharpdecay}. In fact the lower threshold
+for a deterministic terminal $y$ implies
+$|y|\lesssim L_*\log j$ if $|y|\ge L_*$, by applying
+\eqref{eq:sharpdecay} to $|y|^2 G(y)$. Thus all such terminals lie
+well inside the tail cutoff.
+
+Here are the other discarded marks, always estimated before using
+an inverse gain.
+\begin{itemize}
+\item Within $r^{1/4}$ of a deterministic terminal the other factor
+in a product has its poles at distance at least $r_{20}/2$, by
+separation. The sum of an inverse-square kernel in such a ball is
+$O(r^{1/2})$. For a strip of width $s^{9/10}$ at a finite boundary
+$s$ of $\mathcal V$, one of the two inverse-square factors is
+$O(s^{-2})$. Indeed either one pole is zero or the two nonzero
+poles are beyond $r_{20}$ and $s\le r_{10}$ by hypothesis.
+The sum of the other kernel on the strip is
+$O(s^{(3+9/10)/2})$ by summing on a ball of comparable volume.
+These errors are negligible with every fixed polynomial multiplier.
+\item An intermediate leg below $j^{-M_0}$ times its inverse-square
+bound costs $j^{C-M_0}$ times the same envelopes by
+\eqref{eq:treelegs}. Choose $M_0$ large for the requested accuracy
+after fixing the original terminal parameters. Discard only the
+term with the bad leg. In particular the two possible terms from
+$P$ in \eqref{eq:price-one-independent} are treated separately
+after applying \eqref{eq:testremote} below.
+\item In \eqref{eq:price-two-independent}, require
+$P\cap(v+\Lambda_{m_0^2})=\varnothing$. At a retained mark the
+failure probability is $O(j^C m_0^8 r^{-1/2})$ by the visit bound
+for $P$. For each fixed $P$ the two shifted visit weights are
+bounded by the same full product. Thus these failures are
+negligible after summation. In \eqref{eq:price-one-independent}
+we have $v\in P$, but no holes of $D_+$ lie in $\mathcal V$,
+and the strip exclusion keeps them outside $v+\Lambda_{m_0^2}$.
+\end{itemize}
+
+For each shifted supplemented arm switch the visit at $v$ into
+the two arms from $v$. The test of local paths is preserved on
+the sum. With $P$ still fixed use \eqref{eq:sgdom} on the test
+box at $v$ and \cref{lem:partgap} out to $m_0^2/2$ to dominate
+each switched mass by the full one at cost $1+\mathcal E$.
+Pay exactly the two full leg weights for that visit. Apply
+\eqref{eq:betterend} about $v$ with inner radius $m_0$ and
+outer radius $r^{1/5}$, keeping the star legs unchanged. Every
+retained fixed leg has length at least $r^{1/4}$ and satisfies
+the chosen lower threshold. Thus in \eqref{eq:price-two-independent}
+the local test now uses four independent full weighted arms.
+By \eqref{eq:invpower} its mean is at most $C/B$. This proves
+\[
+ \E_P R_{F_{\rm i}}(P)
+   \lesssim B^{-1}\sum_{v\in\mathcal V}k_X(v)k_Y(v)+\mathcal E .
+\]
+
+In \eqref{eq:price-one-independent} the shifted local pair is now
+independent of $P$. Its test against the local paths of $P$ is
+bounded by one. Apply \eqref{eq:testremote} to $P$ with this test
+at $v$, dropping the term of negative sign. The product of the
+two single-current variation errors is bounded as in
+\cref{sec:charges}(iii) by $C j^C m_0^8$ times the product of
+the inverse-square envelopes for $A,A'$. One of these envelopes
+is $O(r^{-1/2})$ on the retained set and the other sums against
+the extra visit weight at polynomial cost by Cauchy--Schwarz.
+The two supplemented terms can be switched and compared as
+above, discarding small legs termwise. The four full weighted
+arms give $C/B$ again. We obtain
+\[
+ \E_P R_{F_{\rm ii}}(P)\lesssim
+ \frac{1}{B}\sum_{v\in\mathcal V}
+     (k_X(v)+k_Y(v))(k_A(v)+k_{A'}(v))+\mathcal E .
+\]
+Together with \eqref{eq:price-exterior-factor} this proves the
+bounds in \cref{prop:price}(i),(ii), including the no-holes
+variant of (i). This proof uses only the first reciprocal moment
+of the local intersection of four independent weighted arms.

@@ -3,6 +3,7 @@
 Run at the repository root. No third-party Python packages are needed.
 --baseline checks only the five frozen modules against the original manifest.
 --indexed checks the exact Git index during development, excluding untracked drafts.
+--shared-axioms reuses the project-wide graph for all but a sample of direct checks.
 --write updates the current declaration inventory, or a temporary baseline copy.
 """
 import argparse
@@ -62,6 +63,7 @@ def collect(tmp, files, baseline, trust):
     script = INVENTORY.read_text().replace("import Ising4D\n", imports + "\n", 1)
     output = query(tmp, script, trust=trust)
     modules, info, union = set(), [], None
+    by_name = {}
     for item in output.splitlines():
         match item.split("\t"):
             case ["M", module]:
@@ -69,6 +71,10 @@ def collect(tmp, files, baseline, trust):
             case [("T" | "P") as kind, module, name, line]:
                 require(module in files, f"theorem in unlisted module {module}")
                 info.append((module, int(line), name, kind))
+            case ["D", name, axioms]:
+                require(name not in by_name and re.fullmatch(r"\[[\w., ]*\]", axioms),
+                        f"malformed axiom list for {name}")
+                by_name[name] = axioms
             case ["A", n, axioms]:
                 union = (int(n), axioms)
     expected = set(files) if baseline else set(files) | {"Ising4D"}
@@ -81,10 +87,11 @@ def collect(tmp, files, baseline, trust):
                 f"unexpected baseline count {len(info)} with {projections} projections")
     print(f"{len(files)} modules, {len(info)-projections} public theorems, {projections} proof fields, "
           f"{union[0]} declarations in kernel traversal, axioms {union[1]}", flush=True)
-    return imports, sorted(info), union
+    require({x[2] for x in info} == set(by_name), "incomplete shared axiom inventory")
+    return imports, sorted(info), union, by_name
 
 
-def signatures(tmp, imports, info):
+def signatures(tmp, imports, info, by_name, shared):
     header = [imports, 'set_option pp.fullNames true',
               'set_option pp.proofs false', 'set_option format.width 110']
     counts, blocks = Counter(), {}
@@ -92,13 +99,29 @@ def signatures(tmp, imports, info):
     # command per label, and bounds the interpreter's stack and memory use.
     marker = re.compile(r"^'(\S+)' (?:depends on axioms: \[([^\]]*)\]|"
                         r"does not depend on any axioms)$", re.M)
-    size = 256
+    size = 512 if shared else 256
+    direct = 0
     for offset in range(0, len(info), size):
         batch = info[offset:offset + size]
         commands = list(header)
-        for _, _, name, _ in batch:
-            commands += [f"#check @{name}", f"#print axioms {name}"]
+        for idx, (_, _, name, _) in enumerate(batch):
+            commands.append(f"#check @{name}")
+            if not shared or idx % 64 == 0:
+                commands.append(f"#print axioms {name}")
+                direct += 1
+            else:
+                commands.append(f'#print "END_TYPE {name}"')
         output = query(tmp, "\n".join(commands) + "\n")
+        if shared:
+            def shared_line(match):
+                name = match[1]
+                ax = by_name[name]
+                if ax == "[]":
+                    return f"'{name}' does not depend on any axioms"
+                return f"'{name}' depends on axioms: {ax}"
+
+            # Use a unique identifier for each sentinel when printing types.
+            output = re.sub(r"^END_TYPE (\S+)$", shared_line, output, flags=re.M)
         tails = list(marker.finditer(output))
         require(len(tails) == len(batch), f"missing individual checks at {offset}")
         start = 0
@@ -107,12 +130,15 @@ def signatures(tmp, imports, info):
             start = tail.end()
             require(tail[1] == name and name in body.splitlines()[0],
                     f"bad type or axiom record for {name}\n{body[-300:]}")
+            require((tail[2] or "") == by_name[name][1:-1],
+                    f"dependency traversal mismatch for {name}")
             axioms = tuple((tail[2] or "").replace(",", " ").split())
             require(set(axioms) <= ALLOWED, f"unexpected axioms {name} {axioms}")
             counts[kind, axioms] += 1
             blocks[name] = body
         require(not output[start:].strip(), f"unexpected trailing output at {offset}")
         print(f"  Checked {len(blocks)} of {len(info)} types and axiom lists", flush=True)
+    print(f"  Cross-checked {direct} dependency lists with #print axioms", flush=True)
     for (kind, axioms), count in sorted(counts.items()):
         print(f"  {count} {kind} declarations with {', '.join(axioms) or 'no axioms'}")
     return blocks
@@ -144,6 +170,8 @@ def main():
     ap.add_argument("--baseline", action="store_true")
     ap.add_argument("--indexed", action="store_true",
                     help="check the indexed formal sources and umbrella during development")
+    ap.add_argument("--shared-axioms", action="store_true",
+                    help="check all types and full dependency graph, sample #print axioms")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--trust-zero", action="store_true",
                     help="also request Lean --trust=0 when importing for the joint audit")
@@ -155,8 +183,8 @@ def main():
     require("declaration uses 'sorry'" not in build, "unfinished proof reported by Lean")
     print("lake build passed", flush=True)
     with tempfile.TemporaryDirectory() as tmp:
-        imports, info, union = collect(Path(tmp), files, args.baseline, args.trust_zero)
-        blocks = signatures(Path(tmp), imports, info)
+        imports, info, union, by_name = collect(Path(tmp), files, args.baseline, args.trust_zero)
+        blocks = signatures(Path(tmp), imports, info, by_name, args.shared_axioms)
     output = render(files, info, union, blocks)
     path = Path(".build/baseline.md" if args.baseline else "context/LEAN_DECLARATIONS.md")
     if args.write:

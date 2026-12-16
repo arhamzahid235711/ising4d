@@ -1,0 +1,300 @@
+% Optional insertion after notes/quadratic-loss.tex.
+\subsection{A reduction to six ordinary square estimates}
+\label{sec:connectedhit}
+
+In \cref{prop:quadraticloss} the cost of two hits under disjoint
+component exposure can be estimated before marking any site.
+Consequently only the case of independent full arms is needed in
+\eqref{eq:retainedhit}. We give the finite argument with arbitrary
+nonnegative terminal weights. It also proves \eqref{eq:connectedhit}
+with a nonnegative product retained on the left.
+
+Write $W^a$ for the supplemented component mass with the given
+weight on the terminal from $a$. Denote its total by $p_0$ and its
+total off $S$ by $p(S)$. Write $q_0,q(S)$ for the analogous totals
+from $b$. For both, $W^a_S$ denotes the mass \emph{after deleting}
+$S$ with the original terminal weights. Put
+\[
+ F_K(P)=\ind_{\{K\cap P\ne\varnothing\}},\qquad
+ f_a(P)=\sum_K W^a(K) F_K(P),\qquad d_P(a)=p_0-p(P),
+\]
+and similarly for $b$. Take $D(K,L)=W^a(K)W^b_K(L)$ and write
+$I(S)$ for the two-arm interaction after deleting $S$. Define
+\[
+ R(S)=d_S(a)d_S(b)+I(\varnothing)-I(S).
+\]
+For a fixed set $P$, let $H(P)$ be the two-current mass of
+connection between $a,b$ with their common component hitting $P$.
+
+\begin{proposition}\label{prop:connectedhit}
+With these conventions let $C$ be the union of all components
+meeting $P$ in an independent double sourceless current. For any
+$V\subset P$,
+\begin{align}
+ 0\le R(V)\le R(P)
+    &\le H(P)+d_P(a)d_P(b)\le \E R(C),\label{eq:hitchain}\\
+ \E R(C)
+    &=\sum_K W^a(K) F_K(P)d_K(b)
+      +\sum_L W^b(L) F_L(P)d_L(a) \notag\\
+    &\quad+\sum_{K,L}D(K,L)F_K(P)F_L(P) \label{eq:hitbalance}\\
+    &\le \sum_K W^a(K)F_K(P)f_b(K)
+        +\sum_L W^b(L)F_L(P)f_a(L)+f_a(P)f_b(P).
+       \label{eq:hittree}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+First, an exact exposure rule underlies both formulas. Let $S$ be
+a set determined by a two-current total, unchanged by modifying
+counts off the edges incident to $S$. Suppose no edge crosses from
+$S$ to $S^c$ with positive total count. On $S=K$, let the two
+binary source sets split as $A+B,C'+D'$ into their inside and
+outside parts. For any bounded signed test $g$ of the two
+outside restrictions,
+\[
+ \cW^{A+B,C'+D'}[\ind_{\{S=K\}}g]
+  =\cW^{A,C'}[S=K]\ \cW_{D-K}^{B,D'}[g].
+\]
+Indeed, fixed inside counts determining the set are unchanged by
+any choice of outside counts. Their factorial weights multiply the
+outside weights. With no outside sources, the outside sum supplies
+two sourceless partition functions on $D-K$, exactly those used in
+the second factor. One must discard the term whenever a designated
+terminal of the remaining graph was removed, even if its binary
+source would have cancelled.
+
+For the cover $C$, the corresponding exposure rule gives
+\[
+ I(\varnothing)-H(P)=\E I(C).
+\]
+Use $S$ equal to the union meeting $P$ in the two weighted
+currents, on the event that both root components avoid $P$.
+Both designated pairs must then be outside the union. Keep
+connection in the outside test. It is unchanged because no occupied
+edge crosses the cut. With $P\subset C$, Griffiths and
+\cref{prop:iderv} prove \eqref{eq:hitchain}.
+
+For a single supplemented component the avoidance mass is $\E p(C)$,
+hence $\E d_C(a)=f_a(P)$. The total mass of a hit by at least one
+of the two root components in the two-current sum is
+\[
+ p_0 q_0-\E[p(C)q(C)]=q_0 f_a(P)+p_0 f_b(P)-\E[d_C(a)d_C(b)].
+\]
+On disconnection expose first the component $K$ at $a$ and keep
+the component $L$ at $b$ in the remaining graph. The mass of
+this ordered pair is exactly $D(K,L)$ by the same exposure rule.
+Its two marginals are $W^a(K)q(K)$ and $W^b(L)p(L)$ by symmetry.
+Subtract the disconnected hit, using
+$F_K(P)+F_L(P)-F_K(P)F_L(P)$ in this law. This gives
+\eqref{eq:hitbalance}, including the product term with its sign.
+
+For the upper bound, if $L$ misses $K$ then $W^b_K(L)\ge W^b(L)$.
+To see this with fixed terminals, the internal weights on $L$
+agree. The ratio of the complementary to the full sourceless
+partition function can only increase when the edges incident to
+$K$ are erased. Indeed this ratio is the reciprocal cost of
+turning on the edges incident to $L$. Decreasing the other
+couplings lowers each logarithmic derivative in this interpolation
+by Griffiths. For an edge incident to \emph{both} sets the
+interpolation from zero now has zero length. Square the ratio and
+sum with the fixed terminal weights.
+Subtracting the avoidance masses gives
+\begin{align}
+ d_K(b)+\sum_L W^b_K(L)F_L(P)
+  &=q_0-\sum_{L:L\cap P=\varnothing} W^b_K(L) \notag\\
+  &\le f_b(K\cup P)\le f_b(K)+f_b(P). \label{eq:depletedhit}
+\end{align}
+Multiply this by $W^a(K)F_K(P)$ and sum. For the other term
+$d_L(a)\le f_a(L)$ by \eqref{eq:hole}. This proves
+\eqref{eq:hittree}. No monotonicity of an arbitrary hit event in
+the couplings has been invoked.
+\end{proof}
+
+\paragraph{The six square estimates.}
+Let $c$ be a third root with supplemented mass $W^c$ of total $u$,
+and use its terminal weight on both legs of the marked mass
+$\mu_c$, of total $u^2$. For ordered pairs of distinct roles in
+$\{a,b,c\}$ put
+\[
+ S_{ij}=\int f_j(K)^2\,\dd W^i(K),\qquad
+ \Sigma=S_{ab}+S_{ac}+S_{ba}+S_{bc}+S_{ca}+S_{cb}.
+\]
+Upon averaging \eqref{eq:hittree} over $P$ of mass $W^c$,
+the first term becomes $\int f_c(K)f_b(K)\,\dd W^a(K)$.
+The other two are the corresponding products under $W^b,W^c$.
+Thus $2rs\le r^2+s^2$ gives
+\begin{equation}\label{eq:ordinarysix}
+ \int R(V(P))\,\dd W^c(P)\le \tfrac12\Sigma
+ \qquad (V(P)\subset P).
+\end{equation}
+By the finite formula following \eqref{eq:palmtriple},
+\[
+ \int R(P)\,\dd\mu_c(P)
+ \le 2u\int R(P)\,\dd W^c(P)
+      +\sum_{K,L}D(K,L)d_{K\cup L}(c)^2 .
+\]
+Here the two omitted single-component squares have coefficients
+$-q_0,-p_0$. Since $d_{K\cup L}(c)\le f_c(K)+f_c(L)$ and the two
+marginals of $D$ are bounded by $q_0W^a,p_0W^b$, respectively,
+\begin{equation}\label{eq:markedsix}
+ \int R(V(P))\,\dd\mu_c(P)
+        \le u\Sigma+2q_0 S_{ac}+2p_0 S_{bc}.
+\end{equation}
+The inequalities are pointwise before averaging over the choice of
+$V(P)$, so auxiliary randomness in this choice is harmless.
+
+For the lattice at a fixed subcritical temperature first truncate
+each terminal and component radius. The one-visit identity controls
+the tail of a supplemented component at fixed terminals, including
+in any depleted graph, by the sum of $G(x,v)G(v,y)$ outside the
+truncation. The two-terminal tail for the component marked at $c$
+is controlled by $G(x,c)G(c,y)/\chi^2$, and one-terminal tails by
+$G(i,x)/\chi$. These summable bounds and monotone convergence of
+the remaining rows allow the finite inequalities
+\eqref{eq:ordinarysix} and \eqref{eq:markedsix} to pass to the
+limit. There is no need to take a limit of the law of $C$.
+
+With unit full rows and $S_{ij}\le s$ the two bounds are $3s$
+and $10s$. Under the hypotheses of \cref{prop:quadraticloss} it
+therefore suffices to do the mark calculation
+\eqref{eq:retainedhit} for the full graph with $b=a$ there, once
+for each ordered pair of roles. In particular the comparison
+\eqref{eq:sgdom} for the random holes $K$ in that calculation
+is unnecessary. This conclusion concerns the simultaneous losses
+only. The price and transmission estimates elsewhere have their own
+domain comparisons.
+
+\subsection{The ordinary square using two spheres}
+\label{sec:hitsquare}
+
+Here is a finite form of the remaining independent-arm estimate.
+One can choose the radii so that even the exterior detection error
+follows from the two-point bound. The estimate keeps a hit of an
+arbitrary fixed set as a test throughout the calculation.
+
+Use the weights $h,k\ge0$ at $c,a$ respectively. Define
+\[
+ U_v=\sum_x h(x)\cW^{vc,vx},\qquad
+ W_v=\sum_y k(y)\cW^{va,vy},\qquad
+ u_v=G(v,c)G(v,h),\quad w_v=G(v,a)G(v,k).
+\]
+The last two quantities are the masses of the first two measures.
+Write $P,L$ for the respective components of $v$. For each $v$ take
+a height function $\ell_v$ with values in the nonnegative integers
+and increments at most one on bonds. Fix $d\le R$ with $\ell_v(v)\le d$.
+Given $K$, write $D$ for the event in the first pair that a path
+from $K$ reaches height $d$ while staying at heights at least $d$.
+Put
+\[
+ C_v(d,R)=\sum_{\ell_v(x)=d}\ \sum_{\ell_v(y)=R}G(x,y)^2 .
+\]
+
+\begin{lemma}\label{lem:twospheres}
+When $\ell_v\ge R$ on $K$,
+\[
+ U_v[F_K(P)]\le U_v[D]\le U_v[F_K(P)]+u_v C_v(d,R).
+\]
+\end{lemma}
+\begin{proof}
+A true hit is detected by stopping a path at height $d$.
+For a false detection the union $C$ of all components intersecting
+$K$ avoids $v$ and meets height $d$. As both arms start at $v$,
+both terminal occurrences are also outside $C$. Exposing $C$ by
+the rule in \cref{prop:connectedhit}, the external mass is
+$G_{C^c}(v,c)G_{C^c}(v,h)\le u_v$. The remaining factor is the
+mass of the specified union in a double sourceless pair. Summing
+over all unions meeting height $d$ costs at most $C_v(d,R)$
+by the union bound. Indeed any such component contains a path from
+a point $x$ at height $d$ to a point $y$ at height $R$, and
+the double sourceless connection probability is $G(x,y)^2$ by
+\eqref{eq:one}.
+\end{proof}
+
+For each $v$ restrict both pairs to a prescribed edge set,
+and let $P',L'$ be the components of $v$ using only these edges.
+The following test of the first pair is local and lies in $[0,w_v]$,
+\[
+ Z=W_v[1/|P'\cap L'|].
+\]
+Choose $g(v)\ge0$. For each retained $(v,K)$ require $\ell_v\ge R$
+on $K$ and, for some $\tau_{vK}\ge0$,
+\begin{equation}\label{eq:hitsquareinputs}
+ U_v[Z]\le u_v g(v),\qquad
+ u_v U_v[\ind_D Z]\le U_v[D]U_v[Z]+u_v\tau_{vK}.
+\end{equation}
+No requirements on these tests are imposed at discarded marks.
+Define $e_{vK}=u_v g(v)C_v(d,R)+\tau_{vK}$ at retained marks
+and $e_{vK}=u_v w_v$ elsewhere.
+
+\begin{proposition}\label{prop:hitsquare}
+If $G(z,h)\le M$ everywhere and $\sum_v G(z,v)g(v)\le L_{\rm leaf}$ for
+$z=c$ and every $z$ with $g(z)>0$, where $M,L_{\rm leaf}\ge0$, then
+\begin{equation}\label{eq:hitsquare}
+ S_{ca}\le 2M L_{\rm leaf}^2 +2\sum_K W^a(K)\sum_v e_{vK}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Sample three independent components of masses $W^c,W^a,W^a$
+and call them $P,K,L$. Keep the first hit $F_K(P)$ and write the
+second hit as a sum over $v\in P\cap L$ with weight $1/|P\cap L|$.
+The empty sum is zero. Switch the two visits at $v$ by
+\eqref{eq:one} with the components retained. The summand at $(v,K)$
+before multiplication by $W^a(K)$ is exactly
+\[
+ (U_v\otimes W_v)\big[F_K(P)/|P\cap L|\big].
+\]
+At a retained mark it is bounded by $U_v[\ind_D Z]$. By
+\eqref{eq:hitsquareinputs} and \cref{lem:twospheres} this is at
+most $g(v)U_v[F_K(P)]+e_{vK}$. If $u_v=0$ the summand vanishes.
+For a discarded mark the same upper bound follows from the total
+mass of the two pairs. Undo the first switch only in
+$U_v[F_K(P)]$. Summing over $v,K$ gives
+\[
+ S_{ca}\le \int f_a(P) Y(P)\,\dd W^c(P)
+            +\sum_K W^a(K)\sum_v e_{vK},
+ \qquad Y(P)=\sum_{v\in P}g(v).
+\]
+Use $2 f_a Y\le f_a^2+Y^2$. By \eqref{eq:two} the integral of
+$Y^2$ costs at most
+\[
+ 2\sum_v G(c,v)g(v)\sum_w G(v,w)g(w)G(w,h)\le 2M L_{\rm leaf}^2 .
+\]
+This proves the result.
+\end{proof}
+
+\paragraph{Application in the scale window.}
+Apply the mark proof directly in the free limit with $h=k=h^*$.
+The sums in the proof are nonnegative. The finite switching and
+exposure rules pass by the truncation argument above, or one can
+pass the two-sphere estimate for each fixed $K$ by truncating
+the first pair of rooted currents. Indeed its $v$-component
+tail is bounded by the corresponding supplemented component tail
+before switching. This avoids assuming any mixing at a box boundary.
+
+Use the retained sites and the lower bounds on both legs from
+\eqref{eq:retainedhit}. Keep $m=r^{1/100}$ and $N=r^{1/10}$.
+Take $\ell_v(x)=\|x-v\|_\infty$, $d=\lfloor r^{1/8}\rfloor$ and enlarge
+the exclusion radius to $R=\lfloor r^{7/16}\rfloor$.
+Our local test uses the edges in $v+\Lambda_m$. The detector reads
+only edges exterior to $v+\Lambda_N$. Put
+$g(v)=C G(a,v)/B$ on the retained sites before imposing the
+condition on $K$, and zero elsewhere. The leaf estimate
+\eqref{eq:prespatialleaf} gives $L_{\rm leaf}\lesssim\theta$ and $M=1$.
+
+The first bound in \eqref{eq:hitsquareinputs} uses
+\eqref{eq:betterend} at $m,r^{1/5}$ for the two deterministic
+legs followed by the local first inverse moment assumed in
+\cref{prop:quadraticloss}. The second uses \eqref{eq:bettercov}
+at $m,N$ on the first pair with $\tau_{vK}\le u_v w_v\mathcal E$.
+These comparisons are needed only on the full lattice. The
+two-sphere error has
+\[
+ C_v(d,R)\lesssim d^3 R^3 R^{-4}\lesssim r^{-1/16}.
+\]
+The probability that $K$ enters the exclusion ball is at most
+$C R^4/r^2\lesssim r^{-1/4}$ by \eqref{eq:one}. Both costs are
+negligible even after summing $\sum_v u_v w_v\le B$.
+All other discards retain their bounds from \eqref{eq:retainedhit}.
+Thus \eqref{eq:hitsquare} gives \eqref{eq:quadraticsquare}
+using neither the general exterior localisation of \cref{sec:gap}(iii)
+nor a comparison for a graph with $K$ deleted.

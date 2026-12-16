@@ -1,0 +1,224 @@
+\subsection{A direct reflection proof of the sliding susceptibility inequality}
+\label{sec:slidingRP}
+
+We give an alternative proof of the nearest-neighbour Ising case of
+\cite[Theorem 5.6]{adc}. The only large-distance input is summability
+at the temperature under consideration. The resulting constant is
+independent of that sum. The method also gives a transverse second
+difference estimate useful when a common displacement must be cancelled
+to second order.
+
+Write $S_m=\sum_{|x|\le m}G(x)$ and $A_m=S_m/m^2$ for positive
+integer $m$. Distances without subscripts are in the maximum norm.
+We use that $G$ is nonnegative, invariant under sign changes and
+coordinate permutations, nonincreasing in each absolute coordinate
+and satisfies the two axial comparisons in \eqref{eq:mms}.
+For $v=e_j$ or $e_j\pm e_i$ with $j\ne i$, let $s=v\cdot v$.
+For every integer $n$ we have spin reflection positivity in the form
+\begin{equation}\label{eq:rpSlide}
+ R_n z=z+\frac2s(n-v\cdot z)v,\qquad
+ \sum_{u,w} c_u c_w G(R_n w-u)\ge0
+\end{equation}
+for every real finitely supported family on $\{u:v\cdot u\le n\}$.
+Repeated labels may be combined. The plus diagonal follows by a
+coordinate sign change from the minus diagonal. In the free Ising model
+the integer planes used here cut no edge between opposite open halves.
+Conditioning on the spins on the plane in a symmetric finite volume
+makes the two sides independent reflected copies. The quadratic form
+is the average of a conditional square. Exhausting the lattice by
+such volumes gives \eqref{eq:rpSlide}.
+
+\begin{lemma}[Second differences at large longitudinal distance]
+\label{lem:rpDiff}
+Put $\Delta_bG(x)=G(x+b)+G(x-b)-2G(x)$.
+For integers $r,p\ge1$ and $t=v\cdot x\ge4psr$,
+\begin{equation}\label{eq:rpDiff}
+       |\Delta_{2rv}G(x)|\le 2p^{-2}G(2pr e_1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $h=sr$ and $g(k)=G((2k/s)v)$.
+For $h\le n\le t-h$ consider two signed pairs, each with weights
+$+1,-1$ at displacements $+rv,-rv$, respectively, from $0$ and
+from $R_n x$. All four labels are in the allowed half-space.
+Their mixed form is $\Delta_{2rv}G(x)$, and their two self-forms
+are $D(n)$ and $D(t-n)$, where
+\[
+ D(k)=g(k+h)+g(k-h)-2g(k).
+\]
+Indeed a displacement by $rv$ is reflected to $-rv$.
+The two mixed terms agree by translation and reflection of the
+displacement vector. Equivalently this equality follows by
+exchanging the four labels using the coordinate symmetries of $G$.
+Apply \eqref{eq:rpSlide} to both the sum and the difference of the
+signed pairs. Thus $2|\Delta_{2rv}G(x)|\le D(n)+D(t-n)$.
+
+Sum this inequality for $n=ph+(a+b+1)h$ with $0\le a,b<p$.
+Two successive telescopings give
+\[
+ \sum_{a,b=0}^{p-1}D(n)=g(ph)+g(3ph)-2g(2ph).
+\]
+For $D(t-n)$ the result is the same expression with $g(k)$
+replaced by $g(t-k)$. In both expressions each positive term
+is at most $G(2pr e_1)$ by the upper axial comparison and
+$t\ge4ph$. The subtracted terms are nonnegative, so division by
+$2p^2$ proves the estimate.
+\end{proof}
+
+\begin{corollary}[Transverse displacement]\label{cor:rpTransverse}
+If $x_1=0$, $|x|\ge16pr$ and $r,p$ are positive integers, then
+\[
+ 0\le G(x+2r e_1)-G(x+4r e_1)\le 2p^{-2} G(4pr e_1).
+\]
+\end{corollary}
+\begin{proof}
+Choose $j\ne1$ with $x_j=|x|$ after a sign change and set
+$b=4r e_j$, $w=4r e_1$. The exact identity
+\[
+ 2\Delta_wG(x)=\Delta_{b+w}G(x)+\Delta_{b-w}G(x)
+                 -\Delta_bG(x+w)-\Delta_bG(x-w)
+\]
+has all four differences in the range of \cref{lem:rpDiff}
+with $2r$ in place of $r$. Each absolute value is bounded by
+$2p^{-2}G(4pr e_1)$. Since $G(x-w)=G(x+w)$, the claim follows
+from monotonicity along the first coordinate.
+\end{proof}
+
+\begin{proposition}[Sliding susceptibility]\label{prop:rpSlide}
+For $1\le r\le R$ we have $A_R\le C A_r$ with an absolute constant.
+\end{proposition}
+
+\begin{proof}
+Assume first that $\chi<\infty$. Fix $r$ and let
+$U=\sup_{k\ge1} A_{kr}<\infty$. We seek an upper bound independent
+of the a priori estimate $U\le\chi$. Two immediate averaging bounds are
+\begin{equation}\label{eq:rpAverage}
+ G(4m e_1)\le A_m/m^2,\qquad G(m e_1)\le 81 A_m/m^2.
+\end{equation}
+Use the lower axial comparison in $\Lambda_m$ and
+$\Lambda_{\lfloor m/4\rfloor}$ respectively. The latter box has
+at least $(m/3)^4$ sites.
+
+For any finite set $F$ in the transverse plane $x_1=0$, define
+\[
+ H_n=\sum_{u,w\in F}G(2rn e_1+w-u),\qquad n=0,1,\ldots .
+\]
+This sequence is decreasing and convex. Monotonicity is pointwise.
+For convexity apply \eqref{eq:rpSlide} with $v=e_1$ and plane
+$x_1=rn$ to the two copies of $F$ shifted by $\pm r e_1$ with
+opposite weights. This yields $H_{n+1}+H_{n-1}-2H_n\ge0$
+for $n\ge1$. In particular, for integers $M,k\ge1$,
+\begin{equation}\label{eq:rpSecant}
+ H_k-H_{2Mk}\le 2Mk(H_1-H_2).
+\end{equation}
+
+We estimate the right hand difference by splitting the transverse
+displacements $y=w-u$ at distance $16Lr$, for a large positive
+integer $L$. For any fixed $u$, there are at most $(33Lr)^3$ choices
+within this distance. Each summand of $H_1-H_2$ there is at most
+$81 A_r/r^2$. On $16pr<|y|\le32pr$ with $p=2^jL$, $j\ge0$,
+there are at most $(65pr)^3$ choices and
+\cref{cor:rpTransverse} gives the upper bound
+$2p^{-2}G(4pr e_1)\le 2U/(p^4r^2)$ for each summand.
+Summing the geometric series,
+\[
+ H_1-H_2\le |F|\,r\big(81\cdot33^3 L^3 A_r+4\cdot65^3 U/L\big).
+\]
+Use $m=kr$ and $F=\Lambda_m\cap\{x_1=0\}$. At separation $2m$
+the taxicab distance is at most $16m$, and at separation $4Mm$
+the maximum distance is at least $4Mm$. Hence
+\[
+ H_k-H_{2Mk}\ge |F|^2\big(G(16m e_1)-G(4Mm e_1)\big).
+\]
+Since $|F|\ge m^3$, \eqref{eq:rpSecant} and \eqref{eq:rpAverage}
+now give
+\begin{equation}\label{eq:rpBound}
+ m^2G(16m e_1)\le
+  2M\cdot81\cdot33^3L^3 A_r+
+  \left(8\cdot65^3 M/L+M^{-2}\right)U.
+\end{equation}
+
+It remains to absorb the last term. For $k<32$, bound $S_{kr}$
+by $S_r$ plus the size of $\Lambda_{kr}$ times $G(r e_1)$.
+This gives $A_{kr}\le C_0 A_r$ with $C_0=1+81^2\cdot32^4$.
+For $k\ge32$, put $m=\lfloor k/32\rfloor r$, so
+$32m\le kr\le64m$. Use $S_{16m}$ for the inner sum and
+$G(16m e_1)$ as an upper bound for each remaining spin value.
+Then
+\[
+ A_{kr}\le U/4 + 81\cdot64^2 m^2G(16m e_1).
+\]
+Fix $M$ sufficiently large, then $L$ sufficiently large, so that
+$81\cdot64^2(8\cdot65^3 M/L+M^{-2})\le1/4$.
+Equations \eqref{eq:rpBound} and the last two estimates imply
+$U\le C A_r+U/2$. This proves the estimate at multiples of $r$.
+For arbitrary $R\ge r$, increase $R$ to the next multiple of $r$,
+losing at most a factor four. In the free model the result for
+each fixed pair of radii extends to criticality by monotone
+convergence from the summable regime.
+\end{proof}
+
+\begin{corollary}[Pointwise infrared bound including criticality]
+\label{cor:rpInfrared}
+For every $0\le\beta\le\beta_c$ and all $x\in\Z^4$,
+\[
+       G_\beta(x)(1+|x|)^2\le 1+4\cdot81^2 C ,
+\]
+where $C$ is the constant in \cref{prop:rpSlide}.
+\end{corollary}
+\begin{proof}
+Take $r=1$ in that proposition and use $S_1\le 81$.
+For $m=|x|\ge1$, the upper axial comparison and \eqref{eq:rpAverage}
+give $m^2 G_\beta(x)\le81 A_m\le81^2 C$.
+At the origin $G_\beta(0)=1$.
+\end{proof}
+
+For the use in \eqref{eq:slide}, set $F_m=A_m^2$.
+Cauchy--Schwarz in one shell gives
+$8F_{2m}\le F_m+625(B_{2m}-B_m)$.
+If $A_m\le C_1 A_l$ for $m\ge l\ge1$ and $C_1\ge1$, induction gives
+\[
+ (j+1)F_m+C_1^2 F_{2^j}\le200 C_1^2 B_{2^j}
+ \qquad(2^j\le m).
+\]
+The base case uses $F_1\le81 B_1$. In the induction step the new
+$F_m$ costs at most $C_1^2 F_{2^{j+1}}$, so two copies of the latter
+suffice. Taking $2^j\le r<2^{j+1}$ gives $F_m\log r\le200C_1^2B_r$
+for $m\ge r$. The second estimate in \eqref{eq:rpAverage} bounds
+$B_{2m}-B_m$ by $625\cdot81^2 F_m$. Summing over doublings from $r$
+to $R\ge2r$ proves \eqref{eq:slide}.
+
+\begin{corollary}[Axial first difference]
+\label{cor:rpFirst}
+When $x_i=m\ge1$,
+\[
+ 0\le m\big(G(x)-G(x+e_i)\big)\le15G(\lfloor m/2\rfloor e_1).
+\]
+In particular \eqref{eq:grad} holds.
+\end{corollary}
+\begin{proof}
+The case $m=1$ follows from the upper axial comparison. Otherwise
+set $p=\lfloor(m+2)/4\rfloor$. Then $p\ge1$, $5p\ge m$ and
+$\lfloor m/2\rfloor\le 2p\le m$. Write $f_j=G(x+2j e_i)$ and
+$b=G(2p e_1)$. By \cref{lem:rpDiff} at $x+2(j+1)e_i$ with
+$r=1$, we have
+\[
+ p^2(f_{j+2}+f_j-2f_{j+1})\le 2b
+\]
+for every $j\ge0$. Thus $p^2(f_0-f_1)\le p^2(f_j-f_{j+1})+2jb$.
+Sum over $0\le j<p$, bounding $j$ by $p$ and $f_0-f_p$ by $b$,
+to obtain $p(f_0-f_1)\le3b$. The monotonicity of $G$ in coordinate $i$
+gives the result.
+
+For a unit step in a transverse direction, take the starting
+coordinates nonnegative and the step outward, reversing endpoints
+or changing signs as necessary. Let $x_j=m=|x|$ and $x_i=n\le m$.
+For $j\ne i$ the MMS reflection inequality in $z_j-z_i=m-n$ gives
+$G(x+e_j)\le G(x+e_i)$. The same first difference bound therefore
+applies. With \cref{cor:rpInfrared}, a unit step costs at most
+$C(1+m)^{-3}$. Join $z$ to $z+h$ by a shortest path in the box
+of radius $|h|$ about $z$. If $4|h|\le|z|$, every vertex has
+radius at least $3|z|/4$, and the path has at most $4|h|$ edges.
+Summation proves the claim.
+\end{proof}

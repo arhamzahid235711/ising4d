@@ -33,7 +33,8 @@ positivity for this nearest-neighbour model:
  0\le \widehat G(k)\lesssim |k|^{-2}\quad(0\ne k\in[-\pi,\pi]^4).
  \label{eq:mms}
 \end{align}
-Here we use the Messager--Miracle-Sol\'e inequalities for axial
+For the real-space inequalities we give proofs below, including
+the pointwise infrared bound at criticality. Here we use the Messager--Miracle-Sol\'e inequalities for axial
 and diagonal reflections, in particular monotonicity along an
 axis, and the infrared bound. See \cite[Section 5]{adc},
 \cite[(1.6)]{dp}. For the Fourier bound it suffices to pass from
@@ -43,6 +44,52 @@ away from zero then holds pointwise by absolute summability.
 In particular $S_r\lesssim r^2$ for $r\ge1$ and
 $B_r\lesssim\log(2+r)$.
 
+\paragraph{Why reflections order the two-point function.}
+Here is a finite spin argument for the first two comparisons in
+\eqref{eq:mms}. It will also explain a transverse difference below.
+Let $R$ be reflection in an axial plane at integer or half-integer
+height, or a plane $z_i-z_j=c$ with $c$ integral. Start with any
+finite free volume invariant under $R$. Write $s_x=\sigma_x$,
+$\bar s_x=(s_x+s_{Rx})/2$, $d_x=(s_x-s_{Rx})/2$.
+For $x,y$ in the same closed half-space we claim
+$\av{d_x d_y}\ge0$.
+
+For fixed initial spins, average the unnormalised integrand over
+independent exchanges of the two spins on each orbit. Summing this
+average over the initial configurations recovers the original sum,
+since each fixed set of exchanges is a permutation. Choose a
+representative $x^+$ on the chosen side of each orbit. In the
+exchange average the spins take the form
+\[
+         \bar s_x+b_x\epsilon_{x^+},\qquad
+         b_x=d_x s_{x^+},\qquad \epsilon_{x^+}\in\{-1,1\}.
+\]
+Indeed multiplication of the exchange sign by $s_{x^+}$ is just
+a relabelling. Here $b_x$ is nonnegative on the chosen side,
+$b_{Rx}=-b_x$, and $b_x=0$ on the plane. Averaging each bond
+energy with its reflected copy cancels the linear terms in the
+signs. A bond joining opposite open halves has mirror-related
+ends, so its sign product is one. Every other bond has coefficient
+$\beta b_x b_y\ge0$ in the exponent of the sign law. Thus this
+law is ferromagnetic. The tested difference product is now
+$b_x b_y\epsilon_{x^+}\epsilon_{y^+}$, with nonnegative average
+by Griffiths. Reflection invariance proves
+\[
+ G(x,Ry)\le G(x,y)
+        \quad\text{when $x,y$ are in the same closed half-space}.
+\]
+To take the free limit use each finite volume together with
+its reflection. Axial reflections give monotonicity in each
+absolute coordinate. This gives the upper comparison by keeping
+only a largest coordinate. For the lower one take all coordinates
+nonnegative and reflect $x$ in $z_1-z_j=x_1$, for $j\ne1$.
+The new point has first coordinate $x_1+x_j$ and $j$th coordinate
+zero. Its correlation with zero cannot be larger. Repeat for the
+other coordinates.
+
+\input{notes/sliding-rp}
+
+\subsection{Sharp length and reflected currents}
 Use the sharp length of \cite[Definition 1.1]{dp}, denoted
 $L_*$ here. It is the infimum of $k\ge1$ for which there is
 a finite $S\ni0$ of diameter at most $2k$ with
@@ -138,49 +185,24 @@ $\widehat G(p)\le \max(1,(r|p|)^{-2})\widehat G(e/r)$.
 For the lower estimate integrate over $|p|\le c/r$ and use
 \eqref{eq:fouriercone}. The bounded additive error is absorbed by $S_r\ge1$.
 
-Now $\sum_{m<|x|\le2m}G(x)^2\lesssim(S_m/m^2)^2$ by
-\eqref{eq:mms}, and
-\[
- \sum_{i=0}^{\lfloor\log_2 r\rfloor}(4^{-i}S_{2^i})^2\lesssim B_r .
-\]
-For the latter bound, split $S_{2^i}$ into dyadic shells and apply
-Cauchy--Schwarz in each. The resulting bound for $4^{-i}S_{2^i}$
-is the convolution of the square roots of the shell bubble masses
-with $4^{-j}\ind_{\{j\ge0\}}$, up to a constant. Use the $\ell^1$
-norm of this kernel. By \eqref{eq:slidU}, every dyadic shell from $r$
-onward has bubble mass at most $CB_r/\log r$. In particular
+Thus the Fourier comparison also proves \cref{prop:rpSlide}
+in the summable regime. For clarity we record the two estimates
+used on spatial annuli, already obtained from integer reflections
+in \cref{sec:slidingRP}. First
+$\sum_{m<|x|\le2m}G(x)^2\lesssim(S_m/m^2)^2\lesssim B_r/\log r$
+for $m\ge r\ge2$, hence
 \begin{equation}\label{eq:slide}
-       B_R\le\left(1+\frac{C\log(R/r)}{\log r}\right)B_r
-                    \qquad(R\ge 2r\ge4).
+ B_R\le\left(1+\frac{C\log(R/r)}{\log r}\right)B_r
+       \qquad(R\ge2r\ge4).
 \end{equation}
-The argument at finite radii passes to the critical point by
-monotone convergence.
-
-We also use
+Second, by \cref{cor:rpFirst},
 \begin{equation}\label{eq:grad}
  |G(z+h)-G(z)|\lesssim |h||z|^{-3}
  \quad(1\le |h|\le |z|/4).
 \end{equation}
-Here are details of this consequence of the same positivity.
-Write $z=(m,z_\perp)$ with $m\ge1$ arbitrary. For the difference in the
-first coordinate the layer kernel $G(m,\cdot)-G(m+1,\cdot)$ is
-positive semidefinite by the moment representation. Its modulus
-is at most its diagonal, which is bounded by
-$C m^{-1}G(\lfloor m/2\rfloor e)$ by
-$(1-\lambda)\lambda^m\le C m^{-1}\lambda^{\lfloor m/2\rfloor}$. This bound holds uniformly in
-$z_\perp$. For a transverse step, take $m=|z|$ and use reflection and
-sign symmetry to take the affected coordinate from $n$ to
-$n+1$ with $0\le n\le m$. With the other coordinates fixed we have
-\[
- G(m,n)\ge G(m,n+1)\ge G(m+1,n).
-\]
-The first inequality is axial comparison and the second is
-reflection about $x_1-x_2=m-n$, with equality in the second
-when $m=n$. Thus the axial estimate suffices also for this
-difference. Along a lattice path changing one coordinate at a
-time from $z$ to $z+h$, the radius stays at least $3|z|/4$.
-Summing proves \eqref{eq:grad}. We also retain the sharper
-unit bound $C m^{-1}G(\lfloor m/2\rfloor e)$.
+We also retain the sharper unit bound
+$15m^{-1}G(\lfloor m/2\rfloor e)$ in the axial direction
+when the starting axial coordinate is $m\ge1$.
 
 \subsection{Lower bounds inside the sharp length}
 For large $n$ with $4n\le L_*$,
@@ -195,6 +217,20 @@ $G(x)-G(R_N x)\le C(N-x_1)G(ne)/N$. At each value
 $k=2(N-y_1)$ occurring in this part, there are $O(N^3)$
 pairs and $N-x_1\le k/2+1$, with $0\le k\le N$.
 This gives \eqref{eq:dp}.
+
+Equivalently one can start directly with \cite[(1.13)]{dp}.
+For $\beta_c/2\le\beta\le\beta_c$, $n$ sufficiently large and
+$4n\le L_*$, it gives
+\[
+ c\le\beta G(ne)\left(S_{4n}
+          +n^2\sum_{k=0}^{4n}(k+2)G(ke)\right).
+\]
+For $k\ge1$ the shell has $64k^3+16k\le80k^3$ sites.
+Thus $S_{4n}\le1+1280 n^2\sum_{k=1}^{4n}kG(ke)$ by
+\eqref{eq:mms}. Retaining $2G(0)=2$ and using $k+2\le3k$
+for $k\ge1$ bounds the bracket by $1283 n^2(1+\sum_{k=1}^{4n}kG(ke))$.
+This is the version used in the formal deduction.
+
 Thus, for $16|x|\le L_*$, including at criticality,
 \begin{equation}\label{eq:coarselow}
        G(x)\gtrsim \langle x\rangle^{-2}/\log(2+|x|).

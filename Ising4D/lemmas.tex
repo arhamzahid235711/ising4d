@@ -219,6 +219,8 @@ supremum of continuous functions of $\beta$. Thus $\chi$ diverges
 from below by monotone convergence. Consequently $F(0+)=0$,
 $F(t)\le 8t$ and $\chi\ge(8t)^{-1}$.
 
+\input{notes/interaction-derivative}
+
 \subsection{A bound with a deleted set}\label{sec:depletion}
 The Aizenman--Graham inequality \cite[Proposition 4.1]{ag}
 bounds the fourth Ursell function by a temperature response
@@ -413,64 +415,7 @@ is valid also with arbitrary nonnegative couplings.
 
 \input{proofs/three-visit}
 
-\subsection{A coefficient comparison on subgraphs}
-We give the argument of the Camia--Jiang--Newman erratum \cite{cjnerr}
-in our notation, since the original paper's proof was corrected and
-we need comparison with arbitrary subgraphs. In a finite graph let
-\[
-  \Phi_D(f)=-\log\av{e^{i f^\top\sigma}}_D .
-\]
-Subscripts following a comma below denote field derivatives. The
-following identity holds as an identity of Taylor series near $0$,
-\begin{equation}\label{eq:cjn}
- \Phi_{D,xy}
-    =\sum_K W_D^{xy}(K)
-                 \exp\{2(\Phi_D-\Phi_{D\setminus K})\}.
-\end{equation}
-To check it take two independent copies $\sigma,\sigma'$ with the
-same imaginary field. The left side is twice the expectation of
-$t_xt_y$ where $t=(\sigma-\sigma')/2$. With
-$r=(\sigma+\sigma')/2$, each site has just one of $t,r$ nonzero,
-equal to a sign. Expand the pair interactions
-$2J_{uv}(t_ut_v+r_ur_v)$. The $t$-edges at $x$ form a connected
-component $K$ containing $y$, by parity, allowing $x=y$.
-Every site of $K$ must use $t$, and there is no field there.
-No $r$-edge touches it, and the sum off $K$ gives two partition
-functions on its complement. Dividing by the two full partition
-functions accounts for the exponential relative to the zero-field
-coefficient. For a fixed connected multigraph on $K$ with $m$ edge
-units and boundary $xy$, the zero-field factor on $K$, apart from
-the one-current factorial weights, is $2^{1+m-|K|}$ from the two
-in front, the doubled couplings and the spin sums. This is exactly
-the number of two-colourings with respective boundaries $xy$ and
-$\varnothing$, by the binary cycle space dimension. This proves
-\eqref{eq:cjn}, including the isolated singleton.
-
-Put $H_{uv}=\partial_{J_{uv}}\Phi_D$ and suppress $D$ in subscripts
-when there is no ambiguity. Direct differentiation gives
-$H_{uv}=G_D(u,v)-\Phi_{,uv}+\Phi_{,u}\Phi_{,v}$. Differentiating
-\eqref{eq:cjn} for the two pairs $uw,vw$ and averaging gives
-\begin{equation}\label{eq:cjnH}
- \partial_{f_w} H_{uv}
-  =\sum_K W_D^{uw}(K)e^{2(\Phi_D-\Phi_{D\setminus K})}
-                  \Phi_{D\setminus K,v}
-       +\text{the term with $u,v$ exchanged}.
-\end{equation}
-All coefficients of $H$ and $\Phi$ are nonnegative. Indeed start
-at degree zero. If the assertion for $H$ holds through even degree
-$n-2$ for all graphs, so does nonnegativity for
-$\Phi_D-\Phi_{D\setminus K}$, by turning on the edges touching $K$,
-starting from $\sum_{x\in K}-\log\cos f_x$. Those single-site
-coefficients are nonnegative by the differential equation
-$(\tan z)'=1+\tan^2 z$. Equation \eqref{eq:cjn} gives nonnegativity
-for $\Phi$ through degree $n$. Equation \eqref{eq:cjnH} now gives
-it for $H$ through degree $n$, since the last factor on the right
-has zero constant term. This closes the induction, odd degrees
-vanishing by spin-flip symmetry. In particular
-$(-1)^{k-1}\kappa_{2k,D}$ is entrywise nonnegative and increasing in
-each coupling. Adding vertices also preserves the comparison by
-first adjoining isolated spins. All statements about coefficients
-pass to free limits since each uses finitely many sites.
+\input{proofs/field-labels}
 
 \subsection{Several visits from the coefficient inequalities}
 For $x,y$ and a list $z_1,\ldots,z_k$, on any finite ferromagnetic
@@ -536,14 +481,25 @@ decreases this integer by two, and $2i-1$ of the
 remaining legs join the first of the two chosen legs.
 The bound follows from the recurrence, even when
 the choices used to retain connectivity depend on all
-the factors. Thus $N_l$ is the derivative of
-order $2l-1$ of $\tan$ at zero by its differential
-equation. The power series converges at $1$, so
+the factors. In fact $N_l\le(2l-1)!$ by induction, since
+each of the $l-1$ terms is bounded by $(2l-2)!$. Thus
 \begin{equation}\label{eq:chaincount}
-       N_{k+1}\le (\tan 1)(2k+1)!\le(Ck)^{2k}
+       N_{k+1}\le(2k+1)!\le(Ck)^{2k}
                            \qquad (k\ge1).
 \end{equation}
-This proves \eqref{eq:manyvisit} and the stated counting bound.
+The choices of legs depend only on the links and the allocation
+of labels. We may therefore make the same choices for all spatial
+assignments of the marks. For any nonnegative weight $w$, summing
+the ordered chains with the same weight on each occurrence of a
+mark gives
+\begin{equation}\label{eq:weightedchain}
+ 2^k\sum_K W^{xy}(K)\left(\sum_{z\in K}w(z)\right)^k
+    \le (2k+1)!\,\big[G(\operatorname{diag}(w)G)^k\big](x,y).
+\end{equation}
+Indeed each final order gives the indicated matrix product by
+renaming the summation variables. There is no further factor $k!$.
+This proves \eqref{eq:manyvisit} and the summed form used in
+the annular estimates.
 
 \subsection{Exchanging the order of exposure}
 For a cluster $C_c$ at $c$ in a double sourceless current

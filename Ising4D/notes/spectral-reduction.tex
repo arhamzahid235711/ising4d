@@ -1,0 +1,317 @@
+% Optional replacement for the B/T step only. Independent of Fourier
+% inversion at individual critical sites. See formal/PowerBubble.lean.
+\subsection{The bubble from an early comparison and two moments}
+\label{sec:powerbubble}
+
+The quantity entering the thermal argument is the slope of a square
+sum. Differentiating that sum selects a pair of terminals. This gives
+a way to compute its slope without first identifying the pointwise
+critical two-point function. There are two difficulties. Conditioning
+on disconnection may amplify rare close encounters, and the
+small-frequency limit alone gives no control of the rest of the
+Fourier integral. We treat the two difficulties separately.
+
+Write $V=X-Y$ and, with the signs of all four coordinate directions
+included in the average, put
+\[
+ \rho f=\operatorname{av}_e\E_{\Q_e}f(V),\qquad
+ \mu f=q^{-1}\operatorname{av}_e\E_{\Q_e}[f(V)\ind_{A_\infty}].
+\]
+These are probability measures with $0\le q\mu\le\rho$. Under
+$\Q_e$, $X$ and $Y-e$ are independent with law $G/\chi$.
+
+\begin{proposition}[Conditional bubble reduction]\label{prop:powerbubble}
+For the model of \cref{sec:problem} use the real-space bound
+$G(x)\le I\langle x\rangle^{-2}$ and coordinate monotonicity
+($G$ decreases in each absolute coordinate with the others fixed).
+Suppose that, for some fixed $K\ge0$ and $D_*>0$, at every sufficiently
+small $t>0$ one has
+\begin{align}
+ D=M_2/\chi^2 &=D_*+O(T^{-1/2}),\qquad M_4=O(\chi^3),
+       \label{eq:pbmom}\\
+ \mu f &\le (1+\eps/2)\rho f+\eps^2/16
+       \quad (0\le f\le1),\qquad
+       0<\eps\le\min(1,KT^{-99/100}).
+       \label{eq:pbearly}
+\end{align}
+Here $\eps$ may depend on temperature and the test may depend on
+temperature. All implicit constants are uniform. Then
+\begin{equation}\label{eq:pbslope}
+ \frac{\dd B}{\dd\log\chi}=b_*+O(T^{-1/80}),\qquad
+ \frac{B}{T}=b_*+O(T^{-1/80}),\qquad b_*=\frac{1}{4\pi^2D_*^2}.
+\end{equation}
+\end{proposition}
+
+\paragraph{Scope of the comparison hypothesis.}
+A sufficient input for \eqref{eq:pbearly} uses only an early
+disconnection test. Choose integers $1\le n<N$ and $\delta\ge0$ at
+the given temperature. Require
+\[
+ q_n(e)\le(1+\eps/2)q\quad\text{for every unit }e,\qquad
+ \frac{I[1+40(2N+1)(2N+2)]}{\chi}\le\delta,\qquad
+ 64\delta\le q\eps^2/2,
+\]
+where $q_n(e)$ is the probability of no connection from $0$ to $e$
+inside $\Lambda_n$. For every sufficiently large finite free domain
+containing $0,e$, write $P_a$ for the one-current mass with sources
+$\{a\}\triangle\{x\}$, summed over the terminal $x$, divided by the
+empty-source partition sum and the \emph{infinite-volume} $\chi$.
+Require a common reference site $z$ in this domain such that for
+$a=0,e$
+\begin{equation}\label{eq:pbonemix}
+ |P_a(UH)-P_a(U)P_z(H)|\le\delta .
+\end{equation}
+The tests are bounded in absolute value by one. They read counts on
+bonds with both ends in $\Lambda_n$ for $U$ and both ends outside
+$\Lambda_N$ for $H$. The site $z$ may depend on the domain and $e$,
+and must work for every such test.
+
+Indeed first enlarge $A_\infty$ to the early event. On a finite graph
+the corresponding event depends only on the two inner restrictions.
+The outer restrictions determine both terminals unless a terminal
+lies in $\Lambda_{N+1}$, by parity at vertices farther out. Replace
+the test by zero when the two labels cannot be read. The exceptional
+mass is at most $2\delta$, by summing $G$ within radius $2N+1$ of
+each root. For an inner test times an outer test, each depending
+jointly on both colours, fix the other colour and apply
+\eqref{eq:pbonemix} once per colour. This gives the product of the
+original inner mass and the two reference exterior masses with
+error at most $2\delta$, since every row mass is at most one.
+Perform the same replacement with the inner test equal to one.
+The missing finite row masses tend to zero for the original fixed
+roots as the domain increases. Returning to the true labels costs a
+further $2\delta$. Thus in the limit the error before division by
+$q$ is at most $8\delta$. This proves \eqref{eq:pbearly}. The
+argument requires the product test estimate with a common exterior
+law, even when each interior and exterior marginal is known.
+
+The separate input \eqref{eq:pbmom} follows from \eqref{eq:Dlimit}
+and $m_{16}\lesssim m_2^8$, by $M_4\le\chi^3+M_{16}/\chi^6$.
+In the formal reduction the second cut and a marked comparison
+are used for a clipped coordinate square. The first cut also needs
+one-sided comparisons for terminals weighted by powers. The
+proposition isolates what remains once the moment estimates have
+been obtained.
+
+\begin{proof}
+Write $C_I=81+I+625I^2(1+1/\log2)$. We use only the rough
+susceptibility and bubble estimates at this stage. In the
+normalisation of \eqref{eq:upper}, for all large $T$ the estimates
+used below are
+\[
+ (8t)^{-1}\le\chi\le 8C_I T/t,\qquad B\le3C_I T,\qquad
+ 1\le16Bq,\qquad q^{-1}\le48C_I T .
+\]
+Consequently $\log\chi=T+O(1+\log T)$. Formula \eqref{eq:dchi}
+applied to site indicators gives
+\begin{equation}\label{eq:pbderivative}
+ \frac{\dd B}{\dd\log\chi}=2\mu F,\qquad F(v)=\chi G(v).
+\end{equation}
+To see that the derivative passes through the square sum, use
+$G(v)\le1$ and majorise $\partial_\beta G(v)$ by the bond sum
+of two products of spin correlations at the upper end of any
+compact subcritical interval. Summing over $v$ costs at most
+$8\chi^2$ there. The $\chi$ in $F$ comes from the change of
+time after differentiation.
+
+\emph{A moment for close encounters.}
+For $p=15/8$ we have
+\[
+ \sum_xG(x)^p\le P\chi^{1/8},\qquad
+ P=1+320 I^{15/8}+I^{7/8}.
+\]
+Indeed shell $r\ge1$ has at most $80r^3$ points. Up to
+$\sqrt\chi$ sum $80 I^p r^{-3/4}$, and farther out use
+$G^{7/8}\le(I/\chi)^{7/8}$ and sum the remaining $G$.
+For nonnegative $a,b,c$,
+\[
+ abc^{7/4}\le (ab)^p+(ac)^p+(bc)^p.
+\]
+If $a$ is smallest use $a\le b^{7/8}c^{1/8}$, and similarly
+for $b$. If $c$ is smallest use $c^{7/4}\le(ab)^{7/8}$.
+Apply this to $G(x),G(y-e),G(x-y)$. Any two of the three
+arguments are coordinates on the product lattice. Each term
+therefore costs at most $P^2\chi^{1/4}$ before multiplication by
+$\chi^{7/4}/\chi^2$. We conclude
+\begin{equation}\label{eq:pbtriple}
+ \rho(F^{7/4})\le H,\qquad H=3P^2.
+\end{equation}
+
+\emph{Different truncations for the two signs.}
+Write $f_L=\min(F,L)/L$ for $L>0$. By \eqref{eq:pbtriple} the
+tail $\rho F-L\rho f_L$ is between zero and $H/L^{3/4}$.
+For $\mu$ the upper bound is $H/(qL^{3/4})$. In particular
+$\rho F\le1+H$. Applying \eqref{eq:pbearly} before removing
+the cap gives
+\[
+ \mu F-\rho F
+ \le \tfrac12\eps(1+H)+L\eps^2/16+H/(qL^{3/4}).
+\]
+Take $L=T^{5/3}$. The additive error costs
+$O(T^{5/3-198/100})$, and even with the loss of $q^{-1}$ the
+tail costs $O(T^{-1/4})$. In the opposite direction apply
+\eqref{eq:pbearly} to $1-f_L$ to get $\rho f_L-\mu f_L\le\eps$.
+The discarded conditioned tail has the favourable sign. Hence
+\[
+ \rho F-\mu F\le L\eps+H/L^{3/4}=O(T^{-3/8})
+       \quad\text{at }L=T^{1/2}.
+\]
+Together these bounds allow $2\mu F$ in \eqref{eq:pbderivative}
+to be replaced by $2\rho F$ with error $O(T^{-1/4})$.
+
+\emph{A uniform comparison on a growing frequency ball.}
+For $k\in\R^4$ put
+\[
+ u=\|k\|_2^2,\qquad s=u\chi,\qquad
+ g=\frac{\widehat G(k)}{\chi},\qquad
+ c(k)=\tfrac14\sum_{j=1}^4\cos k_j,\qquad
+ Y=(1+D_*s/2)^{-1}.
+\]
+Write $\phi_k(v)=\cos(k\cdot v)$. By independence, symmetry
+and \eqref{eq:dchi},
+\[
+ \rho\phi_k=c(k)g^2,\qquad
+ \partial_\chi\widehat G(k)=\mu\phi_k,\qquad
+ |1-c(k)|\le u/2,\qquad |g|\le1.
+\]
+Applying \eqref{eq:pbearly} to $(1\pm\phi_k)/2$ gives
+$|\mu\phi_k-\rho\phi_k|\le2\eps\le E T^{-7/8}$, $E=2K$.
+The fourth-order cosine remainder gives a uniform constant $A$
+such that
+\[
+ |g-(1-D_*s/2)|\le A(s+T^{-1/2})s .
+\]
+Indeed sign symmetry kills the mixed second moments and coordinate
+symmetry makes each diagonal moment equal to $M_2$. The remainder
+in $\widehat G$ is bounded by $48u^2 M_4$, using
+$|\cos z-1+z^2/2|\le3z^4$ and
+$(k\cdot x)^4\le4u^2\sum_j x_j^4$.
+
+Fix the final temperature, set $R=T^{1/16}$ and consider all
+$s\le R$. Eventually $\chi\ge R^{32}$. Take the same earlier
+inverse temperature for all these frequencies, with
+$\chi_0=\chi/R^8$. It exists by continuity and monotonicity,
+and tends to criticality because $\chi_0\to\infty$. Throughout
+the intervening interval the running value $T'$ satisfies
+$T'\ge T/8$, by $\log\chi_0=\log\chi-8\log R$ and
+$T'/2\le\log\chi'\le2T'$ for the running susceptibility $\chi'$.
+In particular all hypotheses apply on the whole interval.
+At entry $s_0\le R^{-7}$, so using
+$|Y-(1-D_*s/2)|\le(D_*s/2)^2$ gives
+$|g_0-Y_0|\le F_0=(4A+D_*^2)R^{-14}$.
+On the whole interval $u\le R^{-16}$ and
+\[
+ |\Delta|\le E_0=(8E+1)R^{-14},\qquad \Delta=\mu\phi_k-g^2.
+\]
+Here the running $s$ never exceeds $R$, so the cosine estimate
+would suffice even if restricted to $s^{16}\le8T'$.
+
+Use $x$ for the running susceptibility. At fixed $k$,
+$\partial_x(xY)=Y^2$, whence
+\[
+ \frac{\dd}{\dd x}\frac{g-Y}{x}
+   =\frac{\Delta+(g-Y)(g+Y-2)}{x^2}.
+\]
+Since $g+Y\le2$, either sign of $(g-Y)/x$ has derivative at
+most $E_0/x^2$ when that signed quantity is nonnegative.
+Both are bounded at entry by $F_0/\chi_0$. Neither can cross
+$(F_0+2E_0)/\chi_0-2E_0/x$, whose derivative is strictly larger
+at contact. Therefore, uniformly on the final ball,
+\begin{equation}\label{eq:pbmatch}
+ |g-Y|\le M/R^6,\qquad M=4A+D_*^2+2(8E+1).
+\end{equation}
+
+\emph{What controls the other frequencies.}
+Set $C=[-\pi,\pi]^4$, $V_0=(2\pi)^4$. For a nonnegative row
+$f$ of mass at most $A_0$ and supremum at most $M_0$, write
+$H_f(k)=\sum_x f(x)\cos(k\cdot x)$. Orthogonality gives
+\[
+ \int_C H_f(k)\cos(k\cdot x)\,\dd k
+  =\tfrac12 V_0[f(x)+f(-x)],\quad
+ \int_C H_f^2\le V_0 M_0 A_0,\quad
+ \int_C |H_f|^3\le V_0 M_0 A_0^2 .
+\]
+Absolute summability justifies integration term by term, and the
+last inequality uses $|H_f|\le A_0$. Applied to $G$ and averaged
+over $V$ under $\rho$, the first identity yields
+\begin{equation}\label{eq:pbcubic}
+ 2\rho F=\frac{2}{V_0}\int_C h(k)\,\dd k,\qquad
+ h(k)=\chi^2 c(k)g^3 .
+\end{equation}
+
+For $G_n=G\ind_{\Lambda_n}$ we first show
+\begin{equation}\label{eq:pbcore}
+ \int_C|\widehat G_n|^3\le P_0(n+1)^2,\qquad
+ P_0=512V_0 I(41I)^2 .
+\end{equation}
+The shell bound gives $\sum G_n\le41I(n+1)^2$ and $I\ge1$,
+proving the claim for $n<8$. Otherwise put $m=\lfloor n/8\rfloor$.
+Then $4(m+1)\le n+1\le8(m+1)$. The induction bound for $G_m$
+costs at most $P_0(n+1)^2/16$. For $G_n-G_m$ use the supremum
+$I/(m+1)^2$ and the mass bound for $G_n$ in the cubic inequality
+to get at most $P_0(n+1)^2/8$. The factor four in
+$|a+b|^3\le4(|a|^3+|b|^3)$ closes the induction.
+
+A second bound uses monotonicity along lines. In each direction $j$,
+\[
+ \sum_x|G_n(x)-G_n(x+e_j)|=2\sum_{x_j=0}G_n(x)
+     \le52I(n+1).
+\]
+The equality follows by telescoping outwards on both half-lines.
+The plane has at most $26(r+1)^2$ points in shell $r$.
+Multiplying the difference by $\sin(k\cdot x+k_j/2)$ and summing
+gives $2\sin(k_j/2)\widehat G_n(k)$. Thus on $C$
+\[
+ |k_j|\,|\widehat G_n(k)|\le L_0(n+1),\qquad
+ L_0=26(4+2\pi)I,
+\]
+using $|k_j|\le(4+2\pi)|\sin(k_j/2)|$.
+
+Now let $W=T^{1/160}$, so $R=W^{10}$, and choose
+$m=\lfloor\sqrt\chi/W\rfloor$, $n=\lfloor\sqrt\chi W\rfloor$.
+Split $G$ as $G_m+(G_n-G_m)+(G-G_n)$. By \eqref{eq:pbcore}
+the integral of the absolute cube for the first piece is at most
+$4P_0\chi/W^2$. For the third use the supremum $I/(\chi W^2)$
+and mass $\chi$ to obtain $V_0 I\chi/W^2$. The middle piece
+has squared transform integral at most $V_0 I W^2$ by its
+supremum $I W^2/\chi$ and mass $\chi$. Where $s>R$, some
+$|k_j|>W^5/(2\sqrt\chi)$. The line estimate bounds its transform
+there by $8L_0\chi/W^4$. Multiplying these bounds for the
+middle piece yields
+\begin{equation}\label{eq:pbhigh}
+ \int_{C\cap\{s>R\}}|h|
+   \le \frac{16}{W^2}\big(4P_0+8L_0V_0 I+V_0 I\big),
+\end{equation}
+since $|h|\le|\widehat G|^3/\chi$ and the cube of a sum of
+three absolute values is at most sixteen times the sum of cubes.
+This estimate uses no pointwise Fourier infrared bound.
+
+\emph{Integration and the clock.}
+For $d>0$ write $P_d(k)=\chi^2(1+ds/2)^{-3}$. In four dimensions
+\[
+ \int_{\R^4}P_d(k)\,\dd k
+   =2\pi^2\left[\left(\frac{\chi r^2}{2+d\chi r^2}\right)^2
+               \right]_{r=0}^{r=\infty}
+   =\frac{2\pi^2}{d^2}.
+\]
+Here $2\pi^2$ is the area of the unit three-sphere. On $s\le R$,
+a ball contained in $C$ for large $T$, \eqref{eq:pbmatch},
+$|1-c(k)|\le R^{-16}$ and $|g|,Y\le1$ give
+\[
+ |h-P_{D_*}|\le(1+3M)(1+D_*/2)^3 R^{-3} P_{D_*}.
+\]
+On $s>R$, $P_{D_*}\le(4/D_*)^3R^{-3}P_{2/R}$, whose integral
+is $O(R^{-1})$. Thus \eqref{eq:pbcubic} and \eqref{eq:pbhigh}
+give $2\rho F=4\pi^2/(V_0D_*^2)+O(W^{-2})$.
+By the two truncations this proves the first estimate of
+\eqref{eq:pbslope}.
+
+Finally $x=\log\chi$ tends to infinity, is strictly increasing
+in $\beta$ and has $x/T=1+O(T^{-1/2})$. Integrating the slope
+error from a fixed sufficiently large $x_0$ to $x$ costs
+$O(x^{79/80})$. Division by $T$ proves the other estimate.
+\end{proof}
+
+The conclusion is about the subcritical spin bubble. It leaves
+the critical pointwise asymptotic, the visit bubble and the
+positive limiting amplitude of $qB^{1/3}$ as separate questions.
