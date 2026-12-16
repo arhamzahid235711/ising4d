@@ -71,3 +71,14 @@ In particular 494 public theorems were queried, plus the proof of distinct endpo
 | 18 proof projections | 8 | 0 | 0 | 10 |
 
 The additional projections record endpoint and embedding compatibility, among other hypotheses. See the [current ledger](../PAPER_TO_LEAN.md#free-limit-differentiation-and-first-exit) for the summability hypotheses and the normalisation of the infinite-volume results.
+
+## Critical point and fixed-direction checkpoint
+
+For the 118 modules in the umbrella the command `python3 context/build/audit.py --trust-zero --write` returned 0. The Lake build and the project traversal succeeded. All 3,039 safe declarations including definitions and private helpers had at most the three standard axioms in the table. The inventory was regenerated using fresh individual queries with these results.
+
+| Declarations | None | `propext` | `propext` and `Quot.sound` | All three |
+|---|---:|---:|---:|---:|
+| 1,632 public theorems | 28 | 7 | 46 | 1,551 |
+| 35 proof projections | 15 | 0 | 0 | 20 |
+
+The proof of existence of order and sharpness is internal. [The critical theorem](../../Ising4D/formal/CriticalIsing.lean) uses no external witness of an ordered phase. Its final implication explicitly assumes two asymptotic limits. Read the [ledger](../PAPER_TO_LEAN.md#critical-point-and-fixed-direction) for their status. A proof using `SharpEnvelope` or `CountTV` still needs an estimate on the physical model even though the corresponding declaration has no new axioms.
