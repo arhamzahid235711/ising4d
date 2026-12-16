@@ -8,6 +8,11 @@ Use the definitions of [problem.tex](../Ising4D/problem.tex), [known_results.tex
 
 ## Results reconstructed so far
 
+### Free lattice and summable temperatures
+
+* **Lean and analytical argument.** [The model and temperature mapping](PAPER_TO_LEAN.md#free-limit-differentiation-and-first-exit) covers §§1–3. For $0<\beta<\gamma$ with $\chi(\gamma)<\infty$ the derivative of $G_\beta(y)$ is the sum of the two disconnection masses of `eq:bondrule` over each undirected bond once. Parity gives uniform finite-volume continuity in each finite source string. For the derivative, the two majorants are $G_\gamma(-a)G_\gamma(y-a-e_i)$ and $G_\gamma(y-a)G_\gamma(-a-e_i)$ at $(a,a+e_i)$. Their sum over $a,i,y$ is exactly $8\chi(\gamma)^2$. Thus the free derivative, endpoint sum and recentering all give $F'(t)=8q$ at $\beta=\xi-t$ for any fixed $\xi$, with $q$ the mean over the eight directions.
+* **Lean and analytical argument.** [First exit and the two volume limits](../Ising4D/notes/formal-switch.md) give `eq:ag-bound` at each $\beta\ge0$ with $\chi(\beta)<\infty$. Use an odd edge and the ratio $\sinh J_e/\cosh J_e$. On a finite graph keep $\chi_D(x)$ in the contact sum. The endpoint majorant after fixing the bond is the product of two full rows, and the majorant for the second limit is $\chi^2G(v)^2$. No monotonicity of the disconnection event is required. This gives $1\le B/\chi+8\tanh(\beta)Bq$ independent of `eq:gamma` and of the later spatial proof. To get the coarse lower bound on $q$ also use $B/\chi\to0$ and bounded $\beta$. The flow still needs estimates in both directions.
+
 ### Reflection and coarse bubble
 
 * **Published inputs**. Duminil-Copin and Panis [v2](https://arxiv.org/abs/2404.05700v2), Definition 1.1 and (1.11)–(1.13), for the unit ferromagnet with the $\beta$ factor in the sharp length. For uniform lower bounds restrict to $\beta_c/2\le\beta\le\beta_c$. Axial spin monotonicity and the $\ell^1$ comparison are needed in addition. The version used in the proof has the stricter range $4n\le L_*$ for `eq:dp`. The $k=0$ term is retained as a constant.

@@ -4,6 +4,8 @@ This map records proposed implications. No verification of an upstream estimate 
 
 See the [continuation ledger](CORE_AUDIT.md) for proof details and scope changes. The exact finite `eq:partdefect` reduces the partition ratio to a neutral crossing. `eq:togglebad` supplies the joint test in `eq:insfull` once its exceptional mass is bounded. `eq:adaptivesandwich` supplies the upper part of `lem:sandwich` and `eq:survfactor` without a crossing estimate. The lower part of the sandwich still needs detours. `eq:visitlower` uses only elementary visit identities, the four-colour count and subcritical free limits. Both sides of `eq:fourarm` now have fixed-total proofs. It has no dependence on the Gamma law or on endpoint or spatial estimates.
 
+The formal derivative route starts from the finite spin law and a compact summable interval. The parity covariance estimate gives uniform continuity of the fixed-label limit. Dominated convergence of the joint volume and temperature derivative, followed by the absolute double sum over endpoints, gives $F'=8q$ for the direction average. The first-exit proof of `eq:ag-bound` requires only fixed-temperature summability. Neither route takes the main asymptotic as input. See [the paper mapping](PAPER_TO_LEAN.md#free-limit-differentiation-and-first-exit).
+
 ## Minimal interfaces for this route
 
 At the last integration step the original model needs only $F(0+)=0$, the justified exact derivative $F'=8q$, the asymptotic $B/T\to b_*\in(0,\infty)$ and $qB^{1/3}\to Q\in(0,\infty)$. These last two are conclusions to be proved. Substituting the target derivative as an assumption would merely restate the hard part.

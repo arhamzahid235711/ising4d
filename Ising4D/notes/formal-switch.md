@@ -1,8 +1,8 @@
 # From count currents to a single tested switch
 
-**Finite-volume Lean results.** The modules through `ToggleCriterion`, `Exposure` and `Hole` compile on Lean 4.19.0 with mathlib v4.19.0. The proofs below do not assume the scaling law or the annular estimates. Their statements stop at the finite graph. The project declaration inventory records types and foundation dependencies. All probability language in this note presupposes nonnegative couplings.
+**Scope.** These results compile on Lean 4.19.0 with mathlib v4.19.0. The proofs do not assume the scaling law or the annular estimates. The finite-graph arguments lead to an infinite-volume inequality under summability of the free two-point function. The project declaration inventory records types and foundation dependencies. All probability language in this note presupposes nonnegative couplings.
 
-The relevant paper text is [the switching lemma and partition defect](../proofs/toggle.tex), [the one-visit identity](../lemmas.tex), [the local annular path step](../proofs/crossings.tex) and [the uncapped insertion](../proofs/mixing.tex). All declarations below use `IsingCurrent`, except for the original `CurrentSwitch` lemma.
+The relevant paper text is [the switching lemma and partition defect](../proofs/toggle.tex), [the one-visit identity](../lemmas.tex), [the local annular path step](../proofs/crossings.tex) and [the uncapped insertion](../proofs/mixing.tex). The finite results use `IsingCurrent`, the original toggle uses `CurrentSwitch`, and the lattice statements use `IsingLattice`.
 
 ## Which law is being switched?
 
@@ -66,6 +66,13 @@ All statements in this section assume finite vertex and edge types. The common c
   $$
   Both sides vanish if the two sets overlap or a designated terminal is absent from its own set. The theorem is `cluster_exchange`. It does not identify the second factor with an unconditional full-graph law.
 
+* [OutsideSource.lean](../formal/OutsideSource.lean) extends the component formula to arbitrary source strings $A,B$. Let $S(N)$ be a union of components of $N$ that is determined by its incident counts, as specified by `Exposed`. If the restriction of $A+B$ to $K$ equals $A$, then
+  $$
+  \mathcal W_D^{A+B,\varnothing}[S=K]
+    =\mathcal W_D^{A,\varnothing}[S=K]\,G_{D-K}(B).
+  $$
+  Here $B$ is supported outside $K$. Hold the second current fixed. Couple the first with an auxiliary current on $D-K$, and switch $B$ using only bonds outside $K$. In one direction the auxiliary current supplies a feasible toggle. In the other the exterior of the first current does so because $K$ is closed. This is `eventMass_exposed_outside`. A single component gives `eventMass_outside_general`, and the union of components meeting a set of seeds gives `eventMass_reach_outside`.
+
 ## A two-current proof of the finite deleted-set bound
 
 This proves [prop:ag](../lemmas.tex) at the same normalisation as the paper. Its deleted propagator corresponds to the step in Aizenman and Graham, Lemma 6.2 and equations (6.15)–(6.17), before their application of Griffiths for Proposition 4.1. We use the first-exit argument of the paper. The crucial intermediate estimate is deterministic in the deleted set. No positive lower bound on any two-point function is needed.
@@ -98,3 +105,26 @@ $$
  \sum_K W_D^{xu}(K)G_{D-K}(y,v)G_{D-K}(v,b)
 $$
 is precisely `marked_exchange`. This proves eq:ag, also when labels coincide or some pair mass vanishes. All edge strengths in this proof are the nonnegative couplings in the exponent, counted once per undirected bond. The final sum counts both orientations once.
+
+[OddBond.lean](../formal/OddBond.lean) proves `odd_to_even` by adjoining an auxiliary count and exchanging it with the count on the marked bond. Both even and odd series converge absolutely. The test can depend on every count of the second current. [FirstExit.lean](../formal/FirstExit.lean) proves `loss_eq_failure`, `first_exit_sum` and `first_exit`, the deterministic bound above. [AizenmanGraham.lean](../formal/AizenmanGraham.lean) proves `interaction_loss` in eq:exchangeI, `aizenman_graham` in eq:ag and `aizenman_graham_weak` by replacing one of the two depleted factors by a full one. The other factor sums with $W^{xu}$ to $J(x,u;y,v)$.
+
+## Summing the bound and taking the free limit
+
+Set $a=b=o$ and sum over $x,y$. The left side is $\chi_D(o)^2$ since the two marked components meet at $o$. On a general finite graph the contact term is $\sum_x G_D(o,x)^2\chi_D(x)$. Replacing $\chi_D(x)$ by $\chi_D(o)$ requires a separate argument. [AGSum.lean](../formal/AGSum.lean) retains the row dependence in `ag_summed`, then uses any common upper bound $C$ on the rows in `ag_summed_le`. The resulting inequality reads
+$$
+ \chi_D(o)^2\le C B_D(o)+
+ \sum_{(u,v)}\tanh(J_{uv})\,G_D(o,v)^2\sum_{x,y\in D}J_D(u,x;v,y).
+$$
+The $J$ with four arguments is a disconnection mass. The indexed $J_{uv}$ is the coupling. Both orientations of every bond are present.
+
+For the unit nearest-neighbour model on $\mathbb Z^4$ fix $\beta\ge 0$ and assume $\sum_x G_\beta(x)<\infty$. The finite volumes increase over all finite vertex sets, with free boundary. Use $C=\chi(\beta)$ by monotonicity of each spin correlation and translation invariance of the infinite-volume limit. The same argument bounds $B_D(o)$ by $B=\sum_x G_\beta(x)^2$. Set $o=0$.
+
+1. [AGLimit.lean](../formal/AGLimit.lean) discards terms with any of $u,x,v,y$ absent before forming the source pairs. For each $u,v$ the disconnection mass tends pointwise to the four-spin expression `J` by [FreeDisconnection.lean](../formal/FreeDisconnection.lean). It is dominated by $G_\beta(x-u)G_\beta(y-v)$, whose double sum is $\chi^2$. Hence `AG.mass_tendsto` gives convergence of the endpoint sum to $Q(v-u)=\sum_{x,y}J(0,x;v-u,y)$.
+2. [LatticeAG.lean](../formal/LatticeAG.lean) anchors each orientation at $v$, putting $u=v-d$. Replace the finite factor $G_D(0,v)^2$ by $G_\beta(v)^2$ and extend the sum to all $v$. The summable majorant at this stage is $G_\beta(v)^2\chi^2$. For each $d$ the limit in `AG.row_tendsto` is $B Q(d)$. No monotonicity of a disconnection mass in the volume is used.
+3. By definition $8\chi^2 q=\sum_{\|d\|_1=1}Q(d)$. Divide by $\chi^2>0$. The exact and weakened forms of eq:ag-bound follow in `ag_bound`,
+   $$
+   1\le B/\chi+8\tanh(\beta) Bq\le B/\chi+8\beta Bq .
+   $$
+   The second inequality uses the even and odd exponential series shifted by one count. The factor eight counts the four coordinate steps and their reversals.
+
+The only temperature hypotheses here are nonnegativity and summability at that temperature. The bound supplies no matching upper asymptotic for $q$, no logarithmic rate, and no critical exponent.

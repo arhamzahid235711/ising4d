@@ -60,3 +60,14 @@ At the 35-module checkpoint, `python3 context/build/audit.py --trust-zero --writ
 | Proof projections | 1 | 0 | 0 | 10 |
 
 In particular 494 public theorems were queried, plus the proof of distinct endpoints in `Bonds` and the ten projections from `Estimates`. The earlier 29-module development run also passed, with 410 public theorems. These counts refer to specific checkpoints. The generated inventory describes the current checkout.
+
+## Free lattice and derivative checkpoint
+
+`python3 context/build/audit.py --trust-zero --write` returned 0 with 64 modules in the umbrella. The build passed. The joint traversal covered 1,606 safe project declarations. The public theorem and proof-field queries were run again, with these results.
+
+| Declarations | None | `propext` | `propext` and `Quot.sound` | All three |
+|---|---:|---:|---:|---:|
+| 863 public theorems | 21 | 6 | 27 | 809 |
+| 18 proof projections | 8 | 0 | 0 | 10 |
+
+The additional projections record endpoint and embedding compatibility, among other hypotheses. See the [current ledger](../PAPER_TO_LEAN.md#free-limit-differentiation-and-first-exit) for the summability hypotheses and the normalisation of the infinite-volume results.

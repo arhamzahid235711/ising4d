@@ -30,7 +30,7 @@ The [literature register](../Ising4D/literature.md) and [bibliography](../Ising4
 |---|---|---|
 | 1, `eq:target` | problem.tex | Open target for assessment. The two-sided bounds and exponent-only alternatives must be reassessed if the full proof fails. |
 | 2, `lem:hardy`, `eq:slide`, `eq:grad` | known_results.tex | Interval lower bound `eq:annularhardy` reconstructed from DP and axial comparison. Fourier and gradient estimates require their separate hypotheses. |
-| 3, `prop:ag`, `eq:one`, `eq:two`, `eq:Jdef`, `eq:exchangeI`, `eq:Fprime` | lemmas.tex | Standard identities plus the candidate depleted argument. Finite checks support specific instances. |
+| 3, `prop:ag`, `eq:one`, `eq:two`, `eq:Jdef`, `eq:exchangeI`, `eq:Fprime` | lemmas.tex | Finite first exit, depleted bound and `eq:ag-bound` formalised. Free derivative formalised in the interior of the summable phase with the mean over bond directions. |
 | 3, `lem:testedtoggle`, `cor:partitiondefect` | proofs/toggle.tex | Exact finite proof, arbitrary bounded joint test and exchanged outer strengths. Uniform decay remains separate. |
 | 4, `lem:clock`, `lem:peel`, `eq:hole`, `eq:cjnH`, `eq:manyvisit` | lemmas.tex | Candidate deletion, source removal and coefficient proofs. Partly checked on graphs. Many-visit constant depends on order. |
 | 5, `lem:hitexit`, `lem:neutral`, `cor:detnear` | proofs/crossings.tex | Candidate. Recheck the recent unequal-graph use of neutral crossing. |
@@ -58,7 +58,7 @@ The [literature register](../Ising4D/literature.md) and [bibliography](../Ising4
 
 ## Formal scope
 
-All five original files returned exit code zero in the [checkpoint run](verification/lean.txt). A second check printed every theorem's type and transitive axiom dependencies using [the inventory script](build/check_declarations.py). Of 50 declarations, 43 reported `propext`, `Classical.choice` and `Quot.sound`, five reported `propext` and `Quot.sound`, and two only `propext`. No other axiom appeared. These counts describe the frozen five. They were reproduced on the continuation branch. The [current inventory](LEAN_DECLARATIONS.md) also covers model-specific finite switches and spin identities, ordered costs, and the lattice Hardy argument under explicit spin inputs. See the [premise ledger](PAPER_TO_LEAN.md) for the scope of these additions. The historical bridge column below records what the original five left open.
+All five original files returned exit code zero in the [checkpoint run](verification/lean.txt). A second check printed every theorem's type and transitive axiom dependencies using [the inventory script](build/check_declarations.py). Of 50 declarations, 43 reported `propext`, `Classical.choice` and `Quot.sound`, five reported `propext` and `Quot.sound`, and two only `propext`. No other axiom appeared. These counts describe the frozen five. They were reproduced on the continuation branch. The [current inventory](LEAN_DECLARATIONS.md) also covers model-specific finite switches and spin identities, ordered costs, free limits, the derivative and Aizenman–Graham estimates, and the lattice Hardy argument under explicit spin inputs. See the [premise ledger](PAPER_TO_LEAN.md) for the scope of these additions. The historical bridge column below records what the original five left open.
 
 | Source and namespace | What was verified | Missing bridge |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Exact Critical Behaviour of the Four-Dimensional Ising Model
 
-**Private research in progress.** The manuscript contains a complete candidate argument for the original zero-field unit nearest-neighbour model. The claim is under review. Lean checks parts of the argument. The Ising theorem remains unformalised.
+**Private research in progress.** The manuscript contains a complete candidate argument for the original zero-field unit nearest-neighbour model. The claim is under review. Lean verifies the free spin limit, the thermal derivative inside the summable phase and the lattice Aizenman–Graham bound, among other steps. The full asymptotic remains unformalised.
 
 $$\chi(\beta_c-t)\sim A\,t^{-1}[\log(1/t)]^{1/3},\qquad 0<A<\infty.$$
 
