@@ -49,3 +49,14 @@ checker="$PWD/context/build/check_declarations.py"
 paths=$(lake env printenv LEAN_PATH | python3 -c 'import os,sys;print(os.pathsep.join(os.path.abspath(x) for x in sys.stdin.read().strip().split(os.pathsep)))')
 (cd "$checkdir" && LEAN_PATH="$paths" python3 "$checker" && cmp context/LEAN_DECLARATIONS.md reference.md)
 ```
+
+## First model-specific target
+
+At the 35-module checkpoint, `python3 context/build/audit.py --trust-zero --write` exited 0 including the umbrella build. All original modules were included, as well as the 30 additions listed in the [mapping](../PAPER_TO_LEAN.md). The joint traversal covered 907 declarations. Individual checks gave these counts.
+
+| Declarations | None | `propext` | `propext` and `Quot.sound` | All three listed above |
+|---|---:|---:|---:|---:|
+| Public theorems | 17 | 5 | 18 | 454 |
+| Proof projections | 1 | 0 | 0 | 10 |
+
+In particular 494 public theorems were queried, plus the proof of distinct endpoints in `Bonds` and the ten projections from `Estimates`. The earlier 29-module development run also passed, with 410 public theorems. These counts refer to specific checkpoints. The generated inventory describes the current checkout.

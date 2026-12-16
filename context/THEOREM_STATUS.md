@@ -58,7 +58,7 @@ The [literature register](../Ising4D/literature.md) and [bibliography](../Ising4
 
 ## Formal scope
 
-All five files returned exit code zero in the [checkpoint run](verification/lean.txt). A second check printed every theorem's type and transitive axiom dependencies using [the inventory script](build/check_declarations.py). Of 50 declarations, 43 reported `propext`, `Classical.choice` and `Quot.sound`, five reported `propext` and `Quot.sound`, and two only `propext`. No other axiom appeared. This is limited to the active files.
+All five original files returned exit code zero in the [checkpoint run](verification/lean.txt). A second check printed every theorem's type and transitive axiom dependencies using [the inventory script](build/check_declarations.py). Of 50 declarations, 43 reported `propext`, `Classical.choice` and `Quot.sound`, five reported `propext` and `Quot.sound`, and two only `propext`. No other axiom appeared. These counts describe the frozen five. They were reproduced on the continuation branch. The [current inventory](LEAN_DECLARATIONS.md) also covers model-specific finite switches and spin identities, ordered costs, and the lattice Hardy argument under explicit spin inputs. See the [premise ledger](PAPER_TO_LEAN.md) for the scope of these additions. The historical bridge column below records what the original five left open.
 
 | Source and namespace | What was verified | Missing bridge |
 |---|---|---|

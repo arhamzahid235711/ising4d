@@ -15,7 +15,7 @@ Use the definitions of [problem.tex](../Ising4D/problem.tex), [known_results.tex
   \[
   4\cdot8^4(B_{R_n/4}-B_{R_m/4})\ge c\log(1+c(n-m)/A_m^2).
   \]
-  The proof first derives $a_iA_i\ge c$, then uses growth of $A_i^2$ and sums the bound on $\log(A_i/A_{i-1})$. Disjoint integer blocks give the $8^4$ factor. Taking $m=0$ gives $B_R\gtrsim\log\log R$ for $3\le R\le L_*/4$. The uniform lower bound on any fixed finite range uses an isolated path and Griffiths. Failure would affect reciprocal scales, cutoff selection and estimates hiding powers of $1/B$. Check the bridge to the published input separately from any formal sequence calculation. No claim of novelty.
+  The proof first derives $a_iA_i\ge c$, then uses growth of $A_i^2$ and sums the bound on $\log(A_i/A_{i-1})$. Disjoint integer blocks give the $8^4$ factor. Taking $m=0$ gives $B_R\gtrsim\log\log R$ for $3\le R\le L_*/4$. The uniform lower bound on any fixed finite range uses an isolated path and Griffiths. Failure would affect reciprocal scales, cutoff selection and estimates hiding powers of $1/B$. `IsingLattice.loglog_bubble` and `annular_from_dp` now formalise the full deterministic lattice deduction with explicit constants. The published spin inputs remain assumptions. No claim of novelty.
 
 ### Tested switching
 
@@ -59,4 +59,4 @@ Use the definitions of [problem.tex](../Ising4D/problem.tex), [known_results.tex
 
 ## Reproduction
 
-[Commands and outputs](verification/core-checks.md) record the finite checks. The transitive dependencies of Lean declarations belong in the separate [Lean inventory](LEAN_DECLARATIONS.md). A finite enumeration cannot give uniform estimates across a growing annulus, a conditional infinite-volume switch or uniform integrability.
+[Commands and outputs](verification/core-checks.md) record the finite checks. The [current Lean inventory](LEAN_DECLARATIONS.md) and [correspondence](PAPER_TO_LEAN.md) cover the weighted finite switch, exceptional mass, graph changes, adaptive and ordered comparisons, and their precise hypotheses. A finite enumeration cannot give uniform estimates across a growing annulus, a conditional infinite-volume switch or uniform integrability.
