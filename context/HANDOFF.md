@@ -1,18 +1,22 @@
-# Handoff to the next GPT-6.3 Astra Persistent Codex session
+# Ising4D research handoff
 
-**Authoritative project** [arhamzahid235711/ising4d](https://github.com/arhamzahid235711/ising4d), private, branch `main`. The frozen research base is `c936ce9fed2c6242ed3a7f68c92214e64f7542cb`. Check the latest branch SHA in Git and the GitHub API. Check [recovery](RECOVERY.md) for snapshot verification and the case-sensitive file names.
+**Authoritative project** [arhamzahid235711/ising4d](https://github.com/arhamzahid235711/ising4d), private, default branch `main`, continuation branch `research/core-audit-20261216` from `b8b55c95ad7e79ece81d817a4c24822a3e17a7c7`. The frozen research base is `c936ce9fed2c6242ed3a7f68c92214e64f7542cb`. Check the latest branch SHA in Git and the GitHub API. Check [recovery](RECOVERY.md) for snapshot verification and the case-sensitive file names.
 
-**Scientific status** A complete candidate analytical proof is written for the original susceptibility equivalent, including a proposed positive limiting amplitude. It has not been independently validated. The new final appendices have received less scrutiny. No full Ising result is certified in Lean. Preserve any break in the argument as a finding. The writing of the abstract predates this status assessment.
+**Scientific status** A complete candidate analytical proof is written for the original susceptibility equivalent, including a proposed positive limiting amplitude. It has not been independently validated. The new final appendices have received less scrutiny. No full Ising result is certified in Lean. Preserve any break in the argument as a finding. The revised abstract states this limitation.
 
-## Read in this order
+## Continuation on 16 December 2026
 
-1. [Instructions](../AGENTS.md), [original mission](ORIGINAL_RESEARCH_PROMPT.md), [project history](PROJECT_HISTORY.md) and [the last research entries](../Ising4D/research_log.md#L152). The two later user requests interrupted research for a checkpoint. They remain archived as provenance. Resume research only under a fresh instruction.
+Begin with [the current core ledger](CORE_AUDIT.md), [test record](verification/core-checks.md) and the latest [log](../Ising4D/research_log.md). Use the current TeX. The checkpoint PDFs, archived prompt and reports are historical. The new finite toggles, adaptive switch, interval lower bound and four-arm argument reduce the dependency chain. In particular the lower bound on $Bg$ is available without any asymptotic estimate. Next scrutinise uniformity of `eq:insfull`, the annular merger and tail estimates, and the joint survival comparison leading up to the exact `eq:survfactor`. Distinguish the zero branch of the quartic recurrence from positivity of the thermal amplitude.
+
+## Reading guide at preservation
+
+1. [Instructions](../AGENTS.md), [original mission](ORIGINAL_RESEARCH_PROMPT.md), [project history](PROJECT_HISTORY.md) and [the last research entries](../Ising4D/research_log.md#L152). The two later user requests interrupted research for a checkpoint. They remain archived as provenance. The continuation was expressly authorised on 16 December.
 2. [Status](THEOREM_STATUS.md), [mathematical context](MATHEMATICAL_CONTEXT.md), [dependencies](PROOF_DEPENDENCIES.md) and [open problems](OPEN_PROBLEMS.md). Keep [failed approaches](FAILED_APPROACHES.md) open. Consult [the exact statements](STATEMENT_INDEX.md) and [label index](LABELS.md) while reading the [paper](verification/manuscript.pdf).
 3. Rebuild the order of implications from [the sources](../Ising4D/manuscript.tex), [inputs](../Ising4D/known_results.tex), [identities](../Ising4D/lemmas.tex) and [literature](../Ising4D/literature.md). Check [audit 1](../Ising4D/notes/audit1.md) and [audit 2](../Ising4D/notes/audit2.md) against current files. The first predates major simplifications. The [referee file](../Ising4D/referee_report.md) is an unfinished stub. A final independent adversarial audit, exposition work and end-to-end formalisation remain open.
 4. For formal work read [Lean declarations](LEAN_DECLARATIONS.md), including the premises of `IsingFlow.positive_amplitude`. All five active files were rechecked with Lean 4.19.0. Historical trial files have no such guarantee. Do not infer model estimates from an abstract implication.
 5. For the interruption point consult [the differential notebook](../Ising4D/notes/differential.md), [the last reports](PROGRESS_REPORTS.md#report-173) and appendices J–M. Where plans and finished prose differ, compare the whole derivation and log the discrepancy.
 
-## Where the work stopped
+## Historical interruption point
 
 The log ends on 16 December at 02:54–02:59 UTC. The last research messages described deriving cancellation for the centred deletion cost and checking its contribution to two differential equations. The draft already contains `thm:dotflow` and its proposed proof. The next job is to reconstruct and challenge it against the sources. No universal subleading susceptibility coefficient has been verified. No mathematics was revised during the checkpoint.
 

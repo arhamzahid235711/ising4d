@@ -1,0 +1,58 @@
+\paragraph{A switch off an adaptively chosen set.}
+We show how to keep a local disconnection test when the graph of
+the second source pair depends on the first supplemented pair.
+Work on a finite graph $D$ with nonnegative couplings and fixed
+terminals $p,x,b,y$. Let $S=S(n_1,n_2)$ be a vertex set with
+the property that changing $n_2$ on edges with both ends outside
+$S$ leaves $S$ unchanged. Allow any bounded test $f$ of $n_1$, $S$ and the counts
+of $n_2$ on edges incident to $S$. Define
+\[
+ R_S(n_2;b,y)=
+ \PP_{D-S}^{\varnothing}
+   \big[b\link y\text{ in }n_2|_{D-S}+n_3\big],
+\]
+where $n_3$ is the independent current in this probability.
+Set $R_S=0$ if $b$ or $y$ is absent from $D-S$. Then
+\begin{equation}\label{eq:adaptiveswitch}
+ \cW_D^{p x,\varnothing}[f\,G_{D-S}(b,y)]
+       =\cW_D^{p x,b y}[f\,R_S(n_2;b,y)] .
+\end{equation}
+
+Indeed expand the left side with a third current of sources $by$
+on $D-S$. Fix $n_1$, the set $S$, the counts of $n_2$ incident
+to $S$, and the uncoloured labelled total of $n_2,n_3$ on
+$D-S$. The product denominator is
+$(Z_D^\varnothing)^2 Z_{D-S}^\varnothing$. Every total on the
+left connects $b,y$ off $S$ by parity in the third colour.
+Choose one path by a fixed ordering on the labelled total there
+and exchange its units between the second and third colours.
+The couplings on the toggled edges agree, so the factorial
+weights are preserved on labelled assignments. The data fixing
+$S$ and $f$ have not changed, hence neither has the denominator.
+The reverse uses the same path on every total on the right
+with the indicated connection. This gives \eqref{eq:adaptiveswitch}.
+For $b=y$ present use the empty path. Missing designated sites give
+zero mass, even for coincident pairs. Zero-strength bonds have no
+units to toggle. Summation against nonnegative terminal weights
+is therefore allowed without changing any normaliser.
+
+Take a box $I$ containing $p,b$ and let $S_I$ be the component
+of $p$ in the sum of $n_1,n_2$ restricted to $I$. The counts
+incident to $S_I$ within $I$ certify both its connectivity and
+the absence of a further edge out of it, so the required stability
+holds. In the two-source-pair law, let $\cC_b^{(2)}$ be the
+whole single component of $b$ in the second current. If it
+misses $S_I$, then $R_{S_I}=1$ since that current already
+connects $b$ to $y$ off $S_I$. If $b\in S_I$, then
+$R_{S_I}=0$. With $A_I$ denoting disconnection of $p,b$ inside
+$I$, we have the exact bounds
+\begin{equation}\label{eq:adaptivesandwich}
+ \cW_D^{p x,b y}[\cC_b^{(2)}\cap S_I=\varnothing]
+ \ \le\ \cW_D^{p x,\varnothing}[G_{D-S_I}(b,y)]
+ \ \le\ \cW_D^{p x,b y}[A_I].
+\end{equation}
+Both bounds allow an additional nonnegative test $f$ as above.
+In particular the untested bounds with local $S_I$ pass to the
+subcritical free limit by local convergence and convergence on
+each of the finitely many possible complements, using the
+source-cluster tails of \cref{sec:currents} for the first event.

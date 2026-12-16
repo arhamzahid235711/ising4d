@@ -206,30 +206,51 @@ Together with \eqref{eq:sharpdecay} we obtain, below criticality,
         L_*^2/\log(2+L_*)\lesssim\chi\lesssim L_*^2 .
 \]
 
-\begin{lemma}\label{lem:hardy}
-For $3\le R\le L_*/4$ in dimension four,
-\[
- B_R\ge c\log\log R .
-\]
+\begin{lemma}[Bubble growth on an interval of scales]\label{lem:hardy}
+Let $R_i=8\cdot 2^i$, $a_i=R_i^2G(R_i e)$ and
+$A_i=\sum_{l=0}^i a_l$. There is a constant $c>0$, uniform for
+$\beta_c/2\le\beta\le\beta_c$, such that for integers
+$0\le m\le n$ with $4R_n\le L_*$,
+\begin{equation}\label{eq:annularhardy}
+  4\cdot 8^4\big(B_{R_n/4}-B_{R_m/4}\big)
+     \ \ge\ c\log\!\left(1+\frac{c(n-m)}{A_m^2}\right).
+\end{equation}
+In particular $B_R\gtrsim\log\log R$ for $3\le R\le L_*/4$.
 \end{lemma}
 \begin{proof}
-Put $a_j=4^jG(2^je)$, $j\ge0$. Monotonicity on the axis and
-\eqref{eq:dp} imply, for $j\ge j_0$ with $2^j\le R$,
+We give a local version of the discrete Hardy argument. The
+self-referential spin inequality says that an axial value cannot
+be too small unless the sum of earlier values is large. Precisely,
+\begin{equation}\label{eq:axialproduct}
+                  a_i A_i\ge c\qquad(0\le i\le n).
+\end{equation}
+Indeed on $R_l\le k<2R_l$ the sum of $kG(ke)$ is at most
+$2a_l$ by axial monotonicity. In \eqref{eq:dp} at $R_i$ the
+blocks up to $4R_i$ therefore cost at most
+$C(1+A_i+a_{i+1}+a_{i+2})\le C'A_i$,
+since $a_{l+1}\le4a_l$ and $a_0$ is bounded below.
+The latter bound, and \eqref{eq:axialproduct} at the finitely
+many initial scales, follow by comparison with an isolated
+path of strength $\beta_c/2$.
+
+The proof now uses only nonnegative numbers satisfying
+\eqref{eq:axialproduct}. For $m<i\le n$,
+$A_i^2-A_{i-1}^2\ge a_i A_i\ge c$, and
 \[
- 1\lesssim a_j\left(1+\sum_{i=0}^{j+2}a_i\right)
- \lesssim a_j\left(1+\sum_{i=0}^j a_i\right),
+ c\log(A_i/A_{i-1})
+ \le \frac{c a_i}{A_{i-1}}
+ = \frac{c a_i}{A_i}+\frac{c a_i^2}{A_{i-1}A_i}
+ \le 2a_i^2 ,
 \]
-since $a_i\le C$. Set $b_j=a_j+\ind_{\{j=0\}}$. For $m=\lfloor\log_2 R\rfloor$
-sum with weights $1/(j+1)$ and use Cauchy--Schwarz to obtain
-\begin{align*}
- \sum_{j=j_0}^m\frac1{j+1}
- &\lesssim \left(\sum_{j=0}^m b_j^2\right)^{1/2}
- \left(\sum_{j=0}^m\left(\frac1{j+1}\sum_{i=0}^j b_i\right)^2\right)^{1/2}
- \lesssim \sum_{j=0}^m b_j^2 .
-\end{align*}
-The last bound follows by weighting the inner Cauchy--Schwarz by
-$(i+1)^{-1/2}$ and summing $\sum_{j\ge i}(j+1)^{-3/2}\lesssim(i+1)^{-1/2}$.
-By \eqref{eq:mms}, the disjoint shells
-$2^{j-3}<|x|\le 2^{j-2}$ each contribute at least $c a_j^2$ to $B_R$
-for $j\ge3$. The finitely many omitted terms are absorbed by $G(0)=1$.
+since $A_{i-1}A_i\ge A_{i-1}^2\ge c$.
+Summing both inequalities gives
+$4\sum_{i=m+1}^n a_i^2\ge c\log(1+c(n-m)/A_m^2)$.
+
+For each such $i$ the integer block
+$(2^i,2^{i+1}]^4$ is in $\Lambda_{R_i/4}\setminus\Lambda_{R_{i-1}/4}$.
+There are $2^{4i}$ sites, and $\|x\|_1\le R_i$ throughout,
+so \eqref{eq:mms} gives a contribution at least $a_i^2/8^4$.
+This proves \eqref{eq:annularhardy}. Set $m=0$ and choose
+$R_n\le R<2R_n$ for large $R$, using $A_0\le 8^2$.
+Bounded $R$ are covered by $G(0)=1$.
 \end{proof}

@@ -2,6 +2,10 @@
 
 This is a review queue, not a finding that every indicated proof is defective. Some tasks are genuinely open extensions. Others are verifications of arguments already written. “Draft” denotes the strongest estimate located **in the project** and includes its original hypotheses by reference. “Baseline” denotes the weaker available input or recorded check. No independent certification is implied by either a test or a later use of an estimate. See the [register](THEOREM_STATUS.md), [counterexamples](FAILED_APPROACHES.md) and [statement index](STATEMENT_INDEX.md) for scope. All filenames in the tables are relative to `Ising4D/` unless otherwise noted.
 
+## Changed obligations on the continuation branch
+
+[The live ledger](CORE_AUDIT.md) supersedes the frozen baseline column below where indicated. The lower bound on $Bg$ follows from `prop:visitbounds` independently of sharp mixing. To use it in the flow, prove $B(t_i)g(t_i)-u_i=o(1)$ in the actual scale window. The tested toggle and defect formula settle the finite mapping questions. The quantitative mass of the exceptions, with the correct full denominators and test multipliers, remains an analytical obligation. The upper sandwich and `eq:survfactor` now hold exactly. For `prop:price` check whether the random-graph joint test really has the required dominating measure before applying this inequality.
+
 ## Leading proof, in dependency order
 
 The original open question is $t\chi/T^{1/3}\to A\in(0,\infty)$. The literature comparison in the frozen register is $1/8\le t\chi\le C(1+T)$. The candidate strengthens this to a relative $O(T^{-\epsilon})$ error. If a proof component fails, track which of the original weaker objectives survives before making any claim.

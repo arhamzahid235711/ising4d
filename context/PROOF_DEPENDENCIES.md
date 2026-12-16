@@ -2,6 +2,8 @@
 
 This map records proposed implications. No verification of an upstream estimate is implied by the display of an arrow. See the [frozen graph](../Ising4D/dependency_graph.md) for the earlier node nomenclature. Below the diagram we retain its full node tables and cycle warnings with a separate update for J–M. [All explicit references](LABELS.md) provide a second way to trace the source. Citation graphs alone miss uses of previous arguments by analogy.
 
+See the [continuation ledger](CORE_AUDIT.md) for proof details and scope changes. The exact finite `eq:partdefect` reduces the partition ratio to a neutral crossing. `eq:togglebad` supplies the joint test in `eq:insfull` once its exceptional mass is bounded. `eq:adaptivesandwich` supplies the upper part of `lem:sandwich` and `eq:survfactor` without a crossing estimate. The lower part of the sandwich still needs detours. `eq:visitlower` uses only elementary deletion and visit identities, the four-colour count and subcritical free limits. It has no dependence on the Gamma law or on endpoint or spatial estimates.
+
 ## Minimal interfaces for this route
 
 At the last integration step the original model needs only $F(0+)=0$, the justified exact derivative $F'=8q$, the asymptotic $B/T\to b_*\in(0,\infty)$ and $qB^{1/3}\to Q\in(0,\infty)$. These last two are conclusions to be proved. Substituting the target derivative as an assumption would merely restate the hard part.
@@ -13,13 +15,13 @@ For the current candidate the following are the essential **new estimates to che
 3. The local disconnection and ordered response estimates through `prop:price` and `prop:narrow`, including retention of earlier survival. They must give the common critical coefficient and relative thermal comparison before spatial matching.
 4. The second-order endpoint variation, uniform moment comparison and inversion giving $D_*>0$, `eq:Gcrit` and `eq:asB`. The candidate uses these to control actual increments and the temperature scale.
 5. The equal first-order outer and earlier-site losses, higher-order joint error and two finite scale changes (`eq:thermalstep` and `eq:quarticstep`). A wrong coefficient here changes the exponent.
-6. An exclusion of the zero marginal branch, supplied by `prop:pivlower`, and the model-specific transfer to summable discrete errors and back to all temperatures. The algebraic product limit alone cannot supply those errors.
+6. An exclusion of the zero marginal branch, supplied either by the visit bound `eq:visitlower` or by `prop:pivlower` and the thermal recurrence, and the model-specific transfer to summable discrete errors and back to all temperatures. The algebraic product limit alone cannot supply those errors.
 
 ```mermaid
 flowchart TD
   A[Physical spin inputs] --> B[Coarse spin and current bounds]
   B --> C[Crossings, partition ratios and gap mixing]
-  B --> P[Bridge size and overlap lower bound]
+  B --> P[Four-colour visit bound or pivotal argument]
   C --> I[Palm intersections and inverse moments]
   C --> T[Temperature comparison and local arms]
   I --> K[Ordered contacts and cutoff prices]

@@ -1,0 +1,78 @@
+% In proofs/comparison.tex, after "in the separation." at the end of
+% the argument for the 0v current, replace the text from
+% "For the $vX$ current use the" through "leg, use the discarded
+% small-leg bound above." by \input{notes/survival-bridge}. Keep the
+% following paragraph beginning "For (i) we must also estimate".
+% This file uses the notation D, D_0, a, m, r', H, j' in that proof.
+% The source root may be e in the exchanged term. It is the centre
+% of the retained disconnection box that remains zero.
+
+For the $vX$ current there is a direct exchange on a finite graph.
+Put $R=r'/2$ and $h=h^X$. The two graphs $D,D_0$ agree on every
+edge inside $\Lambda_R$, $a\ll_*R$, and $|v|>R$. We claim the
+joint comparison
+\begin{equation}\label{eq:remoteexchange}
+ \left.\cW_D^{v h}\right|_{\mathcal I_a,\mathcal O_R}
+ =
+ \left.\cW_{D_0}^{\varnothing}\right|_{\mathcal I_a}
+       \otimes\left.\cW_D^{v h}\right|_{\mathcal O_R}
+       +O_{\rm TV}\big(\mathcal E\,G(v,h)\big).
+\end{equation}
+Here the graph in the outer factor is still $D$.
+
+Take a realisation $x$ of the terminal and add an independent
+sourceless current on $D_0$. Keep deleted vertices as isolated
+sites, omitting any term with a deleted terminal in $D$.
+Call a total bad if a component of the sum meets both
+$\Lambda_a$ and the exterior of $\Lambda_R$. On every other
+total exchange all units of all sum components meeting that
+exterior. This toggle is fixed by the uncoloured total.
+It leaves the inner counts in the first colour and puts the
+original exterior counts in the second. The $vx$ boundary
+moves to the second colour since $v$ lies outside and, if
+$x\ne v$, the two sources are connected in the first colour.
+The same exchange preserves both empty boundaries when $x=v$.
+The resulting graphs in order are $D_0,D$. On edges where the
+couplings can differ, all units were exchanged. On other edges
+the couplings agree. The factorial weights and the product of
+sourceless normalisers are preserved. The map is its own
+inverse, including the graph exchange, on the same set of totals.
+
+This unrestricted exchange of sum components also preserves
+weights on bad totals, where we no longer ask for the inner
+test to be preserved. Hence the variation error is at most
+twice the bad mass. If the first single component at $v$ misses
+$\Lambda_{R/2}$, a bad total gives a crossing in
+$a\le |z|\le R/2$ away from the sources. By
+\cref{lem:neutral} this costs at most
+$C L(a)L(R)(a/R)^2 G(v,h)$. The remaining mass is a single
+source hit of $\Lambda_{R/2}$. By \eqref{eq:hitbox} its ratio
+to $G(v,h)$ is bounded by
+\[
+ C R^2 L(R)
+ \begin{cases}
+ \langle v\rangle^{-2}, &X=*,\\
+ j^M\big(\langle v\rangle^{-2}+\langle X\rangle^{-2}\big),
+       &X\ \text{deterministic},
+ \end{cases}
+\]
+using $G(v,X)\ge j^{-M}\langle v-X\rangle^{-2}$ on the
+retained legs. Both errors are negligible since $a/R$,
+$R/|v|$ and, when present, $R/|X|$ are exponentially small
+in $H$. This proves \eqref{eq:remoteexchange} in full-lattice
+normalisations, with no division by a depleted correlation.
+
+For the test in $v+\Lambda_m$ use \eqref{eq:sgdom} and
+\cref{lem:partgap} to remove all reductions in the outer factor.
+They are outside $v+\Lambda_{m^2/2}$ by \eqref{eq:atv} or the
+strip exclusion in (ii). Apply \eqref{eq:betterend} centred at
+$v$ with $n=m,N=r^{1/5}$ to obtain $G(v,h)$ times the local
+law under $\PP^{v*}$ as an upper bound with negligible
+relative cost. The same radii apply to the far end of the
+$0v$ current. For a joint nonnegative test bounded by one,
+first fix either current's two restrictions and apply the
+other comparison, then integrate and apply the first one.
+The mass bounds for the two factors are $C G(v)$ and
+$G(v,h)$, respectively. Thus the additive error is bounded by
+$\mathcal E\,G(v)G(v,h)$ even for a test coupling the two
+local components. This proves \eqref{eq:Kapprox}.

@@ -259,6 +259,9 @@ one at a time.
 \end{enumerate}
 
 \subsection{A sandwich for local disconnection}
+\input{proofs/adaptive}
+
+\paragraph{Application with distant terminals.}
 For the next lemma let $D$ be any of the allowed graphs,
 with two pairs $0X,eY$, each terminal weighted or normalised
 by the full correlation at zero. We suppress the $h$ on
@@ -275,32 +278,23 @@ and $s\ll_*\rho_2$, we have up to negligible additive errors
 \end{equation}
 Here $D-K$ denotes $D\setminus K$. If a root is missing use
 zero masses. The estimates are uniform in the domain.
+If $\Lambda_d$ contains both roots, the upper bound holds with
+zero error for all $l\ge d$, without any gaps or endpoint restrictions.
 \end{lemma}
 \begin{proof}
-Choose $l\ll_* l'\ll_*s$. In the two original currents call
-$S$ the component of zero inside $\Lambda_{l'}$.
-On $A_s$ the single $eY$ source component misses $S$ outside
-a negligible exception by the detour bound of \cref{sec:gap}.
-For each choice of $S$, fix the first current. Expose the union
-$U$ of the \emph{whole single components of the second current}
-meeting $S$, including counts incident to this union. The test
-specifying $S$ needs only the second-current counts incident to
-$S$ in the small box. On source avoidance the exposed counts
-are sourceless, and summing the rest costs $G_{D-U}(e,h^Y)$.
-In other words, after dropping the remaining constraints of
-$A_s$ we have the law of a supplemented $0X$ pair times this
-factor. Trivial weighted endpoint coincidences can be discarded
-throughout at cost $O(1/\chi)$. Now $K_l\subset S\subset U$
-except for a negligible localisation failure. Griffiths gives
-the first inequality.
-
-Conversely take $S$ on $\Lambda_d$ in the supplemented pair.
-Then $U\subset K_l$ except for a sourceless component crossing
-from radius $d$ to $l$, negligible by \cref{lem:neutral} with
-a second copy. Hence we can upper bound $G_{D-K_l}(e,h^Y)$
-by $G_{D-U}(e,h^Y)$. Reversing the exposure gives the mass
-for the original currents with the second source component
-missing $S$, implying $A_d$. This proves both directions.
+For the upper bound take $I=\Lambda_d$ in
+\eqref{eq:adaptivesandwich}. Since $S_I\subset K_l$, Griffiths
+gives the claim. For the lower bound choose
+$l\ll_* l'\ll_*s$ and use $I=\Lambda_{l'}$. On $A_s$ the
+single source component of $e$ misses $S_I$ except for a
+detour of that single current, negligible by \cref{sec:gap}(ii).
+The first inequality of \eqref{eq:adaptivesandwich} now bounds
+the mass by the middle integral there plus a negligible error.
+In the supplemented pair $K_l\subset S_I$ except for a detour
+of that pair, again negligible by \cref{sec:gap}(ii).
+By Griffiths $G_{D-S_I}(e,h^Y)\le G_{D-K_l}(e,h^Y)$ off this
+exception. Unused normalised terminal factors are bounded by a
+constant. This proves the lower bound.
 \end{proof}
 
 For $s_1\ll_*s_2$ choose $l_1\ll_*s_1$ and $l_2\gg_*s_2$,

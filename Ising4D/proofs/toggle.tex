@@ -1,0 +1,132 @@
+\subsection{A joint test under a change of colours}
+The test below can compare counts far apart in a single current.
+After changing the sources we want to read its two inputs in
+different currents. Preserving each marginal separately would
+leave open the value of such a comparison.
+
+Use a finite graph without loops, allowing separately indexed
+bonds with the same ends. Write $J,K$ for the two lists of
+nonnegative strengths, including zeros for missing bonds. For a
+bounded function $H$ write
+\[
+ \mathcal S_{J,K}^{A,B}[H]=
+   \sum_{\partial n=A,\ \partial m=B} w_J(n)w_K(m)H(n,m).
+\]
+This is the raw sum, before division by the two sourceless
+partition functions. For fixed total $N=n+m$ give its units
+distinct labels on each bond. If $I,O$ are disjoint sets of
+bonds, write $N[I],N[O]$ for their sets of units and $n_I,n_O$
+for the corresponding count restrictions. For a set of vertices
+$\Delta$, let $\mathcal T_\Delta$ be the event that the total
+admits a subset $t$ of its labelled units satisfying
+\begin{equation}\label{eq:testedtoggle}
+     \partial t=\Delta,\qquad t\cap N[I]=\varnothing,\qquad
+                                N[O]\subset t .
+\end{equation}
+
+\begin{lemma}[Switching a joint test]\label{lem:testedtoggle}
+Suppose $J=K$ off $I\cup O$. Obtain $J',K'$ by exchanging the
+two strengths on every bond of $O$ only. If $P$ is an event of
+the total contained in $\mathcal T_\Delta$, then for every
+bounded $F$,
+\begin{equation}\label{eq:rawtoggle}
+ \mathcal S_{J,K}^{A,B}[\ind_P F(N,n_I,n_O)]
+   =\mathcal S_{J',K'}^{A\triangle\Delta,B\triangle\Delta}
+                  [\ind_P F(N,n_I,m_O)] .
+\end{equation}
+At each fixed total outside $\mathcal T_\Delta$ the two joint
+count restrictions have disjoint supports in the respective
+source classes.
+
+There is also an error bound. Now take $J=K$ everywhere and
+allow \emph{any} event $P$ of totals admitting a subset of
+boundary $\Delta$ without the two count constraints. Then
+for $|F|\le M$
+\begin{align}
+ \Big|\cW^{A,B}[\ind_P F(N,n_I,n_O)] &-
+    \cW^{A\triangle\Delta,B\triangle\Delta}
+                        [\ind_P F(N,n_I,m_O)]\Big|\notag\\
+ &\le 2M\,\cW^{A\triangle\Delta,B\triangle\Delta}
+                 [P\setminus\mathcal T_\Delta].\label{eq:togglebad}
+\end{align}
+\end{lemma}
+\begin{proof}
+Colour $n_f$ of the $N_f$ units on each bond red. Its remaining
+units are blue. The weight per labelled colouring is
+\[
+             \prod_f\frac{J_f^{n_f}K_f^{m_f}}{N_f!},
+\]
+since there are $\binom{N_f}{n_f}$ choices on bond $f$.
+The sums are absolutely convergent by the product exponential
+series, so one can sum over totals last.
+
+There is a direct decision rule for \eqref{eq:testedtoggle}.
+In the graph of units off $I\cup O$, every component, including
+an isolated vertex, must contain an even number of vertices of
+$\Delta\triangle\partial N[O]$. This follows by summing degrees
+in that component. Conversely, pair those vertices inside each
+component, take the symmetric difference of paths joining the
+pairs, and add $N[O]$. In particular, one witnessing colouring
+may prove existence, after which we fix \emph{one} solution
+for the whole total, for instance the least in a fixed ordering.
+
+Flipping the colours of $t$ changes both boundaries by $\Delta$.
+The red counts on $I$ are fixed and the red counts on $O$ become
+blue counts there. The individual weights are preserved, because
+on $O$ we also exchange the strengths, and on all free bonds
+they agree. The same flip reverses the map. This proves
+\eqref{eq:rawtoggle}. If just one pair of colourings in the two
+classes had matching observations, we could permute the labels
+of the second along each tested bond so that its red units
+agree with the first red units on $I$ and the first blue units
+on $O$. The symmetric difference of the two red sets would
+then satisfy \eqref{eq:testedtoggle}. This proves disjointness.
+For \eqref{eq:togglebad}, use \eqref{eq:rawtoggle} on
+$P\cap\mathcal T_\Delta$. The ordinary switch identifies the
+two untested masses on the remainder. Bound each tested sum
+there by $M$ times this mass. The common sourceless denominator
+is unchanged.
+\end{proof}
+
+For a switch on a common annulus of two differing graphs take
+$I$ to be its complementary bonds and $O=\varnothing$. Both
+individual counts off the annulus can be held fixed, since $N$
+and $n_I$ determine $m_I$. For a visit to $z$ under
+$py,\varnothing$ on a single graph, take $P$ to be connection
+of $p,z,y$ in the sum and $\Delta=zy$. This $P$ is exactly the
+visit event on the original side and holds automatically on the
+$pz,zy$ side, including coincidences. The ordinary toggle exists
+on $P$. Thus the error in a joint test can be bounded on the
+latter side without dividing by either source correlation.
+
+\begin{corollary}[Partition function defect]\label{cor:partitiondefect}
+Write $Z_D$ for the sourceless partition function on $D$,
+and $D-I$ for deletion of the indicated bonds. Take two
+independent sourceless currents under $\PP_{D,D-I-O}$ on $D$
+and $D-I-O$ respectively. Let $C$ denote the event that a
+component of their sum meets both the set of endpoints of $I$
+and that of $O$. Then
+\begin{equation}\label{eq:partdefect}
+ \frac{Z_{D-O}Z_{D-I}}{Z_D Z_{D-I-O}}
+     =\PP_{D,D-I-O}(\mathcal T_\varnothing)
+     \ge 1-\PP_{D,D-I-O}(C).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:rawtoggle} with $A=B=\Delta=\varnothing$,
+$P=\mathcal T_\varnothing$ and $F=1$. On the exchanged graphs
+$D-O,D-I$, every colouring of positive weight supplies a witness
+for $P$, namely all the blue units. Hence the right hand side of
+\eqref{eq:rawtoggle} is the full product $Z_{D-O}Z_{D-I}$.
+On the original graphs, outside $C$ the union of all units in
+components meeting the endpoints of $O$ has empty boundary
+and satisfies both constraints. This proves \eqref{eq:partdefect}.
+\end{proof}
+
+For a partial reduction $J_f\mapsto J'_f$ split the bond into
+two parallel bonds of strengths $J'_f,J_f-J'_f$ and delete the
+second. Summing the two counts at fixed total gives the original
+factorial weight by the binomial theorem. Thus the identity
+applies on the split graph, with only the bonds to be deleted
+in $I,O$. The crossing event projects to the original graph
+because summing parallel counts preserves support.

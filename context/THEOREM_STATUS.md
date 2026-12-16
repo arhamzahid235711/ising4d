@@ -1,16 +1,16 @@
-# Theorem-status register at the research freeze
+# Theorem-status register
 
 **The susceptibility conjecture remains unverified.** Section 17 has a complete candidate argument, including an expression for $A$. Its premises include several new analytical estimates whose validity needs independent checking. No priority, publication, independent referee approval, full formalisation or stronger scientific classification is recorded here.
 
-The three linked inventories are part of this register.
+The [live ledger](CORE_AUDIT.md) records the exact claims, proofs and remaining dependencies of the continuation. Source and statement indexes track the current TeX. Both preserved PDFs refer to the earlier checkpoint. A reconstruction by internal reviewers is not an independent validation of the project.
 
-* [44 named results](STATEMENT_INDEX.md) gives every theorem, proposition, lemma and corollary in manuscript order with section, page, source line, TeX label and verbatim statement. [364 labels](LABELS.md) also records intermediate equations and explicit references. Interpret the hypotheses in context.
+* [Named results](STATEMENT_INDEX.md) gives every theorem, proposition, lemma and corollary in manuscript order with section, page, source line, TeX label and verbatim statement. [Label inventory](LABELS.md) also records intermediate equations and explicit references. Interpret the hypotheses in context.
 * [50 Lean theorem types](LEAN_DECLARATIONS.md) lists all declarations checked in the five active files with source links and axiom output. Definitions, local variables, structures and coercions in the original files govern their interpretation.
 * [398 earlier result occurrences](ARCHIVED_STATEMENTS.md) locates archived versions. These are historical candidates or fragments, often duplicated. A matching TeX label is insufficient to identify unchanged hypotheses.
 
 ## External evidence
 
-The [literature register](../Ising4D/literature.md) and [bibliography](../Ising4D/references.tex) give the actual references. The following are the roles recorded in this project. No new literature review was made during preservation.
+The [literature register](../Ising4D/literature.md) and [bibliography](../Ising4D/references.tex) give the actual references. The following are the roles recorded in this project. The dated continuation note in the register records the additional source checks.
 
 | Standing | Result and scope | Local role |
 |---|---|---|
@@ -20,6 +20,7 @@ The [literature register](../Ising4D/literature.md) and [bibliography](../Ising4
 | Published | Duminil-Copin–Panis, reflected and self-referential lower bounds within the sharp length | `eq:sharpdecay` through `eq:DPinput`. Later sharp spatial constants are manuscript claims. |
 | Published in a different model | Bauerschmidt–Brydges–Slade, small positive bare coupling in the four-dimensional continuous $n$-component model | $(n+2)/(n+8)$, including $1/3$ at $n=1$. No Ising transfer established here. |
 | External comparison only | Panis IIC article as cited, particularly the conjecture and bounds around (1.27)–(1.28). The 2026 mass manuscript is treated as provisional. See register also for the inspected openai/math files | No unverified manuscript supplies a premise. |
+| Provisional preprint with reconstructed counting proof | Huang, 12 December 2026, Prop. 3.1 and Thm. 1.1 | Four-colour bound. The local proof in `proofs/replica.tex` handles repeated marks directly and keeps the joint sizes of all three intersections. |
 
 ## Current paper
 
@@ -28,14 +29,17 @@ The [literature register](../Ising4D/literature.md) and [bibliography](../Ising4
 | Sections and labels | Source | Status and limits |
 |---|---|---|
 | 1, `eq:target` | problem.tex | Open target for assessment. The two-sided bounds and exponent-only alternatives must be reassessed if the full proof fails. |
-| 2, `lem:hardy`, `eq:slide`, `eq:grad` | known_results.tex | Candidate derivations built on the external inputs. Earlier checks of the sharp-length range. |
+| 2, `lem:hardy`, `eq:slide`, `eq:grad` | known_results.tex | Interval lower bound `eq:annularhardy` reconstructed from DP and axial comparison. Fourier and gradient estimates require their separate hypotheses. |
 | 3, `prop:ag`, `eq:one`, `eq:two`, `eq:Jdef`, `eq:exchangeI`, `eq:Fprime` | lemmas.tex | Standard identities plus the candidate depleted argument. Finite checks support specific instances. |
+| 3, `lem:testedtoggle`, `cor:partitiondefect` | proofs/toggle.tex | Exact finite proof, arbitrary bounded joint test and exchanged outer strengths. Uniform decay remains separate. |
 | 4, `lem:clock`, `lem:peel`, `eq:hole`, `eq:cjnH`, `eq:manyvisit` | lemmas.tex | Candidate deletion, source removal and coefficient proofs. Partly checked on graphs. Many-visit constant depends on order. |
 | 5, `lem:hitexit`, `lem:neutral`, `cor:detnear` | proofs/crossings.tex | Candidate. Recheck the recent unequal-graph use of neutral crossing. |
 | 6, `lem:partgap`, `thm:gap`, `thm:nearmix` | proofs/mixing.tex | Candidate. Component exchange is a late change. Abstract toggles and capped residuals partly formalised. |
 | 7, local limiting arms, `prop:pivlower` | proofs/avoidance.tex | Candidate. Finite pivotal checks and an abstract overlap theorem cover parts. |
+| 8, `lem:colourcount`, `prop:visitbounds` | proofs/replica.tex | Reconstructed subcritical upper and lower bounds with the actual visit bubble. The distributional refinement alone uses `eq:gamma`. |
 | 8, `thm:intersections`, `prop:annular`, `lem:invlocal` | proofs/palm.tex | Candidate for the actual visit sum. Checked finite combinatorics. Distribution and negative moments require different arguments. |
 | 9, `lem:tempTV` | proofs/gap.tex | Candidate. Recent finite-box proof needs a fresh audit. |
+| 10, `eq:adaptiveswitch`, `eq:adaptivesandwich` and 11, `eq:survfactor` | proofs/adaptive.tex, comparison.tex | Exact finite third-current switch on the complement of the tested component. Removes the crossing error in these upper bounds. |
 | 10–12, `lem:sandwich`, `prop:price`, `prop:narrow`, `eq:criticalw` | proofs/charges.tex, comparison.tex, narrow.tex | Candidate, previously examined in parts. Verify early survival and losses uniformly before normalising. |
 | 13–14, `lem:endpoint`, `lem:detect`, `eq:TVwave`, `eq:Dlimit`, `thm:spinlimit` | proofs/endpoint.tex, spatial.tex | Candidate for the second-order comparison and spatial amplitude. Earlier audit. |
 | 15, `eq:Prate`, `eq:meanhalf`, `eq:threeprice` | proofs/rates.tex | Candidate coefficient calculation. Requires both sharp upper estimates and total, plus joint loss control. |

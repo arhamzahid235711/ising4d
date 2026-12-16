@@ -1,4 +1,4 @@
-"""Index the frozen candidate against a matching LaTeX aux file. Run from root."""
+"""Index the current candidate against a matching LaTeX aux file. Run from root."""
 import re,sys
 from pathlib import Path
 aux=Path(sys.argv[1]).read_text()
@@ -6,7 +6,7 @@ nums={key:(num,page) for key,num,page in re.findall(r'\\newlabel\{([^{}@]+)\}\{\
 inputs=[]
 def visit(path):
     file=Path("Ising4D")/(path+".tex")
-    raw=file.read_text()
+    raw=re.sub(r'(?<!\\)%.*', '', file.read_text())
     pos=0
     for m in re.finditer(r'\\input\{([^}]+)\}',raw):
         inputs.append((file,raw[pos:m.start()],raw[:pos].count('\n')+1))
@@ -37,10 +37,10 @@ for p,s,offset in inputs:
         tier='H' if 'higher' in p.parts else 'S' if 'supplements' in p.parts or p.stem in ('energy','mass') else 'Z'
         typ=m[1].title()
         rows.append(f'| {tier} | {typ} {num} | {page} | [`{key}`](#{key.replace(":","")}) | {url(m)} |')
-        blocks+=['## '+key,'',f'{typ} {num} · p. {page} · {url(m)} · Candidate {tier}','','```tex',m[0],'```','']
+        blocks+=['## '+key,'',f'{typ} {num} · p. {page} · {url(m)} · Track {tier}','','```tex',m[0],'```','']
 head="""# Analytical statements in manuscript order
 
-All entries below have candidate status. Z is the zero-field argument through the susceptibility, S the separate developments and H the latest higher-order work. The source context supplies standing hypotheses, local notation and conventions. This extract is a locator for the complete statements and proofs. Numbering uses a fresh build of the frozen source. For proof obligations see [the register](THEOREM_STATUS.md). [All labels and call sites](LABELS.md) include estimates outside named theorem environments.
+This index lists candidate statements and individually audited results. See the status register for distinctions. Z is the zero-field argument through the susceptibility, S the separate developments and H the latest higher-order work. The source context supplies standing hypotheses, local notation and conventions. This extract is a locator for the complete statements and proofs. Numbering uses a fresh build of the current source. For proof obligations see [the register](THEOREM_STATUS.md). [All labels and call sites](LABELS.md) include estimates outside named theorem environments.
 
 | Track | Environment | Page | Statement | Source |
 |---|---|---|---|---|"""

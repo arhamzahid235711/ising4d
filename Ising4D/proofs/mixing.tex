@@ -73,7 +73,9 @@ event requires a crossing in an annulus from scale $m$
 to scale $M$, for instance the annulus with inner radius
 $2m$ and outer radius $M/2$. The two graphs agree there.
 Thus \cref{lem:neutral} bounds its probability by $\epsilon$.
-This proves the upper bound. The lower bound and the
+This proves the upper bound. In fact \eqref{eq:partdefect} gives
+the exact fraction retained when all feasible totals are used.
+The lower bound and the
 comparison of the cost for partial reductions with that
 for full removals follow by Griffiths as in \eqref{eq:sgcost}.
 For unions telescope the log ratios, using the result on the
@@ -283,7 +285,10 @@ $\Lambda_{b_i}$. Whenever possible choose this subgraph
 deterministically from the total and the sites. For
 totals admitting no such choice the two untested masses
 are equal by ordinary switching, so estimate the exception
-on the new side.
+on the new side. This is precisely \eqref{eq:togglebad} with
+$I=\mathcal I_m$, $O=\mathcal O_{b_i}$ and $\Delta=zy$.
+The desired exterior test restricts the counts further to
+$\mathcal O_N$ and its two inputs may occur jointly.
 
 Indeed suppose $y$ is outside $\Lambda_{b_i}$, the single
 $pz$ component stays inside, the single $zy$ component
