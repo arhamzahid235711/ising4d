@@ -1,0 +1,336 @@
+\section{Localising the response to a set of deleted sites}
+\label{sec:charges}
+
+\subsection{The order of deletion}
+Use the translation-invariant lexicographic order on $\Z^4$.
+For a finite set $P$ and $p\in P$ put
+$P_{<p}=\{v\in P:v<p\}$. Call
+\[
+ C(P,p;x,y)=G_{(P_{<p})^c}(x,y)
+             -G_{(P_{<p}\cup\{p\})^c}(x,y)
+\]
+the contribution from $p$. Thus $A_P(x,y)=\sum_{p\in P} C(P,p;x,y)$
+and $0\le C(P,p;x,y)\le G(x,p)G(p,y)$ by \eqref{eq:hole}.
+This choice of order will matter when computing a coefficient.
+
+For a set of holes $V$ not containing zero let $D_u(V)$ mean
+their complement with surviving bonds at zero given strength
+$u\in[0,\beta]$. For $e$ any neighbour of zero and terminal
+weights $f,g$, write
+\[
+ J_{D}^{s}(f,g;e)
+       =\cW_D^{0 f,e g}(A_s),
+ \qquad J_D(f,g;e)=J_D^\infty(f,g;e),
+\]
+where $A_s$ now refers to $0,e$. Put this mass equal to zero if
+$e$ is deleted. Define
+\begin{equation}\label{eq:localcost}
+ c_s(V;f,g)=\int_0^\beta\sum_{e\sim0}
+ \big(J_{D_u(V)}^s(f,g;e)+J_{D_u(V)}^s(g,f;e)\big)\,\dd u.
+\end{equation}
+By differentiating the bonds at zero and switching as in
+\eqref{eq:Fprime},
+\begin{equation}\label{eq:chargeexact}
+    C(P,0;f,g)=c_\infty(P_{<0};f,g)
+                  +\text{endpoint contribution at zero}.
+\end{equation}
+More explicitly, the endpoint contribution is $f(0)g(0)$,
+since at $u=0$ the isolated site has diagonal correlation one.
+At sites removed from the graph, endpoint weights are always
+discarded. The derivative of $G(x,y)$ at a bond $0e$ is
+$J(0x,ey)+J(0y,ex)$, including coincidences, by the two
+products and $U_4=-2I$. These identities pass from boxes
+by dominated convergence using the two products. With weight
+$h^*$, the isolated-site correction will be negligible.
+
+From now through the scale calculation take
+\[
+ \alpha=10^{-5},\quad H=j^\alpha,\quad r_i=\exp(j+iH),\quad
+ r=r_0,\quad B=B_\infty,\quad
+ \Omega=B-B_r+H,
+ \qquad j\longrightarrow\infty .
+\]
+Here $i$ is a bounded real offset. This notation replaces the
+record radii. Unless explicitly stated otherwise we assume
+\begin{equation}\label{eq:window}
+     j+300H\le T/2,\qquad B\le 3B_r .
+\end{equation}
+By \cref{thm:bubble} these conditions imply $T\lesssim j^{19}$
+and $B\gtrsim j^{1/19}$. Radii with the bounded offsets used
+below have $B_{r_i}=B_r+O_i(H)$, by the infrared bound.
+We allow fixed changes of the offsets in intermediate gap
+arguments. The costs of an interval of $O(H)$ dyadic shells will
+be called narrow estimates. They are distinguished from costs
+of order $\Omega$ for a range extending to the correlation length.
+
+Define the local functional and its mean by
+\begin{equation}\label{eq:localw}
+    U_j(P)=c_{r_{-4}}(P_{<0}\cap\Lambda_r;h^*,h^*),
+      \qquad w_j(t)=\E_{\mu_0} U_j(P).
+\end{equation}
+The integrand is bounded by a constant. The use of $\mu_0$ itself
+in this expression is important: at a visit to zero a source
+component has two arms, by switching.
+
+\subsection{Some uniform summation rules}
+We specify conventions for ignoring rare geometric exceptions
+in the proof. Only a fixed number of arms will be used at a time.
+For a marked site $v$ call the two full-lattice functions
+\[
+       k_*(v)=G(v),\qquad
+       k_y(v)=G(v)G(v,y)/G(y)
+\]
+the visit weights from zero. For a root $e$ use $G(e,v)$ in
+the first factor, retaining the normaliser at zero, so the
+result is bounded by a constant times $k_Y$ for $|e|\le1$.
+Equivalently we can use a normaliser at $e$ for remote
+terminals. Throughout this calculation a deterministic terminal
+is at distance at least $r_{20}$ from zero and within
+$t^{-1/2}\exp(-100H)$, unless it is a short comparison endpoint
+specified in a gap. One can extend this range to
+$t^{-1/2}j^C$ provided $G(y)\ge j^{-C}\langle y\rangle^{-2}$.
+For such terminals
+\begin{equation}\label{eq:treelegs}
+ k_Y(v)\lesssim j^C\big(G(v)+G(v,y)\big),\qquad
+       \sum_v k_Y(v)^2\le j^{C'}.
+\end{equation}
+For $*$ omit the second term. For finite $y$, at least one
+distance is at least $|y|/2$, so use the infrared bound on
+that leg. We use $j^C$ to denote some finite power, which
+can increase from line to line.
+
+Here are details of the moment and error bounds used with these
+rules.
+\begin{enumerate}[label=(\roman*)]
+\item In a supplemented arm to an allowed terminal, or two
+independent arms from zero to allowed terminals, let $P$ be
+the component of zero. For $m$ between $r_{-100}$ and
+$t^{-1/2}j^C$,
+\begin{equation}\label{eq:Pmoms}
+  \E |P\cap\Lambda_m|^k\le C_k j^{C_k} m^{2k},
+     \qquad
+  \E \Big(\sum_{v\in P}G(v,z)\Big)^k\le C_k j^{C_k}
+\end{equation}
+for any fixed positive integer $k$, uniformly in $z$.
+One may also use the unnormalised laws on any subgraph,
+divided by the full terminal normalisers.
+In fact a double current with arms from zero to $a,b$ has
+the law of the cluster of a supplemented $ab$ pair marked
+at zero, divided by the appropriate mass. Apply
+\eqref{eq:manyvisit}. After division by $G(a)G(b)$, remove
+one long leg on each portion from a deterministic endpoint
+to zero, paying $C_k j^{C_k}$ by the same argument as
+\eqref{eq:treelegs}. For a weighted endpoint sum its
+incident factor against $h^*$ first. The remaining product
+is a forest with $k$ edges, each component rooted at one
+specified site (including the possible isolated roots).
+For a supplemented single arm the same reasoning uses only
+one endpoint. Sum from the leaves to the roots, using
+$\sum_{v\in\Lambda_m}G(v,z)\lesssim m^2$ and
+$\sum_v G(v,z)G(v,z')\le B$. This proves \eqref{eq:Pmoms}.
+The proof also works if some of the visit weights are
+$k_Y$ using \eqref{eq:treelegs}.
+
+Thus \eqref{eq:sparseholes} holds outside a negligible
+exception for any subset of $P$ inside or outside the
+corresponding radius, with a fixed sufficiently large polynomial
+allowance. For the outer sum use the dyadic decomposition of
+$\langle v\rangle^{-4}$ and Minkowski, noting that the bound
+in \eqref{eq:Pmoms} for a box in fact holds at all radii.
+In these applications the power before taking the $k$th
+moment can be chosen independently of $k$: each deterministic
+endpoint only costs one factor $C_k j^C$ and the remaining
+bounds cost at most one power of $B$ per leaf.
+Use arbitrarily high fixed moments in Markov's inequality.
+Cauchy--Schwarz allows additional weights with polynomially
+bounded second moments.
+
+\item For currents with arbitrary two source pairs, call the union
+of the designated single source components enlarged to their
+components in the sum $U$. At a remote $v$ let $F$ be a test in
+$[0,1]$ of the part of the component $C_v$ reached within
+$v+\Lambda_m$. Use $1,2$ as names for the source pairs and $o$
+for a sourceless current. For simplicity take distinct endpoints
+within each pair. Then
+\begin{align}
+ &\E^{1,2}[\ind_{\{v\in U\}}F]
+  -\E^{1,o}[\ind_{\{v\in U\}}F]
+  -\E^{o,2}[\ind_{\{v\in U\}}F]\notag\\
+ &\quad=((\nu_1-\nu_o)\otimes(\nu_2-\nu_o))F
+       -\E^{o,o}[(1-r_1)(1-r_2)F],
+               \label{eq:testremote}
+\end{align}
+where $\nu_i$ denote the single-current laws,
+$r_i$ on the right here is the ratio of the $i$th pair's
+correlation after deleting $C_v$ to its original correlation,
+and $U$ in a term with one pair refers to that source component.
+Indeed condition on $C_v$ on the complementary event of each
+term. This gives factors $r_1r_2,r_1,r_2$, respectively,
+since the test of $C_v$ itself is preserved. Subtraction proves
+the formula. The last term is nonpositive with its displayed
+sign. By \cref{lem:peel}, the total variation in each factor
+of the first term on the tested box is at most twice the
+single-current probability of its source component hitting
+the box. This follows because the part avoiding the box,
+as a measure on its edges, is dominated by the sourceless
+probability. For constant $F=1$ there is no variation error.
+In particular the union visit mass is at most the sum of
+the two supplemented visit masses, with the unused normaliser
+included. This also follows directly from $1-r_1r_2\le
+(1-r_1)+(1-r_2)$.
+
+The bound for $P$ with a common root applies to coincidences
+at weighted terminals as well. For instance a realised endpoint
+equal to the root simply makes that arm sourceless. If both are
+sourceless use \eqref{eq:one} with repeated endpoint for the
+root component. Equivalently, in \eqref{eq:testremote} one
+can designate a root component in a sourceless factor with
+pair $aa$, using $r_i=\ind_{\{a\notin C_v\}}$; its variation
+factor is zero. This convention counts the component containing
+$a$ even if it is isolated.
+
+
+\item We use the following local inverse count at a marked common
+site $v$. Take $m=r^{1/100}$, restrict both clusters at $v$ to
+connections inside $v+\Lambda_m$, and write $Z_v$ for the
+reciprocal of the number of common sites so reached. Thus
+$0< Z_v\le1$. For two pairs of independent weighted arms
+from $v$ there is a fixed $\kappa>0$ such that
+\begin{equation}\label{eq:invpower}
+                  \E Z_v^{1+\kappa}\lesssim B^{-1-\kappa}.
+\end{equation}
+Indeed use \eqref{eq:inverseUI} stopped at
+$m^{1/200}\wedge R_*$ as in \cref{lem:invlocal}. The bubble
+there is at least $cB$ by the shell comparison. Localising
+costs a negligible error by the original detour estimate for
+the Palm law. Take $0<\kappa<\lambda$ in \eqref{eq:inverseUI}
+and integrate the lower-tail estimate. By \cref{thm:nearmix}
+the same bound holds with admissible terminals at distances
+at least $r^{1/4}$, including those admitted by the lower bound
+in that theorem. We may take the endpoint comparison radius
+$r^{1/5}$ here and allow any fixed powers of $j$ in that lower
+bound by adjusting its exponent.
+
+In uses of this estimate we record explicitly how to replace
+a marked source cluster locally by the weighted pair. Take
+one or two source pairs, normalised by their full correlations,
+each with root $a$ within one step of zero or at another
+specified site. A terminal may be weighted. Write
+\[
+ k(a,h^Y;v)=G(a,v)G(v,h^Y).
+\]
+When the pair is the only one its local visit measure at $v$
+equals this weight times the two arms from $v$, by switching.
+When two pairs are used, the upper bound for the local visit
+measure is the sum of such weights times the same local
+two-arm law, plus errors. Indeed use \eqref{eq:testremote},
+then \eqref{eq:betterend} on the two switched arms. Include the
+unused normalisation for the other pair. This estimates tests
+of the component connected to $v$ inside $v+\Lambda_m$,
+without requiring a local order on the two colours.
+It also applies when the test involves an independent cluster
+held fixed.
+
+Here and below the marks are at distance at least $r^{1/4}$
+from each finite leg end, and all sites considered are within
+$t^{-1/2}T^{100}$ of the origin. Sites farther out for a
+summation with a decaying full correlation from the origin
+can be discarded at negligible cost by the exponential bound
+in \eqref{eq:weakcollar} at $s$ of order $t$. For an
+intermediate leg of length $d$ with
+$G(d\text{ displacement})< j^{-M}(1+d)^{-2}$, use the
+unnormalised visit bound without any gain from $Z_v$,
+retaining the small factor $j^{-M}$. Here $M$ can be chosen
+arbitrarily large for each requested accuracy; the constants
+of the endpoint comparisons may then depend on it.
+The direct test error in \eqref{eq:testremote} is bounded
+by the product over the two pairs of
+\[
+  C j^C m^4
+     \big(\langle a-v\rangle^{-2}+\langle y-v\rangle^{-2}\big)
+\]
+by \eqref{eq:one} summed over the small box and the proof of
+\eqref{eq:treelegs}. For weighted terminals omit the second
+term. Thus that product is at most
+$C j^C r^{-1/3}$ times the sum of the same inverse-square
+kernels without $m^4$. In all these rules the sums of
+squares of the inverse-square kernels on the indicated
+finite range cost at most $C(1+T)$ by the shell count.
+It follows by Cauchy--Schwarz that the indicated additive
+errors are negligible when integrated against any one
+additional visit weight. The same argument holds with
+further fixed polynomial factors, or with a second independent
+mark tested in this fashion, by applying the comparisons
+one at a time.
+\end{enumerate}
+
+\subsection{A sandwich for local disconnection}
+For the next lemma let $D$ be any of the allowed graphs,
+with two pairs $0X,eY$, each terminal weighted or normalised
+by the full correlation at zero. We suppress the $h$ on
+the endpoints in current masses. Let $K$ denote the component
+of zero in a supplemented $0X$ pair and $K_l=K\cap\Lambda_l$.
+
+\begin{lemma}\label{lem:sandwich}
+For $d\ll_* l\ll_* s$ with both terminals beyond $s$ by a gap,
+and $s\ll_*\rho_2$, we have up to negligible additive errors
+\begin{equation}\label{eq:sandwich}
+ J_D^s(h^X,h^Y;e)
+ \ \le\ \sum_K W_D^{0X}(K)\,G_{D-K_l}(e,h^Y)
+ \ \le\ J_D^d(h^X,h^Y;e).
+\end{equation}
+Here $D-K$ denotes $D\setminus K$. If a root is missing use
+zero masses. The estimates are uniform in the domain.
+\end{lemma}
+\begin{proof}
+Choose $l\ll_* l'\ll_*s$. In the two original currents call
+$S$ the component of zero inside $\Lambda_{l'}$.
+On $A_s$ the single $eY$ source component misses $S$ outside
+a negligible exception by the detour bound of \cref{sec:gap}.
+For each choice of $S$, fix the first current. Expose the union
+$U$ of the \emph{whole single components of the second current}
+meeting $S$, including counts incident to this union. The test
+specifying $S$ needs only the second-current counts incident to
+$S$ in the small box. On source avoidance the exposed counts
+are sourceless, and summing the rest costs $G_{D-U}(e,h^Y)$.
+In other words, after dropping the remaining constraints of
+$A_s$ we have the law of a supplemented $0X$ pair times this
+factor. Trivial weighted endpoint coincidences can be discarded
+throughout at cost $O(1/\chi)$. Now $K_l\subset S\subset U$
+except for a negligible localisation failure. Griffiths gives
+the first inequality.
+
+Conversely take $S$ on $\Lambda_d$ in the supplemented pair.
+Then $U\subset K_l$ except for a sourceless component crossing
+from radius $d$ to $l$, negligible by \cref{lem:neutral} with
+a second copy. Hence we can upper bound $G_{D-K_l}(e,h^Y)$
+by $G_{D-U}(e,h^Y)$. Reversing the exposure gives the mass
+for the original currents with the second source component
+missing $S$, implying $A_d$. This proves both directions.
+\end{proof}
+
+For $s_1\ll_*s_2$ choose $l_1\ll_*s_1$ and $l_2\gg_*s_2$,
+keeping the gaps and endpoint hypotheses, or take $s_2=l_2=\infty$.
+It follows by \eqref{eq:hole} before the union bound that
+\begin{align}
+ J_D^{s_1}-J_D^{s_2}
+ &\le\sum_K W_D^{0X}(K)\sum_L W_{D-K_{l_1}}^{eY}(L)
+       \ind_{\{K\cap L\cap(\Lambda_{l_2}\setminus\Lambda_{l_1})
+                         \ne\varnothing\}}+\mathcal E .
+                 \label{eq:extendcost}
+\end{align}
+For the infinite upper radius, use the exact formula for $J_D$
+by conditioning. There is also a separate bound for adding a
+set of holes $V$:
+\begin{equation}\label{eq:addcost}
+ J_D-J_{D-V}
+ \le \sum_K W_D^{0X}(K)\, G_{D-K}(e,h^Y)
+                    \ind_{\{K\cap V\ne\varnothing\}}
+        +\text{the exchanged term}.
+\end{equation}
+Indeed the mass of a fixed pair of disjoint source components
+avoiding $V$ can only increase on deleting $V$. The internal
+weights are unchanged and the partition ratio for removing their
+union increases by Griffiths. There is no assertion of monotonicity
+for $J_D$ itself.
+

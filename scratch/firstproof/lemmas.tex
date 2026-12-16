@@ -1,0 +1,526 @@
+\section{A lower bound for the truncated bubble}\label{sec:hardy}
+
+\begin{lemma}\label{lem:hardy}
+For $3\le R\le L_*$ in dimension four,
+\[
+ B_R\ge c\log\log R .
+\]
+\end{lemma}
+\begin{proof}
+Put $a_j=4^jG(2^je)$, $j\ge0$. Monotonicity on the axis and
+\eqref{eq:dp} imply, for $j\ge j_0$ with $2^j\le R$,
+\[
+ 1\lesssim a_j\left(1+\sum_{i=0}^{j+2}a_i\right)
+ \lesssim a_j\left(1+\sum_{i=0}^j a_i\right),
+\]
+since $a_i\le C$. Set $b_j=a_j+\ind_{\{j=0\}}$. For $m=\lfloor\log_2 R\rfloor$
+sum with weights $1/(j+1)$ and use Cauchy--Schwarz to obtain
+\begin{align*}
+ \sum_{j=j_0}^m\frac1{j+1}
+ &\lesssim \left(\sum_{j=0}^m b_j^2\right)^{1/2}
+ \left(\sum_{j=0}^m\left(\frac1{j+1}\sum_{i=0}^j b_i\right)^2\right)^{1/2}
+ \lesssim \sum_{j=0}^m b_j^2 .
+\end{align*}
+The last bound follows by weighting the inner Cauchy--Schwarz by
+$(i+1)^{-1/2}$ and summing $\sum_{j\ge i}(j+1)^{-3/2}\lesssim(i+1)^{-1/2}$.
+By \eqref{eq:mms}, the disjoint shells
+$2^{j-3}<|x|\le 2^{j-2}$ each contribute at least $c a_j^2$ to $B_R$
+for $j\ge3$. The finitely many omitted terms are absorbed by $G(0)=1$.
+\end{proof}
+
+\section{Localising a current and moving a source}\label{sec:transfer}
+A central distinction will be between a cluster in a single current,
+which can force an intersection of the original pair, and a cluster in
+an enlarged pair, on which we can count visits.
+
+\subsection{Two elementary estimates}
+\begin{lemma}[Removing sources on an explored set]\label{lem:peel}
+Fix a vertex set $S$ and an event $H$ determined by the components of
+a current meeting $S$, including all counts on their incident edges.
+For a current of sources $a x$,
+\[
+ \cW^{ax}\big[H,\ \cC(a)\cap S=\varnothing\big]
+ \le G(a,x)\PP^\varnothing[H].
+\]
+The inequality also holds for nonnegative tests and after fixing an
+independent current. When $S$ is specified by the test, the comparison
+can be summed over its possible deterministic values if the tests on
+the right are disjoint.
+\end{lemma}
+\begin{proof}
+For $a\ne x$ the source vertices are in the same cluster. Condition on the
+union $T$ of all clusters meeting $S$, together with their counts. All
+edges to the complement vanish. If $a,x\notin T$ the only change from the
+sourceless sum is the factor $G_{T^c}(a,x)\le G(a,x)$ on the remaining
+graph. For $a=x$ drop the extra restriction.
+\end{proof}
+
+We recall the elementary backbone estimates used below. Order incident
+edges, start at a source $a$, and repeatedly take the first as yet
+unexamined odd edge, testing earlier edges for evenness. Stop on reaching
+the other source $x$. Parity ensures an edge is available until then.
+For $x=a$ take the trivial path. This gives a trail $\Gamma$.
+The conditional law on unexamined edges is sourceless on that graph, and
+every examined edge touches the trail. For successive visits in this order,
+\begin{equation}\label{eq:chain}
+ G(a,x)\PP^{ax}(\Gamma\text{ visits }u\text{ then }v)
+ \le G(a,u)G(u,v)G(v,x).
+\end{equation}
+For a single visit omit the middle factor and one vertex. These are the
+chain bounds, see \cite[Proposition 4.6]{iic}. One direct proof stops on
+first hitting $u$. With the parities of the examined edges fixed, their
+weight times the remaining sourceless partition function, divided by the
+original sourceless partition function, is the prefix weight. Its sum is
+at most $G(a,u)$, since the same prefixes are allowed when targeting $u$.
+The continuation has sources $u,x$ on the unexamined graph, with partition
+ratio bounded by $G(u,x)$. Stop again at $v$ to get \eqref{eq:chain}.
+These bounds also cover returns to the same marked vertex by using the
+single-visit estimate.
+
+For two independent sourceless currents on possibly different depleted
+edge sets, the probability of a connection between $p$ and $q$ using
+only edges common to both graphs is at most $G(p,q)^2$. Indeed fix the
+counts on noncommon edges and switch on the common graph. Summing, then
+dropping the connection constraint, bounds the mass by the product of
+the two $pq$ correlations. This observation applies off the vertices of
+two explored backbones. For a single sourceless current the same bound
+holds on its graph by adding an independent copy. Thus the probability
+of a residual path, avoiding the trail vertices, between $\partial\Lambda_l$
+and $\partial\Lambda_m$ is at most
+\begin{equation}\label{eq:resid}
+ C l^3 m^3 m^{-4}=C l^3/m,\qquad m\ge 2l\ge2,
+\end{equation}
+by \eqref{eq:mms}. Here $\partial\Lambda_j=\{x:|x|=j\}$ for integer $j$.
+
+\begin{lemma}[Excursions]\label{lem:detour}
+Let $r$ be large, $s\le r^{1/100}$, $a\in\Lambda_s$.
+Under $\PP^{a*}$ or $\PP^{a*,\varnothing}$, the probability that some
+vertex in $\Lambda_s$ is connected to $a$ but not connected to $a$ within
+$\Lambda_r$ is at most $Cr^{-1/10}$. Also for $b,c,d\in\Lambda_s$
+with $b\ne c,d$,
+\begin{equation}\label{eq:short}
+ \frac1\chi\sum_y
+ \cW^{cd,by}\big[b\link c,\ b\nlink c\text{ within }\Lambda_r\big]
+ \le Cr^{-1/32}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $m=\lfloor r^{1/6}\rfloor$. The long trail from $a$ has probability
+at most $Cm^3/r$ of reaching $\partial\Lambda_r$ and subsequently returning
+to $\Lambda_m$. In fact sum \eqref{eq:chain} over the two boundary visits,
+then sum the endpoint $x$ using $\sum_xG(v,x)=\chi$.
+The first two propagators are $O(r^{-2})$ each. Unless this event occurs,
+every trail vertex in $\Lambda_m$ is joined to its root inside $\Lambda_r$.
+A vertex in $\Lambda_s$ connected to the trail but not within $\Lambda_r$
+must then have a residual path from $\partial\Lambda_s$ to
+$\partial\Lambda_{m-1}$ avoiding the trail. To see this, follow a path to
+its first trail vertex. If the path stays in $\Lambda_m$ it already gives
+the required local connection. Otherwise take its initial part up to
+radius $m-1$. Bound the exceptional event by \eqref{eq:resid}.
+
+For \eqref{eq:short}, the short trail from $c$ to $d$ exits
+$\Lambda_{2s'}$ with unnormalised mass at most $C/s'$ by summing the
+single-visit estimate on the boundary, where
+$s'=\lfloor r^{1/32}\rfloor$. For this part take
+$m=\lfloor r^{1/5}\rfloor$. The long trail return bound is $Cm^3/r$.
+If neither exceptional trail event occurs, any connection between the
+two trails that fails to connect them locally must have a segment
+off both trails from $\partial\Lambda_{2s'+1}$ to $\partial\Lambda_{m-1}$,
+by starting on the short trail and ending on the first long trail vertex,
+taking the last departure from the short trail. Its probability is
+bounded by \eqref{eq:resid}.
+\end{proof}
+
+
+\input{mixing}
+\section{A weighted visit count and a local avoidance comparison}
+\begin{lemma}\label{lem:occupation}
+Under $\PP^{0*,\varnothing}$ write $C$ for the full cluster of $0$ in
+the sum. For $D=\{v:l\le |v|\le M\}$, $1\le l\le M$, put
+\[
+  N_D=\sum_{v\in D}G(v)\ind_{\{v\in C\}},\qquad
+  b_D=\sum_{v\in D}G(v)^2 .
+\]
+Then $\E N_D=b_D$ and $\Var N_D\le C_0 b_D$, uniformly in the annulus.
+\end{lemma}
+\begin{proof}
+The first identity is \eqref{eq:one} summed over $x$ and divided by $\chi$.
+The corresponding two-site probability is at most
+$(G(u)+G(v))G(v-u)$ by \eqref{eq:two}. Sum over $|u|\le |v|$ and double.
+The term with $G(v)^2 G(u)G(v-u)$ costs $O(b_D)$, since
+$\sum_{|u|\le |v|}G(u)G(v-u)\lesssim 1$ by splitting according as
+$|u|\ge |v|/2$ or $|v-u|\ge |v|/2$ and using \eqref{eq:mms}.
+For the other term fix $u$ and write $k=|u|\ge1$. We claim
+\[
+ \sum_{k\le |v|\le M}G(v)G(v-u)
+ \le \sum_{k\le |v|\le M}G(v)^2+C.
+\]
+The part up to $2k$ costs $O(1)$ by summing $G(v-u)$ there.
+On $|v|>2k$ use $2ab\le a^2+b^2$ and
+$k\le |v-u|\le 2M$. The extra shell $(M,2M]$ costs $O(1)$.
+Multiplying by $G(u)^2$ and doubling gives $b_D^2+O(b_D)$ because
+each sphere has bounded squared mass. This proves the variance estimate.
+\end{proof}
+
+\subsection{A short endpoint in a long pair}
+For $v\ne e$ define
+\begin{equation}\label{eq:h}
+ h(v)=\frac1\chi\sum_y\cW^{0v,ey}[0\nlink e].
+\end{equation}
+All unspecified connection events use the whole graph. Let $T_s(a)$
+denote the component of $a$ in the induced box $\Lambda_s$ for the
+sum of the two currents being considered.
+
+\begin{proposition}[Local source transfer]\label{prop:local}
+Let $M$ be sufficiently large and
+\[
+   M^{200}\le s,\qquad s^{200}\le R\le R_* .
+\]
+For any annulus $D$ as in \cref{lem:occupation} with $l\ge2$ and $b_D\ge1$,
+\begin{equation}\label{eq:local}
+ \sum_{v\in D}G(v)h(v)
+ \ \ge\ \frac{b_D}{2}\left(q_R-\frac{C}{b_D}-C M^{-2}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use first the comparison
+\begin{equation}\label{eq:localdrop}
+ \Q(A_R,\ T_s(0)\in\mathcal H)
+ \le\PP^{0*,\varnothing}(T_s(0)\in\mathcal H)+CR^{-1/10}
+\end{equation}
+for any family of subsets $\mathcal H$. On $A_R$, the second current's
+source cluster can touch $T_s(0)$ only by an excursion as in
+\cref{lem:detour}. Discard this exceptional event. For fixed first current
+and fixed $S=T_s(0)$ the event specifying $S$ uses only second-current
+edges incident to $S$ in $\Lambda_s$. Drop $A_R$ while keeping the
+avoidance of $S$ by the second source cluster, then apply
+\cref{lem:peel} to that current. Sum over $S$ and endpoints, proving
+\eqref{eq:localdrop}. By \cref{lem:detour} the full and local clusters
+under the measure on the right agree inside $\Lambda_M$ except with
+probability $Cs^{-1/10}$. Chebyshev and \cref{lem:occupation} give
+\begin{equation}\label{eq:tail}
+ \Q\left(A_R,\ \sum_{v\in D\cap T_s(0)}G(v)< b_D/2\right)
+ \le C/b_D+Cs^{-1/10}.
+\end{equation}
+
+We now show for $v\in D$ that
+\begin{equation}\label{eq:transfer}
+ \Q(A_R,\ v\in T_s(0))\le h(v)+C(s^{-1/32}+R^2/\chi).
+\end{equation}
+Discard endpoints $X,Y\in\Lambda_R$ (that is, discard if either is
+inside) at a total cost $O(R^2/\chi)$. Under sources $0X,eY$ switch
+$0,v$ on the event on the left, which is invariant as a function of the
+sum. The sources become $vX,0v eY$. In particular the cluster
+$T_s(e)$ contains neither $0$ nor $v$. In the first current the
+$vX$ cluster can touch $T_s(e)$ only by returning from outside
+$\Lambda_R$, since $v$ is still connected to $0$ inside $\Lambda_s$.
+The total exceptional mass after summing and dividing by $\chi^2$
+is $O(R^{-1/10})$ by \cref{lem:detour} and
+$\sum_Y\av{\sigma_0\sigma_v\sigma_e\sigma_Y}\le 3\chi$.
+For each possible $T_s(e)$ use \cref{lem:peel} on the first current,
+keeping only the specification of this local cluster and avoidance of
+it by the $vX$ cluster. Sum over $X$ using $\sum_XG(v,X)=\chi$.
+This leaves at most
+\[
+ \frac1\chi\sum_{Y\notin\Lambda_R}
+ \cW^{\varnothing,0v eY}\big[0,v\notin T_s(e)\big].
+\]
+If $0$ and $v$ are connected globally, switch them. We obtain currents
+of sources $0v,eY$. The disconnected part costs at most $h(v)$ and
+the connected part costs at most $Cs^{-1/32}$ by \eqref{eq:short}.
+If $0$ and $v$ are disconnected globally, parity pairs $e$ with
+exactly one of them, say $z$. Switch $e,z$ to obtain $ez$ in one
+current and the other near endpoint paired with $Y$ in the other.
+The short trail from $e$ to $z$ must leave $\Lambda_s$. Its
+unnormalised weight is at most $C/s$ by the single-visit bound on
+$\partial\Lambda_s$ and \eqref{eq:mms}. The sum over $Y$ cancels the
+denominator. This proves \eqref{eq:transfer}.
+
+Finally multiply \eqref{eq:transfer} by $G(v)$ and sum. The total error
+is at most $CM^2(s^{-1/32}+R^2/\chi)\le CM^{-2}$ by \eqref{eq:Rstop}
+and the stated powers. The opposite bound follows from \eqref{eq:tail}
+by counting $b_D/2$ on its complementary event inside $A_R$.
+\end{proof}
+
+\section{Pivotal bonds}\label{sec:pivots}
+Consider the pair $\PP^{a*,\varnothing}$, with far endpoint denoted by
+$X$. An ordered bond $f=(u,u')$ is marked if the sum has exactly one
+unit on the bond and deleting that unit splits the source cluster into
+separate components with $a,u$ on one side and $u',X$ on the other.
+There are no marks if $X=a$. Write $P_a(f)$ for the probability of
+this event and $P_a(f,g)$ for the probability of both marks.
+Every marked bond lies on the path joining the sources in the
+\emph{first current alone}, as every such path must traverse the cut.
+The unit therefore belongs to the first current.
+
+\begin{lemma}\label{lem:onepiv}
+For $f=(-v,e-v)$,
+\[
+ P_0(f)=\beta h(v).
+\]
+\end{lemma}
+\begin{proof}
+Remove the unique unit. The resulting sources are $0,u,u',X$ in one
+current and none in the other. The disjoint components pair $0,u$ and
+$u',X$. Switch $u',X$. Conversely in a pair with sources $0u,u'X$
+and separated roots, the bond is empty and the switch followed by the
+insertion of one unit gives the marked mass. The weight factor is
+$\beta$. Translation by $v$ and summation over $X$ give the identity.
+\end{proof}
+
+
+\subsection{The cost of two marked bonds}
+Define $H(k)=G(\lfloor k/32\rfloor e)$ for $k\ge1$. We use
+\begin{equation}\label{eq:envelope}
+ 2^{4i}H(2^i)^2\le C,\qquad
+ \sum_{0\le i\le j}2^{4i}H(2^i)^2\le C B_{2^j}.
+\end{equation}
+For the second bound take disjoint shells inside radius $2^i/128$
+and apply \eqref{eq:mms}, treating bounded $i$ separately.
+
+\begin{proposition}\label{prop:twopiv}
+There are constants $\eta,\gamma>0$ such that the following holds.
+Let $f=(u,u+e)$ and $g=(w,w+e)$, where $|u|,|w|\le R_*/4$. Set
+\[
+ r=1+\max(|u|,|w|),\qquad k=1+\min(|u|,|w|,|u-w|).
+\]
+Then
+\begin{equation}\label{eq:twopiv}
+ P_0(f,g)\le C H(r)H(k)\big(q_{k^\eta}^{\,2}
+                         +(\log(2+k))^{-\gamma}\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $u'=u+e$, $w'=w+e$. First take distinct bonds traversed in
+the order $f,g$ along the source trail. On removing the two units,
+the sum has three disjoint components joining the prescribed pairs
+\[
+       A=0u,\qquad D=u'w,\qquad E=w'X.
+\]
+Pairs with coincident endpoints specify singleton roots, with the
+whole component of that vertex understood. Switch the middle pair.
+Apart from $\beta^2$, for fixed $X$ the resulting unnormalised mass is
+\begin{equation}\label{eq:three}
+ \cW^{A\triangle E,D}[\mathcal S],
+\end{equation}
+where $\mathcal S$ specifies the three disjoint components. For upper
+bounds it suffices that the deleted configurations have this property.
+The opposite order exchanges the two bonds.
+
+We record a useful domination. The mass in \eqref{eq:three} is at most
+$G(A)G(D)G(E)$, where $G(pq)=G(p,q)$. With a nonnegative test on
+one of the three sum-components, say that of $A$, its bound is
+\[
+ G(A)G(D)G(E)\,\E^{A,\varnothing}[\text{same test on the }A\text{ component}].
+\]
+Indeed switches on separated components give either colouring of each
+pair, preserving the total, including when two endpoints coincide.
+Give $A$ the first colour and the other pairs the second. Condition on
+the full component at $A$. In its complement the mass of separated
+$D,E$ components with the sources initially in one colour is bounded by
+the product of their free correlations there, by switching one pair
+and dropping separation. Both correlations are at most the full ones.
+This proves the domination. For the middle component in the original
+colouring of \eqref{eq:three}, the argument requires no colour change
+and applies also to tests of the individual counts there.
+
+The preceding bound, summed over $X$ and divided by $\chi$, suffices
+when $k$ is bounded. In fact $G(A)G(D)\le C H(r)H(k)$ since at least
+one length is of order $r$ or larger and both are at least $k-2$.
+If $f=g$ use the one-mark bound $P_0(f)\le\beta G(u)$.
+Assume henceforth $k$ large. Let $n=\lfloor k^\eta\rfloor$ with
+$0<\eta<\min(1/20,1/(4\alpha))$ and use the two boxes
+$U=u+\Lambda_n$ and $W=w+\Lambda_n$.
+Discard $|X-w|\le k/4$ with cost at most $C G(A)G(D) k^2/\chi$
+in the endpoint average. In the rest of the proof all errors refer
+to masses summed over $X$ and divided by $\chi$.
+
+Add a third, independent sourceless current. Call the currents in
+\eqref{eq:three} $n_1,n_2$, and the new one $n_3$. We claim that,
+at cost at most $C H(r)H(k) k^{-c}$, we can switch $E$ between
+$n_1,n_3$ so that the new first current agrees with the old first
+one in $U$ and the new third agrees with the old first one in $W$.
+Here is the construction and the exceptional-set estimate.
+
+\begin{enumerate}[label=(\roman*)]
+\item Exclude the $A$ component meeting $W$ and the $E$ component
+meeting $U$. By the domination above and \eqref{eq:one}, the first
+cost is at most
+\[
+ G(D)\sum_{p\in W} G(0,p)G(p,u)\le C G(D)n^4 H(r) k^{-2}.
+\]
+In this estimate $|p|$ and $|p-u|$ are at least $k/2$, and one is at
+least $r/4$. For the desired comparison one may use
+$G(D)\le H(k)$. The second cost is at most
+$G(A)G(D)\sum_{p\in U} G(w',p)\le C G(A)G(D)n^4 k^{-2}$.
+\item Exclude any component of $n_1$ or of $n_3$ meeting both boxes.
+For $n_3$ the relative cost is at most $C n^8 k^{-4}$ by sourceless
+switching and a union bound. For $n_1$, a component that meets both
+and was not excluded in (i) lies either inside the middle sum-component
+or outside all three. In the middle use the coloured version of the
+domination above, under which the first current is sourceless.
+Outside all three, conditional on these components the remaining
+currents are sourceless on the complement. In either case the same
+$Cn^8 k^{-4}$ bound times $G(A)G(D)$ suffices.
+\item A subcurrent of $n_1+n_3$ with boundary $E$, zero on edges
+within $U$ and equal to the total on edges within $W$, now exists.
+Indeed take all components of $n_1$ meeting $W$ and all components
+of $n_3$ meeting $W$. The former include the full $w'X$ source
+component of $n_1$ and omit the $0u$ component. The latter are
+sourceless. For the switch choose a deterministic labelled subcurrent
+with these properties from the total. The exhibited components are
+only an existence proof. This distinction ensures injection of the
+colourings. Keep $n_2$ fixed.
+\end{enumerate}
+
+After this switch, dropping all constraints except the local
+disconnections bounds the surviving mass by the product weight
+$G(A)G(D)G(E)$ times the probability under $\PP^{A,D,E}$ that
+\[
+ \begin{array}{ll}
+ u\nlink u' \text{ in } U &\text{using currents }1,2,\\
+ w\nlink w' \text{ in } W &\text{using currents }2,3.
+ \end{array}
+\]
+These events hold in the image because of the agreement in (iii).
+Condition on the first and third currents. Apply the mixing covariance
+bound of \cref{lem:mix} at $u$, to the middle current with
+sources $u',w$, at inner radius $n$ and outer radius $\lfloor k/8\rfloor$.
+The second event is exterior to that radius. Independence of currents
+one and three then gives the product of the two marginal probabilities
+plus $C(\log k)^{-1/2}$. Here the sum over $X$ can be taken
+unrestricted once the local constraints have been obtained, giving
+the law $\PP^{w'*}$ for the third current. Each marginal is at most
+$q_n+C(\log k)^{-1/2}$ by \eqref{eq:replace} applied in the respective
+box. All deterministic endpoint distances are at most $2R_*$.
+The size hypotheses follow from \eqref{eq:Rstop} and the choice of
+$\eta$. As $k^2/\chi\le C k^{-1}$, including the opposite order gives
+\eqref{eq:twopiv} with $\gamma=1/2$.
+\end{proof}
+
+
+\section{From common marks to decay of avoidance}\label{sec:iteration}
+\begin{theorem}\label{thm:power}
+There are $c,C>0$, uniform for all sufficiently small $t>0$, such that
+\begin{equation}\label{eq:power}
+ q_R\le C B_R^{-c}\qquad(2\le R\le R_*).
+\end{equation}
+In particular
+\begin{equation}\label{eq:lower}
+ F'(t)\le C(\log\log(1/t))^{-c},\qquad
+ \chi(\beta_c-t)\ge \frac{c'}{t}(\log\log(1/t))^c .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose a large fixed $K>\max(10^5,10/\eta,20\alpha)$.
+Let $D_0>1$ be a sufficiently large fixed number, and take $R_j$ to
+be the first integer radius with $B_{R_j}\ge D_0^j$, stopping at the
+last such radius at most $R_*/4$. Write $J$ for its index.
+The bounded increment in \eqref{eq:mms} gives
+$D_0^j\le B_{R_j}\le D_0^j+C$ and $\log R_j\gtrsim D_0^j$
+for $j\ge1$ on increasing $D_0$. By \eqref{eq:slide}, choosing $D_0$
+large enough gives
+\begin{equation}\label{eq:powerspaces}
+ R_{j+1}\ge R_j^K,\qquad 1\le j<J.
+\end{equation}
+Use $Q_0=1$, $Q_j=q_{R_j}$ for $j\ge1$. With $\rho\in[\rho_0,1)$
+define
+\[
+ M_j=\max_{0\le i\le j}\rho^{j-i}Q_i .
+\]
+Here $\rho_0<1$ is sufficiently close to $1$, fixed below independently
+of $t$. We will prove that for a suitable $\rho$ the maxima decrease
+geometrically after a bounded initial number of steps.
+
+Fix $3\le j<J$ and consider the annulus
+$D=\{v:R_{j-1}\le |v|\le R_j\}$. It has $b_D\asymp D_0^j$.
+Use two independent pairs with laws
+$\PP^{0*,\varnothing},\PP^{e*,\varnothing}$. In this construction the
+two sourced currents have joint law $\Q$. For $v\in D$ let
+$f_v=(-v,e-v)$, and let $Z$ count the sites $v$ where $f_v$ is marked
+in the first pair and $f_v+e$ in the second. Translation invariance,
+\cref{lem:onepiv,prop:local} and Cauchy--Schwarz give
+\begin{equation}\label{eq:firstZ}
+ \E Z=\beta^2\sum_{v\in D}h(v)^2
+ \ \ge\ c D_0^j\big(Q_{j+1}-C D_0^{-j}\big)_+^2 .
+\end{equation}
+In \cref{prop:local} take $M=R_j$, $s=R_j^{200}$ and $R=R_{j+1}$.
+
+We claim that
+\begin{equation}\label{eq:secondZ}
+ \E Z^2=\sum_{v,z\in D}P_0(f_v,f_z)^2\le C D_0^{2j} M_j^4 .
+\end{equation}
+Use \cref{prop:twopiv} and group the two distances $r,k$ there into
+dyadic intervals $[2^a,2^{a+1})$, $[2^b,2^{b+1})$. At most
+$C2^{4a+4b}$ pairs are possible, according as one of the vertices
+is close to the origin or the two vertices are close together.
+Summing first over $a$ with \eqref{eq:envelope} costs at most
+$C B_{2R_j}\le C D_0^j$. For the remaining sum put
+$d_b=2^{4b}H(2^b)^2$. Group $2^b$ in $[R_i,R_{i+1})$ for $1\le i<j$,
+with a last group $[R_j,2R_j]$ and an initial group of bounded mass $2^b<R_1$.
+The initial group has bounded total $d_b$ by \eqref{eq:envelope}.
+The $i$th group costs at most $C D_0^{i+1}$ in $d_b$, and
+$k^\eta\ge R_{i-1}$ for $i\ge2$. Thus the sum with the squared
+parenthesis of \eqref{eq:twopiv} is bounded by
+\[
+ C+C\sum_{i=1}^j D_0^{i+1}
+       \big(Q_{i-1}^4+D_0^{-2\gamma i}\big)
+ \le C' D_0^j M_j^4 .
+\]
+Indeed $Q_{i-1}\le \rho^{-(j-i+1)}M_j$, $M_j\ge\rho^j$, and we can
+choose $\rho_0$ so that $D_0\rho_0^4>1$ and
+$\rho_0^4>D_0^{-2\gamma}$. Constants are uniform for $\rho\ge\rho_0$.
+This proves \eqref{eq:secondZ}.
+
+Suppose $Q_{j+1}\ge M_j/2$. Then for $j$ sufficiently large
+\eqref{eq:firstZ} and \eqref{eq:secondZ} imply $\PP(Z>0)\ge p>0$.
+Every marked bond lies in the rooted component of the corresponding
+single sourced current. The two bonds $f_v$ and $f_v+e$ share the
+vertex $e-v$. Hence the two single sourced currents have a common rooted
+site in the enlarged shell
+$\{z:R_{j-1}-1\le |z|\le R_j+1\}$ with probability at least $p$.
+This conclusion no longer involves the auxiliary sourceless currents.
+
+Let $m=\lfloor R_{j-1}^{1/10}\rfloor$. Define $V_j$ to be the event
+that a common site in this enlarged shell has, in each of the two
+single currents, a path to $\partial\Lambda_m$ staying at radii at
+least $m$. A rooted meeting implies $V_j$ by stopping each path at
+its first hit of that boundary, so $\Q(V_j)\ge p$.
+Conversely a witnessing path whose component misses its own root
+forces a nonroot component from radius $m$ to radius $R_{j-1}-1$.
+For each site on $\partial\Lambda_m$ remove the sources by
+\cref{lem:peel} on its component, then use sourceless switching
+and \eqref{eq:mms}. The cost is at most $C m^3/R_{j-1}$.
+If the two components both contain their roots but the connection
+fails in $\Lambda_{R_{j+1}}$, \cref{lem:detour} at inner radius
+$R_j+1$ applies to at least one of the currents. Thus
+\begin{equation}\label{eq:V}
+ \Q(A_{R_{j+1}}\cap V_j)
+ \le C\big(m^3/R_{j-1}+R_{j+1}^{-1/10}\big).
+\end{equation}
+
+Now $A_{R_{j-2}}$ and $V_j$ are events on separated edge sets.
+Use \cref{lem:mix} with $n=R_{j-2}$ and $N=\lfloor m/2\rfloor$
+for the two susceptibility-weighted laws. The covariance error
+is $O((\log N)^{-1/2})$. Using \eqref{eq:V}, \eqref{eq:powerspaces}
+and $\log R_i\gtrsim D_0^i$, we have for some $\kappa>0$
+independent of $\rho$,
+\begin{equation}\label{eq:shrink}
+ Q_{j+1}\le (1-p)Q_{j-2}+C D_0^{-\kappa j}
+ \qquad\text{if }Q_{j+1}\ge M_j/2 .
+\end{equation}
+No relative form of the mixing lemma was used.
+
+Take $\rho\in[\rho_0,1)$ with $\rho>1/2$, $\rho>D_0^{-\kappa}$ and
+$(1-p)\rho^{-2}<\rho$. If $Q_{j+1}<M_j/2$ then $M_{j+1}=\rho M_j$.
+Otherwise \eqref{eq:shrink}, $Q_{j-2}\le\rho^{-2}M_j$ and
+$M_j\ge\rho^j$ give the same conclusion for all sufficiently large $j$.
+It follows that $Q_j\le C\rho^j$ for all $j\le J$. Monotonicity and
+the definition of $R_j$ give \eqref{eq:power} up to $R_*/4$.
+The remaining factor of four in radius adds only bounded bubble mass.
+For the finitely many early indices or if no scale fits, enlarge $C$.
+Finally \cref{lem:hardy} at $R_*$ and \eqref{eq:Fprime} give the
+derivative bound. Integrate from zero using $F(0+)=0$ and monotonicity
+of the upper bound as a function of $t$. This proves \eqref{eq:lower}.
+\end{proof}
+

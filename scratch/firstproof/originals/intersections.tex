@@ -1,0 +1,596 @@
+\section{An intersection law and a bound on the fourth cumulant}
+\label{sec:intersection}
+
+For the rest of this calculation take $\beta<\beta_c$, write
+$h_x=1/\chi$ and $B=B_\infty$. For a finite vertex set $K$ let
+\[
+ \mu(K)=\sum_{x,y} h_x h_y W^{xy}(K),\qquad
+ \mu_p(K)=\mu(K)\ind_{\{p\in K\}} .
+\]
+As in \cref{lem:clock}, $W^{xy}$ uses an independent sourceless
+supplement. The measure $\mu$ has infinite mass on the lattice,
+but $\mu_p$ is a probability by \eqref{eq:one}. In fact it is the
+law of the component at $p$ for $\PP^{p*,p*}$, by switching at $p$.
+This is a law biased by a visit, also called a Palm law.
+In all uses of $h$ on an induced subgraph the normalisation is kept
+at the full-lattice value. Define the dimensionless interaction
+\[
+ g=\frac{1}{\chi^4}\sum_{x,y,z} I(0,x;y,z).
+\]
+
+\begin{theorem}\label{thm:intersections}
+Let $K,K'$ be independent with law $\mu_p$.
+For $X=|K\cap K'|$ the following limits hold as $t\downarrow0$,
+\begin{equation}\label{eq:gamma}
+   X/(2B)\ \Longrightarrow\ \operatorname{Gamma}(2,1),
+       \qquad 2B\,\E(1/X)\longrightarrow 1 .
+\end{equation}
+The limiting density is $x e^{-x}\ind_{\{x>0\}}$.
+In particular
+\begin{equation}\label{eq:gbound}
+    0\le g\le \frac{1+o(1)}{2B}.
+\end{equation}
+\end{theorem}
+
+The two currents in each component law have the \emph{same} root.
+The two components are built from four independent currents.
+This experiment differs from the one for $q_\infty$.
+To obtain \eqref{eq:gbound}, we use a one-sided comparison between
+a deleted-set response and a probability of intersection.
+No identity of these two quantities is presumed.
+
+In particular $B_\rho/B\to1$, where the radii are as in \cref{sec:markaux}. Indeed the tail beyond
+$t^{-1/2}T^2$ is at most $C\chi t T^{-4}=O(T^{-3})$, and the
+intervening dyadic shells cost $O(B\log T/T)$ by the argument
+after \eqref{eq:slidU}. 
+The main step is the following annular form of the distributional
+limit. In little-oh statements concerning an annulus, constants are
+uniform in its inner radius, and the limit is as $R\to\infty$ with
+$R\le\rho$ (in particular $t\to0$).
+\begin{proposition}\label{prop:annular}
+For $0\le r<R\le\rho$, put $A=\{x:r<|x-p|\le R\}$. For every fixed
+$s\ge0$,
+\begin{equation}\label{eq:annular}
+  \E\exp\left(-s\frac{|K\cap K'\cap A|}{2B_R}\right)
+    =\left(\frac{1+s B_r/B_R}{1+s}\right)^2+o(1).
+\end{equation}
+\end{proposition}
+We prepare estimates for its proof.
+
+\subsection{Tree estimates for the Palm law}
+In particular for $p_0,\ldots,p_k$ the mass
+$\sum_K\mu(K)\prod_{i=0}^k\ind_{\{p_i\in K\}}$ is at most
+\begin{equation}\label{eq:pathmu}
+ C_k \sum_{\pi\in\mathfrak S_{k+1}}
+                   \prod_{i=0}^{k-1} G(p_{\pi(i)},p_{\pi(i+1)}),
+\end{equation}
+where permutations now act on $0,\ldots,k$. This follows in the
+lattice limit by summing $x,y$ against $h$ and $Gh=1$.
+The current limits at fixed subcritical temperature are as in
+\cref{sec:inputs}.
+
+\subsection{A regular majorant and a tree summation convention}
+In this section only, put $\langle r\rangle=1+r$ for $r\ge0$,
+and fix $\epsilon=1/100$. Set
+\[
+ b_i=\sum_{l\ge0}2^{-\epsilon|l-i|} 4^l G^\circ(2^l e),\qquad
+ H(x)=C_0 4^{-i} b_i
+   \quad (2^i\le 1+|x|<2^{i+1}).
+\]
+Use $H(x,y)=H(x-y)$ or $H(r)$ for the associated radial
+function. This replaces the earlier pivotal envelope. We choose
+$C_0$ large enough that $H\ge G^\circ$ by \eqref{eq:mms}.
+The $b_i$ are bounded, and for $i\ge0$,
+$b_i\gtrsim(1+i)^{-1}$ and $2^{-\epsilon}\le b_{i+1}/b_i\le2^\epsilon$.
+Thus $H$ is decreasing in the weak sense and has bounded ratios
+under fixed dilations. In particular
+\begin{align}
+  H(x,y)H(y,z)&\lesssim H(x,z)(H(x,y)+H(y,z)),\label{eq:3G}\\
+  \sum_{|x|\le C_1 R} H(x)^2 &\lesssim_{C_1} B_R,\qquad
+       R\le \rho,\quad C_1\ge1\ \text{fixed}.\label{eq:Hbubble}
+\end{align}
+For the first, one distance is at least half $|x-z|$. For the
+second, use the summable convolution on the dyadic indices
+and the bounded contribution from indices above
+$\lfloor\log_2 R\rfloor$ to the squared sum below this cutoff.
+Use disjoint shells as in \cref{lem:hardy} to bound
+$\sum_{2^i\le R}(4^i G^\circ(2^i e))^2\lesssim B_R^\circ$ and then
+$B_R^\circ\lesssim B_R$. In particular $B_R\to\infty$ uniformly
+in this range as $R\to\infty$.
+
+Here and below take one vertex fixed and $k$ labelled vertices
+summed in its box of radius $C_1 R$. For a spanning tree $\mathcal T$
+write $H_{\mathcal T}$ for the product of $H$ along its edges.
+Changing to edge increments gives
+\begin{equation}\label{eq:treesum}
+       \sum H_{\mathcal T}^2\lesssim_k B_R^k.
+\end{equation}
+If any two specified labels are within a fixed distance $M$,
+the bound improves to $C_{M,k} B_R^{k-1}$, since after fixing all
+but one increment on their tree path the remaining increment
+ranges over a translate of $\Lambda_M$. The same rules hold for
+a geometric mean of squares of different trees by H\"older.
+One can also gain a little-oh of $B_R^k$ with a bounded factor
+tending uniformly to zero when all mutual distances tend to infinity,
+by fixing $M$ large and then sending $R$ to infinity.
+
+For example define
+\[
+   V_F(K)=\sum_{x\in K} F_x,\qquad
+ 0\le F_x\le H(p,x)\ind_{\{|p-x|\le C_1 R\}} .
+\]
+Then for every fixed positive integer $k$,
+\begin{equation}\label{eq:momentF}
+  \E_{\mu_p}V_F^k\lesssim_k B_R^k .
+\end{equation}
+Combine the spanning paths in \eqref{eq:pathmu} with the product
+of $F$'s, which is bounded by the star tree rooted at $p$, and
+use Cauchy--Schwarz.
+
+
+\subsection{Small quadratic variations from three separated sites}
+On any induced subgraph $D$ let $M=G_D$ at the starting $\beta$,
+$A_C=M-G_{D\setminus C}$, and $C_q$ be the component of $q$ in
+a double sourceless current on $D$. For $q\notin D$ set the jumps
+to zero. Let $d_C=A_C h$. Uniformly in $D$ we have the following
+estimates.
+
+\begin{lemma}\label{lem:squarejump}
+For $a,q,v$ at mutual distances at most $C_1 R$, $R\le\rho$,
+and $l=1+\min(|a-q|,|a-v|,|q-v|)$, there is a fixed $\nu>0$
+such that
+\begin{align}
+ \E_D^{\varnothing,\varnothing} A_{C_q}(a,v)^2
+      &\lesssim (\log(2+l))^{-\nu}
+               H(a,q)H(a,v)H(q,v),\label{eq:sq2}\\
+ \E_D^{\varnothing,\varnothing} d_{C_q}(a)^2
+      &\lesssim (\log(2+|a-q|))^{-\nu} H(a,q).\label{eq:sq1}
+\end{align}
+\end{lemma}
+\begin{proof}
+The argument of \eqref{eq:loopresponse} applies in $D$. Bound
+one of the two factors of $A$ by \eqref{eq:hole} and apply the
+exchange to the other, then use \eqref{eq:cjnH} to compare $I_D$
+to the full-lattice interaction. This bounds the left side of
+\eqref{eq:sq2} by
+\[
+    2\sum_z G(a,z)G(v,z)G(q,z) I_\beta(a,v;q,z).
+\]
+For \eqref{eq:sq1} omit $G(v,z)$, using $Mh\le1$, and replace
+$I_\beta(a,v;q,z)$ by $I_\beta(a,h;q,z)=\sum_v h_v I_\beta(a,v;q,z)$.
+
+For both estimates apply \eqref{eq:ag} with $x=a$, $y=q$.
+After replacing one depleted two-point function by the full one,
+the remaining disconnection probability in a bond term $(u,w)$ is
+$\PP^{au,qw}(u\nlink w)$. Replace $G(a,u)$ by $C G(a,w)$.
+The contact term can be included at $w=a$. In the second estimate
+sum over $v$ using $Gh=1$. The resulting bound in both cases is
+\begin{equation}\label{eq:twostar}
+ C\sum_{w,z} P(z)H(z,w)P(w)\psi(w),\qquad
+ P(z)=\prod_{x\in\mathbf x} H(x,z),
+\end{equation}
+where $\mathbf x=(a,v,q)$ or $(a,q)$ respectively.
+Take $\psi(w)=1$ except that for
+$m=\min(|w-a|,|w-q|)$ large and
+$\max(|w-a|,|w-q|)\le\rho_2$ we can use
+$\psi(w)=(\log(2+m))^{-\nu}$ for some fixed small $\nu$.
+Indeed use \cref{lem:mix} at radius
+$N=\lfloor \min(m/4,R_*/2)\rfloor$, imposing disconnection only
+inside a box of radius $N^\delta$ with $\delta$ small.
+The endpoint replacement proof there only needs the lower bound
+on $G$ at the deterministic endpoint distances and intermediate
+shells, available up to $2\rho_2$ by the comparison preceding
+\cref{prop:annular}. It applies even if the endpoint is beyond
+$2R_*$. Use \cref{thm:power} and the argument following
+\eqref{eq:remoteavoid} for the lower bound on the truncated
+bubble. Here $\log N\gtrsim\log m$ in the indicated range.
+
+By the fractional integration estimate of \eqref{eq:potblock}
+and $H(z)\lesssim (1+|z|)^{-2}$, the sum in
+\eqref{eq:twostar} is at most
+$C\|P\|_{4/3}\|P\psi\|_{4/3}$. We give the norm estimates for all
+relative positions. Let $d$ be one plus the smallest distance
+of a pair of labels in $\mathbf x$, $D_0$ one plus the largest,
+and put $\bar b_s=b_{\lfloor\log_2 s\rfloor}$ for $s\ge1$.
+Then
+\begin{equation}\label{eq:Pbudget}
+  \|P\|_{4/3}\lesssim
+     \frac{\bar b_d^2}{d}\,
+     \begin{cases}
+         H(D_0),& |\mathbf x|=3,\\
+         1,&|\mathbf x|=2 .
+     \end{cases}
+\end{equation}
+For a closest pair the product of its kernels has norm at most
+$C\bar b_d^2/d$. Within distance $O(d)$ one of its two kernels
+is at most $C H(d)$ and the other has $4/3$-norm there at most
+$C\bar b_d d$. On dyadic shells of radius $s\gg d$ the cost is
+$O(\bar b_s^2/s)$. These bounds sum by the choice of $\epsilon$.
+For a third site at distance $D_0-1$ from one of the pair, its
+distance from the other is at least $(D_0-1)/2$ by the closest
+pair choice. Use the supremum bound $C H(D_0)$ for the third
+kernel except in the ball of radius $(D_0-1)/4$ at that site.
+There the cost is at most $C H(D_0)^2 \bar b_{D_0}D_0$,
+which also satisfies \eqref{eq:Pbudget}. Bounded $D_0$ is
+absorbed by the constant.
+
+For $\|P\psi\|_{4/3}$ the same bound gains
+$(\log(2+d))^{-\nu}$. In fact within distance $\sqrt d$ of either
+$a$ or $q$ for large $d$, one kernel has norm
+$O(\bar b_{\sqrt d}\sqrt d)$, and each of the others costs at most
+$C H(d)$, with at least one costing at most $C H(D_0)$ in the
+three-site case. This gives a power gain. On the far region
+where one of the two distances exceeds $\rho_2$, all distances
+are at least $\rho_2/2$ for small $t$.
+Use the two-site norm bound on this tail $C/\rho_2$ and, if
+present, bound the extra kernel by $C H(D_0)$.
+Since $d/\rho_2\lesssim T^{-96}$ and $\bar b_d\gtrsim T^{-1}$,
+this suffices. Elsewhere use the improved $\psi$.
+Squaring the size in \eqref{eq:Pbudget} now gives
+\eqref{eq:sq2} and \eqref{eq:sq1}, since
+$\bar b_d^4/d^2\lesssim H(d)$.
+\end{proof}
+
+
+\subsection{Concentration of weighted visits under the Palm law}
+We need concentration around twice the ordinary one-arm mean, also
+for the majorant. For any $F$ as in \eqref{eq:momentF}, set
+$u_F=\sum_x G(p,x)F_x\lesssim B_R$.
+
+\begin{lemma}\label{lem:palmconc}
+Uniformly over these $F$, for every fixed $k\ge1$,
+\[
+       \E_{\mu_p}|V_F-2u_F|^k=o(B_R^k).
+\]
+\end{lemma}
+\begin{proof}
+For one arm under $\PP^{p*,\varnothing}$ use $V_F$ on the
+component of $p$. Its mean is $u_F$ and its variance is $O(B_R)$.
+Indeed translate $p$ to $0$. As in \cref{lem:occupation} use
+\eqref{eq:two} on $|i|\le |j|$. The term
+$F_i F_j G(j)G(i,j)$ costs $O(B_R)$ since
+$\sum_{|i|\le |j|} F_i G(i,j)\lesssim1$.
+For the other term use
+\[
+ \sum_{|j|\ge |i|} F_j |G(i,j)-G(j)|\lesssim 1 .
+\]
+For $|i|\le |j|\le4|i|$ sum the infrared bounds using
+$F_j\lesssim(1+|i|)^{-2}$. Beyond $4|i|$, apply \eqref{eq:grad}
+and sum $C |i|(1+|j|)^{-5}$. This gives the square of the mean
+up to $O(B_R)$, including a bounded cost per shell for ties.
+
+For two arms the mean is $2u_F+o(B_R)$. In fact the analogue of
+\eqref{eq:loss} with both outer arguments summed against $h$ reads
+\begin{equation}\label{eq:palmpair}
+  \mu_p(z\in K)=2G(p,z)-\E^{\varnothing,\varnothing}d_{C_z}(p)^2.
+\end{equation}
+This uses $Gh=1$ and gives the claim by \eqref{eq:sq1}
+and \eqref{eq:Hbubble}. To estimate the second moment we use
+a short interval of the clock evolution. Run the deletion process
+at rates $F_x$, and put $m_\tau=(G_{D_\tau}h)(p)$, with initial
+graph the whole lattice. Then
+\begin{align}
+ \E m_\tau
+     &=\E^{p*,\varnothing}e^{-\tau V_F},&
+ \E m_\tau^2&=\E_{\mu_p}e^{-\tau V_F}.\label{eq:palmclock}
+\end{align}
+For the first equality use \eqref{eq:clockL} with the new rates.
+For the second expose all components hit by the clocks in the
+$\mu_p$ mass with the indicated survival weight. In its complement
+the remaining mass from clusters visiting $p$ is the squared row
+sum against $h$ by \eqref{eq:one}. Both sides are zero if $p$ is
+deleted. This gives the identity including the case of coincident
+endpoints.
+
+All the clock evolutions used from here on have finitely many
+sites with positive rates. On the infinite lattice they are defined
+by the same exposure as in \cref{sec:clocks}. For fixed subcritical
+temperature all the exposed components have finite size almost
+surely by the squared-correlation bound. Given their vertex sets
+and counts, the unexposed part has the free law in the complement,
+by taking the finite-box factorisation to the limit for each possible
+finite exposure. This also proves \eqref{eq:palmclock} by truncating
+the summed endpoints and then using monotone convergence. Matrix
+entries, row sums against $h$ and the total jump rate are bounded
+during any one such experiment, so generator and martingale formulas
+apply, alternatively by the same finite-box limit.
+
+The drift of $m_\tau$ is $-a_\tau$ where
+\[
+ a_\tau=\sum_x F_x G_{D_\tau}(p,x)(G_{D_\tau}h)(x)
+      \in[0,u_F].
+\]
+Its martingale part $N_\tau$, starting at zero, satisfies
+$\E N_\tau^2\le \tau\,o(B_R)$ by \eqref{eq:sq1} for the
+instantaneous jump squares, using again \eqref{eq:Hbubble}.
+For $0<c\le1$ take $\tau=c/B_R$. Then
+\[
+ m_\tau=1-\tau u_F+N_\tau+\Delta,\qquad
+ 0\le \Delta=\int_0^\tau(u_F-a_s)\,\dd s\le C c .
+\]
+By the first identity of \eqref{eq:palmclock},
+$\E\Delta\le\tau^2\E^{p*,\varnothing}V_F^2/2\lesssim c^2$.
+Consequently $\Var m_\tau\le C c^3+o(1)$ for each fixed $c$.
+The one-arm variance bound and Taylor's inequality give
+\[
+ (\E m_\tau)^2\le 1-2\tau u_F+2\tau^2u_F^2+C c^3+o(1)
+\]
+for small $c$. On using the second identity of \eqref{eq:palmclock}
+with the lower Taylor bound through order three, \eqref{eq:momentF}
+for the third moment, and the two-arm mean estimate, we obtain
+\[
+   \limsup_{R\to\infty}
+      \frac{\E_{\mu_p} V_F^2-4u_F^2}{B_R^2}\le C c .
+\]
+Let $c$ decrease to zero to obtain the assertion for $k=2$.
+The higher moment bounds \eqref{eq:momentF} and interpolation
+give the result for every fixed $k$.
+\end{proof}
+
+
+\subsection{Clocks on a second random component}
+\begin{proof}[Proof of \cref{prop:annular}]
+Put $b=2B_R$, $d=1-B_r/B_R$. Draw $K$ with law $\mu_p$
+and put $U=K\cap A$. Keeping $U$ fixed run an independent
+deletion process from the full graph with rate $1/b$ at each
+site of $U$ and zero elsewhere. Write $M_s=G_{D_s}$ and
+\[
+       X_s(i)=(M_s h)(i),\qquad
+       Y_s(i)=\frac1b\sum_{q\in U}M_s(i,q).
+\]
+Here $X_s$ is a vector and $X$ in \cref{thm:intersections} is a
+cardinality. Conditional on $K$, the second identity of
+\eqref{eq:palmclock} gives
+\begin{equation}\label{eq:condlap}
+    \E_{K'} e^{-s|K'\cap U|/b}
+          =\E_{\rm clocks} X_s(p)^2 ,
+\end{equation}
+where the clock expectation includes the independent current.
+For $Z=X,Y$ the exact evolution is
+\begin{equation}\label{eq:twoODE}
+ Z_s(i)=Z_0(i)-\int_0^s \frac1b\sum_{q\in U}
+                   M_v(i,q) Z_v(q)\,\dd v +N_s^Z(i),
+\end{equation}
+with martingales starting at zero, by \eqref{eq:clockG} with
+site-dependent rates. We will prove
+$X_s(p)=1-ds/(1+s)+o(1)$ in $L^1$, enough since $0\le X_s\le1$.
+
+For a random vector $f$ use the seminorm
+\[
+ \|f\|_A=\E\sum_{i\in U}\frac{H(p,i)}b |f(i)|.
+\]
+Its total weight $\|1\|_A$ is bounded by \eqref{eq:momentF}.
+Let
+\[
+       L_i=\frac1b\sum_{w\in K:\,|w-i|\le2R}H(i,w),
+       \qquad
+       l_R=\frac2b\sum_{|z|\le2R} G(z)H(z)\lesssim1 .
+\]
+For every fixed positive integer $k$,
+\begin{equation}\label{eq:weightrows}
+ \E_{\mu_p}|L_p-l_R|^k=o(1),\qquad
+ \E\sum_{i\in U}\frac{H(p,i)}b
+    \left(|L_p-l_R|^k+|L_i-l_R|^k\right)=o(1).
+\end{equation}
+The first is \cref{lem:palmconc}. For the term with $L_p$ in
+the second assertion the weight is bounded by $L_p$.
+For the term with $L_i$ exchange the two roots. Explicitly, for
+any nonnegative translation-covariant $f(i,K)$,
+\begin{equation}\label{eq:reroot}
+ \E_{\mu_p}\sum_{i\in U}\frac{H(p,i)}b f(i,K)
+   =\E_{\mu_p} f(p,K)\sum_{i\in U}\frac{H(p,i)}b .
+\end{equation}
+Indeed the underlying measure is $\mu$ with both visits specified.
+Translate each summand by $p-i$, using symmetry of the annulus.
+This proves \eqref{eq:weightrows}, and the corresponding moments
+of $L_i,L_p$ without centring are bounded.
+
+\paragraph{Initial values.}
+We have $X_0=1$,
+$\E|Y_0(p)-d|=o(1)$ by \cref{lem:palmconc}, and
+\begin{equation}\label{eq:rowinit}
+           \|Y_0-1\|_A=o(1).
+\end{equation}
+For the latter, first take all of $K$ within distance $2R$ of
+$i$ in $Y_0(i)$. Use \cref{lem:palmconc} on the row with kernel
+$G$ and \eqref{eq:reroot}, since $B_{2R}/B_R=1+O(1/B_R)$.
+The error from omitting $z\in K$ with $|z-p|\le r$ or
+$|z-p|>R$ is at most
+\[
+  \frac1{b^2}\sum_{\substack{i\in A,\ |z-i|\le 2R\\ z\notin A}}
+           H(p,i)H(i,z)\mu_p(i,z\in K).
+\]
+Use \eqref{eq:pathmu} and Cauchy--Schwarz with
+\eqref{eq:treesum}. The squared tree $H(p,i)^2 H(i,z)^2$
+on this restricted set costs only $O(B_R)$. To see it for
+$|z-p|>R$, either $|i-p|>R/2$ or $|z-i|>R/2$, with that
+increment in a bounded number of dyadic shells. For $|z-p|\le r$
+and $|i-p|\le2r$ use $|i-p|>r$. If $|i-p|>2r$, the sum in $z$
+of $H(i,z)^2$ is bounded by $C(1+r)^4/(1+|i-p|)^4$.
+These estimates prove \eqref{eq:rowinit}.
+
+\paragraph{The martingale terms.}
+For any fixed $s_0<\infty$ and $Z=X,Y$ we claim
+\begin{equation}\label{eq:noise}
+ \sup_{0\le s\le s_0}
+    \left(\E |N_s^Z(p)|+\|N_s^Z\|_A\right)=o(1).
+\end{equation}
+We give the bounds on jump squares explicitly. Denote the right
+sides of \eqref{eq:sq1} and \eqref{eq:sq2}, including a sufficiently
+large multiplicative constant, by $D_1(i,q)$ and $D_2(i,q,v)$.
+For $i=p$ or $i\in U$, the instantaneous brackets are bounded by
+\begin{align}
+ \mathcal B_X(i,K)&=\frac1b
+       \sum_{q\in K\cap(i+\Lambda_{2R})}D_1(i,q),\notag\\
+ \mathcal B_Y(i,K)&=\frac1{b^3}
+   \sum_{q,v,w\in K\cap(i+\Lambda_{2R})}
+       \sqrt{D_2(i,q,v) D_2(i,q,w)}.\label{eq:brtree}
+\end{align}
+Indeed for $Y$ use Cauchy--Schwarz on the jumps at $v,w$ for
+the deletion at $q$, and enlarge $U$ in both bounds.
+All the distance restrictions of \cref{lem:squarejump} hold,
+regardless of the random state.
+
+For both $Z$ we have
+\[
+   \E_{\mu_p}\mathcal B_Z(p,K)=o(1),\qquad
+   \E_{\mu_p}\mathcal B_Z(p,K)L_p=o(1).
+\]
+For $X$ use \eqref{eq:pathmu} and \eqref{eq:treesum} with the
+vanishing logarithmic factor. For $Y$, apart from the logarithmic
+factor, the square root in \eqref{eq:brtree} is the geometric mean
+of two trees on $i,q,v,w$, one with edges $iq,iv,iw$ and the other
+with edges $iq,qv,qw$. Combine them with the path bound for the
+three visits. The product is a geometric mean of three \emph{squared}
+trees with exponents $1/4,1/4,1/2$. The sum is $o(B_R^3)$ by
+\eqref{eq:treesum}. With $L_p$ present, attach its extra vertex
+as a leaf at $p$ in the two trees, using the path bound including
+this vertex. The sum is now $o(B_R^4)$, with denominator $b^4$.
+The second expectation and \eqref{eq:reroot} treat the norms on
+$U$. The martingale isometry conditionally on $K$, followed by
+Cauchy--Schwarz, proves \eqref{eq:noise}.
+
+\paragraph{Stability of the two equations.}
+Whenever $|f(i)|\le C(1+L_i)$ on $U$, uniformly in the randomness,
+\begin{equation}\label{eq:propA}
+  \left\|\frac1b\sum_{q\in U}M_s(\cdot,q) f(q)\right\|_A
+        \le C'\|f\|_A+o(1).
+\end{equation}
+Indeed $M_s\le H$ entrywise. Use \eqref{eq:3G} to bound the left
+side by
+\[
+ C'\E\sum_{q\in U}\frac{H(p,q)}b |f(q)|(L_p+L_q).
+\]
+Replace the two $L$'s by $l_R$ using \eqref{eq:weightrows} and
+Cauchy--Schwarz. At the root $p$ the corresponding expected
+absolute value is at most $\|f\|_A$ directly.
+
+Let $z_s=(1+s)^{-1}$. On $U$ both
+$|X_s(i)-z_s|,|Y_s(i)-z_s|$ are bounded by $2+L_i$.
+Subtract $z_s=1-\int_0^s z_v^2\dd v$ from \eqref{eq:twoODE}
+for $Y$ on $U$. In the integrand subtract $z_v$ from each
+$Y_v(q)$ first, leaving the term $z_v(Y_v(i)-z_v)$ since the
+row sum of $M_v/b$ over $U$ is $Y_v(i)$.
+By \eqref{eq:rowinit}, \eqref{eq:noise} and \eqref{eq:propA},
+\[
+     \|Y_s-z_s\|_A\le o(1)+C\int_0^s\|Y_v-z_v\|_A\,\dd v
+\]
+uniformly on bounded time intervals. Gronwall gives
+$\|Y_s-z_s\|_A=o(1)$. The same subtraction for $X$, again with
+remaining term $z_v(Y_v(i)-z_v)$, gives $\|X_s-z_s\|_A=o(1)$.
+
+Now evaluate \eqref{eq:twoODE} at $p$. Replacing the variables
+$Y_v(q)$ and $X_v(q)$ on $U$ by $z_v$ costs $o(1)$ in $L^1$.
+The common integrand becomes $z_v Y_v(p)$.
+Since $Y_0(p)\to d$ in the sense of vanishing $L^1$ difference,
+Gronwall gives
+\[
+  \E |Y_s(p)-d z_s|=o(1),\qquad
+  \E |X_s(p)-(1-d+d z_s)|=o(1).
+\]
+These conclusions allow $d$ to vary with the annulus.
+Substituting in \eqref{eq:condlap} proves \eqref{eq:annular}.
+\end{proof}
+
+
+\subsection{The lower tail and the inverse moment}
+\begin{proof}[Proof of \cref{thm:intersections}]
+First take $r=0,R=\rho$ in \cref{prop:annular}. The extra
+intersection at $p$ contributes $1$ and
+$\E |(K\cap K')\setminus(p+\Lambda_\rho)|\le 4(B-B_\rho)$ by
+\eqref{eq:palmpair} and independence. Thus the limiting Laplace
+transform of $X/(2B)$ is $(1+s)^{-2}$ and we obtain weak
+convergence. The inverse moment requires a separate argument.
+
+Translate to $p=0$ and write $X_R=|K\cap K'\cap\Lambda_R|$,
+$X_{r,R}=X_R-X_r$. There are constants $C,\lambda>0$ such that
+\begin{equation}\label{eq:inverseUI}
+     \PP(X\le u)\le C (u/B)^{1+\lambda}
+             \qquad(1\le u\le B).
+\end{equation}
+The power strictly larger than one here uses the mixing
+improvement in \cref{thm:strongmix}.
+
+We first explain localisation for the Palm law. For
+$s\le l^{1/100}$ the full cluster at $0$ of a pair of independent
+currents of law $\PP^{0*}$ agrees inside $\Lambda_s$ with its
+version restricted to $\Lambda_l$, except with probability at
+most $C l^{-1/10}$. Indeed repeat \cref{lem:detour} with two
+long trails, both starting at zero. Each has return cost
+$C m^3/l$ for $m=\lfloor l^{1/6}\rfloor$. Off the union of the
+two trails a residual path costs \eqref{eq:resid}. For exterior
+localisation inside an annulus $r<|x|\le R$, take
+$m=\lfloor r^{1/10}\rfloor$ and replace membership in the full
+cluster by a connection to $\partial\Lambda_m$ at radii at least
+$m$. All true memberships are counted. Any spurious one gives a
+component off the rooted component from radius $m$ to radius $r$.
+Conditionally on the rooted component the residual is a double
+sourceless current on its complement, since all sources are in
+the root component. Hence the probability of any discrepancy is
+at most $C m^3/r$ by \eqref{eq:resid}. Apply these estimates to
+both copies.
+
+Choose a large fixed $K_0$, and a much larger fixed $D>K_0$.
+Let $R_i$ be the first radius where $B_{R_i}\ge D^i$, up to the
+last such $R_J\le R_*$. For $2\le i\le J$ let $r_i$ be the
+first radius with $B_{r_i}\ge K_0 D^{i-1}$. From
+\eqref{eq:slide} with bounded overshoot $B_{R_i}-D^i=O(1)$,
+by taking $K_0$ large we have $r_i\ge R_{i-1}^{C_0}$ for
+$C_0$ as large as needed. In particular
+$R_{i-1}^{200}\le\lfloor r_i^{1/10}/2\rfloor^\delta$, where
+$\delta$ is from \cref{thm:strongmix}.
+Apply the covariance estimate to the four independent currents
+as in \cref{lem:mix}, with the preceding localisations at
+$l=\lceil R_{i-1}^{200}\rceil$ and $m=\lfloor r_i^{1/10}\rfloor$,
+decreasing the outer radius to $\lfloor m/2\rfloor$.
+Enlarge $C_0$ to accommodate rounding. This gives
+\begin{equation}\label{eq:iterUI}
+ \PP(X_{R_i}\le u)
+    \le \PP(X_{R_{i-1}}\le u)\PP(X_{r_i,R_i}\le u)
+                             +C_D D^{-i(1+\zeta)}.
+\end{equation}
+In fact the left event implies the two events on the right,
+and $\log r_i\gtrsim K_0 D^{i-1}$ by the infrared bound.
+
+For $u\le D^{i-1}$ use \cref{prop:annular} with $s=D/K_0$.
+Exponential Markov gives, for sufficiently large $i$ with
+$D,K_0$ fixed,
+\[
+ \PP(X_{r_i,R_i}\le u)\le
+ e^{1/(2K_0)}
+   \left[\left(\frac{1+s B_{r_i}/B_{R_i}}{1+s}\right)^2+o(1)\right]
+       \le 10 K_0^2/D^2.
+\]
+Here the little-oh is uniform because $B_{R_i}\ge D^i$.
+Fix $0<\lambda<\min(1,\zeta)$ and take $D$ large enough that
+$10 K_0^2/D^2\le \tfrac12 D^{-1-\lambda}$. Iteration of
+\eqref{eq:iterUI} now gives $\PP(X_{R_J}\le u)\lesssim
+(u/D^J)^{1+\lambda}$. More explicitly start with the trivial
+bound one up to the larger of a fixed index and
+$\lceil\log_D u\rceil$. The subsequent errors are bounded by a
+geometric sum after multiplication by $D^{i(1+\lambda)}$.
+If the initial index exceeds $J$, increase the constant.
+Since $B\lesssim B_{R_*}\lesssim D^J$ by \eqref{eq:bcompare}
+and the choice of $J$, this proves \eqref{eq:inverseUI}.
+Together with $X\ge1$ it proves uniform integrability of $2B/X$.
+The limiting inverse moment is $\int_0^\infty e^{-x}\dd x=1$.
+
+Finally, condition on a source component $K$ with law
+$W^{xy}$. For any $z,w$,
+\[
+ A_K(z,w)\le\sum_{K'} W^{zw}(K')\ind_{\{K\cap K'\ne\varnothing\}}
+\]
+by the proof of \eqref{eq:hole} before the union bound.
+Use $I(x,y;z,w)=\sum_K W^{xy}(K) A_K(z,w)$ and sum the four
+endpoints against $h$, per unit volume. To make this last step
+precise, first anchor $x=0$, and replace the indicator of a
+nonempty intersection by
+$\sum_{p\in K\cap K'}1/|K\cap K'|$ (zero for the empty sum).
+Translate each summand by $-p$. The sum over $p$ now sums over
+the first endpoint, and all four endpoints are free, with both
+components required to contain zero. By nonnegativity and
+translation invariance the resulting expression is exactly
+$\E_{\mu_0\otimes\mu_0}(1/X)$. This proves
+\eqref{eq:gbound}.
+\end{proof}
+

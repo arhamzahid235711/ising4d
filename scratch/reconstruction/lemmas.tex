@@ -1,0 +1,513 @@
+\section{Current identities and preliminary estimates}\label{sec:currents}
+\subsection{Switching and normalisation}
+On finite graphs use weights $w(n)=\prod_f J_f^{n(f)}/n(f)!$ on
+nonnegative integer edge counts with bond strengths $J_f\in[0,\beta]$.
+In the undepleted model $J_f=\beta$. Write $\partial n$ for the vertices
+with odd incident total. The current partition function with sources $A$
+is $Z^A$. Then $Z^A/Z^\varnothing=\av{\sigma_A}$ by expanding the
+exponential. Strings of vertices denote symmetric differences, so $xx$
+is the empty source set. Write $\PP^{A,B}$ for independent currents with
+those sources, normalised separately, and $\cW^{A,B}$ for their mass
+divided by $(Z^\varnothing)^2$. Thus $\cW^{A,B}[1]=
+\av{\sigma_A}\av{\sigma_B}$. We also use one or more than two superscripts
+with the same convention. Connection means a path of edges of positive
+count. All clusters include their starting vertex.
+
+The switching lemma follows by fixing the sum, labelling its parallel
+copies, and colouring them according to the two currents. Changing colours
+on a selected subgraph of boundary $D$ changes both source sets by $D$.
+The colours conditional on the total and source sets are uniform over
+admissible labellings. One may therefore restrict to totals admitting such
+a subgraph and choose it deterministically from the uncoloured labelled
+total. In particular a pair can be toggled if its vertices are connected.
+This argument works on a common edge set of two graphs after fixing all
+other counts. The couplings on this common edge set must agree.
+We use $\cW_D$ and $G_D$ in subgraphs or with partially reduced
+couplings. For pairs with a designated site removed, the mass is
+zero even if the two sites coincide. A product of a zero
+normalising factor and a probability has the meaning of the zero
+measure. A pair consisting of a current with two prescribed
+sources and an independent sourceless current on the same
+graph will be called a supplemented pair.
+
+For clarity, if a summation is restricted by a single-current
+event in a switching argument, we either preserve its data by
+the choice of the toggled edges, or drop the restriction in
+an upper bound. An ordinary source switch alone preserves
+tests of the sum.
+
+
+
+We use \cite[Proposition A.3]{adc}. If $C_a$ is the cluster of $a$ in
+the sum of currents with sources $ax,\varnothing$, then
+\begin{align}
+ G(a,x)\PP^{ax,\varnothing}(u\in C_a)&=G(a,u)G(u,x),\label{eq:one}\\
+ G(a,x)\PP^{ax,\varnothing}(u,v\in C_a)
+ &\le G(a,u)G(u,v)G(v,x)+G(a,v)G(v,u)G(u,x).\label{eq:two}
+\end{align}
+Here and below $G(a,x)=G(x-a)$ on the lattice. The finite graph versions
+hold with the corresponding correlations. Equation \eqref{eq:one}
+uses switching at $u,x$. For \eqref{eq:two} switch on the first visit
+event $u\in C_a$. Under sources $au,ux$ the probability of connecting
+$v$ to $u$ is at most the sum of the probabilities for $au,\varnothing$
+and $\varnothing,ux$. Indeed the probability of disconnection is the
+expectation under two sourceless currents of
+$\ind_{\{u\notin C_v\}}r_{au}r_{ux}$ with
+$r_{ij}=G_{C_v^c}(i,j)/G(i,j)$, by conditioning on $C_v$.
+Use $r_{au}r_{ux}\ge r_{au}+r_{ux}-1$ and the same conditioning for
+each individual factor. On a disconnection event each source pair
+avoids $C_v$, since both pairs have $u$ as an endpoint. The result
+follows from \eqref{eq:one}.
+
+\subsection{Limits, weighted endpoints and the temperature derivative}
+The infinite-volume currents here are free-box limits. For fixed finite
+source sets their local convergence follows, for instance, by testing
+finite products of generating functions of edge counts. With finitely
+many altered couplings these are ratios of spin expectations of local
+functions, which converge by Griffiths and the spin expansion. Counts
+are tight by the same argument with a fixed exponential tilt. Every admissible
+fixed normaliser (a finite set with a configuration of positive
+weight) has a positive limit by Griffiths.
+For a double current with sources $A,B$, the finite-box unnormalised
+mass of $z\link v$ is bounded by
+$\av{\sigma_{A\triangle zv}}\av{\sigma_{B\triangle zv}}$ by switching.
+For fixed $z,A,B$ and remote $v$, each expectation is bounded by the
+sum of $G(v,u)$ over the remaining sources $u$, by the usual pairing
+bound with one specified site. This last bound follows by adding one
+sourceless current, pairing $v$ with some other source in its component,
+and switching. Thus exponentially small connection tails at fixed
+$\beta<\beta_c$ justify limits of cluster events, including pivots, by
+a boundary union bound. Every endpoint sum used below can first be
+truncated. For ordinary pairs domination follows from $G_\Lambda\le G$,
+and for additional fixed sources one uses the same pairing bound.
+One may equivalently use unnormalised measures throughout, dividing
+endpoint sums in finite boxes by the infinite $\chi$ and then taking
+limits.
+
+Write $\PP^{a*}$ for the law obtained by choosing $x$ with probability
+$G(a,x)/\chi$ and drawing a current of sources $ax$. Asterisks in
+different factors mean independent choices. Set
+\[
+ \Q=\PP^{0*,e*},\quad A_R=\{0\nlink e\text{ in the sum restricted to }
+ \Lambda_R\},\quad q_R=\Q(A_R),\quad q_\infty=\lim_{R\to\infty}q_R.
+\]
+
+
+For a pair of finite terminals $a,b$ let $W_D^{ab}(K)$ be
+the $\cW_D^{ab,\varnothing}$ mass of $C_a=K$ in the sum.
+Write $D-K$ for the induced complement in $D$.
+With $U_4$ the fourth cumulant, define the interaction and the
+disconnection mass by
+\begin{align}
+ I_D(a,x;b,y)&=\cW_D^{ax,by}[a\link b]=-\tfrac12 U_{4,D}(a,x,b,y),
+                                                 \label{eq:Idef}\\
+ J_D(ax,by)&=\cW_D^{ax,by}[a\nlink b]
+               =G_D(a,x)G_D(b,y)-I_D(a,x;b,y)\notag\\
+            &=\sum_K W_D^{ax}(K) G_{D-K}(b,y).
+                                                 \label{eq:Jdef}
+\end{align}
+For \eqref{eq:Idef} consider the total with sources $axby$
+and none. Sum the three indicators that $a$ is connected
+to $x,b,y$ respectively. Their sum is one if the labels split
+in two pairs and three if all are connected, by parity, counting
+repetitions. Switch on each indicator, and on the event of
+a single component for these labels. This gives the cumulant
+formula and full symmetry of $I_D$. For \eqref{eq:Jdef} expose
+$C_a$ on disconnection. On the complement the other current
+has the sources $by$, giving exactly the displayed factor,
+including the case $b=y$. Thus with
+$A_K^D=G_D-G_{D-K}$ we have
+\begin{equation}\label{eq:exchangeI}
+      I_D(a,x;b,y)=\sum_K W_D^{ax}(K) A_K^D(b,y).
+\end{equation}
+The superscript $D$ and the subscript on the measures are
+often omitted on the full lattice.
+
+\subsection{The two-point derivative}
+The product rule for spin covariances and \eqref{eq:Idef} give
+\begin{equation}\label{eq:bondrule}
+ \partial_{J_{ab}}G_D(x,y)=
+ \Cov_D(\sigma_x\sigma_y,\sigma_a\sigma_b)=
+             J_D(ax,by)+J_D(ay,bx).
+\end{equation}
+The notation distinguishes the coupling $J_{ab}$ from the
+disconnection mass, which always takes two pairs as arguments.
+
+
+An exact identity from the current method, see \cite[(4.4)]{iic}, is
+\begin{equation}\label{eq:Fprime}
+ F'(t)=8q_\infty.
+\end{equation}
+Indeed differentiate the two-point function and sum over its other endpoint
+and over unoriented edges. The two disconnection terms then
+amount to summing over all oriented bonds. Translating one edge endpoint to
+the origin gives $8\chi^2q_\infty$ for $\partial_\beta\chi$.
+At fixed subcritical parameters differentiation is justified by the
+finite-box identity and dominated convergence on compact temperature
+intervals. The covariance is nonnegative and bounded by the two
+products at the upper endpoint of the interval. Their sum is finite.
+Continuity of the limiting
+products and four-spin functions follows from uniqueness and
+compactness of Gibbs measures on this interval. The same argument
+applies with polynomial spatial weights by exponential decay.
+
+The divergence of $\chi$ at the threshold follows from \eqref{eq:dp}
+and \eqref{eq:mms} at $\beta_c$ and monotone convergence from below
+(the free state is the supremum over finite boxes for even products).
+Consequently $F(0+)=0$, $F(t)\le 8t$ and $\chi\ge(8t)^{-1}$.
+
+\subsection{A bound with a deleted set}\label{sec:depletion}
+The
+Aizenman--Graham estimate, in the form reproduced in
+\cite[Remark 4.4]{iic}, bounds the fourth Ursell function by a
+temperature response times two propagators, plus contact terms.
+We give a version that retains a domain restriction on one of the
+propagators. The switching order is inspired by the three-replica
+argument of Crawford and Ioffe \cite[Section 4, case 3(b)]{ci}.
+The proof below is for the classical model. It does not use a
+monotonicity assertion for single currents.
+
+Let $K$ be the
+$x$-component of a double current of sources $xu,\varnothing$.
+The correlation $G_{K^c}$ is zero if an endpoint is missing.
+In the following statement we allow arbitrary finite graphs with
+couplings $J_{uv}\ge0$ in the exponent, counted once per bond.
+We sum over both orientations.
+
+\begin{proposition}\label{prop:ag}
+For all $x,a,y,b$ one has
+\begin{align}
+ I(x,a;y,b)
+ &\le G(x,a) G(y,x) G(x,b) \notag\\
+ &\quad+\sum_{(u,v)} J_{uv} G(v,a)G(x,u)
+    \E^{xu,\varnothing}\big[G_{K^c}(y,v)G_{K^c}(v,b)\big].
+ \label{eq:ag}
+\end{align}
+\end{proposition}
+\begin{proof}
+Work under $\cW^{xa,yb,\varnothing}$ and write $C$ for the
+$y$-component of the second and third currents. The mass of
+$x\in C$ is the contact term, by \eqref{eq:one}.
+
+If $x\notin C$ and the first and third currents together
+connect $x$ to $a$ off $C$, switch $x,a$ between those two currents
+off $C$. The cluster $C$ in the last two currents is unchanged,
+since all switched edges have both endpoints outside $C$.
+The transformation is reversible by choosing a path on the
+uncoloured total off this fixed cluster. The resulting mass is at
+most $\cW^{xa,yb}[x\nlink y]$, after discarding constraints on
+the new sourceless first current. This includes the trivial path
+when $x=a$.
+
+In the remaining case the first current has a path from $x$ to $a$
+hitting $C$. Count all its units on bonds $(u,v)$ with $v\in C$ and
+$u$ joined to $x$ in the first current off $C$. This count is at
+least one by the first entrance of any such path.
+Removing the counted unit contributes $J_{uv}$ by
+$kJ_{uv}^k/k!=J_{uv}J_{uv}^{k-1}/(k-1)!$.
+The connection from $x$ to $u$ off $C$ remains. Keep just
+this connection in the \emph{sum} of currents one and three
+off $C$, together with $x\notin C$ and $v\in C$. Switch $x,u$
+between the first and third currents off $C$ as above. The new
+sources are $va,yb,xu$. Retain only $v\in C$, $x\notin C$.
+The first current can now be integrated out at cost $G(v,a)$.
+In the last two currents condition on the $x$-component $K$,
+which contains $u$. The $yb$ pair is off $K$. Its contribution in
+the complement, including the visit to $v$, is exactly
+$G_{K^c}(y,v)G_{K^c}(v,b)$ by \eqref{eq:one}.
+What remains is the $xu,\varnothing$ cluster mass. Subtracting
+the disconnection term proves \eqref{eq:ag}. The same argument
+covers repeated terminal vertices, with clusters defined also for
+coincident endpoints.
+\end{proof}
+
+
+One useful weaker form replaces $G_{K^c}(v,b)$ by $G(v,b)$.
+The remaining expectation times $G(x,u)$ equals
+$J(xu,yv)$ by \eqref{eq:Jdef}. For $a=b=0$ sum over $x,y$
+with weight $\chi^{-2}$. The left hand side is one by
+\eqref{eq:Idef}, and an oriented bond has total disconnection
+mass $q_\infty$ with these weights. We obtain
+
+
+\begin{equation}\label{eq:ag-bound}
+ 1\le B_\infty/\chi+ 8\beta B_\infty q_\infty.
+\end{equation}
+This recovers the classical order of the susceptibility upper bound
+without a separate mass upper estimate. Indeed
+$B_\infty-B_R\le C\chi/R^2$ by \eqref{eq:mms}. Taking $R=\lceil
+\sqrt{\chi}\rceil$ gives $B_\infty\lesssim 1+\log\chi$.
+Since $\chi\to\infty$, \eqref{eq:Fprime} implies
+\[
+ (1+\log(1/F))F'\gtrsim 1.
+\]
+Integrating, $F(2+\log(1/F))\gtrsim t$. The function on the
+left is increasing for small positive $F$ and takes a value
+$\sim c t$ at $F=ct/T$, whence
+\begin{equation}\label{eq:upper}
+ \chi\lesssim T/t,\qquad B_\infty\lesssim T,\qquad
+ q_\infty\gtrsim B_\infty^{-1}.
+\end{equation}
+
+
+To justify the limits, dominate each bond term by $C G(v,a)G(v,b)G(x,u)G(y,v)$. This is summable
+over bonds and the two free endpoints at fixed subcritical
+temperature.
+
+We use the following radii and estimates at small $t$:
+\begin{align}
+   R_*&=\lfloor t^{-1/10}\rfloor,\qquad
+     \rho=t^{-1/2}T^{-100},\qquad \rho_2=t^{-1/2}T^{-4},\notag\\
+    c t^{-1/2}&\le L_*\le C t^{-1/2}T,\qquad
+       B\asymp B_{R_*},\qquad \log T\lesssim B\lesssim T .
+                                               \label{eq:bcompare}
+\end{align}
+For the length compare $\chi$ with $L_*^2$ as in
+\cref{sec:inputs}. For the bubble use \eqref{eq:slide}
+with upper radius $\lceil\sqrt\chi\rceil\le R_*^6$ for small $t$,
+the tail bound above, and \cref{lem:hardy}.
+By \eqref{eq:bondrule}, $0\le\partial_\beta G(x)\le8B$
+for every $x$, by Cauchy--Schwarz. Integration gives
+\begin{equation}\label{eq:temperatureG}
+  0\le G^\circ-G\lesssim t(1+T),\qquad
+          G\sim G^\circ\ \text{ uniformly on }\Lambda_{C\rho_2}
+                  \ \text{ for every fixed } C .
+\end{equation}
+Use \eqref{eq:coarselow} for the second estimate.
+Under $\PP^{a*}$ the probability that the endpoint is within
+radius $r\ge1$ of $a$ is $S_r/\chi\lesssim r^2/\chi$.
+
+
+\section{Deleting a component and marking visits}\label{sec:clocks}
+\subsection{A finite Markov chain}
+Start with a finite induced graph $D$, and extend its matrices by
+zero. Take a double sourceless current there and give each vertex
+an independent rate-one exponential clock. Delete the whole current
+component of each vertex whose clock has rung. The undeleted vertex
+set $D_s$ evolves as a Markov chain. Indeed one can expose components
+only when hit by a clock. At every step, conditionally on the
+components exposed, the unexposed part is a fresh sourceless pair
+on the remaining induced graph. This follows because the counts
+across the boundary of each exposed component are zero.
+The clocks on the remaining sites restart by memorylessness.
+In particular, for a function $f$ of the vertex set its generator is
+\[
+ {\cal L} f(D)=\sum_{z\in D}\E_D^{\varnothing,\varnothing}
+       [ f(D\setminus C_z)-f(D)],
+\]
+where $C_z$ is the component of $z$ in the sum.
+Let $P_s$ denote this semigroup, and put
+$L_s^D(x,y)=P_s G_\cdot(x,y)(D)=\E_D G_{D_s}(x,y)$.
+For the rest of this section $\beta$ is the starting inverse
+temperature and the time $s$ is separate from $\beta$.
+
+\begin{lemma}\label{lem:clock}
+With the supplemented mass from \cref{sec:currents},
+\begin{align}
+ L_s^D(x,y)&=\sum_K W_D^{xy}(K)e^{-s|K|},\label{eq:clockL}\\
+ \partial_s L_s^D(x,y)&=-\E_D (G_{D_s}^2)(x,y),\label{eq:clockG}
+\end{align}
+where the square in \eqref{eq:clockG} is matrix multiplication.
+\end{lemma}
+\begin{proof}
+For a deterministic set of rings $S$, expose all components meeting
+it. In the $xy,\varnothing$ mass where $C_x$ avoids $S$, their
+weight is the same as in the sourceless pair up to the ratio
+$G_{D'}(x,y)$ on the complement $D'$ of those components. This proves
+\eqref{eq:clockL} on averaging over $S$. Differentiate at zero and
+use \eqref{eq:one} for each $z\in K$. The semigroup property gives
+\eqref{eq:clockG} at all times.
+\end{proof}
+
+The same proof works for clocks of rates $f_z\ge0$.
+Use $e^{-s\sum_{z\in K}f_z}$ in \eqref{eq:clockL} and
+$G_{D_s}\operatorname{diag}(f)G_{D_s}$ in \eqref{eq:clockG}.
+We record the deletion bound implied by the proof. Whenever $x,y\in D$ and $U\subset D$ we have
+\begin{equation}\label{eq:hole}
+ 0\le A_U^D(x,y)
+   \le \sum_{K:K\cap U\ne\varnothing} W_D^{xy}(K)
+   \le \sum_{z\in U}G_D(x,z)G_D(z,y).
+\end{equation}
+Indeed $G_{D\setminus U}$ is at least the expectation of the
+correlation after removing all clusters meeting $U$. The latter is
+the $W_D^{xy}$ mass on clusters missing $U$, as in the proof of
+\cref{lem:clock}. Use \eqref{eq:one} and a union bound. This proof
+is valid also with arbitrary nonnegative couplings.
+
+\subsection{A coefficient comparison on subgraphs}
+We give the argument of the Camia--Jiang--Newman erratum \cite{cjnerr}
+in our notation, since the original paper's proof was corrected and
+we need comparison with arbitrary subgraphs. In a finite graph let
+\[
+  \Phi_D(f)=-\log\av{e^{i f^\top\sigma}}_D .
+\]
+Subscripts following a comma below denote field derivatives. The
+following identity holds as an identity of Taylor series near $0$,
+\begin{equation}\label{eq:cjn}
+ \Phi_{D,xy}
+    =\sum_K W_D^{xy}(K)
+                 \exp\{2(\Phi_D-\Phi_{D\setminus K})\}.
+\end{equation}
+To check it take two independent copies $\sigma,\sigma'$ with the
+same imaginary field. The left side is twice the expectation of
+$t_xt_y$ where $t=(\sigma-\sigma')/2$. With
+$r=(\sigma+\sigma')/2$, each site has just one of $t,r$ nonzero,
+equal to a sign. Expand the pair interactions
+$2J_{uv}(t_ut_v+r_ur_v)$. The $t$-edges at $x$ form a connected
+component $K$ containing $y$, by parity, allowing $x=y$.
+Every site of $K$ must use $t$, and there is no field there.
+No $r$-edge touches it, and the sum off $K$ gives two partition
+functions on its complement. Dividing by the two full partition
+functions accounts for the exponential relative to the zero-field
+coefficient. For a fixed connected multigraph on $K$ with $m$ edge
+units and boundary $xy$, the zero-field factor on $K$, apart from
+the one-current factorial weights, is $2^{1+m-|K|}$ from the two
+in front, the doubled couplings and the spin sums. This is exactly
+the number of two-colourings with respective boundaries $xy$ and
+$\varnothing$, by the binary cycle space dimension. This proves
+\eqref{eq:cjn}, including the isolated singleton.
+
+Put $H_{uv}=\partial_{J_{uv}}\Phi_D$ and suppress $D$ in subscripts
+when there is no ambiguity. Direct differentiation gives
+$H_{uv}=G_D(u,v)-\Phi_{,uv}+\Phi_{,u}\Phi_{,v}$. Differentiating
+\eqref{eq:cjn} for the two pairs $uw,vw$ and averaging gives
+\begin{equation}\label{eq:cjnH}
+ \partial_{f_w} H_{uv}
+  =\sum_K W_D^{uw}(K)e^{2(\Phi_D-\Phi_{D\setminus K})}
+                  \Phi_{D\setminus K,v}
+       +\text{the term with $u,v$ exchanged}.
+\end{equation}
+All coefficients of $H$ and $\Phi$ are nonnegative. Indeed start
+at degree zero. If the assertion for $H$ holds through even degree
+$n-2$ for all graphs, so does nonnegativity for
+$\Phi_D-\Phi_{D\setminus K}$, by turning on the edges touching $K$,
+starting from $\sum_{x\in K}-\log\cos f_x$. Those single-site
+coefficients are nonnegative by the differential equation
+$(\tan z)'=1+\tan^2 z$. Equation \eqref{eq:cjn} gives nonnegativity
+for $\Phi$ through degree $n$. Equation \eqref{eq:cjnH} now gives
+it for $H$ through degree $n$, since the last factor on the right
+has zero constant term. This closes the induction, odd degrees
+vanishing by spin-flip symmetry. In particular
+$(-1)^{k-1}\kappa_{2k,D}$ is entrywise nonnegative and increasing in
+each coupling. Adding vertices also preserves the comparison by
+first adjoining isolated spins. All statements about coefficients
+pass to free limits since each uses finitely many sites.
+
+\subsection{Several visits from the coefficient inequalities}
+For $x,y$ and a list $z_1,\ldots,z_k$, on any finite ferromagnetic
+graph we have
+\begin{equation}\label{eq:manyvisit}
+ \sum_{K\supset\{z_1,\ldots,z_k\}} W^{xy}(K)
+ \le C_k\sum_{\pi\in\mathfrak S_k}
+  G(x,z_{\pi(1)})\left(\prod_{i=1}^{k-1}
+                G(z_{\pi(i)},z_{\pi(i+1)})\right)G(z_{\pi(k)},y).
+\end{equation}
+The point is that the product can be required to form a single
+chain. No sharp combinatorial factor is needed.
+
+To see this, use \eqref{eq:cjn}. Write $\Phi[A]$ for the derivative
+at zero in the list $A$ with occurrences distinguished by labels.
+All its entries are nonnegative. The left hand side of
+\eqref{eq:manyvisit} multiplied by $2^k$ is at most
+$\Phi[x,y,z_1,z_1,\ldots,z_k,z_k]$.
+Indeed take the partition of the $2k$ derivatives of the exponential
+into the indicated pairs. On a visited set each such second
+derivative of $2(\Phi_D-\Phi_{D\setminus K})$ is $2$.
+All other contributions are nonnegative by the coefficient
+comparison. For any two chosen legs $u,v$ of a derivative of even
+order $m\ge4$, denote the remaining list by $C$. Then
+\begin{equation}\label{eq:splitphi}
+   \Phi[u,v,C]\le
+           \sum_{A\sqcup A'=C}\Phi[u,A]\Phi[v,A'] .
+\end{equation}
+This is positivity of the coefficients of $H_{uv}$ proved after
+\eqref{eq:cjnH}. One can add a bond with initial coupling zero if
+needed. For coincident sites it follows with equality from
+$\Phi_{,uu}=1+\Phi_{,u}^2$.
+
+Here is a rule for iterating \eqref{eq:splitphi}. At any stage
+regard each factor as a vertex with its labelled legs. Put a link
+between the two occurrences of each $z_i$, and one more link
+between the $x,y$ legs. Initially this multigraph consists of one
+vertex with loops. It is connected and Eulerian. At a vertex of
+degree at least four choose two legs consecutive through the
+\emph{exterior} of that vertex on an Euler tour, from a departure
+to the next arrival (a loop is allowed). Split at those two legs
+using \eqref{eq:splitphi}. Every nonzero term has even degrees at
+the two new vertices. They remain connected by the exterior part
+of the tour, so the whole graph stays connected. Repetition ends
+with all degrees two, since the total degree is fixed and each
+step increases the number of vertices. The result is one cycle.
+Removing the distinguished $xy$ link gives precisely a product on
+the right of \eqref{eq:manyvisit}. The number of terms is bounded
+in terms of $k$ alone. This proves the estimate.
+
+\subsection{Exchanging the order of exposure}
+For a cluster $C_c$ at $c$ in a double sourceless current
+and arbitrary $p$ we have on any finite graph
+\begin{align}
+ \E^{\varnothing,\varnothing}[
+     \ind_{\{p\in C_c\}} A_{C_c}(b,y)]
+   &=G(c,p)^2 G(b,y)
+     -\sum_K W^{by}(K)G_{K^c}(c,p)^2\notag\\
+   &\le 2G(c,p) I(b,y;c,p).\label{eq:loopresponse}
+\end{align}
+Indeed, for the subtracted term use sources $by,\varnothing$ with
+$c$ separated from $b$ and $p$ in the component of $c$. Condition
+first on the component of $c$, or instead first on the component of
+$b$. In its complement the probability of the visit to $p$ is a
+squared correlation. Factoring the difference of squares gives
+the inequality by
+$\sum_K W^{by}(K)A_K(c,p)=I(b,y;c,p)$, which follows by the
+same conditioning.
+
+
+The clock and coefficient arguments also apply with any
+subset of edges removed or their couplings decreased. In
+particular, increasing the couplings back to their full
+values can be used to dominate a four-point interaction
+$I_D$ by $I$ without an additional constant.
+
+\subsection{Single-current observations and trails}
+\begin{lemma}[Removing sources on an explored set]\label{lem:peel}
+Fix a vertex set $S$ and an event $H$ determined by the components of
+a current meeting $S$, including all counts on their incident edges.
+For a current of sources $a x$,
+\[
+ \cW^{ax}\big[H,\ \cC(a)\cap S=\varnothing\big]
+ \le G(a,x)\PP^\varnothing[H].
+\]
+The inequality also holds for nonnegative tests and after fixing an
+independent current. When $S$ is specified by the test, the comparison
+can be summed over its possible deterministic values if the tests on
+the right are disjoint.
+\end{lemma}
+\begin{proof}
+For $a\ne x$ the source vertices are in the same cluster. Condition on the
+union $T$ of all clusters meeting $S$, together with their counts. All
+edges to the complement vanish. If $a,x\notin T$ the only change from the
+sourceless sum is the factor $G_{T^c}(a,x)\le G(a,x)$ on the remaining
+graph. For $a=x$ drop the extra restriction.
+\end{proof}
+
+We recall the elementary backbone estimates used below. Order incident
+edges, start at a source $a$, and repeatedly take the first as yet
+unexamined odd edge, testing earlier edges for evenness. Stop on reaching
+the other source $x$. Parity ensures an edge is available until then.
+For $x=a$ take the trivial path. This gives a trail $\Gamma$.
+The conditional law on unexamined edges is sourceless on that graph, and
+every examined edge touches the trail. For successive visits in this order,
+\begin{equation}\label{eq:chain}
+ G(a,x)\PP^{ax}(\Gamma\text{ visits }u\text{ then }v)
+ \le G(a,u)G(u,v)G(v,x).
+\end{equation}
+For a single visit omit the middle factor and one vertex. These are the
+chain bounds, see \cite[Proposition 4.6]{iic}. One direct proof stops on
+first hitting $u$. With the parities of the examined edges fixed, their
+weight times the remaining sourceless partition function, divided by the
+original sourceless partition function, is the prefix weight. Its sum is
+at most $G(a,u)$, since the same prefixes are allowed when targeting $u$.
+The continuation has sources $u,x$ on the unexamined graph, with partition
+ratio bounded by $G(u,x)$. Stop again at $v$ to get \eqref{eq:chain}.
+These bounds also cover returns to the same marked vertex by using the
+single-visit estimate.

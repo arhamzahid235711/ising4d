@@ -1,0 +1,424 @@
+\section{Mixing by repeated insertion of a visit}\label{sec:nearmix}
+
+We use the visit insertion of \cite[Section 6]{adc}. Our
+variant puts a small weight on each of many opportunities
+to insert a visit. The weights are capped so that the
+remaining factor is always between zero and one. Its
+\emph{mean} can be estimated by switching just one visit
+at a time. This gives a quantitative transmission estimate
+even for unnormalised masses with strong changes of
+coupling on both sides of an annulus.
+
+\subsection{Tested edges and reduced couplings}
+We first give a partition comparison used on regions away from
+reductions of couplings. A sourceless partition function $Z$
+uses the spin reference probability $2^{-|D|}$, or equivalently
+the current convention. For a finite set $E$ of tested edges
+let $Z_{-E}$ mean that these edges are removed. If couplings
+outside $E$ are reduced, writing primes for the reduced system,
+then for any $0\le F\le 1$ supported on $E$,
+\begin{equation}\label{eq:sgdom}
+  \cW'^{A}[F]\le
+    \frac{Z'_{-E}/Z'}{Z_{-E}/Z}\cW^A[F].
+\end{equation}
+This follows by specifying the counts in $E$ and applying
+Griffiths to the remaining source correlation.
+The logarithm of the prefactor is nonnegative and at most
+\begin{equation}\label{eq:sgcost}
+ \sum_{uv\notin E}\int (G_s(u,v)-G_{s,-E}(u,v))\,|\dd J_{uv}(s)|,
+\end{equation}
+in fact equal to this expression for monotone interpolation.
+Here and subsequently the sum is over bonds changed in the
+interpolation. To pass to an infinite edge set one may
+use uniform domination on every finite subset, then use a
+monotone class, since all measures involved are finite.
+We will also use the elementary implication that for finite
+measures $\mu',\mu$ with $\mu'\le e^\epsilon\mu$,
+\[
+ \|\mu'-\mu\|\le |\mu'(1)-\mu(1)|+2(e^\epsilon-1)\mu(1)
+                    \qquad (\epsilon\ge0).
+\]
+Indeed this follows by bounding the positive part.
+
+\begin{lemma}[A partition function ratio across a gap]\label{lem:partgap}
+Let $E$ be a set of inner bonds in $\Lambda_m$ and $F$
+a set of exterior bonds outside $\Lambda_M$, where $M\ge 256m$.
+Write
+$\epsilon=C L(m)L(M)(m/M)^2$, and suppose $\epsilon\le 1/2$.
+Then for any graph with the allowed couplings
+\begin{equation}\label{eq:partgap}
+    1\le\frac{Z Z_{-E-F}}{Z_{-E} Z_{-F}}
+                        \le (1-\epsilon)^{-1}.
+\end{equation}
+In particular the cost in \eqref{eq:sgdom} is at most this
+upper bound, for tests on either set and arbitrary reductions
+on the other, irrespective of the numbers of bonds involved.
+The conclusions hold with translated balls. A fixed number
+of such separations may be used at cumulative logarithmic
+cost $O(\sum\epsilon)$.
+
+The joint law of the two restrictions of a single sourceless
+current differs from the product of the marginals by
+$O_{\rm TV}(\epsilon)$.
+\end{lemma}
+\begin{proof}
+Use sourceless currents on $D$ and $D-E-F$, respectively,
+in a finite box. If no component of the sum meets both the
+endpoints of $E$ and those of $F$, exchange the colours
+of all units in the components meeting the endpoints of $F$.
+The result is a pair of sourceless currents on $D-F$ and
+$D-E$, respectively. The operation preserves weights and
+is injective since it preserves the sum. The exceptional
+event requires a crossing in an annulus from scale $m$
+to scale $M$, for instance the annulus with inner radius
+$2m$ and outer radius $M/2$. The two graphs agree there.
+Thus \cref{lem:neutral} bounds its probability by $\epsilon$.
+This proves the upper bound. The lower bound and the
+comparison of the cost for partial reductions with that
+for full removals follow by Griffiths as in \eqref{eq:sgcost}.
+For unions telescope the log ratios, using the result on the
+intermediate graphs. For example splitting $E=E_1\cup E_2$
+gives a ratio for $E_1,F$ on the original graph and one for
+$E_2,F$ on $D-E_1$.
+
+Finally use two copies on $D$ itself. The same exchange
+is now a measure-preserving involution, which can be
+performed even on the exceptional event. It retains the
+inner counts of the first copy and puts the outer counts
+of the second there unless the exceptional event occurs.
+The claim follows by coupling. All bounds on laws pass to
+infinite-volume restrictions as for \eqref{eq:sgdom}.
+\end{proof}
+
+\subsection{Statement and terminal conventions}
+
+Let $\mathcal I_n$ be the edges inside $\Lambda_n$, and
+$\mathcal O_N$ those with both ends outside $\Lambda_N$.
+A restriction of a measure to one or both edge sets means
+the law of the indicated counts. Total variation norm is
+the supremum over measurable test functions of absolute
+value at most one. Take
+\[
+   2\le n<N\le\rho_2,\qquad J=\log N,\quad
+   \delta=\min\{\log(N/n),J/2\},\qquad K=\delta^{1/4}.
+\]
+All statements are uniform for $\delta\ge d J^\eta$, for
+fixed $d>0$ and $0<\eta\le1$. In particular $\log J=o(K)$.
+
+Use any of the following terminal weights $h^Y$, always
+with full-lattice normalisations at zero:
+\begin{enumerate}[label=(\roman*)]
+\item $h^y(x)=\ind_{\{x=y\}}/G(y)$, for $|y|\ge N$ and
+$G(y)\ge c_0\langle y\rangle^{-2}(\log(2+|y|))^{-C_0}$,
+with fixed $c_0>0,C_0\ge1$. These admissible terminals
+include all distances from $N$ to any fixed multiple of
+$\rho_2$ with suitable constants, by
+\eqref{eq:coarselow} and \eqref{eq:temperatureG}.
+\item $h^*(x)=1/\chi$, giving the weighted terminal.
+\item $h^\lambda(x)=e^{\lambda\cdot x}/C_\lambda$ when
+$\lambda\in\R^4$, $\|\lambda\|_2 N\le C_0$ and
+$C_\lambda=\sum_x G(x)e^{\lambda\cdot x}<\infty$.
+These real tilts will be used for the exponential length.
+\end{enumerate}
+A terminal $h^Y$ in $G$ or $\cW$ denotes summation over
+that site with this weight. In particular
+$f_Y(z)=G(z,h^Y)$ is $G(z,y)/G(y),1,e^{\lambda\cdot z}$,
+respectively. Write $\nu_{pY}$ for the \emph{probability}
+law of a single current with these terminal weights from
+$p$ on the full lattice, thus dividing by $f_Y(p)$.
+In the third case this means centring the tilt at $p$.
+
+Let $D_-$ denote a graph with arbitrary reductions of
+couplings in $\Lambda_n$, and $D_+$ one with reductions
+outside $\Lambda_N$. Write $D$ for the graph with both
+sets of reductions. A reduction may be to zero. Each changed
+bond must be incident to a site of the indicated region,
+allowing a one-step margin. There is no bound on their
+number. As before, a deleted site has
+zero counts on incident edges and a mass with a terminal
+there is zero.
+
+\begin{theorem}[Transmission across an annulus]\label{thm:gap}
+For $p\in\Lambda_n$, we have
+\begin{equation}\label{eq:gap}
+ \left.\cW_D^{p h^Y}\right|_{\mathcal I_n,\mathcal O_N}
+    =
+ \left.\cW_{D_-}^{p h^*}\right|_{\mathcal I_n}
+        \otimes
+ \left.\cW_{D_+}^{0 h^Y}\right|_{\mathcal O_N}
+                  + O_{\rm TV}(e^{-c K}).
+\end{equation}
+One may replace $0$ in the exterior factor by any $b$
+with $\log(N/(1+|b|))\ge c_2\delta$ for fixed $c_2>0$.
+Constants may depend on all the fixed parameters, uniformly
+also in $C_\lambda/\chi$. Neither factor is separately
+normalised.
+\end{theorem}
+
+\begin{corollary}\label{thm:nearmix}
+For the full model and any such $Y$, $p\in\Lambda_n$,
+\begin{align}
+ \left\|\nu_{pY}|_{\mathcal I_n}-\nu_{p*}|_{\mathcal I_n}\right\|
+       &\lesssim e^{-c K},\label{eq:betterend}\\
+ \left\|\nu_{pY}|_{\mathcal I_n,\mathcal O_N}-
+      \nu_{pY}|_{\mathcal I_n}\otimes\nu_{pY}|_{\mathcal O_N}\right\|
+       &\lesssim e^{-c K},\label{eq:bettercov}\\
+ \left\|\nu_{pY}|_{\mathcal O_N}-\nu_{0Y}|_{\mathcal O_N}\right\|
+       &\lesssim e^{-c K}.\label{eq:rootmove}
+\end{align}
+In particular all three errors are $O_A(J^{-A})$ for
+every fixed $A$. The results extend to a fixed number of
+independent currents by telescoping.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:gap} without reductions and take the marginals.
+Indeed $f_Y(p)=1+O(e^{-cK})$ by \eqref{eq:grad} for the
+deterministic terminals, or by the explicit formulas.
+\end{proof}
+
+\subsection{One insertion with inner and outer data}
+
+In this proof write $\epsilon_K$ for a term of size at
+most $C e^{-cK}$, with possibly different positive $C,c$ at
+each occurrence. Polynomial factors in $J$ can be absorbed
+by decreasing $c$. We will use only a fixed number of
+successive absorptions, even in estimates with polynomially
+many terms. Call a separation a gap here if the logarithms
+of the two radii differ by at least $cK$ for some fixed
+$c>0$.
+
+Choose $k=\lfloor K^3\rfloor$ bands in the log interval
+$[J-3\delta/4,J-\delta/4]$ in increasing order. More
+precisely divide this interval into $k$ equal parts. For
+part $i$ let $R_i$ have logarithm at its centre. Take
+\[
+  D_i=\{z:R_i/J<|z|\le R_i\},\qquad
+    s_i=\sum_{z\in D_i}G(z),\qquad \mu_i(z)=G(z)/s_i\quad(z\in D_i).
+\]
+The band lies strictly within its part with gaps on both
+sides since each part has length at least $K/2$.
+We have $S_{4R_i}\lesssim s_i$ and
+$s_i\gtrsim R_i^2/J$ by \eqref{eq:slidU},
+\eqref{eq:coarselow} and \eqref{eq:temperatureG},
+using $S_{R_i/J}\lesssim R_i^2/J^2$.
+Fix radii $a_i,b_i$ with logarithms at one quarter and
+three quarters of part $i$, so $D_i$ is separated by gaps
+from both boundaries of this annulus. At any insertion
+we may also use a deterministic terminal in a later band.
+Then its normalisation is still at zero. In every case
+\[
+       f_Y(u)=1+\epsilon_K
+          \quad(|u|\le 2b_i),\qquad
+       G(p,z)/G(z)=1+\epsilon_K\quad(z\in D_i).
+\]
+For the first estimate with a deterministic terminal,
+use \eqref{eq:grad} and
+$\sup_{v\ge y}(\log v)^{C_0}/v\lesssim
+(\log y)^{C_0}/y$ for large real $y$. The same argument
+works for the second estimate. For the two non-point
+terminal weights, the contribution of endpoints in
+$\Lambda_{4 b_i}$ at any such starting site is at most
+$C b_i^2/\chi=\epsilon_K$, since $C_\lambda\ge\chi$.
+
+Use the same first current at every band and, for band
+$i$, a separate independent sourceless supplement on the
+same graph. Let $C_p$ be the component of $p$ in their
+sum. The raw marker for this band is
+$V_i=|C_p\cap D_i|/s_i$. Uniformly for $m\ge1$ integral,
+\begin{equation}\label{eq:markermom}
+       \cW_D^{p h^Y,\varnothing}[V_i^m]\le(Cm)^{2m}.
+\end{equation}
+In fact use \eqref{eq:manyvisit}, bounding by full
+correlations. Each terminal ratio is bounded by a constant.
+In each chain sum the other sites in reverse order, paying
+at most $S_{4R_i}\le C s_i$ at each step. Use the total
+chain count \eqref{eq:chaincount}. Hence capping $V_i$
+at $K^2$ costs $\epsilon_K$ in mass, by applying the bound
+at $m=\lfloor c' K\rfloor$ for sufficiently small fixed $c'>0$.
+
+Let $\widetilde V_i$ be the capped marker tested only in
+$a_i\le |x|\le b_i$. For this test count connections to
+radius $a_i$ within the annulus in place of connections to
+$p$. We have
+\begin{equation}\label{eq:markercap}
+ 0\le\widetilde V_i\le K^2,\qquad
+       \cW_D^{p h^Y,\varnothing}[|V_i-\widetilde V_i|]=\epsilon_K .
+\end{equation}
+Indeed at a true visit to $z$ switch $p,z$,
+obtaining a short $pz$ current and a $z h^Y$ current.
+A missed visit requires exit of the short component beyond
+$b_i$, of relative mass at most
+$C b_i^{-2} L(b_i)/G(p,z)=\epsilon_K$ by \eqref{eq:exitbox}.
+Sum with the weights of the marker. A spurious visit
+requires a crossing from $a_i$ to $R_i/J$ off the full
+component of $p$. After exposing that component both
+remaining currents are sourceless on its complement.
+Apply \cref{lem:neutral} at cost $\epsilon_K$ for any
+discrepancy, then use the cap.
+
+Let $F$ be any test of the first current up to radius $m$
+ending before the band by a gap, with $m\ge n$ and
+$|F|\le1$. In the applications $m=n$ or $b_{i-1}$.
+Let $O$ be any test on $\mathcal O_N$ with $|O|\le1$.
+We have, after averaging over the supplement,
+\begin{equation}\label{eq:insfull}
+  \cW_D^{p h^Y,\varnothing}[F O\widetilde V_i]
+    =\sum_{z\in D_i}\frac1{s_i}
+               \cW_D^{pz}[F]\ \cW_D^{z h^Y}[O]+\epsilon_K .
+\end{equation}
+This holds for a general joint test of these two
+restrictions with its integral against the product on
+the right. It also holds with earlier independent
+supplements included on the inner side. For a terminal in
+a later band we only use this formula with $O=1$.
+
+To prove it, by \eqref{eq:markercap} use the raw marker.
+At a visit to $z$ switch $z,y$ for the realised endpoint
+$y$. An untested switch gives the sources $pz,zy$.
+To preserve the inner data and move the outer data from
+the first to the second colour, use a subgraph of the
+labelled total of boundary $zy$, empty on the inner
+edges and containing all units with both ends outside
+$\Lambda_{b_i}$. Whenever possible choose this subgraph
+deterministically from the total and the sites. For
+totals admitting no such choice the two untested masses
+are equal by ordinary switching, so estimate the exception
+on the new side.
+
+Indeed suppose $y$ is outside $\Lambda_{b_i}$, the single
+$pz$ component stays inside, the single $zy$ component
+misses $\Lambda_m$ and no other component of either single
+colour meets both $\Lambda_m$ and the exterior of
+$\Lambda_{b_i}$. Taking all single components meeting the
+exterior in their respective colours verifies existence.
+This is not used as a colour-dependent choice of toggle.
+The short exit and the near endpoint were already
+estimated. The long hit costs
+$C m^2 L(m)\langle z\rangle^{-2}=\epsilon_K$ by
+\eqref{eq:hitbox}, retaining the far factor
+$G(u,h^Y)\lesssim1$ for $|u|\le 2m$ in both parts of
+its proof, also after reduction. One may enlarge $m$ in
+the gap if necessary to ensure it is large.
+For nonroot components expose the single source component
+and add a sourceless copy on the remainder. Use
+\cref{lem:neutral} across the gap. All costs here are in
+full normalisations, with the factor $G(p,z)$ retained
+for the short arm. Since $\sum_{z\in D_i}G(p,z)/s_i$
+is bounded, this proves \eqref{eq:insfull}.
+
+\subsection{The residual and the factorisation}
+Define
+\[
+          \lambda_0=K^{-2},\qquad
+    P_i=\prod_{l<i}(1-\lambda_0\widetilde V_l)
+          \quad(1\le i\le k+1).
+\]
+In particular $P_1=1$ and $0\le P_i\le1$.
+Expectations and masses of expressions involving earlier
+supplements always include their independent laws. On the
+full lattice with no reductions we claim that
+\begin{equation}\label{eq:prodosc}
+    \E^{pY}P_i=(1-\lambda_0)^{i-1}+\epsilon_K
+\end{equation}
+for each remote terminal and also for any terminal in
+band $i$ or a subsequent band. For each $l<i$ use
+\eqref{eq:insfull} with $F=P_l$, $O=1$ to get
+\[
+  \E^{pY}(P_l\widetilde V_l)
+     =\sum_{z\in D_l}\mu_l(z)\E^{pz}P_l+\epsilon_K .
+\]
+All terminal ratios and the ratio $G(p,z)/G(z)$ were
+estimated above. In particular the right side is independent
+of $Y$ to this accuracy. By the identity
+\begin{equation}\label{eq:residual}
+    1=P_i+\lambda_0\sum_{l<i}P_l\widetilde V_l ,
+\end{equation}
+the variation of $\E^{pY}P_i$ over the stated terminal set
+is at most $C k e^{-c K}$. Now in the last insertion the
+average of $\E^{pz}P_l$ can be replaced by $\E^{pY}P_l$
+at that same order of accuracy. The recursion for the
+mean of $P_{l+1}$ consequently multiplies the preceding
+mean by $1-\lambda_0$, with additive error at most
+$C(k+1)e^{-cK}$. Summing the errors up to $k$ proves
+\eqref{eq:prodosc}. In particular the mean of $P_{k+1}$
+is $\epsilon_K$ since $k\lambda_0\ge K-1$.
+These estimates use no independence between the factors
+of the product.
+
+To transfer the last bound to $D$ use \eqref{eq:sgdom}
+on the annulus of all tested edges of the product. The
+logarithmic cost per current is at most
+\[
+    C J^{C'}\big((n/a_1)^2+(b_k/N)^2\big)
+\]
+by \cref{lem:partgap} applied on each side of the annulus.
+When $n$ is bounded it can first be increased to a fixed
+large constant.
+The bound times $k+1$ is still $\epsilon_K$. As the
+product is nonnegative and the full normaliser changes
+by $1+\epsilon_K$ on moving to $p$, we get
+\begin{equation}\label{eq:sgresidual}
+            \cW_D^{p h^Y}[P_{k+1}]=\epsilon_K .
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:gap}]
+Expand by \eqref{eq:residual} with $i=k+1$ and insert each
+marker by \eqref{eq:insfull}. The last residual is negligible
+in the stated norm by \eqref{eq:sgresidual}. At band $i$
+the measure on the two sides, before multiplication by
+$\lambda_0$, is, up to $O_{\rm TV}(e^{-cK})$,
+\begin{equation}\label{eq:gapinsert}
+   \sum_{z\in D_i}\frac1{s_i}
+     \left.\cW_{D_-}^{pz}[P_i\,\cdot\,]\right|_{\mathcal I_n}
+        \otimes
+     \left.\cW_{D_+}^{z h^Y}\right|_{\mathcal O_N}.
+\end{equation}
+In detail the factors first have graph $D$.
+Drop the outer reductions for the inner test including
+the earlier supplements. By \eqref{eq:sgdom} the cost in
+one direction for each measure is a factor $1+\epsilon_K$.
+The total mass of the first current changes by at most
+$\epsilon_K G(p,z)$ since the \emph{full mass difference}
+is bounded by an exit to $N/2$ by \eqref{eq:hole} before
+its union bound, and \eqref{eq:exitbox}. The supplements
+have total mass one. This gives the total variation estimate
+by the positive part comparison after \eqref{eq:sgcost}.
+In the exterior factor drop the inner reductions by the
+same argument, with a hit of $\Lambda_{2n+2}$ by the long
+pair of mass $\epsilon_K$ as in the insertion. These
+bounds apply termwise to joint tests and are summable
+in $z$ with the displayed weights. There are at most $k$
+supplements to compare, a polynomial cost.
+
+First consider $D_+$ alone and integrate out the inner
+data. The first factor of \eqref{eq:gapinsert} then
+has mass
+\[
+        G(p,z)((1-\lambda_0)^{i-1}+\epsilon_K)
+\]
+by \eqref{eq:prodosc}. Replace $G(p,z)$ by $G(z)$.
+Thus the exterior law is, to the stated accuracy,
+\[
+   \sum_{i=1}^k \lambda_0(1-\lambda_0)^{i-1}
+        \sum_{z\in D_i}\mu_i(z)\,
+                    \cW_{D_+}^{z h^Y}|_{\mathcal O_N},
+\]
+independent of $p$. This proves root independence on
+this exterior. It holds also for any starting site $b$
+with $\log(N/(1+|b|))\ge c_2\delta$ by increasing $n$ to
+cover $b$ in this comparison, since the new $\delta$ is
+at least a fixed positive multiple of the original one.
+There are no inner reductions in this application.
+
+For general $D$ we can therefore replace the exterior
+factors of \eqref{eq:gapinsert} by the one in
+\eqref{eq:gap}, since the bands end at least $\delta/4$
+below $J$ in logarithmic radius. The total cost in norm
+is at most $C k\lambda_0 e^{-cK}$. The remaining sum
+of inner measures equals the inner factor of
+\eqref{eq:gap} up to the stated error. To see this, use
+the identical expansion in $D_-$ alone with terminal $*$
+and integrate out the exterior. Every exterior factor in
+that expansion has exactly mass one. This proves the
+theorem.
+\end{proof}

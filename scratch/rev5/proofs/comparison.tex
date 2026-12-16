@@ -1,0 +1,336 @@
+\section{Estimates for a change of cutoff}\label{sec:cost}
+
+A key point in this section is to keep a factor from the inner
+disconnection even when estimating an outer hit. Without that
+factor an error small in absolute terms could be larger than
+the entire response.
+
+Set $j'=j-70H$ and write $w'=w_{j'}(t)$.
+In particular $r'=e^{j'}=r_{-70}$. We continue to use
+\eqref{eq:window}, allowing $O(H)$ changes at its upper end.
+Thus $B_{r'}\asymp B$.
+For the set $P$ containing zero, take the component in a
+sum of two independent currents with arms to $A,A'$.
+For these and the contact terminals $X,Y$ use weighted or
+deterministic terminals as in \cref{sec:charges}, always with
+full normalisers at zero. If $A=A'=*$ then $P$ has law $\mu_0$.
+For parts (i),(ii) assume all deterministic terminals have
+pairwise distances at least $r_{20}$, and if there is more
+than one, require all finite boundary radii of the set of
+marks to be at most $r_{10}$. There is no such restriction
+for part (iii).
+Use the graphs
+\[
+             D=D_u(P_{<0}\cap E)
+\]
+where $E$ is a deterministic union of a bounded number of
+concentric radial ranges containing $\Lambda_{r_{-40}}$.
+As before take the sum over the incident directions and
+the two terminal assignments and integrate $0\le u\le\beta$.
+We will write this operation as $\int_{\rm bond}$.
+For a set of marks $\mathcal V$ define
+\begin{equation}\label{eq:costsum}
+ \mathcal B(\mathcal V)=
+ \sum_{v\in\mathcal V}
+ \big[k_X(v)k_Y(v)+(k_X(v)+k_Y(v))(k_A(v)+k_{A'}(v))\big].
+\end{equation}
+An endpoint exactly equal to a deleted site gives zero
+in the corresponding mass.
+
+\begin{proposition}\label{prop:price}
+The following bounds hold with negligible additive errors.
+\begin{enumerate}[label=(\roman*)]
+\item For \eqref{eq:extendcost} with $l_1\ge r_{-20}$ and
+$\mathcal V=\Lambda_{l_2}\setminus\Lambda_{l_1}$,
+\[
+ \E_P\int_{\rm bond} (J_D^{s_1}-J_D^{s_2})
+            \lesssim \frac{w'}B\sum_{v\in\mathcal V} k_X(v) k_Y(v).
+\]
+Here we require $s_1\gg_* l_1$ and the gap conditions of
+\eqref{eq:extendcost}, including that $l_2$ if finite is before
+the terminals and $\rho_2$ by gaps. With \emph{no} $P$ and the
+full graph, both terminals weighted, and no bond integration, we get
+\[
+ q_{s_1}-q_{s_2}
+   \lesssim \frac{q_{d}}{B}\sum_{v\in\mathcal V}G(v)^2,
+       \qquad d=r'\exp(-4(j')^\alpha).
+\]
+\item For additional holes $V=P_{<0}\cap\mathcal V$ in
+\eqref{eq:addcost}, where $\mathcal V$ is a bounded union of
+radial ranges outside $\Lambda_{r_{-20}}$ disjoint from $E$,
+\[
+ \E_P\int_{\rm bond}(J_D-J_{D-V})
+             \lesssim(w'/B)\mathcal B(\mathcal V).
+\]
+\item With no further restriction on $E$ than that it contain
+$\Lambda_r$,
+\[
+       \E_P\int_{\rm bond} J_D\le w_j(t)+\mathcal E .
+\]
+This last assertion holds also with a polynomially bounded
+nonnegative test of $P$ left in the expectation if on the
+right we keep $U_j(P)$ in the same expectation. For this
+version the test can involve the whole set $P$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (iii) relax disconnection to radius $r_{-4}$.
+Drop the holes beyond $r$ using \eqref{eq:sgdom} and
+\eqref{eq:Pmoms}; their logarithmic cost is negligible.
+With no holes beyond $r$, comparison of either terminal with
+the weighted one follows from \cref{thm:gap}. These steps
+were pointwise in $P$ outside a negligible exception,
+so we obtain the asserted version with the test.
+Without a test the mean of $U_j(P)$ differs negligibly from
+$w_j(t)$: localise $P$ up to radius $r$ in a slightly larger
+box by \cref{sec:gap} and change its deterministic endpoints
+to weighted ones via \cref{thm:nearmix}.
+
+\paragraph{Choice of the common mark for (i) and (ii).}
+For (i) use \eqref{eq:extendcost} and mark a common
+$v\in\mathcal V$ of $K,L$, dividing the weight by their number
+of common sites in $\mathcal V$. For (ii) mark a common
+$v\in\mathcal V$ of $K,P$ in \eqref{eq:addcost}, dropping
+the restriction on order for the upper bound, and divide by
+the corresponding number in $\mathcal V$. The exchanged term
+is the same calculation. Away from boundaries the reciprocal
+is bounded by $Z_v$ of \cref{sec:charges} computed from the
+two relevant components by restricting the connections to
+$v+\Lambda_m$, $m=r^{1/100}$. We describe the exceptional
+sets before using this bound.
+
+Without the reciprocal, fixed marked masses are bounded by a
+constant times the summands in \eqref{eq:costsum}. For (i)
+use \eqref{eq:one} in each pair, starting with $L$ conditionally
+on $K$, and Griffiths. For (ii) use \eqref{eq:one} for $K$,
+and \eqref{eq:testremote} with constant test for $P$.
+In (i) only the first product in \eqref{eq:costsum}
+is used. The sum in \eqref{eq:costsum} is polynomial in $j$ by
+\eqref{eq:treelegs}. Discard the tail beyond
+$t^{-1/2}T^{100}$ and any intermediate legs below
+$j^{-M}$ times the inverse-square bound as in
+\cref{sec:charges}. One may discard the terms involving
+these legs separately when there is more than one pairing.
+
+We discard $v$ within $r^{1/4}$ of an allowed deterministic
+terminal. The cost is negligible since all the singularities
+of the other factor in each product are at distance at least
+$r_{20}/2$ there. Use the inverse-square envelopes of
+\eqref{eq:treelegs} and the sum of one such kernel in the
+small box. Also discard for each boundary radius $a$ of
+$\mathcal V$ the strip $\big||v|-a\big|\le a^{9/10}$ when
+$a\ge r_{-20}$. Its cost is negligible. In detail for two
+inverse-square factors, if the two poles are at distance
+$\gtrsim a$ from each other or one pole is zero, at least
+one factor is $O(a^{-2})$ there. The case of
+two nonzero poles requires at least two deterministic
+terminals. Both are then at distance at least $r_{20}/2$
+from the strip by the restriction on cutoffs. The sum of the
+other over the strip is at most $C(a^{3+9/10})^{1/2}$, by
+summing the radially decreasing inverse-square kernel on a
+ball of the same order of volume.
+
+
+For (i) we can further require that the reductions from $P$
+satisfy
+\begin{equation}\label{eq:atv}
+       m^2 L(m)\sum_{w\in P}\langle w-v\rangle^{-4}
+                       \le r^{-1/10}
+\end{equation}
+and that $P$ miss $v+\Lambda_{16m}$.
+Indeed by the visit bound for $P$ and \eqref{eq:treelegs}
+the expected sum without its prefactor is bounded by
+\[
+ C j^C\left(\frac{\log(2+|v|)}{\langle v\rangle^2}
+        +\sum_{Y\in\{A,A'\}\setminus\{*\}}
+                 \frac{\log(2+|v-Y|)}{\langle v-Y\rangle^2}\right).
+\] This is the convolution
+of the fourth and second inverse powers, by summing up to
+half the separation about each pole and then in outer shells.
+The miss condition follows directly by the visit sum.
+The failure probability is bounded by a negative power of $r$,
+uniformly over the remaining sites. For (i), the remaining
+two-arm cost for each $P$ is at most $C k_X(v)k_Y(v)$,
+so these exceptions are negligible after summing.
+For (ii), $v$ itself is in $P$, but no holes of $D$ are in
+its radial range. The distance to their allowed region is at
+least $c |v|^{9/10}$ by the excluded strips. By
+\eqref{eq:Pmoms}, for holes up to radius $2|v|$ we have at
+most $j^C |v|^2$ sites, and the outer weighted sum is at most
+$j^C |v|^{-2}$. This gives \eqref{eq:atv} for the actual holes.
+These bounds can be taken simultaneously at all needed
+radii by dyadic grouping. Negligible exceptional sets for
+$P$ under (ii) also cost negligibly after weighting by
+$\sum_{v\in P}k_X(v)$, by \eqref{eq:Pmoms}.
+
+\paragraph{Two disjoint locations.}
+We give the estimates retaining tests near zero and $v$.
+For the moment fix $P$. Abbreviate
+\[
+   D_0=D_u(P_{<0}\cap\Lambda_{r'}),\qquad
+   a=r'\exp(-2(j')^\alpha),\qquad
+   d=r'\exp(-4(j')^\alpha).
+\]
+Let $S$ be the component of zero in the first supplemented
+pair restricted to $\Lambda_a$. It is a subset of $K$ and
+also of $K_{l_1}$ in (i).
+Switching on the visit to $v$ gives the two sources
+$0v,vX$ for the first pair. What is needed from this pair is
+$S$ and the part of $K$ reached locally from $v$.
+We claim that for nonnegative tests of those two data,
+bounded by one, the measure is bounded above, up to negligible
+errors, by the following product times $k_X(v)$:
+\begin{align}
+ &\text{the law in unnormalised mass of $S$ under }
+             \cW_{D_0}^{0*,\varnothing},
+       \qquad
+   \text{the local cluster at $v$ under }\PP^{v*,v*}.
+                       \label{eq:Kapprox}
+\end{align}
+Throughout, errors in such products are relative to the indicated
+full weights, and therefore summable against the other visit
+weights. For the $0v$ current this follows from the two-ball
+bound after \eqref{eq:twoballcost}: reductions beyond $r'$ have
+negligible cost at the inner test by \eqref{eq:Pmoms}, and at
+$v$ by \eqref{eq:atv}. Use intermediate radii less than
+$r_{-30}$ in the separation. For the $vX$ current use the
+following elementary separation. Add a sourceless copy and
+swap the two on an exterior set of edges containing the test at $v$,
+keeping the inner box unchanged,
+by a deterministic subgraph of their sum with boundary $vX$.
+This is possible when the source component misses the inner
+box and no component meets both that box and the exterior
+of an intermediate radius. Indeed, for the \emph{existence} test as in
+\eqref{eq:insfull}, the union of the single components meeting
+the exterior of $\Lambda_{r_{-40}}$ supplies such a subgraph.
+Take their units in the respective colours. The resulting
+boundary is $vX$ provided both sources are exterior. The
+actual toggle is chosen from the uncoloured labelled total.
+The source hit is negligible by (i) of \cref{sec:gap}, since
+$v$ and $X$ are both beyond $r_{-21}$ apart from weighted
+endpoint errors. For $*$ use the summed estimate and discard endpoints
+inside $\Lambda_{r_{-21}}$ at cost $C r_{-21}^2/\chi$. The nonroot
+crossing is negligible by \cref{lem:neutral}. Ordinary switching
+on the unrestricted totals identifies the masses of the
+exceptions in either direction. This makes the inner current
+sourceless and separates its test from the test at $v$.
+More precisely the new inner colour has no sources, the new
+outer colour has sources $vX$, and we can drop the remaining
+constraint on the total for an upper bound. On the inner colour
+drop only the reductions beyond $r'$ by \eqref{eq:sgdom}.
+On the outer one use \eqref{eq:atv} to drop all reductions for
+the test at $v$, then the ordinary endpoint comparison there. This proves \eqref{eq:Kapprox}.
+If an intermediate denominator involves an exceptionally small
+leg, use the discarded small-leg bound above.
+
+For (i) we must also estimate the second pair after its visit
+to $v$. Its two currents have sources $ev,vY$ on $D-K_{l_1}$.
+Given $K$, for a nonnegative local test of $L$ at $v$ we may
+upper bound this measure by
+\begin{equation}\label{eq:Lapprox}
+  G(e,v)G(v,h^Y)\,G_{D_0-S}(e,h^*)
+       \quad\text{times the local law under }\PP^{v*,v*},
+\end{equation}
+to the same accuracy. Indeed drop all reductions except those
+of $D_0-S$ using \eqref{eq:sgdom} near $v$. The additional
+reductions from $K_{l_1}$ have negligible cost since
+$|K_{l_1}|\le j^C l_1^2$ and $v$ is at distance at least
+$l_1^{9/10}$ from them. Failure of the size bound is negligible
+under the marked law, by the forest proof of \eqref{eq:Pmoms}
+with the two sources from $v$ (translate the root and the
+box separately). Indeed the mass on the exceptional event
+before the bound for $L$ is at most $\mathcal E k_X(v)$,
+by applying the moment estimate with roots $v$, terminal
+normalisers $G(v,0),G(v,X)$ or $\chi$ as appropriate.
+The correlation factors from $L$ are at most $C k_Y(v)$.
+The same cutoffs work for $|S|\le j^C a^2$.
+Apply \cref{thm:gap} to the $ev$ current
+with no inner test, and \eqref{eq:betterend} at $v$ to the
+remaining exterior factor. In the $vY$ current use the
+one-ball domination directly, since its only test is at $v$.
+This proves \eqref{eq:Lapprox}.
+For (ii) there is no second marked arm from $e$.
+Instead use
+\begin{equation}\label{eq:eapprox}
+      G_{D-K}(e,h^Y)
+             \le G_{D_0-S}(e,h^Y)
+             \le G_{D_0-S}(e,h^*)+\mathcal E
+\end{equation}
+by Griffiths and \cref{thm:gap}. The size of $S$ in this
+application can likewise be cut off using \eqref{eq:Pmoms}.
+All these are upper bounds obtained before any conditioning
+on the near data. In particular they require no assertion
+of independence after conditioning on a rare event.
+
+In both estimates the remaining inner mass satisfies
+\begin{equation}\label{eq:survfactor}
+     \E_{\cW_{D_0}^{0*,\varnothing}}
+                G_{D_0-S}(e,h^*)\le
+                  J_{D_0}^d(h^*,h^*;e)+\mathcal E .
+\end{equation}
+Here the expectation means integration against the stated
+mass. Use the second half of the proof of \cref{lem:sandwich}.
+Indeed the union of the single sourceless components meeting
+the local sum component in $\Lambda_d$ is inside $S$ unless
+one of them crosses from radius $d$ to $a$. In the absence
+of such a crossing it is contained in the larger local sum
+component by its defining paths. This is the pivotal reason
+for keeping the restriction $D_0-S$ in the preceding bounds.
+
+
+\paragraph{The two remaining integrals.}
+For (i), insert \eqref{eq:Lapprox} followed by
+\eqref{eq:Kapprox}, using $Z_v$ as the local test at $v$.
+It is legitimate to retain local clusters in these computations:
+one first lifts each set mass to the pair of currents defining it,
+and then bounds the reciprocal by the one computed on the paths
+inside the box at $v$. The latter is unchanged by the switches
+on the respective sums. The product of the two local laws has
+inverse moment $O(1/B)$ by \eqref{eq:invpower}. At zero use
+\eqref{eq:survfactor}. After integration over the bond the
+upper bound, up to negligible errors, is
+\[
+       \frac{C}{B}\sum_{v\in\mathcal V}k_X(v)k_Y(v)\,
+                    \E_P U_{j'}(P).
+\]
+The last mean equals $w'$ up to negligible error as in (iii).
+If $P$ and the bond interpolation are absent and $D$ is the
+full graph, the argument gives exactly the asserted bound
+with $q_d$ in place of this mean. In multiplying visit weights
+we used $G(e,v)\lesssim G(v)$, which follows by Griffiths and
+$G(0,e)\gtrsim1$.
+
+For (ii) let $F_v(P)\in[0,1]$ stand for the expectation of the
+local reciprocal with the first cluster at $v$ drawn from
+$\PP^{v*,v*}$. Its other argument is the component reached
+locally from $v$ in the sum defining $P$.
+By \eqref{eq:Kapprox}, \eqref{eq:eapprox} and
+\eqref{eq:survfactor} we must bound, before exchange,
+\begin{equation}\label{eq:remoterow}
+        \E_P U_{j'}(P)
+          \left[\sum_{v\in\mathcal V\cap P} k_X(v) F_v(P)\right]
+\end{equation}
+where the expectation covers the whole product, with the
+previously discarded sites left out of the sum. All dependence
+of $U_{j'}$ on the two currents generating $P$ can be confined
+to $\Lambda_{r_{-60}}$ up to negligible error by localisation.
+The bracket can be tested outside $\Lambda_{r_{-40}}$ by (iii)
+of \cref{sec:gap}. To justify using these estimates for an
+unbounded sum first cap the bracket at a sufficiently large
+fixed power of $j$. This costs negligibly by \eqref{eq:Pmoms},
+and bounding a capped test times a negligible probability
+suffices for the localisations. On the displaced exterior test
+the cap is retained until the full membership test is restored.
+Hence \eqref{eq:bettercov} on the two independent currents
+factors the expectation into $w'$ times the expectation
+of the bracket, up to negligible error. Applying
+\eqref{eq:testremote} to that bracket as in
+\cref{sec:charges}(iii), and then \eqref{eq:invpower}, bounds
+its expectation by
+\[
+          \frac{C}{B}\sum_{v\in\mathcal V}
+                     k_X(v)(k_A(v)+k_{A'}(v))+\mathcal E.
+\]
+This proves (ii), including the exchanged term.
+\end{proof}

@@ -1,0 +1,216 @@
+\section{The four-point function through the correlation length}\label{sec:quartic}
+Return to the unit nearest-neighbour model. We give an
+estimate with unintegrated endpoints. Besides its use in
+estimating block laws, this identifies the normalisation of
+the fourth-order interaction locally in space. Write
+\[
+ I^\circ(\mathbf x)=-\tfrac12 U_4^\circ(x_1,x_2,x_3,x_4),
+ \qquad \mathcal T_\beta(\mathbf x)=\sum_z\prod_{i=1}^4 G_\beta(x_i,z),\qquad
+ \mathcal T=\mathcal T_{\beta_c}.
+\]
+For fixed sites this sum is finite by \eqref{eq:mms}.
+Set $L=\min_{a<b}|x_a-x_b|$ and $D=\max_{a<b}|x_a-x_b|$.
+
+\begin{theorem}\label{thm:four}
+For some $\epsilon>0$, uniformly over the four sites
+as $L\to\infty$, one has
+\begin{equation}\label{eq:fourupper}
+   I^\circ(\mathbf x)
+       \le \frac{1+C(\log L)^{-\epsilon}}{3 B_L^\circ}
+                         \mathcal T(\mathbf x).
+\end{equation}
+If $D\le L\exp((\log L)^{1/100})$ and $D\le C_0\sqrt\chi$, then
+\begin{equation}\label{eq:fourlower}
+   I_\beta(\mathbf x)
+       =\frac{1+O_{C_0}((\log L)^{-\epsilon})}{3 B_L^\circ}
+                         \mathcal T_\beta(\mathbf x)
+\end{equation}
+uniformly up to and including criticality. If
+$T/2\ge\log L+400(\log L)^{1/100}$ the tree sum on
+the right can also be evaluated at criticality.
+Here we use the same notation for $I_\beta$ as for $I^\circ$.
+\end{theorem}
+
+\begin{proof}
+Let $N=\log L$ and $j=N-60N^\alpha$, with
+$\alpha=1/100$. Use $H,r_i$ at $j$ as in \cref{sec:charges}.
+In particular $r_{59}\le L\le r_{61}$ for large $L$.
+Taking $T/2=j+400H$ in \eqref{eq:inbubble} and using
+\eqref{eq:wnarrow}, \eqref{eq:criticalw} and
+$B-B_L^\circ=O(H)$ at that temperature gives
+\begin{equation}\label{eq:wprecise}
+               w(j)=\frac{1+O(j^{-\epsilon})}{3 B_L^\circ}
+\end{equation}
+after decreasing $\epsilon$ if necessary.
+
+As in \eqref{eq:commonshift} use the unnormalised
+four-site expansion
+\begin{equation}\label{eq:fixedfour}
+ I_\beta(\mathbf x)=\sum_z
+       \left(\prod_{i=1}^4 G(x_i,z)\right)c_\beta(z),
+ \qquad
+ c_\beta(z)=\E^{z x_1,z x_2}
+                  C(P,z;h^{x_3,z},h^{x_4,z}).
+\end{equation}
+Here $P$ is the component of $z$ and $0\le c_\beta(z)\le1$.
+This follows for every subcritical $\beta$ from
+\eqref{eq:exchangeI} by telescoping and switching.
+It gives $I^\circ\le\mathcal T$ also without any
+separation condition. Contributions with $|z-x_i|<r_{20}$
+for some $i$ cost at most $C(r_{20}/L)^2\mathcal T$.
+Indeed throughout the ball of radius $L/4$ about $x_i$
+the three other critical correlations are comparable to
+their values at $x_i$ by \eqref{eq:Gcrit}. The critical
+row sum in the larger ball is of order $L^2$ and that
+in the smaller one is $O(r_{20}^2)$.
+
+For all remaining $z$ we have
+\begin{equation}\label{eq:fixedupper}
+                 \limsup_{\beta\uparrow\beta_c} c_\beta(z)
+                                      \le w(j)+\mathcal E .
+\end{equation}
+We explain the uniformity, since there is no bound on $D$
+in the first assertion of the theorem. Hold the sites and
+$z$ fixed in taking the limit. One may assume for each
+leg $G(z,x_i)\ge c\langle z-x_i\rangle^{-2}$ with a
+uniform $c$ by \eqref{eq:Gcrit}, taking $t$ small enough
+depending on the sites. In the proof of
+\cref{prop:price}(iii) only the box estimates of
+\eqref{eq:Pmoms} are needed. These hold with bound
+$C_k m^{2k}$ for the $k$th moment of the count in any
+box of radius $m\ge1$. The two long legs discarded in
+the forest proof cost $C_k$ by the present lower bounds.
+Consequently the inner and outer sparsity assertions
+follow with uniform errors of every inverse power of $j$.
+The localisations in \cref{sec:gap} and the endpoint
+comparisons in \cref{thm:nearmix,thm:gap} have no upper
+distance restriction on admissible deterministic terminals.
+Their gaps here use bounded offsets at $j$. Thus we may
+relax disconnection to radius $r_{-4}$, drop the exterior
+holes at $r$, and make the endpoint replacements in
+\eqref{eq:criticalw} with uniform negligible error. Only
+the fixed tests at radii up to $r_{10}$ are left before
+passing to criticality. This proves \eqref{eq:fixedupper}.
+Take the upper limit in \eqref{eq:fixedfour}, dominated
+by the summable critical product. The constant in
+\eqref{eq:fixedupper} is independent of the four sites
+and $z$, even though the distance from criticality at
+which the argument starts can depend on all five.
+This proves \eqref{eq:fourupper}.
+
+First consider the lower bound for $T/2\ge N+400N^\alpha$.
+It suffices by \eqref{eq:cjnH} to work
+at the single temperature with $T/2=j+400H$. In the stated
+range for $D$ we have $D\le r_{63}$ for large $N$.
+Keep $z$ with $|z-x_1|\le r_{80}$ and all four distances
+at least $r_{20}$. The extra tail costs $O(r_{80}^{-4})$
+in the critical product, negligible compared with
+$\mathcal T\gtrsim D^{-4}$, the latter by the ball of
+radius $D$ about $x_1$. All retained distances are at most
+$r_{81}$. Consequently $G(x_i,z)/G^\circ(x_i,z)=1+\mathcal E$
+by \eqref{eq:temperatureG} and \eqref{eq:Gcrit}.
+
+At each such $z$ use \cref{prop:price} with all four
+deterministic terminals and origin at $z$. Start with
+earlier holes up to radius $r$, and disconnection to
+radius $r_{-4}$. The integrated mean here is
+$w(j)+\mathcal E$ by the proof of (iii) with no exterior
+holes to drop, and \eqref{eq:criticalw}. Extend disconnection
+to infinity with $l_1=r_{-8}$, then add the remaining
+earlier holes as in \eqref{eq:globalrough}. All the
+terminal separation and cutoff conditions are satisfied.
+The cost sum in \eqref{eq:costsum} is $O(H)$.
+Indeed for $v$ within $r_{90}$ of $z$, and a terminal $y$,
+the weight is at most
+\[
+ C\big(\langle v-z\rangle^{-2}+\langle v-y\rangle^{-2}\big)
+\]
+by \eqref{eq:Gcrit} and the uniform lower bound on the
+normalising correlation. Two factors with pole $z$ cost
+$O(H)$ in product by $|v-z|>r_{-8}$. In every term with
+distinct poles the poles are separated by at least
+$r_{20}$. In balls of radius $r_{20}/4$ about the poles
+use the bound $C r_{20}^{-2}$ on the other factor, and
+elsewhere use Cauchy--Schwarz on the $O(H)$ dyadic
+shells. Beyond $r_{90}$ use $C r_{81}^2 |v-z|^{-4}$
+for the visit weight and sum the square. This proves the
+cost estimate. Since $w'/B\lesssim j^{-2}$ by
+\eqref{eq:wupper} and \eqref{eq:asB}, we have
+$c_\beta(z)\ge w(j)-C H j^{-2}-\mathcal E$.
+Use \eqref{eq:wprecise} and sum. This proves both versions
+in this range, since the subcritical and critical tree sums
+here agree to relative error $\mathcal E$ by the same
+truncations used for the lower bound.
+
+\paragraph{At the scale of $\sqrt\chi$.}
+Suppose $T/2<N+400N^\alpha$ and $D\le C_0\sqrt\chi$.
+Then $T/2\ge N-O_{C_0}(\log N)$ by \eqref{eq:upper}.
+Use $j=N-650N^\alpha$ instead of the earlier $j$.
+Thus \eqref{eq:window} holds and $T/2-j=O(H)$.
+Again \eqref{eq:wprecise} holds at this $j$ by using the
+auxiliary temperature $T'/2=j+400H$.
+We have
+\[
+    \mathcal T_\beta\asymp_{C_0}\mathcal T
+                              \gtrsim D^{-4}.
+\]
+Indeed inside radius $3D$ about $x_1$ all the correlations
+are comparable to their critical values by
+\eqref{eq:crossover}, using Griffiths for bounded
+distances. The remainder of the critical sum costs
+$O(D^{-4})$.
+
+In \eqref{eq:fixedfour} restrict to $z$ with
+\[
+   r_{20}\le|z-x_i|\le t^{-1/2}T^{100},\qquad
+   G(x_i,z)\ge j^{-M}\langle x_i-z\rangle^{-2}
+          \quad (1\le i\le4).
+\]
+For any requested inverse power error relative to
+$\mathcal T$ the exponent $M$ may be taken sufficiently
+large. Indeed the small balls were estimated above.
+For the tail use \eqref{eq:sharpdecay} since
+$D\lesssim\sqrt\chi$, and in a term with a small leg
+the critical product gains a factor $C j^{-M}$ as a
+bound on the subcritical product. In each case one
+can use $c_\beta(z)\le1$.
+
+By \cref{prop:price} as above, using the additional
+terminal convention of \cref{sec:charges},
+$c_\beta(z)\le w(j)+\mathcal E$ and the lower bound
+loses at most $C/B^2$ times \eqref{eq:costsum} outside
+radius $r_{-8}$ about $z$, plus a negligible error.
+When the latter bound is multiplied by the four-leg
+product, each terminal normaliser in a visit weight
+cancels. In detail the sum of these costs is bounded
+by $C/B^2$ times a sum of terms of the form
+\begin{equation}\label{eq:shifttree}
+ \sum_z\sum_{|v-z|>r_{-8}}G(v,z)^2
+                  \prod_{i=1}^4 G(x_i,u_i),
+        \qquad u_i\in\{v,z\},\quad
+                       \#\{i:u_i=v\}\le2 ,
+\end{equation}
+with $z$ still restricted. Each term is
+$O(H^2)\mathcal T$. To see this, when
+$|v-z|>t^{-1/2}T^{200}$ all displaced factors are
+bounded by a constant times their critical versions
+at $z$ by the distance restriction. Use the exponential
+bubble tail. In the remaining range use $O(H+\log T)=O(H)$
+dyadic shells $k<|v-z|\le2k$. On one shell
+$G(v,z)^2\lesssim k^{-4}$. A displaced pole of distance
+$>4k$ from $z$ costs only a constant relative to its
+critical factor at $z$. For a single remaining pole,
+summing its factor in $v$ costs at most $C k^2$.
+For two remaining poles this sum of their product
+costs at most $C(1+\log_+(k/L))=O(H)$. Indeed within
+distance $L/4$ of either pole the other factor costs
+$O(L^{-2})$, and on the rest apply Cauchy--Schwarz to
+the two shell sums of squares from $L/4$ to $6k$.
+Since each of these near poles has critical factor at
+$z$ at least $c k^{-2}$, the shell cost is bounded by
+$CH$ times the critical product at $z$. This proves
+the asserted estimate on \eqref{eq:shifttree}.
+Thus the summed error relative to the tree sum is
+$O_{C_0}(H^2/B^2)$, which suffices by \eqref{eq:wprecise}
+and $B\asymp j$. This completes the proof.
+\end{proof}

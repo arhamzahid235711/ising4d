@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{xcolor,booktabs,enumitem}
+\definecolor{ink}{HTML}{173A54}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Four-dimensional Ising model}}
+\fancyhead[R]{\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\link}{\longleftrightarrow}
+\newcommand{\nlink}{\not\longleftrightarrow}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\numberwithin{equation}{section}
+\setlist{topsep=4pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\title{\bfseries Pivotal bonds, avoidance and the susceptibility\\ of the four-dimensional Ising model}
+\author{Research manuscript for independent examination}
+\date{December 2026}
+\begin{document}
+\maketitle
+\input{abstract}
+\tableofcontents
+\input{problem}
+\input{known_results}
+\input{lemmas}
+\input{depletion}
+\input{clocks}
+\input{incipient}
+\input{blocks}
+\input{auxresults}
+\input{crossings}
+\input{nearmix}
+\input{strongmix}
+\input{intersections}
+\input{encounters}
+\input{half}
+\input{gap}
+\input{charges}
+\input{comparison}
+\input{rates}
+\input{flow}
+\input{wave}
+\input{spinlimit}
+\input{lattice}
+\input{transport}
+\input{regression}
+\input{discussion}
+\input{references}
+\end{document}

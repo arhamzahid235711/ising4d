@@ -1,0 +1,474 @@
+\section{Mixing to all logarithmic orders}\label{sec:nearmix}
+
+We use the insertion idea of \cite[Section 6]{adc}.
+The estimates below allow an arbitrarily small fixed positive
+power of the logarithm as the gap in logarithmic radii. In the estimate for
+one visit, the intermediate point can be chosen independently
+of the far endpoint to very high accuracy. For two visits we
+only need an earlier, weaker bound for endpoint dependence
+on a small fraction of the possible pairs of shells. This
+gives an induction in the desired error exponent.
+
+For a single current write $\nu_{aY}$ for its law with first
+source $a$ and second endpoint $Y$, which may also be $*$.
+A subscript on this law following a vertical bar restricts the
+data to an edge set. Use $\mathcal I_n$ for the edges inside
+$\Lambda_n$ and $\mathcal O_N$ for those with both ends outside
+$\Lambda_N$. In this section we measure differences of finite
+measures in total variation, taking the supremum over tests
+of absolute value at most one.
+
+\begin{theorem}\label{thm:nearmix}
+Let $N\le\rho_2$, $J=\log N$, and fix $0<\eta\le1$, $d>0$.
+Use $n\ge 2$ with $\log(N/n)\ge d J^\eta$. Admissible second
+endpoints at the origin are $*$ and any $y$ with $|y|\ge N$ and
+\[
+      G(y)\ge c_0 \langle y\rangle^{-2}
+                        (\log(2+|y|))^{-C_0}
+\]
+for fixed $c_0>0$, $C_0\ge1$. This includes all endpoints up to
+any fixed multiple of $\rho_2$ with suitable constants by
+\eqref{eq:coarselow} and \eqref{eq:temperatureG}.
+For any fixed $A>0$,
+\begin{align}
+ \left\|\nu_{0Y}|_{\mathcal I_n}-\nu_{0*}|_{\mathcal I_n}\right\|
+      &\lesssim J^{-A},\label{eq:betterend}\\
+ \left\|\nu_{0Y}|_{\mathcal I_n,\mathcal O_N}-
+   \nu_{0Y}|_{\mathcal I_n}\otimes\nu_{0Y}|_{\mathcal O_N}\right\|
+      &\lesssim J^{-A}.\label{eq:bettercov}
+\end{align}
+Here the first measure on the second line is the law of the pair of
+restrictions. For $a\in\Lambda_n$ we also have
+\begin{equation}\label{eq:rootmove}
+   \left\|\nu_{aY}|_{\mathcal O_N}
+        -\nu_{0Y}|_{\mathcal O_N}\right\|\lesssim J^{-A}
+\end{equation}
+with the same deterministic terminal, or with both terminals
+weighted. The constants can depend on the fixed parameters.
+\end{theorem}
+
+\begin{corollary}\label{thm:strongmix}
+In particular there are fixed $\delta,\zeta>0$ for which
+\eqref{eq:betterend} and \eqref{eq:bettercov} have errors
+$O((\log N)^{-1-\zeta})$ for $2\le n\le N^\delta$,
+$N\le R_*$ and terminals $*$ or $N\le |y|\le 2R_*$.
+\end{corollary}
+
+\subsection{Choice of the bands}
+All assertions are for $J$ large. Within the gap
+$[\log n,\log N]$ use only the last $c_*J^\eta$ units of
+length, where $0<c_*<\min(d,1/4)$. Each of a fixed number of
+bands in this interval has length at least $cJ^\eta$, and we
+leave gaps of at least $cJ^\eta$ between successive bands,
+and at either end. The small constant $c$ can depend on the
+number of bands. Write $s\ll_* S$ when $\log(S/s)\ge c'J^\eta$
+for some fixed $c'>0$. Call an error negligible if it is
+$O_{A'}(J^{-A'})$ for every fixed $A'>0$. In particular any
+fixed polynomial in $J$ times a positive power of $s/S$
+is negligible when $s\ll_* S$.
+
+Call $i$ a record when $2^{3i}G(2^i e)$ attains the
+running maximum from $0$ to $i$. Up to the upper scale this
+maximum lies between $c 2^i/(i+1)$ and $C2^i$ by
+\eqref{eq:mms}, \eqref{eq:coarselow} and \eqref{eq:temperatureG},
+and it increases by a factor at most $8$ per step.
+Thus in each band there are $h\asymp J^\eta$ records with
+$\log(2^i)$ in the band, since $O(\log J)$ is negligible
+compared to the width. For the records in that band write
+\[
+ r_i=2^{i-4},\qquad D_i=\{b:r_i\le |b|<2r_i\},\qquad
+ g_i=G(2^i e),\qquad s_i=\sum_{b\in D_i}G(b).
+\]
+In particular $G(2^k e)\le 2^{3(i-k)}g_i$ for $k\le i$.
+Summing dyadic shells and using \eqref{eq:mms} gives
+\[
+ s_i\asymp r_i^4 g_i\gtrsim r_i^2/J,\qquad
+ S_{C r_i}\lesssim_C s_i,\qquad G(b)\asymp g_i\quad(b\in D_i).
+\]
+Unit differences in $r_i/2\le |x|\le 3r_i$ cost at most
+$C g_i/r_i$ by the proof of \eqref{eq:grad}.
+For later use we have
+\begin{equation}\label{eq:largeG}
+ S_M\lesssim r_i^2g_i M^2,\qquad
+ G(z)\lesssim r_i^2 g_i |z|^{-2}\quad(|z|\ge M\ge r_i)
+\end{equation}
+by \eqref{eq:slidU} and \eqref{eq:mms}. For $Y=y$ put
+$f_Y(v)=G(v,y)/G(y)$ and put $f_*=1$.
+We have $f_Y(v)=1$ up to a negligible error on all the bands
+and their intervening gaps at distances $\ll_* N$.
+This follows from \eqref{eq:grad} and the lower bound at $y$.
+All assertions about inner tests in a single band below hold also
+for a terminal in a later band, at distance $\gg_*$ the radii
+used in the assertion. One just reduces the outer cutoff while
+keeping $J$ comparable. The constants in the gap conditions
+are allowed to decrease by fixed factors.
+
+\subsection{Moment estimates and insertion of a visit}
+Take a current of law $\nu_{0Y}$ and an independent sourceless
+supplement. Write $C_0$ for the cluster at zero in their sum
+(the use as a set distinguishes this symbol from a fixed exponent).
+Use the marker
+\[
+  V=\frac1h\sum_i\frac{|C_0\cap D_i|}{s_i},\qquad
+  \mu(b)=G(b)/(h s_i)\quad (b\in D_i).
+\]
+Every fixed positive integral moment of each normalised summand
+$|C_0\cap D_i|/s_i$ is bounded. Indeed use \eqref{eq:manyvisit}
+and sum a chain by $S_{4r_i}\lesssim s_i$ at each step,
+bounding the terminal ratio by a constant. This gives the
+same bounds for $V$ by Jensen.
+
+We may localise every connection in $V$ to a box $\Lambda_D$
+with all $r_i\ll_* D\ll_* N$, with negligible error in any
+fixed $L^k$. Indeed at a marked visit to $b$, switch $0,b$,
+obtaining sources $bY,0b$. Failure of localisation forces
+the short current to exit, at relative cost
+$C L(D)D^{-2}/G(b)$ by \eqref{eq:exitbox}. Sum using the
+bounded terminal ratio. This proves the assertion in $L^1$,
+and the moment estimates give the rest by interpolation.
+We can also cap the localised marker at $J^\kappa$ for any
+fixed $\kappa>0$, still with negligible error by the estimates
+of arbitrarily high fixed moments.
+
+For $m\ll_*\min_i r_i$, let $F$ be a bounded test of the first
+current inside $\Lambda_m$ with independent auxiliary
+randomness allowed. Write $F_b=\E^{0b} F$ averaging any such
+randomness. For an exterior test $O$ on $\mathcal O_N$,
+with $|F|,|O|\le1$, we have up to negligible errors
+\begin{equation}\label{eq:insfull}
+  \E^{0Y,\varnothing}[F O V]
+       = \sum_b\mu(b) F_b\,\E^{bY} O .
+\end{equation}
+This holds also for a bounded joint test of the inner and outer
+data of the first current, replacing the two factors by its integral
+under their independent laws. The localised or capped version of
+the marker works as well.
+
+For a visit to $b$, switch $b,y$ between the two currents,
+separately for each realised terminal $y$. Without tests the new
+mass has sources $0b,by$. Use a subgraph of the labelled total
+with boundary $by$, empty on the inner edges and equal to the
+total on every edge with both ends outside $\Lambda_D$, with
+$D$ as in the localisation. Thus the old first current is the
+new first one inside and the new second one outside, on the
+tested edges. Whenever possible choose the toggled subgraph
+deterministically from the sites and the uncoloured total.
+For sums for which no such choice exists, the total masses on
+the two sides of the switch are equal by ordinary switching
+without tests. We bound them on the new side.
+
+Indeed a sufficient condition for existence on that side is
+that $y$ be outside $\Lambda_D$, the single $0b$ component
+stay inside it, the single $by$ component miss $\Lambda_m$,
+and no other component of either single current meet both
+regions. Take in each colour all components meeting the
+exterior. This verifies existence only. The actual switch
+depends on the uncoloured total. The short component exit
+cost was just given. For sources $bY$,
+the source component hitting $\Lambda_m$ has cost at most
+$C m^2 L(m)r_i^{-2}$ after multiplying by the terminal ratio.
+Use \eqref{eq:hitbox}, retaining the factor $G(z,y)/G(y)\lesssim1$
+for $|z|\le 2m$ in both parts of its proof, or its summed
+version for $*$. A nonroot component meeting both regions costs
+$C L(m)L(D)m^2/D^2$. Condition on the source component,
+add a sourceless copy on the remaining graph and use
+\cref{lem:neutral} on an intervening annulus. When necessary
+increase $m$ slightly within the gap to ensure it is large.
+For $*$ the endpoint falling inside $\Lambda_D$ costs at most
+$C D^2/\chi$, negligible since $D\ll_* N\le\rho_2$.
+These estimates suffice for the
+deterministic subgraph switch. The normalisation $f_Y(b)$
+can be dropped by the gradient estimate.
+
+
+\subsection{Two visits and the induction estimate}
+
+For $0\le F\le1$ we first record the upper bound, with a
+negligible additive error,
+\begin{equation}\label{eq:inssecond}
+       \E^{0Y,\varnothing}[F V^2]
+           \le (1+C/h)\sup_{b\in\cup D_i} F_b .
+\end{equation}
+More precisely, suppose the endpoint comparison
+\eqref{eq:betterend} is already known with exponent $a\ge0$
+for the fixed $\eta$ and all choices of the other fixed parameters.
+Then for any $\gamma>0$, uniformly over such $F$,
+\begin{equation}\label{eq:gainTV}
+ \left|\E^{0Y,\varnothing}[F V^2]
+           -\E^{0Y',\varnothing}[F V^2]\right|
+       \lesssim_\gamma J^{-a-\eta+\gamma}
+\end{equation}
+for all admissible $Y,Y'$ beyond the band. These estimates hold for
+the localised and capped versions too.
+
+\paragraph{Retaining the inner test.}
+We give both sides of the needed two-visit calculation.
+For $b\in D_i,c\in D_j,i\le j$, use the order of radii, exchanging
+$b,c$ when needed within the same shell. To simplify notation
+give all formulas with a deterministic remote endpoint $y$.
+The weighted case means summation of the unnormalised formulas
+against $1/\chi$. At a visit to $b$ switch $b,y$ without using
+inner edges, retaining the visit to $c$. Failure to have such a
+switch on the unrestricted visit event has negligible normalised
+mass after summing the two markers. In detail, for a single visit
+use the long-component hit estimate from \eqref{eq:insfull}
+in the switched configuration. For a second visit present,
+use Cauchy--Schwarz with the moment bounds for the normalised
+shell counts. The same estimates hold on the other side of
+the switch because the untested counts depend only on the sum.
+Thus for the shell pair we may use the mass
+\begin{equation}\label{eq:pairmass}
+   \frac1{s_i s_j}\sum_{b\in D_i,c\in D_j}
+       \frac{\cW^{0b,by}[F,\ c\link b]}{G(y)} .
+\end{equation}
+Use the indicated ordering in each term. On a switched pair
+the first current inside the inner box is unchanged.
+
+To compute this expression, consider the component $K$ of $c$
+in a double sourceless current, and put
+\[
+ r_1=G_{K^c}(0,b)/G(b),\quad r_2=G_{K^c}(b,y)/G(b,y),
+ \qquad R_F=\cW_{K^c}^{0b}[F]/G(b).
+\]
+The distortion estimate now reads
+\begin{equation}\label{eq:newdist}
+    \E(R_F-F_b)_+\lesssim m^2 L(m) r_j^{-4}\log(2+r_j).
+\end{equation}
+Indeed discard $K$ meeting $\Lambda_{8m}$ by \eqref{eq:hitbox}
+with both endpoints at $c$. For $K$ missing $\Lambda_{8m}$
+fix the counts on the edges $E$ of the inner box. Extend by
+zero on removed edges and set a mass to zero if a source site
+was deleted. For this specification, removing $K$ can only
+decrease the spin correlation with the residual sources in
+the graph with $E$ removed. Thus its unnormalised mass
+compared to the full one can increase by at most the ratio
+\[
+   \frac{Z_{D-K,-E}/Z_{D-K}}{Z_{D,-E}/Z_D},
+\]
+where $Z$ denotes a sourceless partition function and $D$
+the initial graph. This holds after summation against $F$.
+Since $R_F\le1$, the positive difference is at most the
+logarithm of this ratio by $1-e^{-x}\le x$.
+To bound the logarithm, interpolate the bonds incident to $K$. The integrand at
+$uv$ with $u\in K$ is the difference in bond correlations with
+and without those inner edges. This is at most the difference
+on deleting $\Lambda_m$, bounded by the $W^{uv}$ mass hitting
+$\Lambda_m$ by the proof of \eqref{eq:hole} before the union
+bound. Thus the logarithm costs $C m^2 L(m)\langle u\rangle^{-4}$
+per incident bond by \eqref{eq:hitbox}. Take expectations and use
+$\PP^{\varnothing,\varnothing}(u\in K)=G(c,u)^2$.
+Here
+\[
+  \sum_u \langle u\rangle^{-4}\langle u-c\rangle^{-4}
+          \lesssim r_j^{-4}\log(2+r_j)
+\]
+by splitting off the two balls of radius $|c|/2$.
+These partition comparisons can first be made in finite
+boxes and passed to the limit with the local and cluster
+convergence of \cref{sec:currents}.
+
+There are two main terms for the numerator in \eqref{eq:pairmass},
+\[
+       G(c)G(c,b)G(b,y)F_c+G(b)G(b,c)G(c,y)F_b .
+\]
+Up to negligible normalised error the amount subtracted from them
+is
+\begin{equation}\label{eq:testedloss}
+       G(b)G(b,y)\E[(F_b-R_F)(1-r_2)].
+\end{equation}
+Indeed subtract the contribution from $c\nlink b$
+by conditioning on the cluster at $c$. In the normalised
+law with sources $0b,by$, this gives $\E R_F r_2$ as
+subtracted term. With sources $0b,\varnothing$ it gives
+$\E R_F$. Both statements are up to an error on clusters
+meeting the test box. The event $K\cap\Lambda_m\ne\varnothing$
+costs $C m^2 L(m)r_j^{-4}$ by \eqref{eq:hitbox} before
+the factor $G(b)G(b,y)$, since the remaining correlations
+on disconnection are bounded by the full ones.
+This gives the first unshifted term
+$G(b,y)\cW^{0b,\varnothing}[F,c\link b]$
+plus $G(b)G(b,y)\E[R_F(1-r_2)]$.
+Switching $b,c$ off the inner edges in the unshifted term
+gives the first main term on both sides of the estimate, with
+absolute error at most
+$C G(c)G(b,y)m^2 L(m)r_i^{-2}r_j^{-2}$ by
+\eqref{eq:hitbox} on the $cb$ component. The formula for
+$\E(1-r_2)$ gives the other main term and \eqref{eq:testedloss}.
+If $b=c$, use the direct formula for the mass, which is
+$G(b)G(b,y)F_b$ and agrees with this calculation since
+$r_1=r_2=R_F=0$. Coincidences $y=0,b,c$ also present no
+problem in the weighted sum. For $y=b$ one has $r_2=1$ on
+$b\notin K$, and for $y=c$ one has $r_2=0$. The disconnection
+calculation applies in each case.
+
+Applying \eqref{eq:newdist} to both $F$ and $1-F$, we can
+bound $F_b-R_F$ between $0$ and $1-r_1$ up to an error with
+mean absolute value bounded by the right side of
+\eqref{eq:newdist}. The errors in evaluating \eqref{eq:pairmass} after the
+first switch cost at most
+$C m^2 L(m) J^3/r_j^2$ per normalised shell pair, hence
+are negligible. Indeed $|D_i|/s_i\lesssim J r_i^2$ and
+$|D_j|/s_j\lesssim J r_j^2$, and each displayed error
+before summation is at most a constant times
+$m^2L(m)J r_i^{-2}r_j^{-4}$ after dividing by $G(y)$
+or summing against $1/\chi$.
+The remaining loss is nonnegative and bounded by either
+untested chain, using \eqref{eq:one} on $1-r_i$ for the
+corresponding ratio. The two main terms therefore give
+\eqref{eq:inssecond} as follows. For $j-i\le 4$,
+$g_i\asymp g_j$ by the record property. Each chain costs
+$O(1)$ for the shell pair by summing $G(b,c)$ first over
+a translate of a ball of radius $4r_j$. For $j-i>4$,
+$G(b,c)=G(c)(1+O(2^{i-j}))$ by the unit difference
+bound at $r_j$. Since $r_j^2g_j\lesssim r_i^2g_i$ by
+\eqref{eq:largeG}, the chain starting with $G(c)$ costs
+$O(2^{-2(j-i)})$ after normalisation. The chain starting
+with $G(b)$ costs at most $1+C2^{i-j}$, both estimates
+before multiplying by $\sup F_b$ and up to negligible
+errors. Averaging over the $h^2$ ordered shell pairs proves
+the first assertion.
+
+\paragraph{Variation in the remote endpoint.}
+Both main terms are independent of $Y$ up to negligible errors
+after normalisation, by the gradient comparison. For $j-i>4$
+the smaller chain has normalised shell sum at most
+$C2^{-2(j-i)}$ as just proved, since
+$r_j^2g_j\lesssim r_i^2 g_i$. Thus we need only treat pairs
+with $j-i\le C_a\log J$ for a sufficiently large fixed $C_a$.
+We will use the previous endpoint comparison on these pairs
+alone.
+
+For this purpose return to \eqref{eq:pairmass}. At each fixed
+$b$, aside from the weights $G(b)f_Y(b)/s_i$, this is an
+expectation under $\PP^{0b,bY}$ of $F$ times the normalised
+number of visits in $D_j$ by the component of $b$, possibly
+counting just a subset of the shell when $i=j$. Every fixed
+moment of this number is bounded uniformly. By switching back
+without $F$ this is the normalised count under
+$\PP^{0Y,\varnothing}$ conditioned on the visit to $b$.
+For $*$ the change of normalisation after switching is exactly
+as for a deterministic endpoint with $f_*=1$. Apply
+\eqref{eq:manyvisit} with the extra site $b$ to a $k$th moment.
+At least one increment in the portion of the chain from $0$
+to $b$ has length at least $|b|/(k+1)$ and costs at most
+$C_k G(b)$ by the record property. Bound that factor, sum
+the remaining legs starting at either $0$ or $b$ at cost at
+most $(C s_j)^k$, using the bounded terminal ratio.
+This proves the moment assertion after division.
+
+We can test the visits within a box of radius $D$ with
+$\max_i r_i\ll_* D\ll_* N$ as above, with negligible
+error \emph{in the shell sum}. In fact after dropping $F$
+and switching back, any discrepancy for a pair of visits
+requires at least one failure of localisation under
+$\PP^{0Y,\varnothing}$, which was estimated in every fixed
+moment norm. We may then cap the normalised count at
+$J^{\gamma/2}$ with negligible error. Holding the first
+current and $b$ fixed, this becomes a bounded local test of
+the single current from $b$ to $Y$. Use the assumed endpoint
+bound with outer radius $\lfloor N/2\rfloor$ and inner radius
+$2D$, translating the root. The hypothesis on the terminal
+holds after translation by \eqref{eq:grad}, and the allowed
+gap condition holds with a possibly smaller $d$. For a
+terminal in a later band use half its lower distance cutoff
+in place of $N/2$. The cost per shell pair of comparing with
+the weighted terminal is $O(J^{-a+\gamma/2})$. There are
+$O_a(h\log J)$ such pairs and the normalising factor is $h^{-2}$.
+This proves \eqref{eq:gainTV}.
+
+
+\subsection{Iteration of the endpoint comparison}
+
+\begin{proof}[Proof of \cref{thm:nearmix}]
+We improve exponent $a$ in the endpoint assertion to $a+\eta/2$,
+starting at $a=0$. Take $k$ with $k\eta>a+\eta$ and use $2k$
+successive bands in the preceding construction. At band $l$
+use the localised marker $V_l$, capped at $J^\kappa$, taken with a
+separate independent sourceless supplement of the \emph{same}
+first current. Localise inside the following gap, still leaving
+a gap of fixed fractional length before the next band.
+Choose $\kappa>0$ so that $4k\kappa<\eta/8$.
+Write $P_l=\prod_{i<l}(1-V_i)$.
+
+Consider first a product of $l$ successive squared residuals
+$R_l=\prod(1-V_i)^2$ from either half of the bands, in order
+starting with the first band of that half. It is important that
+the estimates below also hold for a terminal lying in the
+next band or any subsequent one. Let $D_l$ be the supremum
+variation of $\E R_l$ between these terminals and all allowed
+remote terminals, including $*$. Let $M_l$ be the supremum of
+$\E R_l$ over the same set. Take $D_0=0,M_0=1$.
+The sets of allowed terminals shrink as $l$ increases.
+We have
+\begin{align*}
+   D_l &\le D_{l-1}+C J^{-a-3\eta/4},\\
+   M_l &\le 2D_{l-1}+ C J^{-\eta} M_{l-1}
+                        +O(J^{-a-2\eta}).
+\end{align*}
+For the first line expand the last squared residual. Its linear
+term is stable by \eqref{eq:insfull} with exterior test one and
+its quadratic term by \eqref{eq:gainTV} with $\gamma=\eta/8$.
+Apply these to the earlier product, averaging the earlier
+supplements. The cost of its supremum is $O(J^{4k\kappa})$.
+For the second line, \eqref{eq:insfull} gives the weighted
+average of the expectations with terminal $b$ in the last
+band for the linear term. Each such expectation differs from
+$M_{l-1}$ by at most $D_{l-1}$. For the quadratic term use
+\eqref{eq:inssecond}.
+All negligible errors remain negligible after multiplication
+by the indicated polynomial cost.
+
+Consequently $M_k\lesssim J^{-a-3\eta/4}$ in either half.
+Cauchy--Schwarz across the two halves gives
+\begin{equation}\label{eq:prodosc}
+          \E |P_{2k+1}|\lesssim J^{-a-3\eta/4}.
+\end{equation}
+For a bounded inner test $I$ expand
+$1=P_{2k+1}+\sum_{l=1}^{2k}P_l V_l$.
+By \eqref{eq:insfull} applied to $I P_l$, each term in the sum
+has expectation independent of the remote endpoint up to negligible
+error. This gives the asserted improvement in \eqref{eq:betterend}.
+Since the induction works with arbitrary fixed constants in the
+gap and endpoint conditions, it proves that estimate for every $A$.
+
+For the joint law use the same expansion with an exponent
+$a>A$ and any bounded joint test. Define signed inner measures
+\[
+ B_l(I)=\sum_b\mu_l(b) F_{l,b}(I),\qquad
+    F_{l,b}(I)=\E^{0b}[I P_l],
+\]
+including earlier supplements. By the just proved endpoint
+comparison, $F_{1,b}$ differs in total variation from the desired
+inner law by a negligible amount. For $l>1$ expand $P_l$
+as $1-\sum_{j<l}P_j V_j$ and apply \eqref{eq:insfull} to get
+\[
+       F_{l,b}(I)=\E^{0b}I-\sum_{j<l} B_j(I)
+                       +\text{negligible error}.
+\]
+All the estimates are uniform in $|I|\le1$.
+Using \eqref{eq:betterend} with the successive lower cutoffs
+for $|b|$, first $F_{2,b},B_2$, then every subsequent pair of
+signed measures, has negligible norm. Thus the joint version of
+\eqref{eq:insfull} in the expansion gives, up to $O(J^{-A})$ in
+total variation, the product of the desired inner law and
+$\sum_b\mu_1(b)\nu_{bY}|_{\mathcal O_N}$. Taking the exterior
+marginal identifies the second factor to this accuracy.
+This is \eqref{eq:bettercov}.
+
+Finally use a single band centred spatially at zero for both
+roots in \eqref{eq:rootmove}, with all shell radii $\gg_* n$.
+By \eqref{eq:grad} and the lower bounds on $G$, the weights
+$\mu(b)$ change by a negligible total variation on moving the
+root, and the mean of the marker is one up to a negligible error.
+The proof of \eqref{eq:insfull} applies with either root using
+$G(a,b)$ in the weights, with the same moment bounds.
+For a localised, capped marker the covariance bound just proved
+gives negligible error in factoring its expectation against the
+exterior test, by taking an arbitrarily high exponent there and
+averaging the supplement. Use inner and outer radii about $a$
+which contain the localised test and exclude all tested exterior
+edges respectively, retaining a fixed fraction of the logarithmic
+gap. By \eqref{eq:insfull} the exterior laws are therefore both
+within negligible error of the same mixture. This proves
+\eqref{eq:rootmove}.
+\end{proof}

@@ -1,0 +1,177 @@
+\section{A finite-graph criterion for a power of the logarithm}\label{sec:regression}
+
+Here we give an alternative route to improving \cref{lem:hardy}. It
+reduces the task to a comparison of \emph{two cubic observables} after
+subtracting their least-squares linear predictors. This section is
+conditional and is not an input to \cref{thm:power}. We include it
+because the criterion can be tested on general finite graphs, and
+because the algebra of the reduction avoids any high-temperature
+series truncation.
+
+\subsection{The proposed comparison}
+
+Use free finite graphs with edge parameters $\lambda_{ij}\ge0$ in
+the exponent. We will need only subgraphs of $\mathbb Z^4$ with
+parameters bounded by $\beta_c$. Let $G$ denote the spin correlation
+matrix, $U=G^{-1}$, and $\sigma$ the spin column. All spin configurations
+have positive weight, so $G$ is positive definite. Write
+\begin{align*}
+ R_i&=(U\sigma)_i,\qquad
+ p(A)=U\av{\sigma\sigma_A},\qquad
+ f_A=\sigma_A-p(A)^\top\sigma,\qquad
+ \mathcal K(A,B)=\av{f_A f_B},\\
+ D_i(a,b,c)&=-\tfrac12\sum_j U_{ij}U_4(j,a,b,c).
+\end{align*}
+Thus $\av{R_i\sigma_j}=\ind_{\{i=j\}}$ and
+$\av{f_A\sigma_j}=0$. List arguments in $p,f,\mathcal K$ are
+interpreted modulo pairs. For any three sites
+\begin{equation}\label{eq:Drel}
+ p_i(abc)=\ind_{i=a}G(b,c)+\ind_{i=b}G(a,c)+
+          \ind_{i=c}G(a,b)-2D_i(a,b,c).
+\end{equation}
+For repeated sites $D_i(a,a,b)=\ind_{i=a}G(a,b)$.
+
+\paragraph{Comparison hypothesis H (unproved).}
+For all the finite graphs and parameters above and triples of distinct
+sites within each list, suppose
+\begin{equation}\label{eq:Kcompare}
+ 0\le \mathcal K(A,B)\le C_H
+        \sum_{\pi\in\mathfrak S_3}\prod_{k=1}^3 G(a_k,b_{\pi(k)}),
+ \qquad A=(a_1,a_2,a_3),\quad B=(b_1,b_2,b_3).
+\end{equation}
+Both inequalities concern individual entries. The two lists may overlap.
+The first inequality is stronger than merely being a Gram matrix.
+The constant $C_H$ must be independent of the graph and the parameters,
+including inhomogeneous decreases of the incident couplings of two
+vertices. The comparison holds trivially if one of the lists has
+repeated sites, since then its residual is zero.
+
+\begin{proposition}[Conditional reduction]\label{prop:inverse}
+Under H, $U_{ij}\le0$ for $i\ne j$ and, for distinct nonadjacent
+vertices of the lattice subgraph,
+\begin{equation}\label{eq:inverse}
+   |U_{ij}|\le C G(i,j)^3.
+\end{equation}
+Consequently on the full lattice $B_\infty\gtrsim \sqrt T$ and
+$\chi(\beta_c-t)\ge c\,t^{-1}T^{\epsilon}$ for some $\epsilon>0$.
+\end{proposition}
+
+\begin{proof}
+First $1\le U_{ii}\le C$ uniformly. Its reciprocal is the least
+mean square error predicting $\sigma_i$ by linear functions of the
+other spins. This is at most one and at least the expectation of the
+conditional variance, bounded below by $\operatorname{sech}^2(8\beta_c)$.
+Cauchy--Schwarz gives $|U_{ij}|\le C$ as well. All $D_i$ are uniformly
+bounded by \eqref{eq:Drel} and $|p_i(A)|\le\sqrt{U_{ii}}$.
+
+Two exact derivative identities are useful. For $i\notin A$ a triple
+of distinct sites and $i\ne j$, respectively,
+\begin{align}
+ 2\partial_{\lambda_{ik}}D_i(A)
+  &=-\sum_{\ell\ne i} U_{i\ell}\,\mathcal K(A,i k\ell),\label{eq:firstflow}\\
+ \partial_{\lambda_{jk}}(-U_{ij})
+  &=\ind_{i=k}-2\sum_{\ell\ne j}U_{j\ell}\,D_i(\ell,j,k).\label{eq:secondflow}
+\end{align}
+Indeed, differentiating the normal equations
+$\av{\sigma f_A}=0$ gives
+$\partial_{\lambda_{ik}}p_i(A)=\av{R_i f_A \sigma_i\sigma_k}$.
+Expand $R_i$. The summand with $\ell=i$ vanishes by orthogonality,
+and in each other term one may subtract the linear projection on
+the second triple. This proves \eqref{eq:firstflow}. For the other
+identity differentiate $UG=I$, use
+$\partial_{\lambda_{jk}}G_{ab}=G_{aj}G_{bk}+G_{ak}G_{bj}+U_4(a,b,j,k)$,
+and use the repeated-site formula for $D$.
+
+We verify the signs simultaneously. In a fixed graph take $e(s)$
+to be the maximum of the negative parts of $-U_{ij}$ for $i\ne j$
+and of $D_i(A)$ for triples missing $i$, over parameters in
+$[0,\beta_c]$ with total sum at most $s$. This is bounded and
+continuous. For \eqref{eq:firstflow} begin with $i$ isolated
+and increase only its incident couplings, proportionally to their
+target values. Use total coupling as the path parameter. The initial
+value of $D_i(A)$ is zero, and by H its negative part is bounded
+by $C_{\rm graph}\int_0^s e(r)\,\dd r$. In \eqref{eq:secondflow}
+start with $j$ isolated and use the same procedure.
+The term $\ell=i$ has $D_i(i,j,k)$
+whose sign also enters. It multiplies $-U_{ij}$ itself and is a bounded
+linear coefficient, so it can be handled by a positive integrating
+factor along the incident path. The remaining terms have known
+nonnegative repeated-site values or are products of the two families
+of unknown signs. For bounded $u,v$, $(uv)_-\le |u|v_-+|v|u_-$.
+It follows that $e(s)\le C_{\rm graph}\int_0^s e(r)\,\dd r$,
+so $e=0$. Dependence on the finite graph in this zero conclusion
+is harmless.
+
+We now keep all estimates uniform. From $UG=I$,
+\begin{equation}\label{eq:rowsum}
+ \sum_{\ell\ne i}(-U_{i\ell})G(\ell,z)
+ =U_{ii}G(i,z)-\ind_{i=z}\le C G(i,z).
+\end{equation}
+Increase the couplings incident to $i$ from zero once more. In
+\eqref{eq:firstflow} use the upper bound in H, then \eqref{eq:rowsum}
+on the factor containing $\ell$. All correlations encountered are
+bounded by the final ones by Griffiths. For an edge $ik$ at its
+final value, $G(i,z)\ge\tanh(\lambda_{ik})G(k,z)$ by Griffiths.
+Consequently the integration of the terms with $G(k,z)$ costs
+at most $C G(i,z)$ since $\lambda/\tanh\lambda$ is bounded.
+This proves
+\begin{equation}\label{eq:Dtriple}
+ 0\le D_i(a,b,c)\le C G(i,a)G(i,b)G(i,c),\qquad i\notin\{a,b,c\}.
+\end{equation}
+Now increase the incident couplings of $j$ in \eqref{eq:secondflow}
+when $i$ is not adjacent to $j$. The constant term is absent.
+The summand $\ell=i$ is again a bounded linear coefficient. Its
+integrating factor is uniformly bounded since the sum of the
+incident couplings is at most $8\beta_c$. For $\ell\ne i,j$ use
+\eqref{eq:Dtriple} and \eqref{eq:rowsum} to bound the contribution
+at the edge $jk$ by $C G(i,j)^2G(i,k)$, in final correlations.
+Integrating as before proves \eqref{eq:inverse}.
+
+
+Pass to free-box limits at fixed subcritical $\beta$. A subsequential
+limit $u(z)$ of the row at $0$ satisfies $u*G=\delta_0$, by the
+uniform diagonal bound, \eqref{eq:inverse} and dominated convergence.
+Since $u,G\in\ell^1$, $\widehat u=1/\widehat G$. Thus the limit is
+unique, invariant under the lattice symmetries and has the bounds just
+proved. In particular with $d(z)=-u(z)$ for $z\ne0$,
+\[
+ \frac1{\widehat G(p)}=\frac1\chi+
+            \sum_{z\ne0}d(z)(1-\cos(p\cdot z)).
+\]
+For clarity write $Y_j=4^j/\widehat G(2^{-j}e)$, $j\ge0$.
+It is bounded below by a positive constant by the infrared bound.
+Also $Y_0\le C$ by absolute summability with uniform bound.
+By \eqref{eq:slidU} and \eqref{eq:mms},
+$G(z)\lesssim 4^{-k}/Y_k$ if $2^k\le|z|<2^{k+1}$.
+It follows that $d(z)\lesssim 2^{-6k}/Y_k^3$ on these shells,
+including $k=0$ by the bound on $Y_0$.
+Using $4(1-\cos(\theta/2))-(1-\cos\theta)=
+2(1-\cos(\theta/2))^2$, we obtain
+\[
+ 0\le Y_{j+1}-Y_j
+ \le 3\cdot 4^j/\chi + C\sum_{k\ge0} 4^{-|j-k|} Y_k^{-3}.
+\]
+Indeed the trigonometric difference is bounded by
+$C\min(1,|\theta|^4)$ and a shell has $O(2^{4k})$ sites.
+Up to $j=\lfloor\log_2 R_*\rfloor$ these increments are uniformly
+bounded. Hence $Y_{j+1}\le C(j+2)$ and
+$Y_{j+1}/Y_k\le C(1+|j-k|)$ for every $k$, using monotonicity
+for $k>j$. Multiply the last display by $4Y_{j+1}^3$. The geometric
+sum is uniformly bounded, as is $(j+2)^3 4^j/\chi$ by \eqref{eq:Rstop}.
+This proves $Y_{j+1}^4-Y_j^4\le C$ in the stated range. The shell
+convolution bound following \eqref{eq:slidU} now gives
+\[
+ B_{R_*}\gtrsim\sum_{j=0}^{\lfloor\log_2 R_*\rfloor}Y_j^{-2}
+ \gtrsim\sqrt T .
+\]
+Apply \cref{thm:power} at $R_*$ and integrate \eqref{eq:Fprime}
+to conclude.
+\end{proof}
+
+\begin{remark}
+The last argument needs only the cubic pointwise estimate on the
+inverse, since monotonicity of $Y_j$ also follows directly from
+\cref{sec:mix}. It does not require a lower bound on any individual
+off-diagonal entry. Establishing H or finding another route to the
+cubic estimate remains a problem.
+\end{remark}

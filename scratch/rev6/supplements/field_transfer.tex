@@ -1,0 +1,350 @@
+\paragraph{Transporting a weighted disconnection.}
+We claim
+\begin{align}
+ \Bigg|
+   &\int_0^\beta\sum_{e\sim0}
+        \big[T_D(0,e;v,w)+T_D(e,0;v,w)\big]\,\dd u\notag\\
+   &\hspace{7mm}-\tfrac12 U_j(P)
+       \big[T_{D^+}(a,b;v,w)+T_{D^+}(b,a;v,w)\big]\Bigg|
+                      \le E_*(P),\label{eq:Ttransfer}\\
+   &\E_{\mu_0} E_*(P)\lesssim \eta/B.\notag
+\end{align}
+Here the bound $E_*(P)$ is common to the allowed $f,v,w$.
+
+On disconnection, membership in $K,L$ at all sites
+outside $S$ can be read from exterior counts at radii
+at least $m$ up to negligible exceptional mass, for
+either pair of roots. Give a site the first label if
+in the sum it is joined in that exterior to a path of
+the first current crossing from $m$ to $l$ there.
+Use the other colour for the second label.
+Every such single crossing belongs to its own single
+source component except with negligible probability,
+by the first part of \cref{lem:detect}. Thus on
+disconnection no label is spurious. For a true visit,
+follow a path from the site to its root. Its portion
+crossing the annulus from $M$ to $l$ touches, or
+is joined inside that annulus to, a single source
+component except for the neutral crossing error of
+\cref{lem:neutral}. On disconnection this component has
+the correct colour. Follow its single-current path
+towards its root just to radius $m$, to obtain the
+witnessing single arm. These assertions hold simultaneously
+on the exterior since the exceptional crossings do not
+depend on which sites use them. Terminals near the roots
+have negligible mass as in \cref{lem:detect}.
+
+Remove $S$ in both pressure differences by
+\eqref{eq:smallsetfield}. The remaining graph is the
+same for $D,D^+$ and $D'$ of \eqref{eq:gest}. The
+sets outside $S$ in these differences now have the
+label descriptions just given. Since $X,Y$ are also visible from the exterior, apart
+from the same omitted near terminals, the factor multiplying
+the disconnection indicator in \eqref{eq:Tdef} can be replaced on disconnection
+by a common exterior test $H_{v,w}$ in $[0,1]$, to
+negligible error in mass. If the detected sets intersect
+or are infinite set the test to zero. For the reversed
+order of roots use the same colour labels and reverse
+the roles of the two sets in the exponential. These
+tests may depend on $W$ and $f$.
+
+To verify the error, put $s=r_{-4}$ and
+$J_{\rm in}=J_{D_u(P_{<0}\cap\Lambda_r)}^s(h^*,h^*;e)$.
+For $P$ fixed and a test $0\le H'\le1$ on the indicated
+exterior counts write
+\[
+    \nu(H')=\cW_D^{0*,e*}[\ind_{A_\infty} H'],\qquad
+    \nu'(H')=J_{\rm in}\,
+              \cW_{D^+}^{a*,b*}[\ind_{O^c} H'].
+\]
+For every such test we have a common one-sided bound
+$\nu(H')\le\nu'(H')+\varepsilon(P)$ with
+$\E\varepsilon(P)=\mathcal E$, uniformly in the
+incident parameters. Indeed use \eqref{eq:cutexc} to
+bound above with $A_s\cap O^c$, then drop the middle
+reductions by \eqref{eq:sgdom} as in \eqref{eq:gest}.
+Now use \eqref{eq:gap} with the two displaced exterior
+roots. The test is supported on the exterior edges
+already used there, and the errors are uniform on the
+sparse sets of that proof. On the other sets take a
+constant bound. Also by the two directions of
+\eqref{eq:gest} and \eqref{eq:gap},
+\[
+      \left|\E_P\int_0^\beta\sum_{e\sim0}
+                  \big(\nu(1)-\nu'(1)\big)\,\dd u\right|
+                          \lesssim H/B^2+\mathcal E.
+\]
+Apply the one-sided estimate also to $1-H'$ to bound
+$|\nu(H')-\nu'(H')|$ by
+$\nu'(1)-\nu(1)+2\varepsilon(P)$. After integration and
+averaging this gives error $O(\eta/B)$ even with the
+absolute value inside, since $B\asymp T$. The argument
+allows a different test at each value of the parameters.
+In particular the integrated upper bound
+$\int_0^\beta\sum_e(\nu'(1)-\nu(1)+2\varepsilon(P))\,\dd u$
+is nonnegative and independent of $f,v,w$.
+
+To pass on the displaced side from $O^c$ to global
+disconnection, the absolute error in the exterior factor
+is at most the mass $E(W)$ of a connection within
+$\Lambda_R$, plus $\mathcal E$, by \eqref{eq:cutexc}.
+The mean of $E(W)$ is $O(H/B)$ by the proof of
+\eqref{eq:extshift}. For every bounded function $f$ of
+$W$,
+\begin{equation}\label{eq:fieldfactor}
+      \E_P[U_j(P) f(W)]
+           = w_j(t)\,\E_P f(W)+\mathcal E\|f\|_\infty .
+\end{equation}
+Use the two localisations of $P$ in the proof of
+\eqref{eq:quarticstep} followed by \eqref{eq:bettercov}.
+Thus the cost after integration, using
+$\int_0^\beta\sum_e J_{\rm in}\,\dd u=U_j(P)/2$,
+is $O(\eta/B)$. Finally restore the pressure differences
+on disconnection on this side by the same label
+argument. The additional error is bounded by a constant times
+$U_j(P) E(W)$ plus negligible terms, again independent
+of $f,v,w$. Taking the sum of these bounds in the two
+orientations proves \eqref{eq:Ttransfer}.
+
+\paragraph{The outer response.}
+In $D^+$ evaluate \eqref{eq:fieldint} at $a,b$.
+On replacing the last magnetisation there by $M_{D^+}(b,v f)$
+we obtain the product
+\[
+       (\partial_v M_{D^+}(a,v f))\,M_{D^+}(b,v f).
+\]
+The cost of this change is bounded by
+\[
+     v\chi^2\sum_K W_{D^+}^{a*}(K) A_K^{D^+}(b,h^*)
+       =v\chi^2 I_{D^+}(a,h^*;b,h^*)\lesssim v\chi^2\eta .
+\]
+Use \eqref{eq:fieldcomp}, \eqref{eq:exchangeI},
+\eqref{eq:cjnH} and \cref{lem:endpoint}. For both
+orders together the main term is the derivative of
+the product of magnetisations. Integration in $v$ gives
+$M_{D^+}(a,h f)M_{D^+}(b,h f)$ with error $O(h^2\chi^2\eta)$.
+Replacing that product by $M(a,h f)M(b,h f)$ costs at most
+\[
+          h^2\chi^2 \big(2-G_{D^+}(a,h^*)-G_{D^+}(b,h^*)\big)
+\]
+by \eqref{eq:fieldcomp}. The parenthesis has mean
+$O(\eta)$ by \eqref{eq:twoloss} and \eqref{eq:hole},
+using the full cluster containing $W$ in the upper
+bound. By the translation bound on $f$ and the covariance
+row bound $\chi$, we have
+\[
+ |M(a,h f)-M(0,h f)|+|M(b,h f)-M(0,h f)|\le 2h\chi\eta.
+\]
+Indeed translate the field in each comparison and
+interpolate the two profiles. Thus in \eqref{eq:dfield}
+one may take $E_h(P)$ equal to a constant times
+\[
+ h^2+h^2\chi^2\left(E_*(P)
+     +U_j(P)\big[\eta+2-G_{D^+}(a,h^*)-G_{D^+}(b,h^*)\big]\right).
+\]
+Use \eqref{eq:Ttransfer} and \eqref{eq:siteint}, with
+$\log\cosh(h f(0))\le h^2/2$. Its expectation satisfies
+the stated bound by \eqref{eq:fieldfactor} and $w_j(t)\lesssim1/B$.
+All the functions of $P$ here are measurable since it
+takes only countably many finite set values.
+
+\subsection{Summing the site contributions}
+
+Let $K$ have law $W^{x*}$ from a fixed site $x$.
+For any nonnegative test $H'$,
+\begin{equation}\label{eq:changepalm}
+  \E_{W^{x*}}\sum_{p\in K} H'(p,K-p)
+           =\chi\,\E^{0*,0*} H'(x-X,P),
+\end{equation}
+where $P$ is the component of zero in the sum and $X$ is
+the first realised terminal on the right. Indeed in each
+summand translate $p$ to zero and switch at zero.
+The first terminal becomes $x-p$, and summation over $p$
+sums it without the factor $1/\chi$.
+The identity extends to integrable tests.
+In particular $\E_{W^{x*}}|K|=\chi$.
+
+Put $F(P)=U_j(P)-w_j(t)$ and $F_p(K)=F(K-p)$.
+For any deterministic $|c(p)|\le1$, uniformly in $x$,
+\begin{equation}\label{eq:conccharge}
+     \E_{W^{x*}}\left(\chi^{-1}\sum_{p\in K} c(p) F_p(K)\right)^2
+                                       =\mathcal E .
+\end{equation}
+By \eqref{eq:changepalm} the left side equals
+\[
+ \E^{0*,0*}\left[
+      F(P)c(x-X)\,\chi^{-1}\sum_{z\in P} c(x-X+z) F_z(P)\right].
+\]
+The part with $|z|\le r_{20}$ contributes
+$O(r_{20}^2/\chi)=\mathcal E$ by \eqref{eq:meanmeet}.
+The remaining sum divided by $\chi$ can be capped in
+absolute value at $j$ at negligible cost since
+$\E_{\mu_0}|P|^k\lesssim_k\chi^k$ by \eqref{eq:pathmu},
+summing in free path coordinates. Membership at $z$ and
+the set within radius $r$ of every such $z$ can both
+be read from the exterior of $\Lambda_{r_{10}}$ by
+part (iii) of \cref{sec:gap}, up to one common negligible
+exception. The terminal $X$ can be read there as well,
+up to negligible mass. Keep the cap in this replacement.
+Localise $F(P)$ at radius $r_2$. By \eqref{eq:bettercov}
+on both arms we can factor the expectation up to negligible
+error. The first factor is centred, proving
+\eqref{eq:conccharge}.
+
+Telescope the pressure increment in the chosen order,
+so each site $p$ of $K$ contributes $d(K-p,h f(p+\cdot))$.
+All the translates obey \eqref{eq:fieldwindow}. Thus
+\begin{equation}\label{eq:pressurelln}
+ \sup_x\E_{W^{x*}}\left|2R(K,h f)-g\sum_{p\in K} M(p,h f)^2\right|
+             \lesssim h^2\chi^3\,\eta/B\lesssim_{C_0}\eta .
+\end{equation}
+Indeed the sum of the absolute errors in \eqref{eq:dfield}
+costs at most $\chi\E_{\mu_0}E_h(P)$ by
+\eqref{eq:changepalm}. Use \eqref{eq:conccharge} with
+$c(p)=M(p,h f)^2/(h\chi)^2$ for $h>0$. Finally
+$|w_j(t)-g|\lesssim\eta/B$ by \eqref{eq:wnarrow}.
+The case $h=0$ is immediate.
+
+\subsection{Two marked endpoints}
+
+We need a comparison for an arbitrary potential,
+which need not vary slowly in space. First work with
+two independent single currents starting at zero, both
+with weighted terminals $X,Y$. Call their joint law
+with the sum component $P$ at zero $\nu$. Let $\nu'$
+be the joint law of the same terminals but now with
+independent supplemented clusters $K_1,K_2$ from
+zero, each with its own supplement. Use the exterior
+$\mathcal A=\Z^4\setminus\Lambda_{r_{90}}$. Then
+\begin{equation}\label{eq:twoalmost}
+   \left\|\operatorname{Law}_{\nu}(X,Y,P\cap\mathcal A)
+            -\operatorname{Law}_{\nu'}(X,Y,
+                      (K_1\cup K_2)\cap\mathcal A)\right\|
+                        \lesssim\eta .
+\end{equation}
+Also
+\begin{equation}\label{eq:innerpieces}
+       \E_\nu |P\setminus\mathcal A|
+       +\E_{\nu'}\sum_i|K_i\setminus\mathcal A|
+                        \lesssim r_{90}^2,\qquad
+       \nu'(K_1\cap K_2\cap\mathcal A\ne\varnothing)
+                        \lesssim\eta .
+\end{equation}
+
+Here is the proof. In each experiment move the two roots
+from zero to $a,b$, keeping terminal locations in the original
+coordinates. For $\nu$ take on the new side the union of
+the two source components in the sum. Testing the union in
+the exterior $\mathcal A$ costs negligible error in this
+replacement. Indeed test exterior memberships by paths to
+radius $r_{80}$ at radii at least $r_{80}$. True visits
+are counted. A spurious visit requires a crossing off
+the union. After exposing the union, the remaining
+currents are sourceless on a common graph, so use
+\cref{lem:neutral}. The same replacement can be used
+for each of the two clusters of $\nu'$ separately,
+retaining both exterior sets. Terminals are visible with
+negligible exceptions throughout. Thus \eqref{eq:rootmove}
+applies to give each of the claimed comparisons with the
+corresponding experiment starting at $a,b$. The additional
+sourceless currents in the second experiment are kept
+unchanged.
+
+For the displaced pair the joint masses on disconnection
+are
+$W^{a*}(K_1)W_{K_1^c}^{b*}(K_2)$, with the terminal labels
+retained. These dominate the independent product
+$W^{a*}(K_1)W^{b*}(K_2)$ on $K_1\cap K_2=\varnothing$,
+by the partition ratio argument of \eqref{eq:addcost}.
+That disjoint product has mass at least $1-C\eta$ by
+\eqref{eq:twoloss}. The two displaced experiments with
+the union of the sets therefore have a common submeasure
+of mass at least $1-C\eta$. This gives \eqref{eq:twoalmost},
+and also the second claim of \eqref{eq:innerpieces} by
+the comparison retaining both sets in the second experiment.
+The first follows from \eqref{eq:meanmeet} and \eqref{eq:one}.
+
+
+\subsection{A resolvent estimate}
+
+For $V:\Z^4\to[0,C_2]$, use the same letter for the
+diagonal matrix. Put
+\begin{equation}\label{eq:Hlambda}
+ H_\lambda(x,y)=\frac1\chi\sum_K W^{xy}(K)
+           \exp\left(-\frac\lambda\chi\sum_{z\in K}V(z)\right),
+                        \qquad 0\le\lambda\le1.
+\end{equation}
+Here $H_0=\mathsf P$ and the row norm is at most one by
+positivity. Differentiation in $\lambda$ gives
+\begin{equation}\label{eq:riccati}
+ \left\| H_\lambda'+H_\lambda V H_\lambda
+                      \right\|_{\infty\to\infty}\lesssim_{C_2}\eta.
+\end{equation}
+To prove this, first mark $z$ in the derivative and use
+switching. Apart from $-V(z)$, the contribution to the entry
+$x,y$ is the mass of the terminal labels $x-z,y-z$ under
+$\nu$, with weight
+$\exp(-\lambda\sum_{p\in P} V(z+p)/\chi)$.
+Indeed the two factors $1/\chi$
+are the two terminal weights. The corresponding product
+$H_\lambda(x,z)H_\lambda(z,y)$ uses $\nu'$ and the sum
+of the two potentials over $K_1,K_2$, counting
+intersections twice. Here we used the symmetry of $W^{xy}$
+in its two terminals.
+
+A bound uniform in the two labels before summing over $z$
+would be insufficient. Instead, the absolute error in
+this comparison is bounded by $D(x-z,y-z)$ for a \emph{single}
+nonnegative measure $D$ on label pairs with total mass
+$O_{C_2}(\eta)$. Indeed for the exterior union use the
+variation measure in \eqref{eq:twoalmost} projected to the
+label pair. For double counting use the $\nu'$ mass
+restricted to the event of the second estimate in
+\eqref{eq:innerpieces}, again projected to the pair.
+For the discarded inner potentials add the projections
+of $\nu,\nu'$ weighted by the corresponding inner sizes
+times $C_2/\chi$, using the Lipschitz bound for the exponential
+on nonpositive arguments. These measures are independent
+of $V,\lambda,z$. Now $\sum_{z,y}D(x-z,y-z)$ is the
+total mass for every $x$, proving \eqref{eq:riccati}.
+All differentiations are justified in row norm since
+$\sup_x \E_{W^{x*}}(|K|/\chi)^2\le2$ by \eqref{eq:two}.
+
+For $D_\lambda=H_\lambda-H_0+\lambda H_0 V H_\lambda$
+and $E_\lambda=H_\lambda'+H_\lambda V H_\lambda$, we have
+\[
+       D_\lambda'=-D_\lambda V H_\lambda
+                         +(1+\lambda H_0 V)E_\lambda .
+\]
+With $D_0=0$, integration and Gronwall's inequality give
+\begin{equation}\label{eq:rescluster}
+       \|H_1-\mathsf P+\mathsf P V H_1\|_{\infty\to\infty}
+                       \lesssim_{C_2}\eta.
+\end{equation}
+For example a constant potential $V=\lambda$ now gives
+$\E_{W^{0*}}\exp(-\lambda |K|/\chi)=(1+\lambda)^{-1}+O(\eta)$
+uniformly on compact subsets of $[0,\infty)$, by taking
+row sums.
+
+\begin{proof}[Proof of \cref{thm:nonconstant}]
+Take $V=g\chi M^2$, which is bounded in \eqref{eq:fieldwindow}
+since $M\le h\chi$ and $g\lesssim 1/B$.
+By \eqref{eq:realcov} and \eqref{eq:pressurelln},
+$\|\mathsf R-H_1\|_{\infty\to\infty}\lesssim\eta$.
+Apply \eqref{eq:rescluster} to get \eqref{eq:fieldoperator}.
+It holds as well with $v$ replacing $h$ for every
+$0\le v\le h$. Apply it at each $v$ to $f$, multiply
+by $\chi$ and integrate. Since
+$\partial_v M(\cdot,v f)=\tau_{v f} f$ and
+$M(\cdot,0)=0$, we obtain \eqref{eq:fieldcubic}.
+\end{proof}
+
+In particular, for the constant profile one,
+\begin{align}
+   \chi_h/\chi&=(1+g\chi M(h)^2)^{-1}+O_{C_0}(\eta),
+                                                     \label{eq:fieldsub}\\
+   M(h)/\chi+g M(h)^3/3&=h(1+O_{C_0}(\eta)).\label{eq:subcubic}
+\end{align}
+This proves \eqref{eq:eos} and \eqref{eq:eosd} whenever
+$h/t^{3/2}$ is bounded, since then $\ell=T+O(1)$.
+

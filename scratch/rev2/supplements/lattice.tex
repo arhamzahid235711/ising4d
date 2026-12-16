@@ -1,0 +1,381 @@
+\section{A local limit for the actual lattice probabilities}
+\label{sec:lattice}
+
+Fourier inversion for actual block sums involves frequencies of
+order $L^3$ in each dimension. We treat an intermediate range by
+four reflections and the high frequencies by conditioning on the
+exterior of disjoint cubes.
+
+In this section use the full-lattice law with
+$\beta_c-L^{-10}\le\beta\le\beta_c$. Write $\tau_s=s^3$,
+$j=\log L$, $b=1/100$ and $\theta=j^b$.
+Let $X$ be the vector of spins $X_i$ from \cref{sec:blocks}
+on any $n$ distinct blocks, $\Sigma$ its covariance,
+$\mathcal K_4$ its fourth cumulant tensor and $\varphi_\Sigma$
+the centred normal density of that covariance. Use Euclidean
+norms on $\R^n$ unless otherwise indicated.
+For the attainable grid
+$\mathcal Y=\tau_L^{-1}\{-L^4,-L^4+2,\ldots,L^4\}^n$ define
+\[
+ p_L(y)=(\tau_L/2)^n\PP(X=y),\qquad y\in\mathcal Y .
+\]
+Thus $p_L$ is the mass divided by the volume of a lattice cell.
+
+\begin{theorem}\label{thm:lattice}
+For all sufficiently large $L$, $1\le n\le j^{b/10}$, one has
+$c I_n\le\Sigma\le C\sqrt n I_n$. Uniformly for $y\in\mathcal Y$
+with $z=\Sigma^{-1/2}y$ and $\|z\|\le j^{b/4}$,
+\begin{equation}\label{eq:lattice}
+ \log\frac{p_L(y)}{\varphi_\Sigma(y)}
+    =\frac1{4!}\E_Z\mathcal K_4\big[(\Sigma^{-1/2}(z+iZ))^4\big]
+                         +O(j^{-5/4}),
+ \qquad Z\sim\mathcal N(0,I_n).
+\end{equation}
+The left side has a smooth interpolation on the indicated real ball
+in $z$, for which the error and its derivatives of every fixed order
+$k$ in unit directions are bounded by $C_k j^{-5/4}$.
+Also $\PP(\|\Sigma^{-1/2}X\|>j^{b/4})\le
+\exp(-c j^{2b/5})$. The constants are independent of the positions
+of the chosen blocks.
+\end{theorem}
+
+\subsection{A variance bound insensitive to the exterior of a cube}
+For $1\le R\le L$ we claim
+\begin{equation}\label{eq:dualnorm}
+   \widehat G_\beta(p)\gtrsim
+       1/(R^{-2}+\|p\|^2),\qquad p\in[-\pi,\pi]^4,
+\end{equation}
+first for subcritical $\beta$. To see the uniform positive lower
+bound on $\widehat G_\beta$, condition on one of the two sublattices.
+Spins on the other are independent with variances bounded below by
+$\cosh(8\beta_c)^{-2}$. Use both sublattices to get a lower bound on
+quadratic forms and hence on the continuous Fourier series.
+By \eqref{eq:Gcrit} and \eqref{eq:temperatureG} one has
+$S_R\asymp R^2$ uniformly in this range. For small frequencies
+use \eqref{eq:fouriercone} and \eqref{eq:slidU} at
+$r=\min(R,1/\|p\|_1)$, with $r=R$ at zero, to obtain
+$\widehat G(p)\ge\widehat G(e/r)-C\gtrsim r^2-C'$.
+The additive error is absorbed by the uniform positive lower bound.
+
+In particular if a real field $f$ is constant $d/\tau_R$ on a cube
+of side $R$, with arbitrary finitely supported values elsewhere,
+\begin{equation}\label{eq:bump}
+  f^\top G_\beta f\gtrsim d^2 .
+\end{equation}
+Indeed test against a nonnegative bump $v$ supported on the cube,
+of height at most $1$, sum at least $c R^4$ and unit differences
+at most $C/R$, including at its boundary. A product of piecewise
+linear tents suffices. By \eqref{eq:dualnorm} and Parseval,
+$v^\top G_\beta^{-1}v\lesssim R^2$. Use Cauchy--Schwarz
+with the two opposite powers of the covariance. For several
+disjoint cubes of side $R$ the lower bound is $c\sum d_i^2$ by
+testing with the sum of the bumps multiplied by $d_i$, since
+the squared gradient at an edge involves at most two bumps.
+These quadratic form lower bounds pass to criticality on finite
+supports. Taking $R=L$ gives the lower bound on $\Sigma$, and
+the upper bound follows since the entries are bounded by
+$C/(1+|i-j|)^2$ by \eqref{eq:potblock}. A row sum on
+$n$ indices is at most $C\sqrt n$, by counting in the ball
+of radius $n^{1/4}$ and using $C/\sqrt n$ outside. Moreover
+\begin{equation}\label{eq:realsource}
+    \E e^{v^\top X}\le \E e^{|v|^\top X}
+          \le e^{|v|^\top\Sigma |v|/2}
+          \le e^{C\sqrt n\|v\|^2},\qquad v\in\R^n ,
+\end{equation}
+where $|v|$ denotes entrywise absolute value. Use nonnegativity
+of spin moments and the Lee--Yang product in the proof of
+\cref{thm:blocks}, first in finite volume, with
+$1+x\le e^x$. The same estimate by the variance of the
+absolute field works on sites. Apply this to scalar
+projections of $\Sigma^{-1/2}X$ on a $1/2$-net of the unit
+sphere of size at most $5^n$ to get a tail at radius
+$j^{b/4}$ at most $5^n\exp(-c j^{b/2}/\sqrt n)$, sufficient for
+\cref{thm:lattice}.
+
+\subsection{Intermediate angles by reflection}
+Fix any constant $D>1$. We will prove that, for real vectors $u,t$
+with $\|u\|\le C_1 j^{b/4}$ and $\theta/2\le\|t\|_\infty\le2j^D$,
+\begin{equation}\label{eq:inter}
+  \left|\E e^{(u+it)^\top X}\right|\le \exp(-c\theta^2).
+\end{equation}
+Constants can depend on $D,C_1$.
+Order the selected cubes lexicographically by their coordinates.
+Choose the first cube $Q$ having $|t_i|\ge\theta/2$, say its index
+is $i_0$. Write $q$ for its lower corner. Choose an integer
+$L^{1/2}\le R\le L$ with
+\[
+       |t_{i_0}|\tau_R/\tau_L\asymp\theta.
+\]
+Such an $R$ exists since successive ratios of the increasing
+$\tau_R$ are bounded, and
+$\tau_{\lceil L^{1/2}\rceil}/\tau_L\lesssim L^{-3/2}$.
+
+Regard the complex source as a field on sites. Cut at the
+mid-bond hyperplane $x_1=q_1+R-1/2$, retain the lower half
+$x_1\le q_1+R-1$ and fill the other half by its conjugate
+reflection. Apply the same operation in coordinates $2,3,4$
+in that order. For each cut, the square of the modulus of the
+original expectation is at most the product of the expectations
+obtained by conjugate reflection from the two halves. This is
+reflection positivity with Cauchy--Schwarz. For the mid-bond
+plane the positivity follows by expanding the coupling across
+it as a product of
+$\cosh\beta(1+\tanh\beta\,\sigma_x\sigma_{Rx})$ with nonnegative
+coefficients, where $Rx$ here denotes the reflected site. One can
+use symmetric free boxes and pass to the limit. The factor that
+would retain the upper half is bounded by
+$\exp(C_2\sqrt n\|u\|^2)$. Indeed take absolute values in the
+expectation, then majorise the real field by its absolute value
+and use \eqref{eq:realsource}.
+After up to four reflections the absolute real field is a sum
+of at most $16$ isometric copies of restrictions of the original
+absolute real field. Use the triangle inequality for the covariance
+norm and positivity of $G$ to get the stated estimate.
+
+After the four lower-half operations we have retained only the
+orthant $x_k\le q_k+R-1$ for $1\le k\le4$ and its reflected copies.
+Every original block meeting the orthant other than $Q$ must
+precede $Q$. Hence all these blocks have $|t_i|<\theta/2$.
+The part of $Q$ retained is a cube of side $R$. Write $g+if$
+for the final field. We have
+\[
+    f^\top G_\beta f\gtrsim\theta^2,\qquad
+    g^\top G_\beta g\lesssim\sqrt n\|u\|^2=o(\theta^2)
+\]
+by \eqref{eq:bump} on the retained cube and the preceding norm
+bound, respectively.
+
+To justify a Taylor estimate for the combined field, note that its
+absolute value is bounded by a sum of at most $16n$ nonnegative
+fields of the form $C_2\theta\ind_{Q'}/\tau_s$, for translated
+cubes $Q'$ of sides $s=R,L$. For the sum of these majorants $h$,
+\begin{equation}\label{eq:multiscale4}
+           \|h\|_{[m]}\lesssim n\theta,\qquad m=\lfloor\sqrt L\rfloor .
+\end{equation}
+Indeed each cube of side $s$ meets at most $C(s/m)^4$
+blocks of side $m$, on each of which its contribution
+to the weight $w$ at scale $m$ is at most
+$C\theta(m/s)^3$. Use the triangle inequality. Since
+$\log m\asymp j$, \cref{thm:blocks} now bounds the logarithm
+after subtracting the quadratic term by
+$O(j^{-1}(n\theta)^4)=o(1)$.
+Taking real parts, and accounting for all four
+Cauchy--Schwarz inequalities, gives \eqref{eq:inter}.
+
+
+\subsection{A bound for arbitrary spin boundary data}
+We use the published full-space magnetisation estimate of
+Aizenman and Fern\'andez \cite{af}, in the form quoted in
+\cite[Theorem 2.21]{arm},
+\begin{equation}\label{eq:af}
+   m(\beta_c,h)\lesssim h^{1/3}(1+|\log h|),\quad 0<h\le 1/2.
+\end{equation}
+Here $h$ is a uniform positive field. The next, deliberately loose,
+boundary bound follows by the method of van Engelenburg, Garban,
+Panis and Severo \cite[Section 3.2]{arm}. We give the proof so
+the only field input on the critical scale is \eqref{eq:af}. In
+particular their sharper logarithmic power is not needed.
+We use FKG ordering in the boundary spins and the classical GHS
+inequality that all third truncated spin expectations are
+nonpositive in nonnegative fields. Thus the covariance decreases
+when any such field is increased. This last statement also follows
+from \eqref{eq:cjn} at imaginary arguments by the positivity of
+the magnetisation difference between a graph and a subgraph in
+nonnegative fields, by Griffiths. The identity at positive real
+magnetic fields follows directly by the same duplication proof.
+
+Write $m_R^+(\beta,h)$ for the magnetisation at the centre of
+$\Lambda_R$ with exterior spins plus. Then
+\begin{equation}\label{eq:boundaryplus}
+   m_R^+(\beta,0)\lesssim (\log(2+R))^5/R
+       \qquad (0\le\beta\le\beta_c).
+\end{equation}
+To prove it, let $\ell_R=1+\log R$,
+$s_R=\ell_R^6/R^2$ and $h_R=H^3\ell_R^{12}/R^3$, where $H$ is a
+large fixed constant. For dyadic $R$ we prove
+\[
+             m_R^+(\beta_c,h_R)\le A H\,\ell_R^5/R
+\]
+with $A$ a sufficiently large absolute constant. Start with large
+$R$ for which the right hand side is below one, the other cases
+being trivial. In this range $h_{R/2}$ is small by the displayed
+inequality on $R$ and the choice of $A$. Also
+$h_{R/2}-h_R\gtrsim h_R$ for all sufficiently large $R$.
+Lower the couplings on the internal bonds of $\Lambda_{R/2}$
+from $\beta_c$ to $\beta_c-s_R$, while increasing the uniform
+field from $h_R$ to $h_{R/2}$, both changes linearly.
+Every spin of the smaller cube has mean bounded above along this
+path by $m_{R/2}^+(\beta_c,h_{R/2})$ by Griffiths and comparison to
+a translated box with plus exterior. For a bond $xy$ in the smaller
+cube, GHS bounds the derivative in its coupling by
+\[
+   \av{\sigma_x}\Cov(\sigma_0,\sigma_y)
+        +\av{\sigma_y}\Cov(\sigma_0,\sigma_x).
+\]
+All these covariances are nonnegative. Consequently the central
+magnetisation is nondecreasing along the path provided
+$h_{R/2}-h_R\ge8 s_R m_{R/2}^+(\beta_c,h_{R/2})$.
+This follows by induction for $H^2$ sufficiently large compared
+to $A$, since the right side is at most
+$16 A H \ell_R^{11}/R^3$.
+
+At the end of the path bound the central magnetisation by fixing
+all spins outside the smaller cube to plus. This gives extra
+nonnegative boundary fields of bounded strength. Removing them
+changes the magnetisation by at most
+\[
+ C R^3\max_{|x|=R/2}G_{\beta_c-s_R}(x)
+         \le C R^3 e^{-c\ell_R^2}.
+\]
+Indeed interpolate the fields and use GHS and Griffiths. By
+\eqref{eq:sharpdecay} and \eqref{eq:bcompare},
+$L_*(\beta_c-s_R)\lesssim (1+|\log s_R|)/\sqrt{s_R}\lesssim
+R/\ell_R^2$. After removing the boundary fields use full-space
+comparison and \eqref{eq:af} at $h_{R/2}$ to get
+$C H\ell_R^5/R$. This closes the induction, choosing $A$ first
+and then $H$. Monotonicity in the field, couplings and plus
+volume proves \eqref{eq:boundaryplus} at all radii.
+
+Let $S$ denote the sum of spins in a cube of side $r\le L$ with
+any fixed spin boundary data $\pi$ and let $\E_\pi$ refer to this
+conditional law at zero applied field. Uniformly in those data,
+\begin{equation}\label{eq:condblock}
+ \Var_\pi S\gtrsim r^6/\ell_r^{43},\qquad
+ \E_\pi S^4\lesssim r^{12}\ell_r^{24},\qquad
+ \E_\pi e^{v S}\le \exp(C|v|r^3\ell_r^6+C v^2 r^6)
+                  \quad (v\in\R).
+\end{equation}
+Indeed the mean of $S$ for plus data is at most
+$Cr^3\ell_r^6$ by summing \eqref{eq:boundaryplus} in layers.
+For $v\ge0$ compare to plus data and integrate the uniform-field
+derivative of the log partition function twice, using GHS and
+the zero-field variance bound $Cr^6$ by \eqref{eq:mms}.
+Use spin reversal for $v<0$. This proves the exponential estimate
+and the fourth moment follows at $|v|=(r^3\ell_r^6)^{-1}$.
+
+For the variance take a central cube of side
+$k=\lfloor r/\ell_r^7\rfloor$, for $r$ large. Denote its sum by
+$S_0$. For the unrestricted full-lattice law,
+$\operatorname{sd}(S_0)\gtrsim k^3$ by \eqref{eq:bump},
+and $\E S_0^4\le3(\E S_0^2)^2$ by the cumulant sign. There is thus
+probability bounded below of both
+$S_0\ge c k^3$ and $S_0\le-c k^3$,
+by symmetry and the second moment method.
+For each of these two tails its probability under any $\pi$
+is bounded below by the corresponding tail with the unfavourable
+constant boundary. The latter law and the unrestricted law admit
+an ordered coupling by FKG and conditioning. In this coupling the
+mean absolute difference of the sums is at most
+$C k^4\ell_r^5/r=o(k^3)$ by \eqref{eq:boundaryplus}.
+Markov's inequality now gives both tails at half the threshold,
+uniformly in $\pi$. The conditional variance of $S_0$ is therefore
+at least $c k^6$. FKG gives $\Var_\pi S\ge\Var_\pi S_0$,
+proving \eqref{eq:condblock} for large $r$. Bounded sizes are
+covered by uniform positivity of each single-site conditional
+variance.
+
+\subsection{The high frequencies}
+We claim that for $D=300$, $\|u\|\le C_1 j^{b/4}$ and
+$j^D/2\le\|t\|_\infty\le\pi\tau_L/2+1$,
+\begin{equation}\label{eq:high}
+    \left|\E e^{(u+it)^\top X}\right|\le \exp(-j^{100})
+\end{equation}
+for $L$ sufficiently large. Choose a block attaining the maximum,
+put $\omega=\|t\|_\infty/\tau_L$ and
+$r=\lfloor\omega^{-1/3} j^{-20}\rfloor$. Within this block the
+real field is constant, say $h=u_i/\tau_L$, so
+$|h|/\omega\lesssim j^{b/4-D}$.
+
+If $r\ge2$, apply \eqref{eq:condblock} on cubes of side $r$.
+Then $\omega r^3\asymp j^{-60}$. For an independent copy $S'$
+under the same boundary data, use $1-\cos z\ge z^2/2-z^4/24$ to get
+\[
+ 1-|\E_\pi e^{i\omega S}|^2
+   \ge \omega^2\Var_\pi S-C\omega^4 r^{12}\ell_r^{24}
+   \ge c j^{-163}.
+\]
+Tilting this law by $e^{hS}$ changes the expectation by
+$O(|h|r^3\ell_r^6)=o(j^{-163})$.
+Indeed $\E_\pi|e^{hS}-1|\le
+|h|(\E_\pi S^2)^{1/2}(\E_\pi e^{2|hS|})^{1/2}$ and use
+\eqref{eq:condblock}. Pack at least $c (L/r)^4$ cubes of side $r$
+with at least one layer of unused sites between them.
+Conditional on their exterior under the real tilt of the full law,
+the cubes are independent and obey the preceding estimate. We have
+$(L/r)^4\gtrsim j^{4D/3+80}$ since $\tau_L\lesssim L^3$.
+The resulting contraction absorbs the factor
+$\E e^{u^\top X}\le\exp(C\sqrt n\|u\|^2)$ and proves \eqref{eq:high}.
+
+If $r<2$ use at least $c L^4$ independent sites upon conditioning
+on their exterior. The conditional variance of each spin in the
+tilted law is bounded below, so its characteristic function in
+modulus is at most $\exp(-c\sin^2\omega)$. Now
+$c j^{-60}\le\omega\le\pi/2+1/\tau_L$ and this proves the same
+claim. All these conditional calculations apply to the infinite
+lattice by its finite-set Gibbs property.
+
+
+\subsection{Inversion and derivative control}
+\begin{proof}[Proof of \cref{thm:lattice}]
+Set $\mathcal T=[-\pi\tau_L/2,\pi\tau_L/2]^n$ and
+$\mathcal P(\lambda)=e^{-\lambda^\top\Sigma\lambda/2}\E e^{\lambda^\top X}$.
+For $y$ on the attainable grid and $z=\Sigma^{-1/2}y$ use
+Fourier inversion of the exponentially tilted measure with real
+source $\Sigma^{-1}y$. This gives exactly
+\[
+ \frac{p_L(y)}{\varphi_\Sigma(y)}=H_L(z),\qquad
+ H_L(z)=(2\pi)^{-n/2}\int_{\Sigma^{1/2}\mathcal T}
+    e^{-\|s\|^2/2}\mathcal P(\Sigma^{-1/2}(z+i s))\,\dd s .
+\]
+The real grid spacing is $2/\tau_L$, hence the prefactor in
+$p_L$ and the stated interval of inversion. The right hand side
+gives our interpolation, real for real $z$ by conjugation.
+
+On the part $\|t\|_\infty\le\theta$ with $t=\Sigma^{-1/2}s$, use
+\cref{thm:blocks}. For $z$ within complex
+distance one of the real ball $\|z\|\le j^{b/4}$ we have
+$\|\lambda\|_{4/3}\lesssim n^{3/4}\theta$,
+$\lambda=\Sigma^{-1/2}(z+i s)$. Thus
+\[
+ \mathcal P(\lambda)
+   =1+\mathcal K_4[\lambda^4]/4!
+       +O\big((j^{-1/2} n^{3/2}\theta^2)^3\big).
+\]
+The error is $O(j^{-5/4})$ since $3(1/2-3b/20-2b)>5/4$.
+The quartic term is $O((j^{-1/2}n^{3/2}\theta^2)^2)$,
+whose square is also $O(j^{-5/4})$. In the integral of
+these two explicit terms one can extend to all $s$ with error
+$O(\exp(-c\theta^2))$, using $\|s\|\gtrsim\theta$ on the added
+set, Gaussian tails and \eqref{eq:blocks}. For example, reserving
+a quarter of the Gaussian exponent for that tail costs at most
+$2^{n/2}$ times a polynomial in $j,n$ for the remaining integral.
+Cauchy's inequality gives the same error orders for all fixed
+directional derivatives.
+
+For the rest of the integral, fix a real $z$ in the ball.
+For complex perturbations of $z$ of norm at most
+$(1+\|s\|)^{-1}$ the absolute value of
+$e^{-\|s\|^2/2}e^{-\lambda^\top\Sigma\lambda/2}$ is bounded by
+a constant. The real part of $\lambda$ has norm at most
+$C_1 j^{b/4}$. Its imaginary part differs from $t$ by
+$O((1+\|s\|)^{-1})$. Hence for
+$\theta<\|t\|_\infty\le j^{300}$ use \eqref{eq:inter}, and for
+$\|t\|_\infty>j^{300}$ use \eqref{eq:high}. Cauchy's inequality
+for derivatives of order $k$ costs $k!(1+\|s\|)^k$, and mixed
+directions are covered by polarisation. The first integration
+region has volume at most $\exp(Cn\log j)$ and $\|s\|$ there
+is at most a fixed power of $j$, since
+$\|\Sigma^{1/2}\|_{\rm op}\lesssim n^{1/4}$. The whole integration
+region has volume at most $\exp(Cnj)$ and $\|s\|\le\exp(Cj)$.
+Thus every fixed derivative of the remaining integral is smaller
+than any inverse power of $j$. The bounds also show $H_L>0$ on
+the real ball for large $L$. Taking its logarithm proves
+\eqref{eq:lattice} and the derivative statements.
+\end{proof}
+
+This estimate uses reflection positivity of the full lattice.
+The arbitrary-domain result \eqref{eq:blocks} enters only as
+a source estimate. The gradient bounds just obtained are on the
+specified interpolation, not intrinsic derivatives of a measure
+on a finite grid. In particular the interpolation need not keep
+the Markov property or factor over widely separated sets.

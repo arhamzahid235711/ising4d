@@ -1,0 +1,178 @@
+\section{The two-point amplitude and the temperature variable}
+\label{sec:spinlimit}
+
+\begin{theorem}\label{thm:spinlimit}
+With $D_*$ from \eqref{eq:Dlimit} and $Q$ from
+\cref{thm:inbubble}, let
+\[
+    b_*=\frac{1}{4\pi^2D_*^2},\qquad A=\frac{b_*^{1/3}}{8Q}.
+\]
+For some fixed $\epsilon>0$, we have
+\begin{align}
+ G^\circ(x)&=\frac{1+O((\log\|x\|_2)^{-\epsilon})}
+                        {2\pi^2D_*\|x\|_2^2}
+                                      &&(\|x\|_2\longrightarrow\infty),
+                                                   \label{eq:Gcrit}\\
+ B&=b_* T(1+O(T^{-\epsilon})),&
+ F'(t)&= A^{-1}T^{-1/3}(1+O(T^{-\epsilon})),\label{eq:asB}\\
+ \chi(\beta_c-t)&=A t^{-1}T^{1/3}(1+O(T^{-\epsilon})),&
+ \xi_2(\beta_c-t)&=\sqrt{D_*A/2}\ t^{-1/2}T^{1/6}
+                                 (1+O(T^{-\epsilon})).\label{eq:susfinal}
+\end{align}
+Here $\xi_2^2=(8\chi)^{-1}\sum_x\|x\|_2^2G(x)$.
+Furthermore, for each fixed $p\in\R^4$,
+\begin{equation}\label{eq:massfourier}
+ \frac{\widehat G(p/\sqrt\chi)}{\chi}\ \longrightarrow\
+                 \frac{1}{1+D_*\|p\|_2^2/2}.
+\end{equation}
+\end{theorem}
+
+\subsection{A small frequency estimate}
+
+Take $k\in[-\pi,\pi]^4$ with $u=\|k\|_2^2$ small and
+positive. Put $C(\chi,k)=\widehat G(k)$,
+$c(k)=\frac14\sum_{i=1}^4\cos k_i$. The exact formula
+\eqref{eq:dchi} gives
+\begin{equation}\label{eq:FourierODE}
+   \partial_\chi C(\chi,k)
+       = c(k)(C(\chi,k)/\chi)^2
+                     +O\big(T^{-5/4}\min(1,u\chi)\big).
+\end{equation}
+Indeed the unconditioned expectation of
+$\cos(k\cdot(X-Y))$ averages to the first term.
+For the remainder use \eqref{eq:TVwave}, or subtract one
+from the cosine and use \eqref{eq:weightedTV} and
+$m_2=D\chi\lesssim\chi$. Both estimates are uniform in $k$.
+We have $0\le C\le\min(\chi,C_0/u)$ by positivity and the
+infrared bound. The latter bound also follows from the
+frequency monotonicity and \eqref{eq:slidU} at small frequencies,
+and then monotonicity on the whole cube.
+
+Use $J=\log(1/u)$, $s=u\chi$, $y(s)=u C(s/u,k)$.
+For $J^{-1/4}\le s\le J$ we have $T\sim J$ uniformly,
+by the susceptibility bounds. We claim
+\begin{equation}\label{eq:match}
+       \frac{1}{y(s)}=\frac1s+\frac{D_*}{2}+O(J^{-1/4}).
+\end{equation}
+By \eqref{eq:unifmom}, the degree-two Taylor expansion of the
+cosine and lattice symmetries,
+\[
+ y(s)=s\big(1-Ds/2+O(s^2)\big).
+\]
+In particular \eqref{eq:match} holds at $s_0=J^{-1/4}$,
+and $y(s)\ge s/2$ up to a fixed small $s_1>0$.
+For larger $s$ in the indicated range, $y(s)$ stays bounded
+below by a positive constant since $y'(s)=\partial_\chi C
+\ge -C_1 J^{-5/4}$ by \eqref{eq:FourierODE}.
+Consequently
+\[
+  \left|\left(\frac1y-\frac1s\right)'\right|
+   \lesssim \frac{u}{s^2}
+       +J^{-5/4}\frac{\min(1,s)}{\min(1,s)^2}.
+\]
+Integration from $s_0$ costs
+$O(u/s_0+J^{-5/4}(\log J+J))=O(J^{-1/4})$.
+This proves \eqref{eq:match}, and implies \eqref{eq:massfourier}
+by taking $s=\|p\|_2^2$, with $p=0$ immediate.
+
+\subsection{Taking the mass to zero on a spatial annulus}
+
+We include the real-space argument since a limit at fixed
+$s$ in \eqref{eq:match} alone would leave a matching issue.
+For $x\ne0$ and $G=G_\beta$,
+\begin{equation}\label{eq:logconv}
+   \partial_\beta G(x)\lesssim
+              1+\log_+\big(\chi/|x|^2\big),
+       \qquad \log_+r=\max(0,\log r).
+\end{equation}
+Use the two products bounding the bond derivative and translate
+one argument by at most one lattice step. For poles at separation
+$d\asymp |x|\ge 2$ the two balls of radius $d/3$ cost $O(1)$
+by \eqref{eq:mms}. Out to distance $2d$ the remainder is
+$O(1)$ as well. Sum the inverse fourth power in shells
+from $2d$ to $\max(2d,\sqrt\chi)$. Farther out use the
+bound $C/\chi$ for one leg and sum the other over space.
+For bounded $x$ use $B\lesssim T\lesssim\log\chi$.
+
+Let $R\to\infty$, $N=\log R$, and choose $\beta<\beta_c$ by
+$\chi=R^2 N^{1/2}$. Then $T\sim2N$ and $t R^2\lesssim N^{-1/6}$
+by \eqref{eq:chibubble} and $B\lesssim T$.
+Uniformly at distances comparable to $R$,
+\begin{equation}\label{eq:masserror}
+      0\le R^2(G^\circ(x)-G(x))
+                     \lesssim N^{-1/6}(1+\log N).
+\end{equation}
+Indeed integrate \eqref{eq:logconv} at $\beta_c-at$,
+$0<a\le1$, using the rough upper bound
+$\chi(\beta_c-at)\lesssim(at)^{-1}(T+\log(1/a))$.
+Since $1/t\lesssim R^2 N^{1/2}$, the logarithm costs at
+most $C(1+\log N+|\log a|)$.
+
+Here are details of a quantitative Fourier inversion at
+this temperature. Fix a smooth nonnegative $\psi$ supported
+in the Euclidean unit ball with integral one. Set
+$M=N^{1/100}$, $\psi_M(v)=M^4\psi(Mv)$, and
+$\varphi(v)=\psi_M(v-x/R)$ for $\|x\|_2=R$. We use
+$\widehat\varphi(p)=\int_{\R^4}e^{-ip\cdot v}\varphi(v)\dd v$.
+Then $|\widehat\varphi(p)|\le C_l(1+\|p\|_2/M)^{-l}$
+for every fixed $l$. By \eqref{eq:grad} and a Riemann sum,
+\begin{align}
+ R^2 G(x)
+      &= R^{-2}\sum_z G(z)\varphi(z/R)+O(M^{-1})\notag\\
+      &=\int_{\R^4}\widehat\varphi(p)
+               R^{-2}\widehat G(p/R)\frac{\dd p}{(2\pi)^4}
+                                     +O(M^{-1}).
+                                                  \label{eq:invert}
+\end{align}
+The Riemann sum of $\varphi$ with mesh $R^{-1}$ has
+error $O(M/R)$ by its gradient and support,
+and summation inside the integral is justified by $\chi<\infty$.
+
+On $M^{-1}\le\|p\|_2\le M^2$, take $k=p/R$ in
+\eqref{eq:match}. Then $J\sim 2N$ and
+$s=N^{1/2}\|p\|_2^2$ is between $N^{1/2}M^{-2}$ and
+$N^{1/2}M^4$. Therefore
+\[
+ R^{-2}\widehat G(p/R)=
+    \frac{2}{D_*\|p\|_2^2}\big(1+O(N^{-1/4})\big).
+\]
+The integrated error is $O(N^{-1/4} M^4)$.
+On $\|p\|_2<M^{-1}$ use $C/\|p\|_2^2$ for both kernels
+at cost $O(M^{-2})$. Between $M^2$ and $\pi R$ use
+this same bound with the rapid decay of $\widehat\varphi$,
+and beyond $\pi R$ use $R^{-2}\chi=N^{1/2}$ for the
+periodic kernel. These errors are $O(M^{-2})$ for a
+sufficiently large fixed $l$. The continuum inverse transform
+of $\|p\|_2^{-2}$ is $1/(4\pi^2\|v\|_2^2)$, as follows by
+integrating the Gaussian transform of $e^{-a\|p\|_2^2}$
+over $a>0$. Both integrals against the smooth test are
+absolutely convergent. Replacing the resulting average by
+its value at $x/R$ costs $O(M^{-1})$. Together with
+\eqref{eq:masserror} and \eqref{eq:invert} this proves
+\eqref{eq:Gcrit} with exponent $1/100$.
+
+
+\begin{proof}[Completion of \cref{thm:spinlimit}]
+By summing \eqref{eq:Gcrit} squared,
+\[
+    B_R^\circ=2\pi^2(2\pi^2D_*)^{-2}\log R
+                  +O((\log R)^{1-1/100}).
+\]
+The lattice sum of $\|x\|_2^{-4}$ away from zero differs
+by $O(1)$ from its integral, by the summable bound on
+unit changes. The Euclidean sphere has area $2\pi^2$ and
+the change of ball to cube costs $O(1)$ more.
+For $R=t^{-1/2}T^{-100}$, $B_R^\circ-B_R\lesssim tT R^2$
+by the uniform derivative bound in terms of the bubble.
+Moreover $B-B_R=O(\log T)$ by the dyadic estimate and the
+tail bound in \cref{sec:intersection}. As
+$\log R=T/2-100\log T$ this proves the bubble formula.
+Use \eqref{eq:inbubble} and \eqref{eq:Fprime} to get the
+formula for $F'$ with some $\epsilon>0$. Its integral from
+zero is $A^{-1}tT^{-1/3}(1+O(T^{-\epsilon}))$ after decreasing
+$\epsilon$ if necessary, since
+$\int_0^1|\log a|\dd a=1$. Invert to obtain \eqref{eq:susfinal}.
+For the second assertion there use $\xi_2^2=D\chi/2$ from
+coordinate symmetry and \eqref{eq:Dlimit}.
+\end{proof}
+

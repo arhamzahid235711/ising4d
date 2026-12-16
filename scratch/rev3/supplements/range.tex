@@ -1,0 +1,416 @@
+\section{A finite-range extension}\label{sec:extension}
+
+Here is a class to which the argument extends. We include
+the details of the two-point inputs, since the reflected
+estimate used in \cref{sec:inputs} was stated in
+\cite{dp} for the nearest-neighbour model.
+
+On $\Z^4$ assign the strengths $\beta J_z$ to unoriented edges
+of displacement $z$, with
+\[
+ J_z=\begin{cases}
+       \lambda_k,& |z|=1,\quad \|z\|_1=k,\\
+       0,&\text{otherwise},
+     \end{cases}
+ \qquad 1=\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4\ge0 .
+\]
+Recall that $|\cdot|$ denotes the maximum norm. Require, for
+all $c_i\in[-1,1]$,
+\begin{align}
+ 1+2\lambda_2\sum_{i=1}^3c_i+
+       4\lambda_3\sum_{1\le i<j\le3}c_i c_j+8\lambda_4 c_1c_2c_3
+            &\ge0,\label{eq:cross1}\\
+ \lambda_2+2\lambda_3(c_1+c_2)+4\lambda_4c_1c_2
+            &\ge0.\label{eq:cross2}
+\end{align}
+This includes adding all face diagonals with strength
+$\lambda_2\le1/6$ and $\lambda_3=\lambda_4=0$.
+It also includes $\lambda_k=s^{k-1}$ for $0<s\le1/2$,
+when the expressions factor as $\prod_{i=1}^3(1+2s c_i)$
+and $s\prod_{i=1}^2(1+2s c_i)$. Put
+$J_\Sigma=\sum_z J_z$.
+
+\begin{theorem}\label{thm:extension}
+For each such fixed interaction, with its own critical
+inverse temperature, \cref{thm:spinlimit,thm:inbubble,thm:main,thm:mass}
+hold with $8$ in the \emph{thermal} normalisation replaced by
+$J_\Sigma$. Specifically $q$ is the weighted average over
+bond directions described below, and
+$A=b_*^{1/3}/(J_\Sigma Q)$.
+The definition $\xi_2^2=(8\chi)^{-1}\sum_x\|x\|_2^2G(x)$
+is unchanged. For $E(x)=\tfrac12\sum_z J_z E_z(x)$,
+\[
+   \beta^2\partial_\beta\av{E(0)}_\beta
+       \sim \tfrac32 J_\Sigma^2 \beta_c^2 Q^2(b_*T)^{1/3}.
+\]
+All limiting constants may depend on the interaction.
+\end{theorem}
+
+\subsection{Positivity and the infrared bound}
+
+The standard sharpness and subcritical decay results of
+\cite{sharp} apply since the interaction is translation
+invariant, of finite range and ferromagnetic. The critical
+point is positive and finite by the high-temperature path
+bound and comparison with the nearest-neighbour model.
+We work at strictly subcritical $\beta$ and use uniqueness
+in taking large-volume limits.
+
+We give the positivity argument explicitly. Let $\theta$
+be reflection across a coordinate plane of integer or
+half-integer coordinate, or across $x_1-x_2=l$ for
+integer $l$, allowing also all images under the lattice
+symmetries. On the open half-space, the matrix
+$(J_{a-\theta b})_{a,b}$ is positive semidefinite.
+It is zero for a coordinate site reflection. For a coordinate
+bond reflection it is supported on the nearest layer, where
+the Fourier multiplier is \eqref{eq:cross1} with $c_i$ the
+cosines of the three transverse frequencies. For the
+diagonal reflection the only crossings of the plane from
+one open side to the other have increment
+$(1,-1,z_3,z_4)$ or its negative. They start in the nearest
+layer and in the first two coordinates end at precisely the
+reflection of the starting point. Thus the cross matrix is a
+direct sum over first two coordinates, with transverse
+multiplier \eqref{eq:cross2}.
+
+On a reflection-symmetric finite set, condition on the spins
+on the plane, if any. The kernel of the interaction between
+the two open halves, with one reflected back, is positive
+semidefinite. Indeed it has entries
+$\exp(\beta s^\top C s')$ where $C$ is the indicated
+positive semidefinite matrix, and this kernel has a Gram
+representation by the exponential series in tensor powers
+of $C^{1/2}s$. All other weights factor into two identical
+functions of one half. This proves reflection positivity,
+also in the infinite-volume limit. It holds likewise on
+an even periodic cube of side at least six for a coordinate
+bond reflection with two boundary planes, by the periodic
+version of \eqref{eq:cross1} on each boundary.
+
+For the pointwise comparisons there is another property.
+For distinct $a,b$ on the same open side,
+$J_{a-b}\ge J_{a-\theta b}$. Whenever the right side is
+nonzero the above description of the crossings shows that
+the displacement on the left has one or two fewer nonzero
+coordinates, all still of modulus at most one.
+Use $r_a=(\sigma_a+\sigma_{\theta a})/2$ and
+$s_a=(\sigma_a-\sigma_{\theta a})/2$. Conditional on which
+sites have $s_a\ne0$, on all the $r$'s, and on the plane
+spins, the nonzero $s$'s form a zero-field Ising model
+with couplings $2\beta(J_{a-b}-J_{a-\theta b})\ge0$.
+The mirrored pair interaction is constant under this
+conditioning, and spins on the plane couple only to $r$.
+Hence $\av{\sigma_a\sigma_b}-\av{\sigma_a\sigma_{\theta b}}
+=2\av{s_a s_b}\ge0$. Equality holds when a point lies
+on the plane. Coordinate reflections therefore give
+monotonicity in each absolute coordinate. Diagonal
+reflection across $x_i-x_j=u$ moves coordinates $(u,v)$
+with $u,v\ge0$ to $(u+v,0)$ without increasing the
+correlation with zero. This proves the real-space
+comparisons of \eqref{eq:mms}, as well as the transverse
+step comparisons for \eqref{eq:grad}.
+
+For completeness consider on the periodic cube the twisted
+partition sum for a real vector $f$,
+\[
+ Z(f)=\sum_\sigma\exp\left\{-\frac\beta2\sum_{\{a,b\}}
+           J_{a-b}(\sigma_a-f_a-\sigma_b+f_b)^2\right\}.
+\]
+It attains its maximum modulo constants, by connectedness
+and decay at infinity on the mean-zero subspace. The same
+Gram representation just proved for a coordinate bond
+reflection applies to spins shifted by their respective
+$f$-values. The square terms at the ends of crossing edges
+are included in their own halves. By Cauchy--Schwarz,
+$Z(f)^2\le Z(f_-)Z(f_+)$, where $f_\pm$ are copies of
+one or the other half extended by reflection. Take a
+maximiser with the largest number of nearest-neighbour
+bonds of equal end values. If a bond has unequal values,
+reflect across its midpoint perpendicular to that bond.
+Both reflected fields attain the maximum. In the sum of
+their equality counts the internal bonds of each original
+half are counted twice and all crossing bonds now have
+equal end values. This contradicts maximality. Consequently
+$Z(f)\le Z(0)$.
+
+With $\mathcal L$ the positive weighted Laplacian,
+second variation gives
+$\beta\av{(\sigma^\top\mathcal L f)^2}\le f^\top\mathcal L f$.
+The nonconstant Fourier eigenvalues of $\mathcal L$ are at
+least $2\sum_i(1-\cos k_i)$ by the nearest-neighbour edges.
+This gives the Fourier infrared bound by passing to the limit
+as in \cref{sec:inputs}. The Gaussian test in that section
+now gives $S_r\lesssim r^2$ by integration, and
+$G(x)\lesssim\langle x\rangle^{-2}$ follows by the pointwise
+comparisons on a ball of radius $|x|/4$.
+
+We also verify the positive moment representation used in
+\eqref{eq:fouriercone}. Take the cross-layer correlations
+$a_j$ of a finite transverse spin test with itself, complex
+conjugating the first copy as usual. Use either consecutive
+coordinate layers or consecutive \emph{even} layers of
+$x_1-x_2$, with translates in the direction $(1,-1,0,0)$
+in the latter case. The sequence is bounded, and both
+$(a_{i+j})_{i,j\ge0}$ and $(a_{i+j+1})_{i,j\ge0}$
+are positive semidefinite by reflection positivity. These
+are reflections at coordinate $0,-1/2$, or at difference
+coordinate $0,-1$, respectively. In the latter case
+reflection preserves the transverse coordinates
+$(x_1+x_2)/2,x_3,x_4$.
+
+On the space of formal vectors with Gram matrix
+$(a_{i+j})$ consider the index shift $T$. It is symmetric
+and positive and descends to the quotient by null vectors,
+since $\|Tv\|^2=\langle v,T^2v\rangle\le\|v\|\|T^2v\|$.
+Each sequence $\|T^n v\|$ is bounded for a fixed finite
+linear combination, by boundedness of $a_j$. Applying the same
+inequality at successive powers of two gives
+$\|Tv\|\le\|v\|$. The spectral theorem for this positive
+contraction, with the vector of index zero, gives the desired
+moments on $[0,1]$. The rest of the Fourier comparison, the
+shell estimate and the gradient proof in \cref{sec:mix}
+are unchanged.
+
+\subsection{Folding with larger bonds}
+
+Use the definition of $L_*$ with $x\sim y$ meaning
+$J_{x-y}>0$ and the factor $\beta$ in the boundary
+sum replaced termwise by $\beta J_{x-y}$. By exponential
+decay $L_*$ is finite below criticality. It tends to infinity
+there as $\beta\uparrow\beta_c$. Indeed if the lengths
+stayed bounded, some fixed finite set containing zero
+would have boundary functional at most $1/2$ at criticality
+by continuity of the finite-graph correlations. This
+functional would be below one even a little above
+criticality, contradicting the Simon--Lieb criterion.
+For the latter, iteration of the finite-set inequality
+in \cref{lem:hitexit} gives exponential decay of free
+two-point functions when the functional is below one.
+Equivalently for the plus state one can apply the same
+exit-bond proof with the second source the fixed boundary
+vertex wired to plus in a finite box, and iterate until
+within the fixed set's diameter plus two of the boundary.
+This forces zero spontaneous magnetisation. The same
+iteration with functional at most $1/2$, using the
+infrared bound on the last leg of length at least $L_*$,
+gives \eqref{eq:sharpdecay}. One may take a witnessing
+set of diameter at most $3L_*$, so each step advances by
+at most $4L_*$.
+
+We prove the analogue of \eqref{eq:DPinput} following
+\cite[Section 2.2]{dp}. At fixed $n\le L_*$ work on a
+large even torus, of side greater than $10n+10$.
+For each face plane of $\Lambda_n$ reflect in that plane.
+There are two fixed planes on the torus. Fold each of
+the two open halves to the half containing the interior
+of the cube, adding edge multiplicities of a single
+current on reflected edges. Keep the fixed planes as
+boundary. There are no bonds directly joining the two
+open halves because $|z|=1$ for all allowed increments.
+Edges in the planes need not be used. Write $H$ for the
+union of the two planes, $\theta$ for reflection and
+$B(y)$ for the event that $y$ reaches $H$ in this fold.
+In this paragraph correlations and masses are torus
+quantities.
+
+For $y$ on the chosen open side, on $B(y)$ one can
+toggle the allocation of edge units between the two
+original halves along a path from $y$ to $H$.
+Take the path from the labelled folded total, with no
+intermediate vertex of $H$. The source change is
+$y,\theta y$, since the two toggles of parity at the
+plane vertex cancel. The couplings agree and the
+colouring argument of \cref{sec:currents} applies.
+Thus $\PP^\varnothing(B(y))=G(y,\theta y)$, since
+a $y,\theta y$ current necessarily meets the planes.
+The formula holds on the planes too, and in any
+reflection-symmetric induced subgraph containing $y$.
+For $x$ in the same open half as zero we also have
+\[
+             \cW^{0x}(B(x)^c)=G(0,x)-G(0,\theta x).
+\]
+Use the same toggle and the forced contact for sources
+$0,\theta x$. Under sources $0x$, the folded components
+of zero and $x$ either coincide or both reach the planes.
+
+In a single sourceless current let $S\subset\Lambda_n$
+consist of the vertices missing the planes in all eight
+folds. It is contained in $\Lambda_{n-1}$. By a union
+bound the probability that $0$ belongs to it is at least
+$1-8G(0,2ne_1)$, bounded away from zero for large $n$
+and a sufficiently large torus at that $n$, by the
+infinite-volume infrared bound. On this event the
+boundary functional of $S$ is at least $1/2$ by its
+diameter. For a boundary bond $x\in S,y\notin S$ we have
+$y\in\Lambda_n$, and some fold has $B(y)$. For that
+fold let $D$ be the vertices off the fixed planes
+missing them in the fold, together with their reflections.
+Then $S\subset D$, so we may use $G_D(0,x)$ in place
+of $G_S(0,x)$ in the upper bound and retain only
+$0,x\in D$ and $B(y)$.
+
+For this last expectation we have
+\begin{align*}
+ \E^\varnothing[\ind_{\{0,x\in D\}}\ind_{B(y)}G_D(0,x)]
+    &= \cW^{0x}[B(x)^c\cap B(y)]\\
+    &\le (G(0,x)-G(0,\theta x))G(y,\theta y).
+\end{align*}
+For the identity expose all folded components meeting
+$H$ with the counts in the two original halves. All
+boundary counts into $D$ vanish and the unexposed
+current is sourceless there. Thus $G_D$ simply inserts
+the two sources. For the inequality expose instead the
+folded component of zero on $B(x)^c$ with its reflection.
+It contains both sources and its complement is symmetric.
+The remaining current is sourceless there, and the
+probability of $B(y)$ on this complement is at most the
+full $G(y,\theta y)$ by the toggle and Griffiths, or is
+zero when $y$ was in the exposed set.
+
+Sum the bounds with weights $\beta J_{x-y}$ over bonds
+and the eight folds, then take the torus limit at fixed
+$n,\beta$. This gives \eqref{eq:DPinput} with all the
+allowed increments. The argument for \eqref{eq:dp} uses
+only the bounded number of neighbours and
+$|x_1-y_1|\le1$, so \eqref{eq:coarselow} and
+\cref{lem:hardy} continue to hold. Passing to criticality
+at each fixed $n$ gives the required critical estimates.
+
+
+\subsection{The two currents with neighbouring roots}
+\begin{proof}[Remaining proof of \cref{thm:extension}]
+Let $\pi_e=J_e/J_\Sigma$ for $e$ with $J_e>0$ and
+write $\operatorname{av}_e$ for this weighted mean.
+Use $q_{s,e}$ for the disconnection probability from
+$0,e$ and $q_s=\operatorname{av}_e q_{s,e}$,
+$q=q_\infty$. From \eqref{eq:bondrule} we have
+\[
+    F'=J_\Sigma q,\qquad 1\le B/\chi+\beta J_\Sigma B q .
+\]
+The second inequality is the sum of \eqref{eq:ag} with
+the bond strengths included. Consequently all estimates
+through \eqref{eq:temperatureG} hold with constants depending
+on the fixed interaction. The clocks, coefficient comparison,
+exposure and trail arguments are on general graphs.
+
+The geometric bounds on crossings use step size at most
+one in maximum norm and bounded degree. In
+\eqref{eq:shortprefix} replace $8$ as a degree bound by
+the number of allowed displacements. The primed comparisons
+thin the current couplings in a window by the same factor
+for all directions, so \eqref{eq:weakcollar} holds with
+the sharp length just obtained. This proves the inputs
+for the proof of \cref{thm:nearmix}, in which no further
+bond condition is used. For \cref{thm:weakq} work separately
+with each fixed $e$ of positive strength. The pivotal identity
+uses $\beta J_e$ in place of $\beta$. The comparison
+$G(v-e)\lesssim G(v)$ holds since $G(e)$ is bounded below.
+The common visit remains $e-v$. Thus the qualitative limit
+holds for every direction, as required in
+\eqref{eq:twostar}. The remaining moment and local inverse
+proofs are unchanged.
+
+Apply the gap estimates with reductions of the actual
+couplings. The sums over changed bonds in \eqref{eq:sgcost}
+have at most a bounded factor per charged site as before.
+In \cref{lem:tempTV} the derivative of a coupling is now
+bounded by $J_e$, and the bound $8B$ for a temperature
+derivative becomes $J_\Sigma B$.
+For the deletion contribution in \eqref{eq:localcost} use
+incident strengths $u J_e$ for surviving bonds and include
+$J_e$ in the sum over neighbours. This yields
+\eqref{eq:chargeexact} directly. The estimates for visits,
+\cref{lem:sandwich} and the proof of \cref{prop:price}
+apply since all the relevant displacements of a root at
+an incident edge are by at most one in maximum norm.
+The assertion for $q$ without integration in (i) is
+first proved with $q_{\cdot,e}$, then averaged. In
+\cref{sec:narrow} this gives \eqref{eq:qnarrow} for the
+average and hence $q(j)\gtrsim 1/b_j$ for the average of
+the critical probabilities. No lower bound for each
+individual direction is required.
+
+Here is the adjustment to the endpoint calculation.
+The estimates of \cref{lem:endpoint,lem:detect} are
+unchanged. In a narrow pair write $p_e=q_{s,e}$ with
+$s=r_{-4}$, and use $D_{1,e}$ for the local loss of
+\eqref{eq:shortwave}. We only use
+\[
+    \operatorname{av}_e p_e=q(1+O(\eta)),\qquad
+    \operatorname{av}_e\PP_{1,e}(D_{1,e})\lesssim q\eta ,
+\]
+both by \eqref{eq:qnarrow}. In \eqref{eq:covtrans} for law
+1 the error before averaging is at most
+$C\eta\PP_{1,e}(D_{1,e})+\mathcal E$, by factoring the
+exterior event $O''$ exactly as there. Law 2 is the same
+for every $e$, since its roots are the two displaced
+sites. It bounds the exterior covariance by $C\eta^2$
+uniformly, by the same root comparison. Thus
+\begin{equation}\label{eq:averagewave}
+ \operatorname{av}_e
+ \left\|\Q_e(X-Y\in\cdot,\ A_\infty)
+       -q_{\infty,e}\,\Q_e(X-Y\in\cdot)\right\|
+                   \lesssim q\eta^2 .
+\end{equation}
+The formula \eqref{eq:dchi} holds with the new average.
+For \eqref{eq:m2first} and \eqref{eq:unifmom} take the
+weighted mean of the bounds with inner event of probability
+$p_e$, then divide by $q$. For the second-moment lower
+bound, the loss on $D_{1,e}$ costs at most
+$C m_2\PP_{1,e}(D_{1,e})+\mathcal E m_2$ by local
+factorisation. That on the inner event intersected with
+$O$ costs at most $C p_e\eta m_2+\mathcal E m_2$ by
+\eqref{eq:plusend}. The shifts $e$ are uniformly bounded
+and the one-site laws have the same lattice symmetries.
+This proves both moment estimates with the same errors.
+Apply H\"older to the average of the variation measures
+in \eqref{eq:averagewave}, which is dominated by twice
+the unrestricted mixture. This gives the averaged
+\eqref{eq:weightedTV}, so \eqref{eq:Dlimit} still holds.
+In \eqref{eq:FourierODE} replace $c(k)$ by
+\[
+      q^{-1}\operatorname{av}_e
+                         q_{\infty,e}\cos(k\cdot e).
+\]
+Its possible dependence on $\chi$ does not matter since
+it is $1+O(\|k\|_2^2)$ uniformly and is never differentiated.
+This gives \cref{thm:spinlimit}.
+
+Finally, \cref{sec:rates} uses no further orientation
+hypothesis. In \cref{sec:flow} average the estimate of
+$q_{s,e}-q_{R,e}$ before comparing to $q(j)$ in
+\eqref{eq:qshort}. The exterior comparison has the same
+two displaced roots for every $e$, so this gives
+\eqref{eq:thermalstep} for $q$. The quartic step already
+includes all weights through the modified definition of
+\eqref{eq:localcost}. Thus the recursions and their
+solution are unchanged. Use $F'=J_\Sigma q$ at the last
+step. This proves the claims for the susceptibility and
+the second-moment length.
+
+For the exponential length use the same real tilts as in
+\cref{sec:mass}. Before averaging one has
+\[
+   |q_{\lambda,e}-q_{\infty,e}|
+       \le (q_{s,e}-q_{\infty,e})+C\eta q_{s,e}+\mathcal E .
+\]
+Indeed compare both tilted local probabilities to the
+untilted ones, bound the exterior event by the same
+displaced arms, and factor it from $A_s$. Thus
+$\operatorname{av}_e |q_{\lambda,e}-q_{\infty,e}|\lesssim q\eta$.
+This is sufficient for the differential estimate on
+$C_\lambda$. The elementary finite-box estimate for
+$\partial_\beta U$ uses $J_\Sigma\exp(2\|\lambda\|_2)$.
+All the remaining steps in \cref{sec:mass} use estimates
+already proved with these interactions.
+
+For the heat apply \eqref{eq:energynear} separately to
+displacements $e,f$ with $q^\circ_{s,e}q^\circ_{s,f}$
+in place of the square, up to the same negligible errors.
+The proof of \eqref{eq:energymid} uses only bounded shifts
+of the poles. Sum with weights $J_eJ_f/4$ before using
+\cref{thm:inbubble} on the averaged probabilities. This
+replaces $16$ by $J_\Sigma^2/4$ in the last calculation
+for \eqref{eq:specific}, which proves the formula.
+\end{proof}

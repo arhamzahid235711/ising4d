@@ -1,0 +1,224 @@
+\section{Crossings in a fixed power gap}\label{sec:crossings}
+
+The next estimates allow the ratio of the logarithms of two radii
+to be arbitrarily close to one. A boundary union bound by itself
+would lose powers of the radii. Two devices will replace that bound.
+We pay for a short crossing by lowering couplings only in the region
+it crosses, and remove sources on an entire local component if it is
+disjoint from the two single-current source clusters.
+
+Write $\langle a\rangle=1+|a|$ and $L(m)=(\log(2+m))^8$.
+All bounds on unnormalised masses are valid first in finite graphs.
+We may pass to the lattice as in \cref{sec:inputs}.
+In bounds on the mass of a hit or an exit, we allow arbitrary
+nearest-neighbour subgraphs and couplings $0\le J_f\le\beta$,
+using the corresponding correlations and partition functions in
+the definition of the mass.
+
+\begin{lemma}[Hitting and exiting]\label{lem:hitexit}
+Let $K$ have mass $W^{ay}$ on the indicated graph. Uniformly in
+large $m$ we have
+\begin{align}
+ \sum_{K:K\cap\Lambda_m\ne\varnothing} W^{ay}(K)
+ &\lesssim m^2 L(m)\langle a\rangle^{-2}\langle y\rangle^{-2}
+       &&(|a|,|y|\ge 4m),\label{eq:hitbox}\\
+ \sum_{K:K\not\subset \Lambda_m} W^{ay}(K)
+ &\lesssim m^{-2}L(m)
+       &&(|a|,|y|\le m/4).\label{eq:exitbox}
+\end{align}
+In \eqref{eq:hitbox}, summing over unrestricted $y$ with weight
+$1/\chi$ gives the same bound without $\langle y\rangle^{-2}$.
+The same estimates hold for the component of $a$ in the first
+current alone.
+\end{lemma}
+\begin{proof}
+For a window $U$ of vertices put $s=L(m)/m^2$.
+Reduce the couplings of the edges internal to $U$ by the factor
+$e^{-c_0 s}$, writing a prime for the new system. Just as in
+\eqref{eq:tempcmp},
+\[
+ e^{-s|K\cap U|}W^{ay}(K)\le (W')^{ay}(K).
+\]
+In the internal weight, the mean of each affected count is bounded
+uniformly even down to zero coupling, by conditioning on positivity
+and parity. Edges with zero coupling can be omitted. The partition
+ratio increases under the reduction by Griffiths.
+
+If $z$ lies at distance at least $c_1 m$ from the complement of $U$
+and $a$ is at distance at least $c_1m$ from $z$, then
+\begin{equation}\label{eq:weakcollar}
+ G'(a,z)\le C_A m^{-A}\langle a-z\rangle^{-2}
+\end{equation}
+for any fixed $A>0$, with constants depending also on $c_1>0$.
+Indeed in a box of radius $c_1m/3$ about $z$ the correlation
+is bounded by the full-lattice one at $\beta_c e^{-c_0s}$.
+The length estimate preceding \eqref{eq:Hp}, or the same estimate
+with $\chi\lesssim\log(1/s)/s$ and $B\lesssim\log(1/s)$ at this
+parameter, gives
+$\xi\lesssim s^{-1/2}\log(1/s)$.
+Thus the cost to its boundary is at most $\exp(-c\log^3 m)$ by
+\eqref{eq:mms} and the axis bound. Use the Simon--Lieb inequality,
+summing the boundary bonds with the other factor bounded by
+$C\langle a-z\rangle^{-2}$. To recall the needed inequality,
+explore the backbone from $z$ to its first step out of the small box.
+The continuation has mass bounded by the full correlation from
+the new vertex to $a$. For a fixed exit bond $uv$, the sum of the
+prefix weights is at most $J_{uv}G'_{\rm box}(z,u)$.
+One can see this by erasing the exit step, using an order that tests
+internal edges first, and bounding the remaining prefix weights
+by those in the small box. In detail, for a prescribed list of
+examined internal edges their weight is a product of parity sums
+times the partition ratio on removing those edges. The ratio can
+only increase upon deleting the outside edges by Griffiths.
+Additional examined exterior even edges cost at most one including
+their own partition ratio, and the exit step costs at most $J_{uv}$.
+If a vertex was revisited, summing the internal paths stopping just
+before the exit still costs at most $G'_{\rm box}(z,u)$: every
+compatible internal configuration has sources $zu$ and determines
+that path by following the internal odd edges until none is left
+at the current vertex. The search can stop only at $u$, including
+when $u=z$. This gives \eqref{eq:weakcollar}.
+
+For a hit take $U=\Lambda_{2m}$. The part with $|K\cap U|<1/s$
+is bounded by $e$ times the primed mass on a hit. Sum
+$G'(a,z)G'(z,y)$ over $z\in\Lambda_m$ by \eqref{eq:one} and apply
+\eqref{eq:weakcollar}. For the other part use
+$s\sum_{z\in U}G(a,z)G(z,y)$ in the unprimed system.
+The bounds give \eqref{eq:hitbox}, including the summed version
+by $\sum_y G(z,y)\le\chi$. For an exit take the window
+$m/3\le |z|\le 3m/4$ and use a visit at $|z|=\lfloor m/2\rfloor$
+for the small part. The remaining estimate is again immediate
+by the one-visit sum. Adding a sourceless current gives the
+single-current estimates.
+\end{proof}
+
+
+We will also use the following short-trail estimate. Start a
+source trail at $a$ and stop the first time it reaches distance $m$
+from $a$, assuming the intended endpoint $y$ has $|a-y|\ge 2m$.
+For any $A>0$, the unnormalised mass of trails of length at most
+$C_1m^2/L(m)$ up to this stop is at most
+\begin{equation}\label{eq:shortprefix}
+      C_{A,C_1}m^{-A}\langle a-y\rangle^{-2}.
+\end{equation}
+The sum over endpoints with weight $1/\chi$ has the same bound
+without the distance factor, for the indicated endpoints.
+In fact factor a prefix into the parity weights of its examined
+edges and the ratio of the unexamined partition function to the
+original one. At most $8$ times its length many edges were examined.
+Under the same reduction as above, now on all edges, the ratio
+increases and the parity weight decreases by a factor at most
+$\exp(C s\cdot C_1 m^2/L(m))$. Hence the sum of these prefix weights
+is bounded by a constant times the primed sum over first boundary
+hits. The latter is bounded by the boundary sum of primed
+correlations since the prefixes end on their first visit to that
+vertex. It is $O_A(m^{-A})$. Use the unprimed full-lattice bound
+for the continuation from that vertex, or sum it against $1/\chi$.
+This proves \eqref{eq:shortprefix}.
+
+\begin{lemma}[A crossing away from sources]\label{lem:neutral}
+Consider two independent currents, each sourceless or with two
+sources, on the same graph with the same couplings. For a
+nontrivial pair of sources designate their component in the
+corresponding \emph{single} current as its source component.
+Let $m,M$ be large, $M\ge 32m$. In the sum restricted to
+$\{m\le |x|\le M\}$ count components meeting both radii $2m$ and
+$\lfloor M/2\rfloor$ and missing both designated source components.
+The expectation of this count is at most
+\[
+ C L(m)L(M)\,m^2/M^2 .
+\]
+\end{lemma}
+\begin{proof}
+For a fixed candidate vertex set $S$, being a component of the
+restricted sum is a test on the counts incident to $S$ in the
+annulus. Apply \cref{lem:peel} successively to the two currents,
+dropping their sources. This bounds the desired expectation by
+the expected number of all such local crossings for two sourceless
+currents on the same graph. We bound the latter without assuming
+that different local components remain distinct in the whole graph.
+
+Use the two windows $U=\{m\le |x|\le4m\}$ and
+$V=\{M/4\le |x|\le M\}$. For components $S$ having at least
+$m^2/L(m)$ vertices in $U$ and $M^2/L(M)$ in $V$, count pairs in
+$U\times V$ in the same local component. By switching their
+expectation is at most
+$\sum_{z\in U,w\in V}G(z,w)^2\lesssim m^4$.
+Divide by the product of the two thresholds.
+
+For a smaller component, take a pair $z,w$ at radii $2m$ and
+$\lfloor M/2\rfloor$, respectively, in that component.
+Sum over such pairs, switching to sources $zw,zw$, keeping the
+local-component test on the sum. When $U$ is deficient the first
+trail started from $z$ stays in $S\cap U$ up to its first visit
+to distance $\lfloor m/2\rfloor$. Each vertex of a trail is used
+a bounded number of times because edges are not repeated.
+Consequently \eqref{eq:shortprefix} bounds the mass by
+$C_A m^{-A} M^{-4}$ including the second current.
+When $V$ is deficient start at $w$ and use distance
+$\lfloor M/8\rfloor$, obtaining $C_A M^{-A} M^{-4}$.
+For the first of these two bounds, if $M$ is very large compared
+with $m$, use the following refinement. When $V$ is not deficient,
+sum instead over \emph{all} $w\in S\cap V$ and divide by $M^2/L(M)$,
+using the same short trail at $z$. The resulting cost is at most
+$C_A m^{4-A} L(M)/M^2$. When $V$ is deficient the second bound
+suffices even after the crude count $Cm^4M^4$ of pairs.
+Choosing $A=10$ proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:detnear}
+For fixed $\eta>0$ and $2\le n\le N^{1-\eta}$, the following errors
+are $O_\eta(N^{-c_\eta})$ for some $c_\eta>0$.
+\begin{enumerate}[label=(\roman*)]
+\item In a single current with law $\PP^{a*}$, $|a|\le n$, a
+vertex of its source component in $\Lambda_n$ fails to be joined
+to $a$ within $\Lambda_N$, provided the endpoint is outside
+$\Lambda_{2N}$ (bound on the joint event).
+\item For two independent currents with the same root $a$ and
+law $\PP^{a*}$, the cluster of $a$ in their sum and its version
+restricted to $\Lambda_N$ differ in $\Lambda_n$, with both
+endpoints outside $\Lambda_{2N}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Let $m=\lfloor N^{1-\eta/2}\rfloor$. We first bound the event that
+the trail from $a$ reaches radius $N$ and subsequently visits
+$\Lambda_m$. Except with error $O_A(N^{-A})$ the initial segment
+up to that first exit has at least $c N^2/L(N)$ distinct sites in
+$N/4\le |u|\le N/2$, by the following variant of \eqref{eq:shortprefix}.
+If it has fewer, lower couplings on edges internal to this window
+only. The number of affected examined edges is still at most
+$C N^2/L(N)$. The primed sum of the prefix weights is bounded by
+the boundary sum of the primed correlations from $a$ to radius
+$N$. This sum is superpolynomially small by the Simon--Lieb
+bound across the weakened collar (or by counting a visit at
+$\lfloor 3N/8\rfloor$ in \eqref{eq:one} and using
+\eqref{eq:weakcollar}). Sum the continuation against $1/\chi$.
+
+For each $u$ in the specified window stop on the first visit to
+$u$. The prefix weights sum to at most $G(a,u)$. The remaining
+trail has to hit $\Lambda_m$. The weighted bound in
+\eqref{eq:hitbox} on the unexamined graph gives cost
+$C m^2 L(m)/N^2$ for the continuation. Summing over $u$ and
+dividing by the number of distinct sites already gives a power
+saving for the event in question.
+
+If the trail has no such return, a vertex of $\Lambda_n$
+connected in the single current to $a$ but not within $\Lambda_N$
+must have a path off the trail across the annulus from radius
+$2n$ to $m/2$. Indeed a first contact with the trail along a path
+staying inside $\Lambda_m$ suffices for a local connection.
+Off the trail all used edges are unexamined. After conditioning on
+the trail, add a sourceless copy on the unexamined graph and apply
+\cref{lem:neutral} without sources, enlarging $n$ first to
+$\lfloor N^{1-\eta}\rfloor$ if needed. This proves (i).
+
+For (ii), use (i) so that every single source vertex in
+$\Lambda_m$ is connected locally to the root in $\Lambda_N$.
+A false negative gives a path from $\Lambda_n$ out of $\Lambda_m$
+not locally joined to the root. Its local component in the
+annulus determined by $n,m$ can touch neither single source
+component, by the preceding local connections. Use
+\cref{lem:neutral}, increasing $n$ as in (i).
+\end{proof}
+

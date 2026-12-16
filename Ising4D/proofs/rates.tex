@@ -1,0 +1,302 @@
+\section{The price of deleting the earlier part of a cluster}
+\label{sec:rates}
+We return to the whole window \eqref{eq:window}. By
+\cref{thm:spinlimit}, $B\asymp b_j\asymp T\asymp j$.
+Put
+\[
+ \Delta=B-b_j,\quad \tau=\Omega/B,\quad
+             p_j=w(j)\Delta .
+\]
+In particular $\theta_j\asymp\tau$, with
+$\Omega=B-B_r+H$ as in \cref{sec:charges}. For
+$r_{30}\le |a-b|\le r_{80}$ we have
+\begin{equation}\label{eq:Prate}
+              P(a,b)= p_j+O(\tau^2+H/B).
+\end{equation}
+Indeed, the mass estimate \eqref{eq:TVend} gives $h(a,b)$
+up to $O(\tau^2)$. We have
+\[
+                \sum_z G(a,z)G(b,z)=\Delta+O(H).
+\]
+To check this set $a=0$ by translation. For $|z|\ge r_{90}$
+replace $G(b,z)$ by $G(z)$ at cost $O(|b|/r_{90})$
+in the sum by \eqref{eq:grad} and \eqref{eq:mms}.
+The intervening dyadic shells from $r$ cost $O(H)$ in the
+bubble. For $|z|<r_{90}$ the two balls of radius $r_{20}$
+about either pole give negligible cost by \eqref{eq:mms}
+and separation. Elsewhere in this region use Cauchy--Schwarz,
+with both squared sums costing $O(H)$ by the dyadic estimate.
+Use \eqref{eq:criticalw} and \eqref{eq:wupper} to obtain
+\eqref{eq:Prate}. In particular $P(a,b)\lesssim\tau$.
+
+\subsection{Half of the ordered response}
+Let $P$ have law $\mu_0$, and now take $r_{30}\le |a|\le r_{80}$.
+Then
+\begin{equation}\label{eq:halfpriceupper}
+ \E_{\mu_0}\sum_{z\in P,\, z<0} C(P,z;a,h^*)
+        \ \le\  w(j)\Delta+O(H/B).
+\end{equation}
+The same bound holds for the portion $z>0$, with the
+\emph{same order of deletion}. Here we first
+bound contributions on the main range
+$r_{90}\le |z|\le t^{-1/2}\exp(-110H)$.
+At the mark $z$ re-root by translation, using
+$\mu_0(P)=\mu(P)\ind_{\{0\in P\}}$ and the translation
+invariance of $\mu$. This gives
+\[
+  \sum_{z<0}G(a,z)\E_{\mu_0}
+       \left[\ind_{\{-z\in P\}}
+                 C(P,0;h^{a-z},h^*)\right],
+\]
+with the full normalisation for the shifted terminal at zero.
+Use the pointwise estimate in the proof of
+\cref{prop:price}(iii), giving $U_j(P)$ in place of the
+normalised charge. The error is negligible
+uniformly in $z,P$ and is multiplied by the same indicator.
+Summing is legitimate because
+$\sum_{-z\in P}G(a,z)$ has polynomial moments by
+\eqref{eq:Pmoms}. Localise $U_j$ as in \eqref{eq:criticalw}, and the visit sum
+to the exterior of $\Lambda_{r_{20}}$ as in
+\eqref{eq:remoterow}. The latter is first capped at a
+polynomial level using the same moments. By \eqref{eq:bettercov}
+the resulting bound is
+\[
+       w(j)\sum_{z<0}G(a,z)\,\mu_0(-z\in P)+\mathcal E
+       \le 2w(j)\sum_{z<0}G(a,z)G(z)+\mathcal E
+\]
+on the indicated range, by \eqref{eq:two}.
+Since $G(a,z)$ can be replaced by $G(z)$ there with negligible
+summed error, inversion splits this radial sum exactly in half.
+
+For the omitted sites, if
+$|z|,|z-a|\ge r_{20}$ the same decoupling works with the
+exterior test now starting at $r_{10}$ and the inner
+localisation at $r_2$, with discarded exceptional legs
+estimated by $\mu_0(-z\in P)\le 2G(z)$.
+For $|z|<r_{20}$ or $|z-a|<r_{20}$ this last bound
+and the full bound one on the normalised charge suffice.
+Outside those balls, the omitted range up to $t^{-1/2}T^{100}$
+has weight $O(H)$ in $\sum_z G(a,z)G(z)$. Indeed it comprises
+the inner region just treated for \eqref{eq:Prate} and at most
+$C(H+\log T)$ outer dyadic shells. Beyond that use
+\eqref{eq:sharpdecay} and \eqref{eq:bcompare}. Thus the last
+contribution costs at most $C H/B$ after \eqref{eq:wupper}.
+This proves \eqref{eq:halfpriceupper} and handles $z>0$ as well.
+
+
+\subsection{Two losses that are of higher order}
+We give quantitative estimates allowing two arms to be
+affected at once. In this subsection all distinct specified
+roots have mutual distances at least $r_{30}$ and at most
+$r_{80}$. Only a fixed number are used. Let $P$ at zero
+have law $\mu_0$ or the supplemented one-arm law with
+weighted endpoint. Let $L$ be an independent supplemented
+arm from $a$, again with weighted endpoint. Write
+$f_a(P)=\PP^{a*,\varnothing}(L\cap P\ne\varnothing)$.
+Then for some fixed $\gamma>0$,
+\begin{equation}\label{eq:twoloss}
+          \E f_a(P)\lesssim\tau,\qquad
+          \E f_a(P)^2\lesssim\tau^{1+\gamma}.
+\end{equation}
+Also for single currents from $a,b$ to independent weighted
+endpoints write $U$ for the union of their two source components
+in their sum, and $I_0$ for the event $a\link b$. Then for
+independent $P$ as above,
+\begin{equation}\label{eq:lossconn}
+          \PP(I_0,\ U\cap P\ne\varnothing)
+                     \lesssim \tau^{1+\gamma}.
+\end{equation}
+
+Here are the common inverse-moment estimates. Restrict marks
+to $v$ at distance at least $r$ from all the fixed roots and
+within radius $t^{-1/2}T^{100}$. The independent common-site
+sums outside this range are negligible by separation and the
+one-visit estimates, including \eqref{eq:testremote}. Indeed
+in the small balls use $S_r\lesssim r^2$ and the inverse-square
+bound at the other pole, and in the tail use exponential decay.
+For $D=L$ or $U$, use the finite measure on the two configurations
+and the mark $v$ given by the original joint law times
+$\sum_v\ind_{\{v\in P\cap D\}}$ with that restriction.
+Write $\mathcal M_D$ for integration against this measure.
+By the rules in \cref{sec:charges},
+\begin{equation}\label{eq:invM}
+     \mathcal M_D(1)\lesssim\Omega,\qquad
+     \mathcal M_D(Z_v^{1+\kappa})\lesssim \Omega B^{-1-\kappa}.
+\end{equation}
+To see this use \eqref{eq:testremote} on both sides of a mark
+with the local test defining $Z_v$. The sum of the products of
+visit weights is at most a constant times
+$\sum_v G(v)(G(v-a)+G(v-b))$ on the indicated set, bounded by
+$C\Omega$ by Cauchy--Schwarz. Use \eqref{eq:invpower} on the
+local product and the negligible error estimates after that
+equation. When bounding the inverse of the \emph{total} number
+of common sites by $Z_v$ we use the total number on the whole
+lattice, even if the marked sum has been restricted. The
+unrestricted contribution of the excluded marks costs at most
+their first moment. These conventions apply in the following
+applications of H\"older as well.
+
+The first assertion of \eqref{eq:twoloss} follows from
+\eqref{eq:invM} by counting the intersection with its
+reciprocal multiplicity. For the second let $L'$ be another
+independent copy of $L$ and $H'$ the event that it hits $P$.
+We have
+\[
+  \mathcal M_L(\ind_{H'})
+     =\E\left[\ind_{H'}\sum_{v\in P}^{\rm restricted}G(v-a)\right]
+     \lesssim \Omega\sqrt\tau .
+\]
+The last assertion uses Cauchy--Schwarz and
+$\E(\sum_{v\in P}^{\rm restricted}G(v-a))^2\lesssim\Omega^2$.
+To prove the moment bound use \eqref{eq:pathmu} or \eqref{eq:two},
+removing one leaf at a time with
+\[
+      \sup_u\sum_{|v-a|\ge r}G(v-a)G(v-u)
+                              \lesssim\Omega.
+\]
+For this inequality split off $|v-u|\le r$ and use
+$S_r\lesssim r^2$, then apply Cauchy--Schwarz.
+H\"older applied to $\mathcal M_L(Z_v\ind_{H'})$
+now proves \eqref{eq:twoloss}, with
+$\gamma=\kappa/(2(1+\kappa))$.
+
+For \eqref{eq:lossconn} we prove
+\begin{equation}\label{eq:Mconn}
+               \mathcal M_U(\ind_{I_0})\lesssim \Omega^2/B .
+\end{equation}
+First, the mass of a visit to $v$ on $I_0$ is at most
+\begin{equation}\label{eq:Uvisit}
+ \begin{split}
+    & I(a,v;b,h^*)+G(a,v) I(v,h^*;b,h^*)\\
+    &\hspace{12mm}+ I(b,v;a,h^*)+G(b,v) I(v,h^*;a,h^*).
+ \end{split}
+\end{equation}
+Indeed bound the union visit probability by the sum for the
+two individual supplemented arms using \eqref{eq:testremote}
+with constant test. On disconnection the two visits are disjoint.
+For the $a$ visit subtract the exact disconnection mass
+$\sum_K W^{b*}(K) G_{K^c}(a,v)G_{K^c}(v,h^*)$.
+Expanding the difference and dropping the product of losses
+gives the first two terms. Exchange the two roots for the rest.
+
+We justify the diagram bound used in summing \eqref{eq:Uvisit}.
+For $v$ in the indicated restricted range,
+\[
+ I(a,v;b,h^*)\le
+    \frac C B\sum_y G(a,y)G(v,y)G(b,y)
+                  +\mathrm{err}(v),
+ \qquad \sum_v G(v)\mathrm{err}(v)=\mathcal E .
+\]
+For the corresponding bound on $I(v,h^*;b,h^*)$ omit the leg
+from $a$, and weight the error by $G(v)G(a,v)$.
+Use the hit inequality of \cref{sec:intersection}, mark the
+intersection and restrict the inverse count locally at $y$.
+When $y$ is at least $r^{1/4}$ from all the leg ends the
+upper bound follows from \eqref{eq:invpower}. In the two-leg
+bound the minimal separation of $v,b$ here is $r$.
+For precision on errors, in the first diagram the product
+after inserting the exterior weight is
+$G(v)G(a,y)G(b,y)G(v,y)$. Its sum is at most $B^2$
+by Cauchy--Schwarz on each variable successively.
+In the second it is $G(v)G(a,v)G(v,y)G(b,y)$ with the same
+bound. If an internal leg is below the $j^{-M}$ threshold,
+use the small factor and the squared sums of the inverse-square
+kernels as before, taking $y$ up to $3 t^{-1/2}T^{100}$
+and bounding the rest by exponential decay. If $|v-y|<r^{1/4}$
+in the first diagram, $|v|\ge r$, so summing
+$G(v)G(v,y)$ costs $C r^{-2} r^{1/2}$ for fixed $y$.
+For $y$ close to $a$ or $b$ sum $G(a,y)G(b,y)$ on that
+ball at power cost. In the second diagram occurrence of
+either short leg in $G(v,y)G(b,y)$ costs at most
+$C r^{-2}r^{1/2}$ for fixed $v$. These arguments prove the
+claimed errors.
+
+In the first diagram with $v$ restricted, the sum of
+$G(v)G(v,y)$ costs $C\Omega$ uniformly in $y$ by the preceding
+leaf estimate. The remaining sum of $G(a,y)G(b,y)$ costs
+$C\Omega$ by separation. In the second diagram sum over $y$
+first, using $|v-b|\ge r$, and then over $v$. The terms with
+$a,b$ exchanged have the same bounds. Since $\PP(v\in P)
+\le 2G(v)$, this proves \eqref{eq:Mconn}.
+Applying H\"older with \eqref{eq:invM} yields
+\eqref{eq:lossconn} with the stated $\gamma$.
+
+
+\subsection{Mean cost of the earlier sites outside a gap}
+
+Take $P\sim\mu_0$ and $r_{40}\le |a|,|b|,|a-b|\le r_{60}$.
+Write
+\[
+     W=P_{<0}\setminus\Lambda_{r_{70}},\qquad
+     m_W(a)=G_{W^c}(a,h^*),\qquad p_j=w(j)\Delta.
+\]
+Then
+\begin{align}
+    \E [1-m_W(a)]&=p_j+O(\tau^{1+\gamma}+H/B),\label{eq:meanhalf}\\
+ \E J_{W^c}(a h^*,b h^*)&=1-3p_j+O(\tau^{1+\gamma}+H/B).
+                                            \label{eq:threeprice}
+\end{align}
+Here the two finite roots in the last $J$ are $a,b$ instead
+of $0,e$ and disconnection is global.
+
+For the first estimate we have the exact identity
+\[
+ \E_{\mu_0}G_{P^c}(a,h^*)=
+              \sum_L W^{a*}(L)G_{L^c}(0,h^*)^2 .
+\]
+Indeed at fixed first endpoints, condition on the component
+containing the zero visit, with the other pair off that
+component. Alternatively expose the other component first
+and evaluate the visit at zero on its complement. This is
+\eqref{eq:one} there, summed with the two endpoint weights.
+Consequently
+\[
+   \E_{\mu_0} A_P(a,h^*)=2P(0,a)
+                       -\sum_L W^{a*}(L) A_L(0,h^*)^2
+               =2p_j+O(\tau^{1+\gamma}+H/B).
+\]
+Use the hit inequality and \eqref{eq:twoloss} for the squared
+term. The contribution at zero in the ordered expansion costs
+at most $G(a)$. Both half sums are bounded by
+\eqref{eq:halfpriceupper}. Thus each equals
+$p_j+O(\tau^{1+\gamma}+H/B)$. Importantly, the sum with
+$z<0$ is exactly the deletion response of $P_{<0}$ since
+no site with $z\ge0$ precedes it.
+
+It remains to check that retaining just $W$ changes this mean
+by $O(H/B)$. The difference is at most the hit mass of
+$P\cap\Lambda_{r_{70}}$ for a supplemented $a*$ arm in
+$W^c$. Mark such a hit at $v$. Without an inverse gain the
+expected marked mass is bounded by $2G(v)G(a,v)$ by Griffiths
+and \eqref{eq:two}. Discard the regions within $r_{20}$ of
+zero or $a$, and the strip of thickness $r_{70}^{9/10}$
+at the cutoff, at negligible cost. The remaining sum of
+these weights is $O(H)$. At each remaining mark restrict
+the inverse to the local box as in \cref{prop:price}.
+With $P$ fixed the deletions in $W$ are far from $v$,
+and have negligible cost in \eqref{eq:sgdom} there, by the
+strip and \cref{lem:partgap}. After switching, the $a*$ arm
+can therefore use the two independent weighted laws at $v$
+for its local test by \eqref{eq:betterend}. For $P$ itself
+use \eqref{eq:testremote} as in \eqref{eq:invM}.
+Here the reciprocal used at a hit divides by all
+hits on $P\cap\Lambda_{r_{70}}$, since this whole set is
+allowed in the upper bound. The local intersection is
+included outside the discarded strip. This gives the required factor $C/B$ and proves
+\eqref{eq:meanhalf}.
+
+Finally,
+\[
+  J_{W^c}(a h^*, b h^*)=m_W(a)m_W(b)
+                           -I_{W^c}(a,h^*;b,h^*) .
+\]
+The expected product of the two deficits of $m_W$ is
+$O(\tau^{1+\gamma})$ by \eqref{eq:twoloss} and Cauchy--Schwarz.
+The last interaction is at most the full interaction by
+\eqref{eq:cjnH}. For a lower bound, under the full pair
+measure count all connected source components avoiding $W$.
+Their weights only increase when $W$ is removed, by the
+partition ratio argument for \eqref{eq:addcost}. Thus the
+difference in interactions averaged over $W$ is at most
+the left hand side of \eqref{eq:lossconn}.
+Using \eqref{eq:Prate} proves \eqref{eq:threeprice}.

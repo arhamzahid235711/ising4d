@@ -1,0 +1,176 @@
+\section{Applications to changes of temperature and of domain}
+\label{sec:gap}
+
+To use the mixing estimate after some sites have been removed, we
+work with \emph{unnormalised} current measures. In particular we will
+not divide by a correlation on an arbitrary subgraph.
+
+\subsection{Conventions on gaps and errors}
+In this and the next sections we take a large parameter $j$,
+write $H=j^\alpha$ with $\alpha=1/100$, and use the convention
+\[
+ u\ll_* v\quad\Longleftrightarrow\quad
+       \log(v/u)\ge c H
+\]
+for some fixed positive $c$. A finite number of intervening
+radii with gaps of this type may always be used, decreasing $c$.
+An error called negligible, or denoted by $\mathcal E$, is
+$O_A(j^{-A})$ for every fixed $A$. Different occurrences can
+represent different errors. All radii in a gap have logarithm
+comparable to $j$, and are at most $\rho_2$ unless otherwise
+specified. A finite power of $j$ in an estimate is harmless
+when multiplying a negligible error. Thus \cref{thm:nearmix} applies in these gaps with
+$\eta=\alpha$ and appropriate fixed constants.
+
+Use the normalised terminal notation
+\[
+ h^y(u)=\ind_{\{u=y\}}/G(y),\qquad h^*(u)=1/\chi .
+\]
+The origin in the denominator can be translated. Write
+$G_D(a,h^Y)=\sum_u G_D(a,u)h^Y(u)$, and use a terminal $h^Y$
+in $\cW_D$ for the same summation. In formulas involving
+$x$ in place of the origin, the full normaliser will be
+specified, or the expression normalised separately at $x$.
+Admissible deterministic terminals at the far end of a gap
+satisfy the lower bound of \cref{thm:nearmix} with fixed
+constants. We also allow $*$. For deterministic $y$ with
+$|y|\gg_*m$, the normalised $G(z,y)/G(y)$ is $1+\mathcal E$
+uniformly in $\Lambda_{2m}$ by \eqref{eq:grad}, using
+$\sup_{r\ge|y|}(\log r)^C/r\lesssim(\log |y|)^C/|y|$.
+
+Here are consequences of the crossing estimates with these gaps.
+All apply with constants uniform in graphs with some couplings
+reduced to values in $[0,\beta]$. In applications to locations
+of deleted vertices we can keep the vertices with zero incident
+couplings when testing the edge law, always setting the correlation
+to zero if a designated source was deleted.
+\begin{enumerate}[label=(\roman*)]
+\item A short pair from vertices in $\Lambda_m$ has negligible
+relative mass of leaving $\Lambda_M$ for $m\ll_* M$, when the
+normalisation is by its full-lattice correlation with endpoints
+at distances at most a fixed multiple of $\rho_2$. A long pair
+from $a$ with $|a|\gg_* m$ to an admissible terminal at $|y|\gg_* |a|$ has
+negligible mass of hitting $\Lambda_m$, normalised by its
+full-lattice mass. Use \cref{lem:hitexit} with
+\eqref{eq:temperatureG} and \eqref{eq:coarselow}. For
+a very remote terminal the far leg in the proof of
+\eqref{eq:hitbox} uses the ratio bound just noted.
+When both endpoints have distances $\gg_*m$ but are not
+necessarily radially separated, the hit estimate still holds
+if the full denominator is at least
+$j^{-C}(1+\max(|a|,|y|))^{-2}$, directly by \eqref{eq:hitbox}.
+\item Localisation of a single source cluster or a supplemented
+source cluster inside $\Lambda_m$ to paths in $\Lambda_M$ costs
+negligible mass, with root inside $\Lambda_m$ and terminal
+beyond a further gap, or weighted with $M\ll_*\rho_2$.
+The same is true with two arms starting at the same root.
+This follows directly from \cref{cor:detnear}, using the
+ratio bound there for deterministic terminals. For $*$
+discard endpoints within $4M$ at cost $O(M^2/\chi)$.
+With different roots apply the single-current estimates
+individually. There is no assertion of localisation for
+the sum of two currents with distinct roots in this case.
+\item On the exterior of $\Lambda_M$ the cluster at an inner
+root may be tested by a path to a boundary of intermediate
+radius without entering the smaller box bounded by that
+boundary. This holds for one supplemented pair or two arms with
+a common root. All true visits are counted. A spurious visit
+requires a crossing off the rooted component. On its complement
+both currents are sourceless on a common graph, so use
+\cref{lem:neutral}. These conclusions include events on
+arbitrarily many exterior sites. All errors concern probabilities
+of any discrepancy.
+\end{enumerate}
+
+\subsection{Comparison of temperatures}
+The following comparison uses a finite collar followed by
+the square roots of the two mass functions.
+\begin{lemma}\label{lem:tempTV}
+Use a test of absolute value at most one on the edges in $\Lambda_m$
+and a current with two fixed sources $a,b\in\Lambda_N$
+(or none), where
+\[
+       m\le N\ll_*t^{-1/2},\qquad
+       \log N\asymp j .
+\]
+For any fixed subgraph with couplings $\beta u_f$,
+$0\le u_f\le1$, the masses at $\beta_c-t$ and at $\beta_c$
+differ negligibly when divided by $G^\circ(a,b)$
+(or one, respectively). Here if $T$ is larger than any fixed
+power of $j$, the comparison remains valid, with the same
+bounds uniform in those $t$ as well.
+\end{lemma}
+\begin{proof}
+Take $R=N\exp(c' H)$ with $c'>0$ small enough that
+$R\ll_*t^{-1/2}$. First restrict to a free box $\Lambda_R$.
+At either temperature this changes the law on the tested
+edges by negligible variation in the stated normalisation.
+Indeed from a larger finite volume cut the connections to
+the exterior of $\Lambda_R$. The one-sided bound
+\eqref{eq:sgdom} costs $1+\mathcal E$ by \cref{lem:partgap}.
+The total mass changes by at most
+$C R^{-2}L(R)/G^\circ(a,b)$ by \eqref{eq:hole} and
+\eqref{eq:exitbox}, since a further deletion of the exterior
+gives the free box, with normaliser
+$G^\circ(a,b)\gtrsim N^{-2}/\log(2+N)$. For a sourceless
+current the mass is unchanged. The finite-measure comparison
+after \eqref{eq:sgcost} gives the assertion, uniformly in
+the larger volume. Crossings at criticality in finite boxes
+are covered by the same bounds, by continuity from below.
+
+In $\Lambda_R$ let $\nu_i$ be the normalised masses indicated
+in the statement at $\beta_0=\beta_c-t,\beta_1=\beta_c$,
+and $M_i\le1$ their masses. Index $1/2$ will mean
+$\sqrt{\beta_0\beta_1}$. Direct multiplication of weights gives
+\[
+  \sum_n\sqrt{\nu_0(n)\nu_1(n)}
+         = M_{1/2}\frac{Z_{1/2}}{\sqrt{Z_0 Z_1}},
+\]
+with the sourceless partition functions. Now
+$0\le M_0\le M_{1/2}\le M_1$ and
+$M_1-M_0\lesssim t\log(2+R)/G^\circ(a,b)$ for a source
+current, by the two products in \eqref{eq:bondrule} with
+the full \emph{critical} infrared bound summed inside the
+box. It vanishes without sources. The second derivative of
+$\log Z$ in $\log\beta$ in the box is at most
+$C R^4\log(2+R)$, since it is a bounded multiple of the
+sum of bond means plus a weighted sum of covariances
+bounded by these same two products. Thus
+\[
+ \sum_n (\sqrt{\nu_0(n)}-\sqrt{\nu_1(n)})^2
+ \le M_1-M_0+C t^2 R^4\log(2+R)=\mathcal E .
+\]
+Apply Cauchy--Schwarz to the difference times the sum
+of the two square roots. This proves the variation estimate
+without a restriction on $T$ beyond the given gap.
+\end{proof}
+
+
+\subsection{A one-sided comparison for two distant tests}
+We also need a one-sided form where the remote graph need
+not have a gap free of defects. Suppose two balls of radii
+$l_p,l_z$ about $p,z$ have $l_p,l_z\ll_* D=|p-z|$.
+Keep the inner reductions near $p$ up to radius $l_0$
+with $l_p\ll_* l_0\ll_*D$. Suppose the remaining
+reductions are outside two larger balls with radii
+\begin{equation}\label{eq:twoballcost}
+          l_p'\gg_* l_p,\qquad l_z'\gg_* l_z .
+\end{equation}
+For the power-size boxes $l_z$ below it suffices that
+their logarithms and those of the enlarged boxes are
+comparable with $j$. Then for nonnegative bounded tests in the two balls the
+mass of a $pz$ current, divided by $G(p,z)$, is bounded above
+by their mass under the product of the $D_-$ weighted law
+at $p$ and the full weighted law at $z$, up to negligible
+error. Here take $G(p,z)\ge j^{-C}\langle p-z\rangle^{-2}$,
+and assume the gaps from $l_0$ and $l_z$ to $D$ admit intermediate radii below $\rho_2$
+separated by gaps from both ends. Indeed discard the other
+reductions by \eqref{eq:sgdom} and \cref{lem:partgap}, apply \cref{thm:gap} between
+$l_0$ and the remote ball (for example with an upper cutoff
+$\le D/4$), and then \eqref{eq:betterend} at $z$.
+A common constant-factor enlargement of the radii or a bounded
+translation of a root has no effect on the argument.
+The restriction to bounded tests in these comparisons also
+allows a polynomial in $j$ as bound by increasing the requested
+error exponent. The versions with both balls free of defects,
+or with only one terminal tested, follow from the same proof.

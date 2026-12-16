@@ -1,0 +1,155 @@
+\section{Differential scale equations}\label{sec:differential}
+
+A dot denotes the derivative with respect to $\log\chi$,
+at zero field. All constants in the following statements
+use the unit nearest-neighbour normalisation.
+
+\begin{theorem}\label{thm:dotflow}
+For $N=\log\chi$, $q=q_\infty$ and $B=B_\infty$,
+\begin{align}
+     \dot g&=-3b_*g^2+O_{\log}(g^3),&
+     \dot q/q&=-b_*g+O_{\log}(g^2),\label{eq:dotflow}\\
+     \dot B&=b_*+O_{\log}(g),&
+     \dot D&=O_{\log}(g^2).\label{eq:dotspace}
+\end{align}
+Consequently as $t\downarrow0$,
+\begin{align}
+ D&=D_*+O_{\log}(1/N),&
+ B&=b_*N+O_{\log}(1),\notag\\
+ g&=\frac{1}{3 b_* N}+O_{\log}(N^{-2}),&
+ q&=Q(b_* N)^{-1/3}\left(1+O_{\log}(1/N)\right).
+                                                   \label{eq:secondrate}
+\end{align}
+In \cref{thm:main} the relative errors may be taken
+to be $O((\log T)^C/T)$ for some fixed finite $C$.
+\end{theorem}
+
+\subsection{The two derivatives in terms of $T_3$}
+
+The disjoint component probability in
+\eqref{eq:costunder} gives the exact identity
+\begin{equation}\label{eq:gfieldder}
+      4g+\dot g=\chi^{-1}\E_{\mathscr J}
+                \big[4a(K)-D(K,L;h^*,h^*)\big],
+\end{equation}
+where $D(K,L;\cdot,\cdot)$ is the difference
+\eqref{eq:mixed}, distinct from the scalar moment ratio $D$.
+We verify this by a small uniform field $h$.
+In the notation of \cref{sec:field}, \eqref{eq:realcov}
+gives
+\[
+  M(h)=\chi h-\tfrac13\chi^4g h^3+o(h^3).
+\]
+Indeed $2R(K,h)/h^2$ tends to $\chi^2 a(K)$ and is
+bounded by $\chi^2 |K|$ by \eqref{eq:presscomp} and
+\eqref{eq:hole}. Integrate the covariance row in the
+field using dominated convergence. The same computation
+on the depleted graph gives
+\begin{align*}
+ M_{K^c}(e,h)
+    &=\chi m_K(e) h\\
+    &\quad-\tfrac13\chi^3 h^3
+        \sum_L W_{K^c}^{e*}(L)
+               \big(a(K\cup L)-a(K)\big)+o(h^3).
+\end{align*}
+Here the row sums use the full $\chi$ in every terminal
+weight, and the difference of the two $a$'s is the
+response to deleting $L$ on that graph. Both expansions
+hold with the quotient after subtracting the linear
+term and dividing by $h^3$ bounded uniformly on compact
+subcritical intervals, including uniformly in $K$ in
+the second expansion by \eqref{eq:one} and Griffiths.
+
+Now use \eqref{eq:interderiv} and \eqref{eq:realbond}
+to write
+\[
+ \partial_\beta M(h)=
+           8\chi\,\E_W e^{-2R(K,h)} M_{K^c}(e,h)
+\]
+in integrated form. The linear coefficient gives
+$\partial_\beta\chi=8\chi^2 q$. The coefficient of
+$-h^3/3$ gives
+\[
+ \partial_\beta(\chi^4g)=
+   8\chi^4 q\,\E_{\mathscr J}
+       [3a(K)+a(K\cup L)-a(K)] .
+\]
+For this passage subtract the integrated linear identity
+first. The bounds above and $\E_W |K|=\chi$ dominate the
+remaining terms on compact intervals. The limiting
+integrands are continuous by truncating the endpoints
+and component sizes in the zero-field measures. In detail,
+$\mathscr J$ before division by $q$ has marginals dominated
+by the respective supplemented measures and the costs
+are bounded by $C(|K|+|L|)$, with uniformly bounded second
+moments there. All finite-set responses are continuous
+by \eqref{eq:hole} and continuity at fixed terminals.
+This verifies ordinary differentiability. Divide by
+$8\chi^5 q$ and exchange $K,L$ in the expectation by
+symmetry to obtain \eqref{eq:gfieldder}. By
+\eqref{eq:mixstar} and \eqref{eq:costunder} this gives
+\begin{equation}\label{eq:prederg}
+                \dot g=-6g^2 T_3/\chi+O_{\log}(g^3).
+\end{equation}
+
+For the other derivative use the product $\chi^2 q$
+before normalising the two terminal sums. Its temperature
+derivative divided by $\chi^2$ is
+\begin{equation}\label{eq:derqexact}
+  8\chi q(2q+\dot q)=\sum_{u\in\Z^4}
+         \sum_{f\in\{e_1,\ldots,e_4\}}
+     \partial_{J_{u,u+f}} J(0*,e*) .
+\end{equation}
+The right side holds the normalisers at their value at
+the indicated temperature. This follows from finite-box
+differentiation and \cref{lem:mixbond}. The absolute
+bounds by full products and by \eqref{eq:crudemixed}
+are summable on compact subcritical intervals even
+after the two endpoint sums. Indeed the two outer
+terminals can be summed using finite susceptibility
+and the two legs ending at $u,u+f$ have convolution
+bounded by $B$. The same bounds apply before the limit
+and give the derivative as above. The sum of the signed
+terms in \eqref{eq:derqexact} is $O(q^2 g^2\chi)$
+by \eqref{eq:mixpair}.
+
+Consider one of the other terms for fixed $f$:
+\[
+ \begin{split}
+ \sum_u \mathscr T(0u,e*,(u+f)*)
+   &=\sum_{u,K} W^{0u}(K)
+      \big[m_K(e)m_K(u+f)\\
+   &\hspace{42mm}-I_{K^c}(e,h^*;u+f,h^*)\big].
+ \end{split}
+\]
+The first part is $\chi q^2(1+O_{\log}(g^2))$
+by \eqref{eq:twoendcancel}. The interaction term,
+summed in $u,K$, is
+\begin{equation}\label{eq:remaineq}
+                 q^2g\,[T_3+O_{\log}(g\chi)] .
+\end{equation}
+In fact use \eqref{eq:exchangeI} on the complement of
+$K$, telescope the response at $z$ in the component
+from $e$ to $*$ there, and use \eqref{eq:chargeexact}.
+The endpoint correction, at $z=u+f$, costs at most
+$B/\chi$ after summation. The overall majorant at
+$u,z$ is $G(u)G(e,z)G(z,u+f)$ by the visit and hole
+bounds. The discarded close and distant sites therefore
+cost $\mathcal E\chi$ as for $P_3$ in \eqref{eq:kernelpair}.
+Use \cref{prop:product} on the remainder with ordinary
+bonds at $0,u$ and an integrated one at $z$. The first
+component $0u$ is removed for each later factor. The
+second, $e*$ marked at $z$, contributes its earlier
+part to the two mutually disjoint factors of the response
+at $z$. There are two assignments of ends there. This
+gives \eqref{eq:remaineq}.
+All four triple terms have the same resulting estimate
+by translation, allowing signs on the directions.
+Summation over the four choices of $f$ now gives
+\begin{equation}\label{eq:prederq}
+           \dot q/q=-2g T_3/\chi+O_{\log}(g^2).
+\end{equation}
+In particular the sums in the two derivatives have
+the same spatial coefficient $T_3/\chi$ before taking
+a limit.
+

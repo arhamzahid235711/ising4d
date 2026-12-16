@@ -1,0 +1,226 @@
+\section{A stronger quantitative transmission estimate}\label{sec:fastmix}
+
+The following improvement uses one mark in the middle of the
+annulus. Divide by the number of possible marks, so the
+calculation now expresses the whole measure. The extra factor
+can be read from the counts of the two outgoing currents in a
+shorter middle annulus. Subtracting a reference law on each side
+then produces a product of two errors. The result is independent
+of the flow analysis and does not need the critical amplitudes.
+
+\begin{theorem}\label{thm:fastmix}
+Use the setting of \cref{thm:gap}, writing
+$J=\log N$, $l=\log J$ and
+$\delta=\min\{\log(N/n),J/2\}$.
+For sufficiently large $J$, the condition $\delta\ge d J^\eta$
+can be relaxed to $\delta\ge C_2 l^4$, and the error in
+\eqref{eq:gap} can be replaced by
+\begin{equation}\label{eq:fastmix}
+               C\exp(-c\delta/l^3).
+\end{equation}
+The same improvement applies to the exterior root replacement
+and \cref{thm:nearmix}. The constants, including $C_2$, may
+depend on the fixed terminal, defect and root parameters.
+\end{theorem}
+
+Keep $J$ fixed and allow all intervals $[a,b]$ in
+$[e^{J/2},e^J]$, with logarithmic length $d=\log(b/a)$.
+Use $a,b$ for the two radii in the hypotheses of
+\cref{thm:gap}. As usual we use the real radii in the
+formulas for gaps, rounding down in the definitions of lattice
+sets. Write $I$ for the inner data (root and reductions),
+$O$ for the outer data (terminal and reductions). Denote by
+$M(I,O)$ the joint unnormalised measure in the left hand side
+of \eqref{eq:gap}, with these radii. Use $I_0$ for zero root
+with no inner reductions and $O_0$ for terminal $*$ with no
+outer reductions. Write
+\[
+ A_I=M(I,O_0)_{\rm in},\qquad
+ B_O=M(I_0,O)_{\rm out},\qquad M(I_0,O_0)[1]=1 .
+\]
+Both marginal measures have mass at most one. Let $E_J(d)$
+denote the supremum of
+$\|M(I,O)-A_I\otimes B_O\|$ on these intervals of logarithmic
+length at least $d$, with fixed parameter bounds. Enlarge the
+deterministic-terminal class once so that it includes all
+lattice sites in the radial range $[e^{J/2},e^J]$,
+using \eqref{eq:coarselow} and \eqref{eq:temperatureG}.
+Thus an intermediate terminal may be used with the very same
+bounds in every application.
+
+We need the following starting estimate. For any fixed $B_0>0$
+there exists $D_0$ so that
+\begin{equation}\label{eq:mixstart}
+   E_J(D_0 l^4)\le J^{-B_0}.
+\end{equation}
+Indeed the proof in \cref{sec:nearmix} applies with
+$K=\min\{d,(\log b)/2\}^{1/4}\ge (d/2)^{1/4}$.
+The lower bound on $K/\log J$ needed in that proof can be
+taken to be a sufficiently large constant. To verify this,
+each margin to the edge of a part before allowing the
+thickness of the band is at least $K/8$. A thickness
+at most $\log J$ leaves a margin of at least $K/16$ if
+$K\ge16\log J$. Then the pre-cap crossing, terminal and
+comparison errors are bounded by $C J^{C'}e^{-cK}$,
+by the displayed estimates of that proof. The moment bound
+and choice of cap give $Ce^{-cK}$, and the residual and
+transmission arguments cost bounded powers of $J$.
+In the exterior root replacement used there the new gap
+is at least a fixed fraction of the old one. All these
+constants are fixed before choosing $D_0$. This proves
+\eqref{eq:mixstart}.
+
+\subsection{An identity up to a short crossing error}
+
+For $R=\sqrt{ab}$ choose $C_3 l\le h\le d/4$
+and put $u=Re^{-h}$, $v=Re^h$ and
+\[
+  D_0'=\{z:R/J<|z|\le R\},\qquad
+  s=\sum_{z\in D_0'}G(z),\quad \mu(z)=G(z)/s.
+\]
+Here $C_3$ is sufficiently large and fixed.
+We will allow errors bounded by $C J^{C'}e^{-c h}$, with
+arbitrary fixed constants of this form. Multiplying by
+fixed powers of $J$ or taking square roots of such bounds
+preserves their form. As in \cref{sec:nearmix},
+$S_{4R}\lesssim s$ and $s\gtrsim R^2/J$.
+
+For the supplemented pair with sources $pY,\varnothing$
+in the indicated graph $D$, let $V$ count sites of $D_0'$
+in the sum component of $p$, divided by $s$.
+Let $U$ count, with the same divisor, sites of $D_0'$ connected
+to radius $\lfloor 2u\rfloor$ in the sum restricted to
+$\lfloor 2u\rfloor\le |x|\le v$. Thus $U$ only uses edges
+in $\mathcal O_u\cap\mathcal I_v$. Set
+\[
+           \Psi=(U\vee J^{-10})^{-1}.
+\]
+The following estimate is in unnormalised mass:
+\begin{equation}\label{eq:oneweighted}
+  \cW_D^{p h^Y,\varnothing}\big[|1-V\Psi|\big]
+                             \le C J^{C'}e^{-c h}.
+\end{equation}
+To verify it, near terminals in $\Lambda_{4v}$ may be
+discarded at this order of cost. For the two non-point
+terminal choices their mass is $O(v^2/\chi)$, and for all
+choices $\cW[V^2]\lesssim1$ by \eqref{eq:two} as
+in \eqref{eq:markermom}, so Cauchy--Schwarz suffices.
+For the other terminals the trail of the first current up
+to radius $R$ visits at least $R^2/L(R)$ distinct sites of
+$D_0'$ except for mass smaller than every inverse power
+of $R$. This is the window argument at the start of the
+proof of \cref{cor:detnear}, with $N$ there replaced by $R$.
+The required bound on the terminal row sum holds in
+$\Lambda_{2R}$. Since $s\lesssim R^2$, we have
+$V\ge J^{-10}$ except on the exceptional event. Thus
+$V/(V\vee J^{-10})$ can be substituted for one.
+
+Spurious local marks have probability in the unnormalised
+mass at most $C J^{C'} e^{-ch}$ by exposure of the full
+component followed by \cref{lem:neutral} on the complement.
+We may omit this event by Cauchy--Schwarz and the bound on
+$\cW[V^2]$. For missing marks we have
+\[
+   \cW[(V-U)_+]\le C J^{C'} e^{-ch}
+\]
+by switching at each mark and bounding exit of the short
+$pz$ arm through $v$ by \eqref{eq:exitbox}, exactly as for
+\eqref{eq:markercap}. On the remaining configurations
+$U\le V$, and the square of the difference of the two
+truncated reciprocals is at most $J^{30}(V-U)$ by the
+supremum and Lipschitz bounds. A final Cauchy--Schwarz
+proves \eqref{eq:oneweighted}. In particular we have not
+used a uniform negative moment estimate for the uncapped
+reciprocal.
+
+
+For each $z\in D_0'$ use the following two measures, both
+retaining the counts on the middle edge set
+$\mathcal O_u\cap\mathcal I_v$:
+\begin{itemize}
+\item $L_z(I)$ is the law in $\cW_{D_-}^{p h^z}$
+on the inner and middle sets, with denominator $G(z)$.
+\item $R_z(O)$ is the law in $\cW_{D_+}^{z h^Y}$
+on the middle and outer sets, still with the original
+terminal weight centred at zero.
+\end{itemize}
+For any such pair of measures $\langle L,R\rangle_\Psi$
+denotes their product tested with $\Psi$ of the sum of
+the two middle configurations, retaining the inner and
+outer variables. Then
+\begin{equation}\label{eq:onepair}
+ M(I,O)=\sum_{z\in D_0'}\mu(z)\langle L_z(I),R_z(O)\rangle_\Psi
+                      + O_{\rm TV}(C J^{C'}e^{-c h}).
+\end{equation}
+Indeed use \eqref{eq:oneweighted}, then switch the marked
+visit with the constraint from \eqref{eq:insfull},
+preserving the inner counts and transferring the exterior
+counts to the other colour. The middle sum is unchanged
+by switching, and $\|\Psi\|_\infty\le J^{10}$.
+The exception costs are the short exit through $v$,
+a hit of the inner ball by the long arm, a near terminal,
+and a neutral crossing, each with bound as there since
+all relevant logarithmic gaps are at least $h/2$.
+In dropping the outer reductions from the short law we
+only have to test edges in $\mathcal I_v$, with $b/v\ge e^h$.
+In dropping the inner reductions from the long law
+we test only in $\mathcal O_u$, with $u/a\ge e^h$.
+Use \eqref{eq:sgdom} for the tested law and the total mass
+comparisons as in \eqref{eq:gapinsert}. All these errors
+have the indicated form, including after the sum, since
+$\sum\mu(z)=1$. This proves \eqref{eq:onepair}.
+
+\subsection{Multiplication of the two errors}
+
+Use superscript $m$ to retain just the middle set.
+Apply \eqref{eq:onepair} for $(I,O),(I,O_0),(I_0,O)$
+and $(I_0,O_0)$. Integrate out the reference sides
+and take the alternating sum, tensoring with $A_I$ or
+$B_O$ where appropriate. The result is
+\begin{align*}
+ M(I,O)-A_I\otimes B_O={}&
+ \sum_z\mu(z)
+ \big\langle L_z(I)-A_I\otimes L_z(I_0)^m,\,
+          R_z(O)- R_z(O_0)^m\otimes B_O\big\rangle_\Psi\\
+ &+O_{\rm TV}(C J^{C'}e^{-c h}).
+\end{align*}
+The first difference is a projection of the transmission
+error on $[a,u]$, with terminal $h^z$. The second is a
+projection of the error on $[v,b]$, with inner root $z$.
+The normalising weights agree exactly, which is the reason
+to use transmission for unnormalised measures. In particular
+$A_I$ and $B_O$ are exactly the reference marginals needed
+for the corresponding subintervals. Bounding a product in
+variation and then multiplying by $\|\Psi\|_\infty$ gives
+\begin{equation}\label{eq:mixedrec}
+ E_J(d)\le J^{10} E_J(d/2-h)^2+C J^{C'}e^{-ch}
+              \qquad (C_3 l\le h\le d/4).
+\end{equation}
+For a longer interval in the supremum take its own
+midpoint, keeping the same $h$.
+
+Choose $A>20$ and set $B_0=A+12$ in \eqref{eq:mixstart}.
+Use $d_0=D_0 l^4$ and
+\[
+        h_k=D_1\,2^k l,\qquad d_{k+1}=2d_k+2h_k ,
+\]
+with $D_1$ a sufficiently large fixed constant.
+Then $h_k\le d_{k+1}/4$ for all large $J$.
+Induction in \eqref{eq:mixedrec} gives
+\[
+                    E_J(d_k)\le J^{-12-A\,2^k}
+\]
+for $d_k\le J/2$. The first term costs at most $J^{-2}$
+times the desired bound, and $D_1$ absorbs the second
+term with room to spare. Since
+$d_k=2^k(D_0 l^4+D_1 k l)$ and $k=O(l)$ in this range,
+monotonicity in $d$ gives \eqref{eq:fastmix}. If
+$n<e^{J/2}$ enlarge $n$ to $e^{J/2}$, then restrict the
+inner test again.
+Exterior root replacement follows by applying the result
+twice to $D_+$ alone with the enlarged inner radius that
+covers the desired roots. The new gap is at least a fixed
+fraction of $\delta$, so we can increase the threshold
+constant. The normalisation comparison in
+\cref{thm:nearmix} uses the same gaps, and thus has the
+stated error as well. This proves \cref{thm:fastmix}.

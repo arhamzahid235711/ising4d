@@ -1,0 +1,155 @@
+\section{Inputs and normalisations}\label{sec:inputs}
+Throughout the probabilistic argument $\beta_c/2\le\beta<\beta_c$,
+$G=G_\beta$, $|x|=\|x\|_\infty$, $\Lambda_r=\{x:|x|\le r\}$,
+$e=e_1$, $B_r=\sum_{\Lambda_r}G(x)^2$, and $B_\infty=\sum_{\Z^4}G(x)^2$.
+Radii in boxes are rounded down. Constants are absolute for this fixed model.
+The notation $X\lesssim Y$ means $X\le CY$. Positive constants $c,C$ may
+change between estimates. We give details of the inputs to specify precisely
+where existing theorems are used.
+
+\subsection{Correlations and length scales}
+We use the Griffiths inequalities, the switching lemma and subcritical
+exponential decay. In particular positive correlations increase with
+couplings and domain. The sharpness theorem \cite{sharp} gives $\chi<\infty$
+for $\beta<\beta_c$. The following estimates are those of
+\cite[Proposition 5.1, (5.37) and Lemma 6.3]{adc}.
+\begin{align}
+ G(|x|e)&\ge G(x)\ge G(\|x\|_1 e),\qquad
+ G(x)\le C(1+|x|)^{-2}, \label{eq:mms}\\
+ B_R&\le \left(1+C\frac{\log(R/r)}{\log r}\right)B_r,
+ \qquad 2\le r\le R\le \xi(\beta). \label{eq:slide}
+\end{align}
+The last inequality will only be used for ratios separated by large
+powers, so that harmless radius rounding can always be absorbed in $C$.
+Here $\xi^{-1}=-\lim_{n\to\infty}n^{-1}\log G(ne)$.
+The axis correlation is nonincreasing and $G(ne)\le e^{-n/\xi}$ by
+supermultiplicativity. In particular $B_R\le C\log(2+R)$.
+
+Define $L_*$ as the infimum of integers $k\ge1$ for which there is a finite
+set $S\ni0$ of diameter at most $2k$ with
+$\beta\sum_{x\in S,y\notin S:x\sim y}G_S(0,x)<1/2$. Here $G_D$ denotes
+the free two-point function in an induced subgraph $D$, extended by zero
+when an endpoint is missing. We use \cite[Theorem 1.3]{dp} in the form
+\begin{equation}\label{eq:dp}
+  1\le C n^2 G(ne)\left(1+\sum_{k=1}^{4n} k G(ke)\right),
+  \qquad n_0\le n\le L_*.
+\end{equation}
+Indeed, the other denominator term in that theorem is the susceptibility
+in $\Lambda_{4n}$ truncated by summing the full correlations there, at most
+$Cn^2$ by \eqref{eq:mms}. The factor $\beta$ is bounded. At criticality
+$L_*=\infty$.
+
+\subsection{Currents}
+On finite graphs use weights $w(n)=\prod_f\beta^{n(f)}/n(f)!$ on
+nonnegative integer edge counts, and write $\partial n$ for the vertices
+with odd incident total. The current partition function with sources $A$
+is $Z^A$. Then $Z^A/Z^\varnothing=\av{\sigma_A}$ by expanding the
+exponential. Strings of vertices denote symmetric differences, so $xx$
+is the empty source set. Write $\PP^{A,B}$ for independent currents with
+those sources, normalised separately, and $\cW^{A,B}$ for their mass
+divided by $(Z^\varnothing)^2$. Thus $\cW^{A,B}[1]=
+\av{\sigma_A}\av{\sigma_B}$. We also use one or more than two superscripts
+with the same convention. Connection means a path of edges of positive
+count. All clusters include their starting vertex.
+
+The switching lemma follows by fixing the sum, labelling its parallel
+copies, and colouring them according to the two currents. Changing colours
+on a selected subgraph of boundary $D$ changes both source sets by $D$.
+The colours conditional on the total and source sets are uniform over
+admissible labellings. One may therefore restrict to totals admitting such
+a subgraph and choose it deterministically from the uncoloured labelled
+total. In particular a pair can be toggled if its vertices are connected.
+This argument works on a common edge set of two graphs after fixing all
+other counts.
+
+We use \cite[Proposition A.3]{adc}. If $C_a$ is the cluster of $a$ in
+the sum of currents with sources $ax,\varnothing$, then
+\begin{align}
+ G(a,x)\PP^{ax,\varnothing}(u\in C_a)&=G(a,u)G(u,x),\label{eq:one}\\
+ G(a,x)\PP^{ax,\varnothing}(u,v\in C_a)
+ &\le G(a,u)G(u,v)G(v,x)+G(a,v)G(v,u)G(u,x).\label{eq:two}
+\end{align}
+Here and below $G(a,x)=G(x-a)$ on the lattice. The finite graph versions
+hold with the corresponding correlations. For clarity, \eqref{eq:one}
+uses switching at $u,x$. For \eqref{eq:two} switch on the first visit
+event $u\in C_a$. Under sources $au,ux$ the probability of connecting
+$v$ to $u$ is at most the sum of the probabilities for $au,\varnothing$
+and $\varnothing,ux$. Indeed the probability of disconnection is the
+expectation under two sourceless currents of
+$\ind_{\{u\notin C_v\}}r_{au}r_{ux}$ with
+$r_{ij}=G_{C_v^c}(i,j)/G(i,j)$, by conditioning on $C_v$.
+Use $r_{au}r_{ux}\ge r_{au}+r_{ux}-1$ and the same conditioning for
+each individual factor. On a disconnection event either source pair
+avoids $C_v$, since both pairs have $u$ as an endpoint. The result
+follows from \eqref{eq:one}.
+
+\subsection{Limits, weighted endpoints and the temperature derivative}
+The infinite-volume currents here are free-box limits. For fixed finite
+source sets their local convergence follows, for instance, by testing
+finite products of generating functions of edge counts. With finitely
+many altered couplings these are ratios of spin expectations of local
+functions, which converge by Griffiths and the spin expansion. Counts
+are tight by the same argument with a fixed exponential tilt. All
+nonzero normalisers for fixed finite even sets have positive limits.
+For a double current with sources $A,B$, the finite-box unnormalised
+mass of $z\link v$ is bounded by
+$\av{\sigma_{A\triangle zv}}\av{\sigma_{B\triangle zv}}$ by switching.
+For fixed $z,A,B$ and remote $v$, each expectation is bounded by the
+sum of $G(v,u)$ over the remaining sources $u$, by the usual pairing
+bound with one specified site. This last bound follows by adding one
+sourceless current, pairing $v$ with some other source in its component,
+and switching. Thus exponentially small connection tails at fixed
+$\beta<\beta_c$ justify limits of cluster events, including pivots, by
+a boundary union bound. Every endpoint sum used below can first be
+truncated. For ordinary pairs domination follows from $G_\Lambda\le G$,
+and for additional fixed sources one uses the same pairing bound.
+One may equivalently use unnormalised measures throughout, dividing
+endpoint sums in finite boxes by the infinite $\chi$ and then taking
+limits.
+
+Write $\PP^{a*}$ for the law obtained by choosing $x$ with probability
+$G(a,x)/\chi$ and drawing a current of sources $ax$. Asterisks in
+different factors mean independent choices. Set
+\[
+ \Q=\PP^{0*,e*},\quad A_R=\{0\nlink e\text{ in the sum restricted to }
+ \Lambda_R\},\quad q_R=\Q(A_R),\quad q_\infty=\lim_{R\to\infty}q_R.
+\]
+An exact identity from the current method, see \cite[(4.4)]{iic}, is
+\begin{equation}\label{eq:Fprime}
+ F'(t)=8q_\infty.
+\end{equation}
+Indeed
+\[
+ \Cov(\sigma_a\sigma_x,\sigma_b\sigma_y)
+ =G(a,b)G(x,y)+G(a,y)G(x,b)+U_4(a,x,b,y)
+\]
+with $U_4=-2G(a,b)G(x,y)\PP^{ab,xy}(a\link x)$ by switching.
+Differentiate the two-point function and sum over its other endpoint
+and over unoriented edges. Averaging the two edge orientations makes
+the two products equal in the sum. Translating one edge endpoint to
+the origin gives $8\chi^2q_\infty$ for $\partial_\beta\chi$.
+At fixed subcritical parameters differentiation is justified by the
+finite-box identity and dominated convergence on compact temperature
+intervals. The covariance is nonnegative and bounded by the two
+products at the upper endpoint of the interval. Their sum is finite.
+Finite spin expectations converge continuously there, as follows also
+by the same derivative bound for any fixed spin product using a
+pairing bound with the additional edge required to meet the fixed
+sources in the switched current. For the four-spin expectations needed
+here one can instead use uniqueness and compactness of Gibbs measures
+in the subcritical interval.
+
+The divergence of $\chi$ at the threshold follows from \eqref{eq:dp}
+and \eqref{eq:mms} at $\beta_c$ and monotone convergence from below
+(the free state is the supremum over finite boxes for even products).
+Consequently $F(0+)=0$, $F(t)\le 8t$ and $\chi\ge(8t)^{-1}$.
+Also $\chi\le C L_*^2$ by \cite[(1.11)]{dp}, and $\chi\le C(1+\xi)^4$
+by the axis estimate and \eqref{eq:mms}. In particular
+\begin{equation}\label{eq:Rstop}
+ R_*=\lfloor t^{-1/10}\rfloor
+ \quad\text{satisfies}\quad
+ 32R_*<L_*\wedge\xi,\qquad R_*^2/\chi\lesssim t^{4/5}
+\end{equation}
+for small enough $t$. Under $\PP^{a*}$ the endpoint is within radius
+$r\ge1$ of $a$ with probability at most $Cr^2/\chi$.
+

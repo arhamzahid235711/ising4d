@@ -1,0 +1,27 @@
+\section{Problem and standards of proof}\label{sec:problem}
+All edges are unoriented and counted once. In a box $\Lambda\subset\mathbb Z^4$
+use the free boundary weight
+\[
+ Z_{\Lambda,\beta}^{-1}\exp\Big\{\beta
+ \sum_{\{x,y\}\subset\Lambda:\ \|x-y\|_1=1}\sigma_x\sigma_y\Big\},
+ \qquad \sigma_x\in\{-1,1\}.
+\]
+Write $G_\beta(x)=\lim_{\Lambda\uparrow\mathbb Z^4}
+\langle\sigma_0\sigma_x\rangle_{\Lambda,\beta}$,
+$\chi(\beta)=\sum_x G_\beta(x)$, and let $\beta_c$ denote the threshold
+of spontaneous magnetisation. All temperature limits are taken after the
+thermodynamic limit. Set $t=\beta_c-\beta$, $T=\log(1/t)$ and
+$F(t)=1/\chi(\beta_c-t)$. The target is to prove that
+\begin{equation}\label{eq:target}
+ \lim_{t\downarrow0} t T^{-1/3}\chi(\beta_c-t)=A\in(0,\infty).
+\end{equation}
+In decreasing strength, the other susceptibility targets are two positive
+finite bounds for the expression on the left, the limit
+$\log(t\chi)/\log T\to1/3$, and any improvement on the one-sided bounds for
+this specific lattice model. Intermediate goals are quantitative control of
+a renormalisation step starting with the spin law and estimates on the
+intersection of currents from nearby vertices. A calculation for an
+effective weak coupling must justify its relation to the spin law, including
+the thermal coordinate and the observable. The derivative equivalent
+$F'(t)\sim c T^{-1/3}$ would suffice for \eqref{eq:target} with $A=1/c$.
+The converse requires extra regularity.

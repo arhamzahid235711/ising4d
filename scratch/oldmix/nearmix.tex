@@ -1,0 +1,193 @@
+\section{A mixing estimate for any fixed power gap}\label{sec:nearmix}
+
+The powers in \cref{thm:strongmix} are adequate for the lower tail
+in \eqref{eq:inverseUI}. To get a coefficient in a bound for
+susceptibility we need control with an arbitrarily small relative
+gap on the logarithmic scale.
+
+\begin{theorem}\label{thm:nearmix}
+Fix $0<\eta<1$ and $C_0<\infty$, and let
+$2\le n\le N^{1-\eta}$, $N\le \rho_2$. In
+\eqref{eq:betterend} and \eqref{eq:bettercov} we can use these
+$n,N$ and every $N\le |y|\le C_0\rho_2$. The errors are
+$O_{\eta,C_0}((\log N)^{-1-\zeta})$ for some fixed $\zeta>0$.
+Also, for $a,a'\in\Lambda_n$ and a test $O$ outside $\Lambda_N$,
+\begin{equation}\label{eq:rootmove}
+ |\PP^{a*}(O)-\PP^{a'*}(O)|\lesssim_\eta (\log N)^{-1/2}.
+\end{equation}
+For endpoint replacement alone, the same estimate
+\eqref{eq:betterend} holds for $|y|\ge N$ without the upper
+restriction provided $G(y)\ge \langle y\rangle^{-2}
+(\log(2+|y|))^{-4}$.
+\end{theorem}
+
+\begin{proof}
+We give details on all changes in the proof of \cref{thm:strongmix}.
+Throughout, a power error means $O_{\eta,C_0}(N^{-c})$ for a positive
+constant allowed to depend on the gaps in powers chosen below.
+For fixed multiples of $\rho_2$ the lower bound on $G$ in
+\cref{sec:intersection} holds by the same argument. Both this
+bound and the additional permitted lower bound far away give
+\begin{equation}\label{eq:fynew}
+ f_Y(z)=1+O(N^{-c})\quad (|z|\le N^d,\ d<1),\qquad
+ \sum_{|z|\le M} f_Y(z)\lesssim M^4(\log(2+M))^4 .
+\end{equation}
+Indeed \eqref{eq:grad} gives the first bound, with any
+$c<1-d$. The second follows by the proof of \eqref{eq:fremote}
+with the fourth logarithmic power. For $*$ both follow directly.
+
+\paragraph{Second moments of a marker.}
+For any two fixed numbers $0<d_1<d_2<1$ use the records in
+$N^{d_1}\le2^i\le N^{d_2}$ of \cref{lem:mix} and define $V$ by
+the formula for $V_L$ with those shells. The record count is
+$\asymp\log N$ by the same running maximum argument.
+The analogue of \cref{prop:stableV} holds with
+$d=\E^{0*,\varnothing}(1-V)^2=O(1/\log N)$ and error
+$O((\log N)^{-1-\nu})$. To verify this, keep the cutoff
+$|z|\le N^{d_3}$ in \eqref{eq:localtree} for some
+$d_2<d_3<1$, in place of $R^2$. At good $z$ with
+$\min(|z-b|,|z-c|)\ge\sqrt R$ the disconnection gain still
+holds. The deterministic endpoints used to obtain that gain
+are at distances at most $3\rho_2$ from the bond. The original
+proof of \cref{lem:mix} is applicable at the intermediate test
+radius $N_0=\lfloor\min(\sqrt R/4,R_*/2)\rfloor$ using the
+extended pointwise lower bound at the endpoints, as for
+\eqref{eq:twostar}. We have $\log N_0\asymp\log N$, so
+the same gain follows by taking the local test radius to be a
+sufficiently small power of $N_0$. In \eqref{eq:shellpair}
+take $\ell_Z=1+\ind_{\{Z>N^{d_3}\}}(\log(2+Z))^4$ by
+\eqref{eq:fynew}. The sum of that bound over $Z>N^{d_3}$ is
+\[
+ O\big(a^6 R^6 N^{-2d_3}(\log N)^4\big)
+      = O\big(a^2 R^4 N^{-c}\big).
+\]
+All other sums and the interpolation \eqref{eq:lossgain} are
+unchanged. In the chain part of the second moment and the mean,
+\eqref{eq:fynew} gives a power error. This proves the assertion.
+We may always take a slightly larger $d_3$ in applying
+\eqref{eq:fynew} to allow constant factors in the cutoff.
+
+For each fixed positive integer $k$ we also have
+\begin{equation}\label{eq:markerhigh}
+        \E^{0Y,\varnothing} V^k\lesssim_k (\log N)^k .
+\end{equation}
+Use Jensen over the shells, then \eqref{eq:manyvisit} on a
+single shell. In each chain the terminal ratio is bounded,
+the sum in each consecutive increment costs at most $C r_i^2$
+by the infrared bound, and $s_i\gtrsim r_i^2/\log N$.
+
+\paragraph{Localising and inserting.}
+Take $m\le N^{d_0}$, with $0<d_0<d_1$, for the support of the
+earlier test $F$ on the first current. We can restrict the
+connections defining $V$ to $\Lambda_{N^{d_3}}$ with a power
+error in $L^1$. For a mark $b\in D_i$ use the switch at $0,b$
+on the visit, giving current laws $bY,0b$.
+If localisation fails the short current exits this box. By
+\eqref{eq:exitbox} its relative cost is at most
+$C N^{-2d_3}L(N)/G(b)$, a power error. After summing with
+marker weights the other factor is bounded by \eqref{eq:fynew}.
+The $L^2$ error is a power error too by \eqref{eq:markerhigh}
+and interpolation.
+
+Formula \eqref{eq:insfull} for $|F|\le1$ holds with a power
+error. For the switch use the exterior of a box of radius
+$D=N^{d_4}$ with $d_3<d_4<1$ in place of $N/2$.
+The short source component exits with relative cost
+$C D^{-2} L(D)/G(b)$. For the long source component hitting
+$\Lambda_m$, the relative cost, including its terminal ratio,
+is at most $C m^2 L(m)r_i^{-2}(\log(2+N))^4$ for endpoints
+of polynomial size in $N$. For arbitrary larger deterministic
+endpoints one can avoid any dependence on their distance
+by the following refinement of \eqref{eq:hitbox}. At all
+$z\in\Lambda_{2m}$ one has $G(z,y)/G(y)\lesssim1$
+by \eqref{eq:fynew}, so use this directly for the far leg in
+both parts of that proof. This gives $C m^2 L(m)r_i^{-2}$,
+also valid for $*$ by the summed assertion. Nonroot components
+crossing from $m$ to $D$ have probability at most
+$C L(m)L(D)m^2/D^2$. Indeed condition on the single source
+component, add a sourceless copy on the remaining graph and
+apply \cref{lem:neutral} on an intervening annulus. For $*$
+the endpoint has probability at most $C D^2/\chi$ to fall in
+the chosen exterior cutoff box, which is also a power error
+because $N\le\rho_2$. For a trivial source pair one can discard
+that endpoint in this estimate. These are precisely the exceptional
+events in the proof of \eqref{eq:bridge}. The same proof works
+if only an inner test is used and the remote endpoint lies above
+a fixed power of $N$ strictly greater than all the marker powers,
+by reducing $d_3,d_4$ as needed.
+
+
+\paragraph{Weighted second moment.}
+In \eqref{eq:testtwo} we may replace the factor $m^4$ in the
+error by $m^2 L(m)$ for $r_b,r_c\ge 16m$. First, the cost for
+$C_c$ to hit $\Lambda_{2m}$ around the root is at most
+$C m^2 L(m) r_c^{-4}$ by \eqref{eq:hitbox} with both endpoints
+at $c$. Second, in \eqref{eq:testdistort} interpolate the bonds
+incident to $K$ rather than those in $E_0$. At an interpolated
+bond $uv$ with $u\in K$ the integrand is the difference between
+the correlations of the bond with and without $E_0$ present.
+This is at most the difference for deletion of $\Lambda_m$,
+which by the proof of \eqref{eq:hole} before the union bound is
+bounded by the $W^{uv}$ mass hitting $\Lambda_m$. We may discard
+$K$ meeting $\Lambda_{8m}$ at the same order of error, and obtain
+$C m^2 L(m)\langle u-a\rangle^{-4}$ per such bond by
+\eqref{eq:hitbox}. Taking the expectation and using the same
+convolution as in \eqref{eq:testdistort} gives the asserted
+improvement. Finally the $cb$ source component meeting the inner
+box on the failed switch costs
+$C m^2 L(m) r_c^{-2}r_b^{-2}$ by \eqref{eq:hitbox}.
+The proof gives this version also for $y=a,b,c$. Indeed on the
+disconnection $b\notin C_c$ the ratio for $by$ is still the
+correct one, including $r=1$ there if $y=b$ and $r=0$ if
+$y=c$. The identity for $\E(1-r)$ uses \eqref{eq:one} including
+coincidences. For $b=c$ use the second chain alone as before.
+
+The off-inner-edge version $V'$ of the marker used in
+\eqref{eq:inssecond} differs from $V$ by a power error in
+$L^1$ by the long-component hit estimate just proved for
+\eqref{eq:insfull}, and so also in $L^2$ by
+\eqref{eq:markerhigh}. After switching a visit off the inner
+edges, the improved version of \eqref{eq:testtwo} now gives
+\[
+ \E^{0Y,\varnothing}[F V^2]\le
+       (1+C/\log N)\sup_b F_b+O(N^{-c}),
+                     \qquad 0\le F\le1 .
+\]
+Indeed the normalised error on a shell pair $i\le j$ is at most
+$C m^2 L(m) (\log N)^3/r_j^2$. No end sites need to be
+discarded even for $*$.
+
+\paragraph{Conclusion.}
+For explicit choices of the three marker bands partition
+$[1-\eta,1]$ into $16$ equal parts. Take bands from the
+third, seventh and eleventh parts, using the next part after
+each band for the localisation power and the following one
+for the cutoff in the constrained switch. Cap each local
+marker at $N^\kappa$, where $\kappa>0$ is less than one
+tenth of each of the finitely many power savings in the preceding
+estimates. By \eqref{eq:markerhigh} with sufficiently large fixed $k$
+the cap costs $O(N^{-1})$ in $L^2$. Thus the estimates still hold
+after including earlier products or a squared first residual
+in the test, with a power saving after accounting for their
+supremum bounds. The proof of \eqref{eq:productV} and the
+three-insertion expansion give \eqref{eq:betterend}. The same
+proof works with any smaller positive gap. In computing the
+covariance use that endpoint result at a power in the second
+part of the partition to compare the inner test with all three
+marking ranges. The remaining steps following \eqref{eq:productV}
+apply without a change in the logarithmic powers. This gives
+\eqref{eq:bettercov}.
+
+For \eqref{eq:rootmove}, only one insertion is needed. Use
+the first of the above bands and the shells centred at zero,
+replacing $G(b)$ by $G(a,b)$ in the normalisation of the
+shells. Their ratios differ from one by a power error by
+\eqref{eq:grad} and the lower bound at the shell radius.
+The proof of the elementary variance bound in \cref{lem:mix}
+applies with these same shells, giving error
+$O((\log N)^{-1/2})$ for the insertion. With $I$ sure,
+\eqref{eq:bridge} then has right side
+$\sum_b \mu(b)\PP^{b*}(O)$ to this accuracy, independently
+of $a$. The identical bound for $a'$ proves \eqref{eq:rootmove}.
+\end{proof}
+

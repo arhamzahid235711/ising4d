@@ -1,0 +1,140 @@
+\section{Matching local quantities at different temperatures}
+\label{sec:narrow}
+
+\subsection{The two coefficients}
+
+Write
+\[
+ b_j=B^\circ_r,\qquad q(j)=q_{r_{-4}}^\circ,\qquad
+ \theta_j=\frac{B-B_r}B+\frac HT,\qquad \eta=\frac HT .
+\]
+Define $w(j)$ by the following \emph{finite tests} at criticality.
+Use the expression in \eqref{eq:localw}, with the bond integral
+up to $\beta_c$, with these changes.
+Take $y_j=\lfloor r_{10}\rfloor e$ and two independent single
+currents with sources $0y_j$ at $\beta_c$. For $P$ use their
+sum component at zero reached inside $\Lambda_{r_2}$.
+For each contact terminal in the definition of $c_{r_{-4}}$
+use $\ind_{\{\cdot=y_j\}}/G^\circ(y_j)$. Even though both contact
+terminals are now the same, the disconnection test is local.
+Take the expectation over $P$. In particular no critical current
+with a macroscopic cluster conditioned to pass through zero
+is needed in this definition.
+
+Throughout \eqref{eq:window} we have
+\begin{equation}\label{eq:criticalw}
+  B_r=b_j+\mathcal E,\qquad
+  q_{r_{-4}}(t)=q(j)+\mathcal E,\qquad
+  w_j(t)=w(j)+\mathcal E.
+\end{equation}
+For the first use \eqref{eq:temperatureG} and
+$S_r^\circ\lesssim r^2$. For the third, first localise $P$
+up to radius $r$ in radius $r_2$ by the path estimates of
+\cref{sec:gap}. With those holes fixed,
+one can give both contact currents terminal $y_j$ divided by
+$G(y_j)$ at negligible cost. Indeed use \cref{thm:gap} with
+$l=r,L=r_6$, integrate out the exterior, and use the
+gradient ratio in \cref{sec:gap} to evaluate the full exterior
+mass. This works for each surviving bond and each $u$.
+One can now replace the terminals for $P$ by $y_j$ using
+\eqref{eq:betterend}, since the modified functional is uniformly
+bounded even on exceptional sets, by Griffiths. Compare the
+finite tests to their critical values with \cref{lem:tempTV}.
+For the contact tests do this with the set of holes fixed
+and the interpolation parameter $u/\beta$ fixed. The
+prefactor $\beta$ and full normalisers can be replaced by their
+critical values to the same accuracy by \eqref{eq:temperatureG}.
+The second formula follows in the same way without holes.
+After replacing both terminals by $y_j$ and going to criticality,
+one may take the terminals to infinity by the critical version
+of \eqref{eq:betterend} explained in \cref{sec:avoidance}.
+
+There is an exact full-lattice counterpart of the last local
+quantity. With $g$ as in \cref{sec:intersection},
+\begin{equation}\label{eq:gw}
+                  g=\E_{\mu_0} C(P,0;h^*,h^*).
+\end{equation}
+Indeed expand $I$ by \eqref{eq:exchangeI}, telescope the deletion
+response and translate the contributing site to zero, just as
+at the end of \cref{thm:intersections}. The lexicographic order
+is translation invariant and both first endpoints are now
+summed against $h^*$, with their cluster required to contain
+zero. All terms are nonnegative. This proves \eqref{eq:gw},
+including the diagonal correction $1/\chi^2$ of
+\eqref{eq:chargeexact}.
+
+\subsection{Summation on the last scales}
+
+For any fixed offset $i$, $d=r_i$, and \eqref{eq:window},
+\begin{align}
+  &B-B_d\lesssim B\theta_j,\qquad
+   S_d\lesssim (B/T)^{1/2} d^2,\qquad
+      \sup_{|x|\ge d}G(x)\lesssim(B/T)^{1/2}d^{-2},
+                                                        \label{eq:sharpshell}\\
+  &\sup_u \sum_{|v|\ge d}G(v)G(v-u)\lesssim B\theta_j .
+                                                        \label{eq:sharpconv}
+\end{align}
+Indeed the squared sum argument after \eqref{eq:slidU}
+gives $S_d/d^2\lesssim(B/\log d)^{1/2}$ by monotonicity of $U$.
+Use \eqref{eq:mms} for the pointwise bound. The bubble between
+$r$ and $d$ costs $O(HB/T)$. For the convolution split off
+$|v-u|\le d$ and use the last two estimates of
+\eqref{eq:sharpshell}, then Cauchy--Schwarz on the remainder.
+For $|u|\ge 2d$, the same bound holds without the restriction
+on $v$, by splitting according to which distance is at least $d$.
+
+Call a pair $(j,t)$ narrow when
+\begin{equation}\label{eq:narrow}
+      j+300H\le T/2\le j+C_0 H
+\end{equation}
+for any fixed $C_0\ge300$. Then $\theta_j\lesssim_{C_0}\eta$,
+since up to $t^{-1/2}T^2$ there are only $O(H+\log T)=O(H)$
+remaining dyadic shells, and the remaining bubble costs
+$O(T^{-3})$ by \eqref{eq:upper} and \eqref{eq:mms}.
+
+\begin{proposition}\label{prop:narrow}
+In a narrow pair, writing $q=q_\infty(t)$,
+\begin{align}
+ w_j(t)&\lesssim 1/B,\qquad
+       |w_j(t)-g|\lesssim \eta/B,\label{eq:wnarrow}\\
+ q_{r_{-4}}(t)&=q(1+O(\eta)).\label{eq:qnarrow}
+\end{align}
+Consequently for every large $j$ and throughout \eqref{eq:window}
+\begin{equation}\label{eq:wupper}
+      w(j)\lesssim 1/b_j,\qquad w_j(t)\lesssim1/B,\qquad
+      q(j)\gtrsim 1/b_j .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $j'=j-70H$ as in \cref{prop:price}. By that proposition
+and \eqref{eq:gw}, with $\theta_j$ unrestricted,
+\begin{equation}\label{eq:globalrough}
+       w_j(t)-C w_{j'}(t)\theta_j-\mathcal E
+            \le g\le w_j(t)+\mathcal E .
+\end{equation}
+For the lower bound extend disconnection from $r_{-4}$ to infinity
+in the graph with just the earlier holes up to radius $r$.
+Use (i) with $l_1=r_{-8}$. Then add the rest of the earlier holes
+by (ii). All the terminals are weighted and \eqref{eq:sharpshell}
+bounds the sum in \eqref{eq:costsum} by $C B\theta_j$.
+For the upper bound use (iii), absorbing the diagonal term.
+Without holes or bond integration (i) likewise gives
+\begin{equation}\label{eq:qroughstep}
+   0\le q_{r_{-4}}-q
+       \lesssim \theta_j q_{d}+\mathcal E,\qquad
+            d=\exp(j'-4(j')^\alpha).
+\end{equation}
+In the narrow range both inequalities can be iterated a fixed
+number of times at the same temperature, since $j'$ just
+requires increasing $C_0$ by a fixed amount. Use
+$g\lesssim 1/B$ by \eqref{eq:gbound}, $q\gtrsim 1/B$ by
+\eqref{eq:upper}, and $\eta^2\lesssim1/B$ since $B\lesssim T$.
+Two applications in \eqref{eq:globalrough}, starting with
+uniform boundedness, give $w_j(t)\lesssim1/B$ and hence also
+$w_{j'}(t)\lesssim1/B$. Three in \eqref{eq:qroughstep} bound
+the difference by $C(\eta q+\eta^3)\lesssim\eta q$.
+This proves \eqref{eq:wnarrow} and \eqref{eq:qnarrow}.
+Take $T/2=j+400H$ and use \eqref{eq:criticalw} to deduce
+the claims for $w(j),q(j)$. Use \eqref{eq:criticalw} again
+and $b_j\asymp B$ throughout the window to conclude.
+\end{proof}

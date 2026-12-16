@@ -1,0 +1,232 @@
+\section{Inputs and conventions}\label{sec:inputs}
+
+We take $|v|=\|v\|_\infty$, $\Lambda_r=\{v\in\Z^4:|v|\le r\}$,
+$e=(1,0,0,0)$, and $\langle v\rangle=1+|v|$.
+All lattice radii, including levels in path and shell tests,
+are rounded down. Harmless changes of one step in lower
+or upper limits will be absorbed in the estimates. For $\beta_c/2\le\beta<\beta_c$
+write
+\[
+ G(x)=G_\beta(x),\quad G(x,y)=G(y-x),\quad
+ S_r=\sum_{\Lambda_r}G,\quad B_r=\sum_{\Lambda_r}G^2,\quad
+ B=B_\infty .
+\]
+A superscript $\circ$ will mean the free critical limit.
+We use $U\lesssim V$ for $U\le CV$ and $U\asymp V$ for comparison
+in both directions. Constants $c,C$ can change at each occurrence.
+They are independent of temperature and volume unless a dependence
+is specified. Our Fourier transform uses $e^{-ik\cdot x}$.
+
+\subsection{External results for the spin model}
+We use Griffiths' correlation inequalities, uniqueness and exponential
+decay below the threshold, and sharpness \cite{sharp}.
+In particular $\chi<\infty$ throughout this interval.
+The free infinite-volume limits of even spin products are also
+their suprema over finite free boxes, by Griffiths. These suprema
+increase to the free critical values as $\beta\uparrow\beta_c$,
+since the two suprema commute and the finite-volume expectations
+are continuous. We need the following consequences of reflection
+positivity for this nearest-neighbour model:
+\begin{align}
+  G(|x|e)\ge G(x)\ge G(\|x\|_1e),\qquad
+     G(x)\lesssim\langle x\rangle^{-2},\qquad
+ 0\le \widehat G(k)\lesssim |k|^{-2}\quad(0\ne k\in[-\pi,\pi]^4).
+ \label{eq:mms}
+\end{align}
+Here we use the Messager--Miracle-Sol\'e inequalities for axial
+and diagonal reflections, in particular monotonicity along an
+axis, and the infrared bound. See \cite[Section 5]{adc},
+\cite[(1.6)]{dp}. For the Fourier bound it suffices to pass from
+periodic boxes by weak convergence of the positive Fourier
+measures, using convergence of each spin correlation. The bound
+away from zero then holds pointwise by absolute summability.
+In particular $S_r\lesssim r^2$ for $r\ge1$ and
+$B_r\lesssim\log(2+r)$.
+
+Use the sharp length of \cite[Definition 1.1]{dp}, denoted
+$L_*$ here. It is the infimum of $k\ge1$ for which there is
+a finite $S\ni0$ of diameter at most $2k$ with
+\[
+           \beta\sum_{x\in S,\,y\notin S,\,x\sim y}G_S(0,x)<1/2,
+\]
+where $G_S$ denotes free correlations in $S$.
+It is finite below criticality and infinite at criticality.
+We use \cite[(1.11)]{dp},
+\begin{equation}\label{eq:sharpdecay}
+  G(x)\lesssim (|x|\wedge L_*)^{-2}\exp(-c |x|/L_*)\quad(x\ne0),
+\end{equation}
+and the reflected-current estimate \cite[Theorem 1.2]{dp}.
+For the reflection $R_n$ through $x_1=n$ it gives
+\begin{equation}\label{eq:DPinput}
+    1\lesssim
+       \sum_{x,y\in\Lambda_n,\,x\sim y}
+       (G(x)-G(R_n x))G(y,R_n y)
+     \qquad(n_0\le n\le L_*).
+\end{equation}
+We absorbed the bounded factor $\beta$.
+The lower bounds we use from this result are detailed below.
+None of the mixing, pivotal or four-point improvement estimates
+of the present argument will be assumed.
+
+\subsection{Fourier comparison and variation in space}\label{sec:mix}
+For clarity, we recall the argument of \cite[Section 5]{adc}
+in the form used here. Write $U(r)=r^{-2}\widehat G(e/r)$.
+The transfer matrix implies that
+$\widehat G$ is nonnegative, decreases in each absolute frequency,
+and $p^2\widehat G(pe)$ is increasing for $p\in[0,\pi]$. Indeed at
+fixed transverse frequencies the dependence on $p$ is a positive
+mixture of
+\[
+ \frac{1-\lambda^2}{(1-\lambda)^2+2\lambda(1-\cos p)},
+ \qquad 0\le\lambda<1 .
+\]
+We spell out the comparison used with these observations
+\cite[Propositions 5.3--5.4]{adc}. For $|p|\le c$,
+\begin{equation}\label{eq:fouriercone}
+ \widehat G(\|p\|_1e)-C\le\widehat G(p)\le\widehat G(|p|e).
+\end{equation}
+To see the lower bound, take two nonnegative frequencies $p_1,p_2$
+and keep their sum fixed. On $x_1+x_2$ even use coordinates
+$(x_1+x_2)/2,(x_1-x_2)/2$ with conjugate frequencies $p_1+p_2,p_1-p_2$.
+The transform on this sublattice equals
+$\frac12(\widehat G(p)+\widehat G(p+\pi(e_1+e_2)))$.
+It decreases as $|p_1-p_2|$ increases to $p_1+p_2$, for small frequencies.
+Indeed consecutive layers of constant $x_1-x_2$ have the two
+alternating transverse grids, at integers and half-integers. On a
+periodic transverse cylinder the two successive transfer matrices
+are transposes (the couplings across the layers join positions offset
+by $\pm1/2$, and within-layer weights are split equally). The
+two-step transfer matrix on the integer layers is therefore positive
+semidefinite, giving the same mixture after normalising by its top
+eigenvalue. The shifted term is bounded by the infrared bound, since
+at least one of its frequencies is away from zero. Collapse pairs
+of frequencies to their sum three times. This gives \eqref{eq:fouriercone}.
+
+For precision, the cylinder argument can always be made with
+\emph{fixed finite} transverse tests $v$ on the integer layers. If $T$
+is the normalised positive transfer matrix between such layers, $w$
+its positive unit top eigenvector and $D_v$ multiplication by
+$\sum_x v_x\sigma_x$, the cross-layer correlation of this test with
+itself at distance $j$ equals
+$\langle D_v w,T^{|j|}D_v w\rangle$. In the axial case positivity
+follows by tensoring the two-by-two matrix with entries
+$\exp(\beta\sigma\sigma')$ and including positive diagonal factors.
+Cylinder limits give the unique subcritical state. The measures
+on $[0,1]$ representing these moments have uniformly bounded mass
+for each fixed test, so the moment representation passes to the limit.
+Normalised plane waves cut off on increasingly large transverse cubes
+then give the transverse Fourier series, by absolute summability.
+The resulting sequence in $j$ is absolutely summable as well.
+Summing the moments over $j$ at frequency zero gives integrability of
+$(1+\lambda)/(1-\lambda)$, justifying the displayed mixture at all
+frequencies. This also gives the finite-test representation used below.
+
+In particular $U(r)$ is nonincreasing and
+\begin{equation}\label{eq:slidU}
+ c\,U(r)\le S_r/r^2\le C\,U(r)\qquad (r\ge1).
+\end{equation}
+In fact the Gaussian weighted sum with weights
+$\exp(-\|x\|_2^2/r^2)$ is comparable to $S_r$ by \eqref{eq:mms}
+and the axis monotonicity (the tail is bounded using $G(\lfloor r\rfloor e)$,
+which occurs as a lower bound on $\Lambda_{r/4}$).
+By Poisson summation the weighted sum is comparable to
+$r^4\int e^{-r^2\|p\|_2^2/4}\widehat G(p)\,\dd p$ over the frequency
+cube. The upper estimate follows from
+$\widehat G(p)\le \max(1,(r|p|)^{-2})\widehat G(e/r)$.
+For the lower estimate integrate over $|p|\le c/r$ and use
+\eqref{eq:fouriercone}. The bounded additive error is absorbed by $S_r\ge1$.
+
+Now $\sum_{m<|x|\le2m}G(x)^2\lesssim(S_m/m^2)^2$ by
+\eqref{eq:mms}, and
+\[
+ \sum_{i=0}^{\lfloor\log_2 r\rfloor}(4^{-i}S_{2^i})^2\lesssim B_r .
+\]
+For the latter bound, split $S_{2^i}$ into dyadic shells and apply
+Cauchy--Schwarz in each. The resulting bound for $4^{-i}S_{2^i}$
+is the convolution of the square roots of the shell bubble masses
+with $4^{-j}\ind_{\{j\ge0\}}$, up to a constant. Use the $\ell^1$
+norm of this kernel. By \eqref{eq:slidU}, every dyadic shell from $r$
+onward has bubble mass at most $CB_r/\log r$. In particular
+\begin{equation}\label{eq:slide}
+       B_R\le\left(1+\frac{C\log(R/r)}{\log r}\right)B_r
+                    \qquad(R\ge 2r\ge4).
+\end{equation}
+The argument at finite radii passes to the critical point by
+monotone convergence.
+
+We also use
+\begin{equation}\label{eq:grad}
+ |G(z+h)-G(z)|\lesssim |h||z|^{-3}
+ \quad(1\le |h|\le |z|/4).
+\end{equation}
+Here are details of this consequence of the same positivity.
+Write $z=(m,z_\perp)$ with $m=|z|$. For the difference in the
+first coordinate the layer kernel $G(m,\cdot)-G(m+1,\cdot)$ is
+positive semidefinite by the moment representation. Its modulus
+is at most its diagonal, which is bounded by
+$C m^{-1}G(\lfloor m/2\rfloor e)$ by
+$(1-\lambda)\lambda^m\le C m^{-1}\lambda^{\lfloor m/2\rfloor}$. For a transverse step, use reflection and
+sign symmetry to take the affected coordinate from $n$ to
+$n+1$ with $0\le n\le m$. With the other coordinates fixed we have
+\[
+ G(m,n)\ge G(m,n+1)\ge G(m+1,n).
+\]
+The first inequality is axial comparison and the second is
+reflection about $x_1-x_2=m-n$, with equality in the second
+when $m=n$. Thus the axial estimate suffices also for this
+difference. Along a lattice path changing one coordinate at a
+time from $z$ to $z+h$, the radius stays at least $3|z|/4$.
+Summing proves \eqref{eq:grad}. We also retain the sharper
+unit bound $C m^{-1}G(\lfloor m/2\rfloor e)$.
+
+\subsection{Lower bounds inside the sharp length}
+For large $n$ with $4n\le L_*$,
+\begin{equation}\label{eq:dp}
+     1\lesssim n^2G(ne)\left(1+\sum_{k=1}^{4n} kG(ke)\right).
+\end{equation}
+This is the argument for \cite[Theorem 1.3]{dp}. Use
+\eqref{eq:DPinput} at $N=4n$. When $x_1\le N/2$,
+$|y-R_N y|\ge N-2$, so this part costs $C S_N G(ne)$.
+In the rest, the axial difference bound just proved gives
+$G(x)-G(R_N x)\le C(N-x_1)G(ne)/N$. At each value
+$k=2(N-y_1)$ occurring in this part, there are $O(N^3)$
+pairs and $N-x_1\le k/2+1$, with $0\le k\le N$.
+This gives \eqref{eq:dp}.
+Thus, for $16|x|\le L_*$, including at criticality,
+\begin{equation}\label{eq:coarselow}
+       G(x)\gtrsim \langle x\rangle^{-2}/\log(2+|x|).
+\end{equation}
+Use \eqref{eq:mms} in \eqref{eq:dp} and take $n=\|x\|_1$,
+treating bounded distances by Griffiths.
+Together with \eqref{eq:sharpdecay} we obtain, below criticality,
+\[
+        L_*^2/\log(2+L_*)\lesssim\chi\lesssim L_*^2 .
+\]
+
+\begin{lemma}\label{lem:hardy}
+For $3\le R\le L_*/4$ in dimension four,
+\[
+ B_R\ge c\log\log R .
+\]
+\end{lemma}
+\begin{proof}
+Put $a_j=4^jG(2^je)$, $j\ge0$. Monotonicity on the axis and
+\eqref{eq:dp} imply, for $j\ge j_0$ with $2^j\le R$,
+\[
+ 1\lesssim a_j\left(1+\sum_{i=0}^{j+2}a_i\right)
+ \lesssim a_j\left(1+\sum_{i=0}^j a_i\right),
+\]
+since $a_i\le C$. Set $b_j=a_j+\ind_{\{j=0\}}$. For $m=\lfloor\log_2 R\rfloor$
+sum with weights $1/(j+1)$ and use Cauchy--Schwarz to obtain
+\begin{align*}
+ \sum_{j=j_0}^m\frac1{j+1}
+ &\lesssim \left(\sum_{j=0}^m b_j^2\right)^{1/2}
+ \left(\sum_{j=0}^m\left(\frac1{j+1}\sum_{i=0}^j b_i\right)^2\right)^{1/2}
+ \lesssim \sum_{j=0}^m b_j^2 .
+\end{align*}
+The last bound follows by weighting the inner Cauchy--Schwarz by
+$(i+1)^{-1/2}$ and summing $\sum_{j\ge i}(j+1)^{-3/2}\lesssim(i+1)^{-1/2}$.
+By \eqref{eq:mms}, the disjoint shells
+$2^{j-3}<|x|\le 2^{j-2}$ each contribute at least $c a_j^2$ to $B_R$
+for $j\ge3$. The finitely many omitted terms are absorbed by $G(0)=1$.
+\end{proof}

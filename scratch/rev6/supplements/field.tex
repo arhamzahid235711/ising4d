@@ -1,0 +1,256 @@
+\section{An applied field}\label{sec:field}
+
+We return to the unit nearest-neighbour model.
+First consider an additive term $h\sum_x\sigma_x$ in the
+exponent, with no factor $\beta$ on $h$. Use the notation
+\[
+ M(h)=M_\beta(h)=\av{\sigma_0}_{\beta,h},\qquad
+ \chi_h=\sum_x\Cov_{\beta,h}(\sigma_0,\sigma_x).
+\]
+The quantities $\chi,G,B,g$ without field subscripts
+still refer to field zero, and the spin law is always a
+free limit.
+
+\begin{theorem}\label{thm:field}
+Uniformly as $t\ge0$, $h>0$ tend to zero put
+$\ell=\log(1/(t+h^{2/3}))$. Then
+\begin{align}
+      h&\sim \frac{t}{A\ell^{1/3}}M(h)
+                            +\frac{1}{9 b_*\ell}M(h)^3,\label{eq:eos}\\
+      \frac1{\chi_h}&\sim\frac{t}{A\ell^{1/3}}
+                            +\frac{1}{3 b_*\ell}M(h)^2 .\label{eq:eosd}
+\end{align}
+In particular
+\begin{equation}\label{eq:magcritical}
+      M_{\beta_c}(h)\sim\big(6 b_* h\log(1/h)\big)^{1/3}.
+\end{equation}
+\end{theorem}
+
+The two issues in passing from the fourth cumulant to
+this conclusion are the failure of a fixed Taylor
+approximation for scaled fields of order one and the need
+to control the region of unbounded $h/t^{3/2}$ separately.
+We use a pressure increment on a random set for the first
+problem, and a pivotal edge at the field vertex for the
+second. None of this section is used to obtain the
+zero-field results of the main text.
+
+\subsection{A version for nonconstant fields}
+
+At $0<t\ll1$ set $T/2=j+400H$ as before and
+$\eta=H/T$. Let $h\ge0$ and $f:\Z^4\to[0,1]$ satisfy
+\begin{equation}\label{eq:fieldwindow}
+       h^2\chi^3\le C_0 B,\qquad
+       \sup_{|x-y|\le r_{60}} |f(x)-f(y)|\le \eta,
+\end{equation}
+for any fixed $C_0$. This includes all uniform fields with
+$h/t^{3/2}$ bounded, by \cref{thm:spinlimit,thm:main}.
+Use the notation $M$ for the vector of magnetisations
+at site fields $hf$, and $\tau$ for the corresponding
+covariance matrix. Write $\mathsf P=G/\chi$ for the
+normalised zero-field matrix and $\mathsf R=\tau/\chi$.
+Powers of vectors are entrywise. Products of operators
+are matrix products, and
+$\|A\|_{\infty\to\infty}=\sup_x\sum_y |A(x,y)|$.
+
+\begin{theorem}\label{thm:nonconstant}
+Uniformly in \eqref{eq:fieldwindow} one has
+\begin{align}
+ \|\mathsf R+\mathsf P\operatorname{diag}(g\chi M^2)\mathsf R
+                                -\mathsf P\|_{\infty\to\infty}
+                  &\lesssim_{C_0}\eta, \label{eq:fieldoperator}\\
+       \|M-G(hf-g M^3/3)\|_\infty
+                  &\lesssim_{C_0} h\chi\eta .\label{eq:fieldcubic}
+\end{align}
+\end{theorem}
+These estimates will also give a nonlinear continuum limit
+for compactly supported nonnegative fields. They do not
+use any analyticity in a rescaled field.
+
+\subsection{Two positive field identities}
+For a finite graph $D$ let
+\[
+      F_D(h)=\log\av{e^{h\sum_{x\in D}\sigma_x}}_{D,0},
+          \qquad R_D(K,h)=F_D(h)-F_{D-K}(h).
+\]
+The subscript on $F_D$ distinguishes this notation from
+the inverse susceptibility. Let $M_D(x,h)$ denote the
+magnetisation at $x$ (zero for missing sites) and
+$\tau_D(x,y;h)$ the spin covariance. By \eqref{eq:cjn}
+and \eqref{eq:cjnH} we have
+\begin{align}
+   \tau_D(x,y;h)&=\sum_K W_D^{xy}(K)e^{-2R_D(K,h)},\label{eq:realcov}\\
+  \partial_{h_x}\av{\sigma_a\sigma_b}_{D,h}
+    &=\sum_K W_D^{ax}(K)e^{-2R_D(K,h)}M_{D-K}(b,h)
+                  +(a\leftrightarrow b).\label{eq:realbond}
+\end{align}
+The derivative varies only the field at $x$. The weights
+$W$ are at zero field. The identities hold for arbitrary
+nonnegative site fields restricted upon deletion. Indeed
+use the same duplication argument at real fields. In the
+second identity apply it to the covariance written as
+\[
+ \tfrac12\E[(\sigma_a\sigma_b-\sigma'_a\sigma'_b)
+             (\sigma_x-\sigma'_x)]
+     =2\E[(t_a r_b+r_a t_b)t_x]
+\]
+in the notation of \eqref{eq:cjn}. On the $t$-component
+of $x$ the field vanishes and off that component the
+$r$-variable has the mean in the remaining graph.
+
+Griffiths applies in nonnegative fields by adding one
+vertex $\mathfrak g$ and couplings $h_x$ to it, with
+physical spins represented by $\sigma_x\sigma_{\mathfrak g}$.
+Thus $R_D$ is nondecreasing in each field. It is also
+at least $|K|\log\cosh h$ for $K\subset D$ and uniform
+field, by turning off bonds at $K$ and using that the
+pressure increment is increasing in the couplings by
+Griffiths. By \eqref{eq:realcov} covariances decrease
+in nonnegative fields (the GHS inequality in the form
+used below), $M_D(x,h)\le h\sum_y G_D(x,y)$ and
+\begin{equation}\label{eq:fieldtail}
+         0\le\tau_D(x,y;h)\le
+               G_D(x,y)(\cosh h)^{-2(1+|x-y|)}
+\end{equation}
+since a component reaching $y$ from $x$ needs at least
+$1+|x-y|$ sites.
+
+Here are the limit conventions. The free limits of spin
+moments exist by Griffiths. For $h>0$, the derivative in
+uniform field of a magnetisation equals its covariance row
+sum and is nonincreasing. Indeed on compact positive field
+intervals one may pass to the limit in the integrated
+derivative by \eqref{eq:fieldtail}. The limiting covariance
+is continuous there. Finite one-spin means have derivative
+at most $1/h$ by concavity, and two-spin means have
+derivative at most $2/h$ by \eqref{eq:realbond}.
+At $\beta<\beta_c$ one can use $G$ for domination down
+to zero field. At fixed $h\ge0$ we also have
+\begin{equation}\label{eq:interderiv}
+     \partial_\beta M_\beta(h)=
+          \sum_{i=1}^4\partial_h\av{\sigma_0\sigma_{e_i}}_{\beta,h}
+\end{equation}
+at least in integrated form on compact subcritical
+temperature intervals. Indeed differentiate in finite
+volume, using the covariance of a spin with a bond,
+then translate each bond to the origin in the limit.
+By \eqref{eq:realbond} these covariances are nonnegative
+and bounded by the two zero-field correlations from
+the spin to the two ends, giving summable domination.
+The limit at fixed $h$ as $\beta\uparrow\beta_c$ of the
+magnetisation is its free critical value, by commuting
+two increasing limits.
+
+In particular for fields $h f$ with $0\le f\le 1$ the
+covariances are bounded by the zero-field ones.
+For $\beta<\beta_c$ and any finite $V\subset D$,
+\begin{align}
+  0\le M_D(x,hf)-M_{D-V}(x,hf)
+          &\le h\sum_y A_V^D(x,y),\label{eq:fieldcomp}\\
+  0\le R_D(V,hf)
+          &\le \tfrac12 h^2\sum_{x,y} A_V^D(x,y).\label{eq:presscomp}
+\end{align}
+In fact the derivative of $M_D(x,hf)$ in any bond is
+bounded by $h$ times the derivative of the zero-field
+row sum. Use \eqref{eq:realbond}, drop the exponential
+and bound $M_{D-K}(b,hf)$ by $h\sum_yG_{D-K}(b,y)$.
+Apply \eqref{eq:Jdef} and \eqref{eq:bondrule}.
+Turn off the bonds at $V$ and discard the isolated sites,
+using $\tanh(h f(x))\le h$ if $x$ itself is discarded. Summation
+with factor $f(x)$ and integration give \eqref{eq:presscomp}.
+
+On infinite graphs $R_D(V,h f)$ for finite $V$ denotes the
+integral of the sum of magnetisation differences weighted by $f(x)$. Its free
+limit is justified by \eqref{eq:fieldcomp}, \eqref{eq:hole}
+and $\chi<\infty$. It satisfies the telescoping identities
+for successive removals. Equations \eqref{eq:realcov}
+and \eqref{eq:realbond} pass to the same limit since
+the clusters in their zero-field measures have summable
+tails at fixed subcritical temperature. First truncate
+the cluster and use that all exponentials are at most one.
+In particular $\partial_h M_D(\cdot,h f)=\tau_D(h f) f$
+on this interval, by summable domination and continuity.
+This also follows for any bounded nonnegative $f$, by
+rescaling. For continuity at fixed subcritical temperature
+use the uniform row bound $\chi$ for changes of single-spin
+expectations and $2\chi$ for two-spin expectations, per
+unit of uniform norm change of the profile, in finite
+boxes and then in the limit.
+
+\subsection{Insensitivity to changes in inner sets}
+
+Assume \eqref{eq:fieldwindow}. Take the same
+$a,b,m,l,M,R,O$ as in \cref{lem:detect}. Here $M$ without a field argument
+denotes a detection radius. Let $S=\Lambda_{r_{110}}$.
+Uniformly over the allowed graphs and $0\le v\le h$,
+\begin{equation}\label{eq:smallsetfield}
+       R_D(D\cap S,v f)\lesssim
+          h^2\chi^2 r_{110}^2 L(r_{110})=\mathcal E .
+\end{equation}
+Indeed in \eqref{eq:presscomp} use the hit bound
+in \eqref{eq:hole} before the union bound. With both
+endpoints summed against $h^*$, the hit mass on $\Lambda_s$
+is $O(s^2 L(s))$ for $s=r_{110}$. Endpoints within
+$\Lambda_{4s}$ cost $O(s^4/\chi)$ by summing a row.
+Otherwise sum the proof of \eqref{eq:hitbox} over both
+endpoints. Its large-component term is at most
+$C s^{-2} L(s)s^4$. In the short-component term the
+Simon--Lieb inequality in the proof of \eqref{eq:weakcollar}
+gives a gain smaller than any inverse power of $s$ for one
+summed leg. The outgoing row divided by $\chi$ is at most
+one, and the cost to the boundary times its size is smaller
+than every inverse power of $s$. This proves
+\eqref{eq:smallsetfield}. It follows that in $R_D(K,v f)$
+one may remove $S$ from both $D$ and $K$ up to negligible
+absolute error. Indeed the change is the difference of
+$R_D(D\cap S,v f)$ and $R_{D-K}((D-K)\cap S,v f)$.
+
+\subsection{A single site in the pressure increment}
+
+For $P$ with law $\mu_0$, set
+$d(P,h f)=R_{(P_{<0})^c}(\{0\},h f)$.
+We will prove that there is a nonnegative function
+$E_h(P)$, \emph{independent of $f$}, such that
+\begin{align}
+    |d(P,h f)-\tfrac12 U_j(P) M(0,h f)^2|
+                     &\le E_h(P),\notag\\
+           \E_{\mu_0} E_h(P)&\lesssim h^2\chi^2\,\eta/B .
+                                    \label{eq:dfield}
+\end{align}
+Here $M(0,h f)$ is the full magnetisation at zero.
+A common bound will allow profile translations that
+depend on a marked terminal.
+
+As in \cref{sec:flow} use $D=D_u(P_{<0})$,
+$W=P_{<0}\setminus\Lambda_{r_{70}}$ and write $D^+=W^c$.
+In a disconnection mass with terminals $h^*,h^*$ let
+$K,L$ be the two separate sum components at $0,e$.
+Use the terminal weights $h^*(x)=1/\chi$
+as before and call the realised terminals $X,Y$.
+For $0\le w\le v\le h$ set
+\begin{equation}\label{eq:Tdef}
+   T_D(0,e;v,w)=
+   \cW_D^{0*,e*}\left[\ind_{A_\infty} f(X)f(Y)
+        e^{-2R_D(K,v f)-2R_{D-K}(L,w f)}\right].
+\end{equation}
+For other distinct roots name the component of the
+first argument first. By exposure as in \eqref{eq:Jdef}
+the disjoint components have joint masses
+$W_D^{0*}(K)W_{D-K}^{e*}(L)$. Therefore
+\begin{equation}\label{eq:fieldint}
+    \chi^2\int_0^v T_D(0,e;v,w)\,\dd w
+       =\sum_{x,K} f(x) W_D^{0x}(K)e^{-2R_D(K,v f)}M_{D-K}(e,v f)
+\end{equation}
+by integrating \eqref{eq:realcov} for the second
+magnetisation. Turn on the incident bonds at zero from
+$0$ to $\beta$ and express each field-induced change
+of a bond expectation by integrating \eqref{eq:realbond}.
+This gives
+\begin{align}
+ d(P,h f)&=\log\cosh(h f(0))+\chi^2\int_0^h\int_0^v
+    \int_0^\beta \sum_{e\sim0}
+       \big[T_D(0,e;v,w)+T_D(e,0;v,w)\big]
+                                   \dd u\,\dd w\,\dd v .\label{eq:siteint}
+\end{align}
+A missing neighbour contributes zero. The term
+$\log\cosh(h f(0))$ is the contribution of the isolated site.

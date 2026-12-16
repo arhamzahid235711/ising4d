@@ -1,0 +1,340 @@
+\section{An evolution by deleting current clusters}\label{sec:clocks}
+
+We give a method to obtain a power lower bound on the bubble. The
+evolution parameter in this section is auxiliary. A useful feature
+is that \emph{every} state along the evolution has a zero-field Ising
+covariance on an induced subgraph. Our aim is the following bound.
+\begin{theorem}\label{thm:bubble}
+Write $B=B_\infty$ at $\beta=\beta_c-t$. For all sufficiently small
+$t>0$,
+\begin{equation}\label{eq:kinetic}
+ \frac{1}{\chi^2}\sum_x x_1^2 G(x)\le C B^9,\qquad
+ B\ge c T^{1/19}.
+\end{equation}
+Consequently, for some $\epsilon>0$,
+\[
+   F'(t)\lesssim T^{-\epsilon},\qquad
+   \chi(\beta_c-t)\gtrsim t^{-1}T^\epsilon .
+\]
+\end{theorem}
+
+\subsection{The semigroup}
+Start with a finite induced graph $D$, and extend its matrices by
+zero. Take a double sourceless current there and give each vertex
+an independent rate-one exponential clock. Delete the whole current
+component of each vertex whose clock has rung. The undeleted vertex
+set $D_s$ evolves as a Markov chain. Indeed one can expose components
+only when hit by a clock. At every step, conditionally on the
+components exposed, the unexposed part is a fresh sourceless pair
+on the remaining induced graph. This follows because the counts
+across the boundary of each exposed component are zero.
+The clocks on the remaining sites restart by memorylessness.
+In particular, for a function $f$ of the vertex set its generator is
+\[
+ {\cal L} f(D)=\sum_{z\in D}\E_D^{\varnothing,\varnothing}
+       [ f(D\setminus C_z)-f(D)],
+\]
+where $C_z$ is the component of $z$ in the sum.
+Let $P_s$ denote this semigroup, and put
+$L_s^D(x,y)=P_s G_\cdot(x,y)(D)=\E_D G_{D_s}(x,y)$.
+For the rest of this section $\beta$ is the starting inverse
+temperature and the time $s$ is separate from $\beta$.
+
+\begin{lemma}\label{lem:clock}
+Let $W_D^{xy}(K)=\cW_D^{xy,\varnothing}[C_x=K]$. Then
+\begin{align}
+ L_s^D(x,y)&=\sum_K W_D^{xy}(K)e^{-s|K|},\label{eq:clockL}\\
+ \partial_s L_s^D(x,y)&=-\E_D (G_{D_s}^2)(x,y),\label{eq:clockG}
+\end{align}
+where the square in \eqref{eq:clockG} is matrix multiplication.
+\end{lemma}
+\begin{proof}
+For a deterministic set of rings $S$, expose all components meeting
+it. In the $xy,\varnothing$ mass where $C_x$ avoids $S$, their
+weight is the same as in the sourceless pair up to the ratio
+$G_{D'}(x,y)$ on the complement $D'$ of those components. This proves
+\eqref{eq:clockL} on averaging over $S$. Differentiate at zero and
+use \eqref{eq:one} for each $z\in K$. The semigroup property gives
+\eqref{eq:clockG} at all times.
+\end{proof}
+
+In an idealised evolution with no variance term, the equation would
+give $(G_D^{-1}+sI)^{-1}$. To control the effect of randomness
+we will estimate variances at a \emph{fixed terminal time} by
+studying the jumps of the conditional expectation at each earlier time.
+
+\subsection{A temperature comparison and a bound on each jump}
+In this subsection temperature is sometimes shown as a second
+subscript. Whenever $x,y\in D$ and $U\subset D$ we have
+\begin{equation}\label{eq:hole}
+ 0\le G_D(x,y)-G_{D\setminus U}(x,y)
+   \le \sum_{z\in U}G_D(x,z)G_D(z,y).
+\end{equation}
+Indeed $G_{D\setminus U}$ is at least the expectation of the
+correlation after removing all clusters meeting $U$. The latter is
+the $W_D^{xy}$ mass on clusters missing $U$, as in the proof of
+\cref{lem:clock}. Use \eqref{eq:one} and a union bound. This proof
+is valid also with arbitrary nonnegative couplings.
+
+There exist fixed $c_0,s_0>0$ such that, for $0\le u\le s_0$ and
+$\beta$ sufficiently close to $\beta_c$ from below,
+\begin{align}
+ e^{-u|K|} W_{D,\beta}^{xy}(K)&\le
+                 W_{D,\beta-c_0u}^{xy}(K),\label{eq:tempcmp}\\
+ L_u^D(x,y)&\le G_{D,\beta-c_0u}(x,y).\label{eq:tempL}
+\end{align}
+To see this, factor the cluster weight into its internal mass on $K$
+and $(Z^\varnothing_{D\setminus K}/Z^\varnothing_D)^2$.
+The latter is nonincreasing in temperature parameter $\beta$
+by Griffiths, including the edges touching $K$.
+The logarithmic derivative of the nonzero internal mass is the
+conditional expectation of the total count in $K$ divided by $\beta$.
+Conditional on all parities and on which counts are positive, the
+individual counts have Poisson weights with the respective restrictions.
+Their means are uniformly bounded on $[\beta_c/3,\beta_c]$.
+The component specification uses only this conditioning data. Since
+there are at most $4|K|$ internal bonds, the logarithmic derivative
+is at most $C|K|$. This proves \eqref{eq:tempcmp} by taking $c_0$
+small, and hence \eqref{eq:tempL}.
+
+Set $J(w)=G(w)^2$ on the full lattice, so $\|J\|_1=B$.
+\begin{lemma}\label{lem:jump}
+For $0\le u\le s_0$ and $U\subset D$, writing
+$H=G_{D,\beta-c_0u}$, one has
+\begin{equation}\label{eq:jump}
+ |L_u^D(x,y)-L_u^{D\setminus U}(x,y)|
+ \le C\sum_{w\in U}\sum_a J(w-a) H(x,a)H(a,y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take $U=\{w\}$. In \eqref{eq:clockL} the lost terms for $K\ni w$
+are at most $H(x,w)H(w,y)$ by \eqref{eq:tempcmp} and \eqref{eq:one}.
+For $K\not\ni w$ with positive mass the ratio of its new weight to its
+old weight is
+\[
+ \left(\frac{Z^\varnothing_D/Z^\varnothing_{D\setminus w}}
+ {Z^\varnothing_{D\setminus K}/Z^\varnothing_{D\setminus(K\cup\{w\})}}\right)^2.
+\]
+Its logarithm is nonnegative and bounded by a fixed constant, as seen
+by interpolating the at most eight couplings incident to $w$.
+By \eqref{eq:hole}, the difference of correlations on an incident bond
+$wv$ in this interpolation is bounded by
+$\sum_{a\in K}G(w,a)G(v,a)\lesssim \sum_{a\in K}J(w-a)$,
+using Griffiths on the full lattice. Thus the ratio minus one has
+this last bound too. Apply \eqref{eq:tempcmp} and sum over $K$
+using \eqref{eq:one}. This proves \eqref{eq:jump} for one site.
+Telescope over $U$, using Griffiths for $H$ at the intermediate steps.
+\end{proof}
+
+
+\subsection{Spatial bounds at the temperature selected by the clocks}
+Write $\lambda_s=t+s$, $j_s=\log(1/\lambda_s)$ and
+\[
+ a_s=(B/j_s)^{1/2},\qquad R_s^2=B^{3/2}\sqrt{j_s}/\lambda_s
+\]
+for $0\le s\le s_0$, taking $s_0,t$ small enough that $j_s\ge2$.
+For each fixed $\theta>0$ of order one in the comparisons below,
+\[
+ \chi(\beta-\theta s)\lesssim B/\lambda_s,\qquad
+ \xi(\beta-\theta s)\lesssim R_s .
+\]
+Indeed \eqref{eq:ag-bound} and monotonicity of the bubble imply
+$F'(r)\gtrsim 1/B$ for $t\le r\le t+\theta s$.
+Also $F(t)\gtrsim t/B$ since \eqref{eq:upper} gives only $F(t)\gtrsim t/T$
+but \eqref{eq:ag-bound} on $[t/2,t]$ gives $F(t)\gtrsim t/B(\beta_c-t/2)$.
+We justify the comparison with $B$ just below.
+For the length estimate write $L=L_*(\beta-\theta s)$ and let $G'$ be
+the correlation at this parameter.
+Cauchy--Schwarz in \eqref{eq:dp}, using
+$\sum_{k\le4L}k^3G'(ke)^2\lesssim B$ by \eqref{eq:mms}, gives
+\[
+ L^2\lesssim\chi(\beta-\theta s)\sqrt{B\log(2+L)} .
+\]
+Here the sum of $G'$ on $\Lambda_{L/4}$ is at least $c L^4 G'(Le)$.
+Using the bubble and susceptibility bounds of \eqref{eq:upper}
+at the primed parameter in the same inequality first gives
+$\log(2+L)\lesssim j_s$. Now \eqref{eq:dp} with the unprimed bubble
+and $\xi(\beta-\theta s)\lesssim L$ give the stated estimate.
+
+To complete the susceptibility comparison, \eqref{eq:bcompare}
+at $t/2$ allows us to estimate its bubble in $\Lambda_{(t/2)^{-1/10}}$.
+For $\tau\in[t/2,t]$ the differentiated two-point function is bounded
+by $8 B_\infty(\beta_c-t/2)$ by the covariance bound in
+\cref{sec:inputs} and Cauchy--Schwarz. Thus the pointwise change in
+$G$ is at most $CtT$, with vanishing $\ell^2$ norm in that box.
+Consequently $B_\infty(\beta_c-t/2)\lesssim B$ as needed.
+
+For $x\in\Z^4$ set $g_s(x)=G(x)\exp(-c|x|/R_s)$ with
+$c>0$ small. We will also allow a fixed enlargement by replacing
+$G(x)$ by $G(\lfloor |x|/2\rfloor e)$, and use this enlarged
+definition below. Then $G'(x)\lesssim g_s(x)$ by the transfer
+representation on the axis. In fact the supremum of the support of
+its moment measure is $e^{-1/\xi(\beta-\theta s)}$ by taking roots,
+so half the axial distance can be used for exponential decay.
+We can decrease $c$ a fixed number of times. For $1\le p<2$ and
+$k\ge0$ fixed, uniformly,
+\begin{equation}\label{eq:Hp}
+ \big\||x|^k g_s(x)\big\|_{\ell^p_x}
+ \le C_{p,k} a_s R_s^{4/p-2+k}.
+\end{equation}
+For $|x|\ge \lambda_s^{-1/4}$ the correlation prefactor is at most
+$C a_s |x|^{-2}$ by \eqref{eq:slidU} and its shell consequence.
+For smaller $|x|$ use \eqref{eq:mms} and
+$\lambda_s^{-1/4}/R_s\le\lambda_s^{1/4}$. Summing the powers gives
+\eqref{eq:Hp}, absorbing $a_s^{-1}\le\sqrt{j_s}$ on the small part.
+For all $0\le r\le s$ we have $a_r\le a_s$ and
+\begin{equation}\label{eq:Rcompare}
+ R_r^{2/3}/R_s^{2/3}
+       =(\lambda_s/\lambda_r)^{1/3}(j_r/j_s)^{1/6}
+       \le C(\lambda_s/\lambda_r)^{1/2}.
+\end{equation}
+
+\subsection{A terminal-time variance estimate}
+For the remaining graph started at a finite $D$ let
+\[
+ Z_s^{(k)}=\sum_y y_1^k G_{D_s}(0,y),\qquad k=0,1,2.
+\]
+The zeroth power is understood to be one.
+\begin{proposition}\label{prop:termvar}
+Uniformly in $D$ and $0\le s\le s_0$,
+\begin{equation}\label{eq:termvar}
+  \Var Z_s^{(k)}\le C R_s^{2k}\frac{B^{10}}{\lambda_s^2 j_s^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For fixed $s$, the conditional expectation at $r\le s$ is the
+function $f_r(D_r)=\sum_y y_1^k L_{s-r}^{D_r}(0,y)$.
+The variance is exactly
+\begin{equation}\label{eq:bracket}
+ \int_0^s\E_D \sum_{z\in D_r}\E_{D_r}^{\varnothing,\varnothing}
+   \big(f_r(D_r\setminus C_z)-f_r(D_r)\big)^2\,\dd r .
+\end{equation}
+Indeed differentiate $P_r(f_r^2)$ and use
+$\partial_r f_r=-{\cal L} f_r$.
+
+Write $M=G_{D_r}$, $H=G_{D_r,\beta-c_0(s-r)}$.
+By \cref{lem:jump} the absolute jump is at most
+\[
+ C\sum_{w\in C_z}\sum_{a,y} J(w-a)H(0,a)H(a,y)|y_1|^k.
+\]
+Use \eqref{eq:two} with coinciding source endpoints at $z$ to bound
+the probability that $w,w'$ both belong to $C_z$ by
+$2M(z,w)M(w,w')M(w',z)$. On squaring the display there are thus four
+factors $H$ and three factors $M$ inside the outer expectation.
+By H\"older each $M(p,q)$ may be bounded there by $C g_r(p-q)$
+and each $H(p,q)$ by $C g_s(p-q)$, decreasing $c$ in $g$.
+In detail, $M\le G$ and $\E M\le G_{\beta-c_0r}$ entrywise by
+\eqref{eq:tempL}. These give the seventh-moment norm bound for $M$.
+For $H$ use $H\le M$ if $r\ge s/2$, and
+$H\le G_{\beta-c_0s/2}$ otherwise.
+
+After the sum in $y$ the corresponding two legs are bounded by
+\[
+ l_s(a):=C a_s R_s^{2+k}(1+|a|/R_s)^k g_s(a)
+\]
+by \eqref{eq:Hp}. The sum over $z$ gives the kernel
+$d_r(x)=g_r(x)(g_r*g_r)(x)$. Hence the integrand in
+\eqref{eq:bracket} is bounded by
+\[
+ C\sum_{a,b}l_s(a)l_s(b)(J*d_r*J)(a-b)
+ \le C B^2 \|l_s\|_{3/2}^2\|d_r\|_{3/2}.
+\]
+We used H\"older with exponents $3,3/2$ and Young's convolution
+inequality. Again by \eqref{eq:Hp},
+\[
+ \|l_s\|_{3/2}\lesssim a_s^2 R_s^{2+k+2/3},\qquad
+ \|d_r\|_{3/2}\le \|g_r\|_{5/3}\|g_r*g_r\|_{15}
+     \le \|g_r\|_{5/3}\|g_r\|_{15/8}^2
+     \lesssim a_r^3 R_r^{2/3}.
+\]
+Use \eqref{eq:Rcompare} and integrate to get
+\[
+ \Var Z_s^{(k)}
+ \le C B^2 a_s^7 R_s^{6+2k}\lambda_s
+ = C R_s^{2k}\frac{B^{10}}{\lambda_s^2 j_s^2}.
+\]
+This proves the proposition.
+\end{proof}
+
+
+\subsection{From row variances to the second moment}
+At fixed $\beta<\beta_c$ take increasing free boxes to $\Z^4$.
+The sourceless current components hitting a fixed finite set have
+uniformly small tails for their radii as in \cref{sec:inputs}.
+This and independence of the clocks give local convergence of the
+indicators defining $D_s$. Uniformly over all domains the error in
+a fixed correlation due to truncating the domain at radius $l$
+is bounded by the tail of the sum in \eqref{eq:hole} over $|z|>l$.
+This tends to zero. Thus all finite lists of domain correlations
+converge in law. The row statistics and their second moments converge
+by domination by the corresponding absolute moments of $G$.
+The same domination passes the integrated version of
+\eqref{eq:clockG} to the limit, including with spatial weights of
+degree at most two. The infinite-volume process is stationary under
+translations in space.
+
+Put $U_s=Z_s^{(0)}$, $V_s=Z_s^{(1)}$, $W_s=Z_s^{(2)}$,
+$u(s)=\E U_s$, $w(s)=\E W_s$. By symmetry $\E V_s=0$.
+Expanding the convolution square in \eqref{eq:clockG} about its
+intermediate vertex and translating that vertex to zero gives
+\begin{equation}\label{eq:massrows}
+ u'=-\E U_s^2,\qquad
+ w'=-2\E U_s W_s+2\E V_s^2
+\end{equation}
+almost everywhere. For the second equation the weight is
+$(y_1-x_1)^2$ on the two endpoints of the resulting row product.
+Both functions are absolutely continuous, and $u(s)>0$ because
+the cluster at the origin has positive probability to be unmarked.
+Thus for $D(s)=w(s)/u(s)^2$,
+\begin{equation}\label{eq:wave}
+ D'(s)=-\frac{2\Cov(U_s,W_s)}{u(s)^2}
+       +\frac{2\Var V_s}{u(s)^2}
+       +\frac{2w(s)\Var U_s}{u(s)^3}.
+\end{equation}
+
+Take $j_0=A B^5$ with $A$ a sufficiently large fixed constant.
+If $T\ge j_0$, let $s_1=e^{-j_0}-t\in[0,s_0]$.
+Then $u(s)\ge d/\lambda_s$ for $0\le s\le s_1$, with $d=1/16$.
+Indeed $u(0)=\chi\ge1/(8t)$ and, by \eqref{eq:termvar},
+\[
+ u'\ge-u^2-C A^{-2}/\lambda_s^2 .
+\]
+Use $d^2+C A^{-2}\le d$ and the scalar comparison principle
+(or the integrating factor for $u-d/\lambda_s$).
+From \eqref{eq:tempL} and \eqref{eq:Hp},
+$w(s_1)\le C a_{s_1}R_{s_1}^4$. This gives
+$D(s_1)\le C B^{7/2}j_0^{1/2}\le C B^6$.
+Drop the last two nonnegative terms of \eqref{eq:wave}, and use
+Cauchy--Schwarz and \eqref{eq:termvar} to conclude that
+\[
+ D(0)\le D(s_1)+C B^{23/2}\int_0^{s_1}
+       \frac{\dd s}{\lambda_s j_s^{3/2}}
+ \le C B^6+C B^{23/2}j_0^{-1/2}
+ \le C B^9.
+\]
+If $T<j_0$ use directly $\chi\ge1/(8t)$ and
+$w(0)\le C a_0 R_0^4$ to get $D(0)\le C B^{7/2}T^{1/2}\le C B^6$.
+
+\begin{proof}[Completion of \cref{thm:bubble}]
+For the one-dimensional axial frequency $p$ the spectral
+representation in \cref{sec:mix} and Jensen's inequality give
+\[
+ \widehat G(pe)\ \ge\
+ \frac{\chi}{1+(1-\cos p)w(0)/\chi}.
+\]
+Indeed use the probability on the spectral parameter $z\in[0,1)$
+weighted by $(1+z)/(1-z)$ and normalised by $\chi$. The ratio
+$\widehat G(pe)/\chi$ is the average of
+$(1+(1-\cos p)2z/(1-z)^2)^{-1}$ and
+the mean of $2z/(1-z)^2$ is $w(0)/\chi$, by summing the second
+moment. Consequently for $r=2^j\le R_*$,
+\[
+ \frac{r^2}{\widehat G(e/r)}\le r^2/\chi+D(0)/2\le C B^9.
+\]
+The convolution estimate following \eqref{eq:slidU} gives
+$B\gtrsim\sum_{2^j\le R_*}(2^{-2j}\widehat G(2^{-j}e))^2
+\gtrsim T B^{-18}$. This proves \eqref{eq:kinetic}.
+Finally apply \eqref{eq:bcompare}, \cref{thm:power} and
+\eqref{eq:Fprime} and integrate from zero.
+\end{proof}
+

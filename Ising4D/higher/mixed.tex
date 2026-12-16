@@ -1,0 +1,322 @@
+\section{The response to two deletions}\label{sec:double}
+
+\subsection{A signed term in the derivative}
+
+For ordered pairs $A=(a,x)$ and $B'=(b,y)$ write
+$\mathscr J_D^{A,B'}(K,L)$ for the mass of the two
+separate components in $J_D(ax,by)$. Thus
+\[
+    \mathscr J_D^{A,B'}(K,L)=
+                 W_D^{ax}(K)\,W_{D-K}^{by}(L).
+\]
+Similarly define the mass of three separate components by
+\[
+ \mathscr T_D(A,B',C)=\sum_{K,L}
+            \mathscr J_D^{A,B'}(K,L)\,G_{D-K-L}(C),
+\]
+where $G_D(C)$ denotes the correlation for pair $C$.
+The product measure with three specified components is
+invariant on permuting the pairs and their components.
+This follows by exchanging two successive exposures,
+using \eqref{eq:Jdef} with the two components retained.
+For disjoint sets $K,L$ use the difference
+\begin{equation}\label{eq:mixed}
+ D_D(K,L;c,d)=
+     G_D(c,d)-G_{D-K}(c,d)-G_{D-L}(c,d)+G_{D-K-L}(c,d).
+\end{equation}
+We use the same notation with terminal weights by summing
+the difference, even if the full susceptibility term would
+be infinite separately. The one-set bound \eqref{eq:hole}
+gives absolute convergence for finite $K,L$.
+
+\begin{lemma}\label{lem:mixbond}
+For two distinct sites $c,d$ in a finite graph, including
+the case where $cd$ is a bond of strength zero,
+\begin{align}
+ \partial_{J_{cd}} J_D(ax,by)
+   &= \mathscr T_D(ac,dx,by)+\mathscr T_D(ad,cx,by)
+      \notag\\
+   &\quad+\mathscr T_D(bc,dy,ax)+\mathscr T_D(bd,cy,ax)
+      \notag\\
+   &\quad-2\sum_{K,L}\mathscr J_D^{ax,by}(K,L)
+                            D_D(K,L;c,d).\label{eq:mixbond}
+\end{align}
+We allow coincident labels between or within pairs.
+\end{lemma}
+
+\begin{proof}
+First differentiate the weight of the first current,
+removing a marked unit on $cd$. The sources are now
+$axcd,by$ and we require disconnection of $a,b$
+when the removed unit is put back. Expose the component
+of $b$ in the sum with the unit restored. If $c,d$ are
+outside this component, its weight is $W_D^{by}(K)$
+and the mass remaining is
+$\av{\sigma_a\sigma_x\sigma_c\sigma_d}_{D-K}$.
+A surviving product here requires all four labels to be
+present on the complementary graph, even for repeated
+sites. If $c,d$ are both inside, expose instead the
+component of $a$, with weight $W_D^{ax}(K)$.
+In its complement the sources are $cd,by$ after
+removing the unit. Since the $cd$ pair is still
+connected, the required event there is just connection
+of the two source pairs. The remaining mass is
+$I_{D-K}(c,d;b,y)$. These cases exhaust the possibilities
+since the restored unit joins $c,d$. Exchange the two
+colours for the other derivative.
+
+Subtract the derivative of the two denominators, of
+total cost $2G_D(c,d) J_D(ax,by)$. Grouping the terms
+now gives
+\[
+ \sum_K W_D^{by}(K)
+ \left[\partial_{J_{cd}}G_{D-K}(a,x)
+       +I_{D-K}(c,d;a,x)-A_K^D(c,d)G_{D-K}(a,x)\right]
+\]
+plus the exchange of $ax$ with $by$. The derivative in
+the complementary graph vanishes if an incident site is
+missing. Its two terms by \eqref{eq:bondrule} give two
+triple disconnections. Expand the interaction using
+\eqref{eq:exchangeI}. Its integrand, under the two
+component masses, is $G_{D-K}(c,d)-G_{D-K-L}(c,d)$.
+Adding the two non-derivative terms in each orientation
+gives the last line of \eqref{eq:mixbond}.
+\end{proof}
+
+One cannot infer a pointwise sign of \eqref{eq:mixed} from
+Griffiths. For example take two parallel two-step paths
+from $c$ to $d$ with one internal site on each, and take
+$K,L$ to be the respective singleton internal sites.
+If $u,v$ are the two products of hyperbolic tangents along
+the paths, the difference is
+$(u+v)/(1+uv)-u-v<0$ for $u,v>0$. The example follows
+by the even and odd high-temperature sums. On a single
+path with both internal sites required for connection
+the difference is positive.
+
+We will apply \eqref{eq:mixbond} in convolutions with
+nonnegative weights. For later reference an absolute bound
+on its last line, apart from a factor of four, is
+\begin{equation}\label{eq:crudemixed}
+    G(b,y)\sum_v G(a,v)G(v,x)G(c,v)G(d,v).
+\end{equation}
+Indeed bound $|D_D(K,L;c,d)|$ by
+$A_K^D(c,d)+A_K^{D-L}(c,d)$, use \eqref{eq:hole} and
+a visit in $K$ by \eqref{eq:one}. The bound obtained
+using $L$ holds too. The four positive terms in
+\eqref{eq:mixbond} have the corresponding full product
+bounds. The formulas pass to infinite-volume measures at
+fixed $t>0$. For derivatives this means first integrated
+identities in the indicated couplings, then ordinary
+derivatives wherever the integrands are continuous.
+Indeed the bounds just given are summable in the uses
+below by exponential decay. At any fixed finite list
+of sites, retain only bounded components before taking
+the free limit, using \cref{sec:currents}; in
+\eqref{eq:crudemixed} first truncate the visit and
+use the two-visit estimate to bound its tail if needed.
+More explicitly a count $|K|$ under an unnormalised
+supplemented measure with fixed or weighted terminal has
+bounded second moment on compact subcritical intervals,
+by \eqref{eq:two}. Continuity there follows by finite
+truncation and the continuity of the spin products, or
+directly for the derivatives on the spin side by the
+finite-degree covariance formulas.
+
+\subsection{Two summed formulas}
+
+Put
+\[
+ T_3=G^3(0,0),\qquad
+ T_5=\sum_x G(x) \big(G^2(0,x)\big)^2 ,
+\]
+where superscripts on the matrix are matrix powers.
+Use $\mathscr J^{0*,e*}$ with the normalisation $h^*$.
+For any coordinate unit vectors $e,f$ we have
+\begin{proposition}\label{prop:twosums}
+With the error convention of \cref{sec:networks},
+\begin{align}
+ \sum_{K,L}\mathscr J^{0*,e*}(K,L)D(K,L;h^*,h^*)
+    &=2qg^2\left[T_3+O_{\log}(g\chi)\right],
+                                            \label{eq:mixstar}\\
+ \sum_{u,K,L}\mathscr J^{0*,e*}(K,L)D(K,L;u,u+f)
+    &=2q^2g^2\left[T_5+O_{\log}(g\chi)\right].
+                                            \label{eq:mixpair}
+\end{align}
+The difference with no subscript denotes the full graph.
+\end{proposition}
+
+\begin{proof}
+Use $X,Y$ for $*,*$ in \eqref{eq:mixstar} and for
+$u,u+f$ in \eqref{eq:mixpair}. Telescope
+\eqref{eq:mixed} in the two deletion sets, using
+lexicographic order in both. This gives a sum over
+$a\in K,w\in L$ of differences of the same form
+for the two singleton deletions at $a,w$ after deleting
+the earlier parts $K_{<a},L_{<w}$. In particular
+$a\ne w$. For $|a-w|\le1$ use
+\eqref{eq:hole} at $a$ in the two responses. For
+two stars this costs at most two, and for the sum in
+$u$ at most $2B$. The mass at $a,w$ in the first
+two factors is at most $G(a)G(e,w)$ by
+\eqref{eq:one}. The resulting bound $O((1+B)^2)$
+is $\mathcal E\chi$.
+
+For the remaining pairs integrate the incident
+strengths at the two sites from zero to $\beta$
+with earlier deletions in effect. The incident edge
+sets are disjoint, so the integrand is the sum of
+mixed second derivatives of $G_D(X,Y)$ at bonds
+$ab,wz$ incident to $a,w$. An isolated site has
+a diagonal entry one if retained, but this constant
+cancels in a mixed difference at distinct sites.
+Use \eqref{eq:bondrule} and then \eqref{eq:mixbond}
+on both terms. In all formulas an absent incident
+edge at a missing endpoint contributes zero.
+
+Here are bounds for neglecting configurations of
+the original locations $0,a,w$ and, for finite
+targets, $u$, outside the range of \cref{prop:product}.
+They are also useful in estimating the remainders.
+Up to constants, a majorant for the positive terms,
+including the first two factors and suppressing the
+exponential cutoffs, is
+\begin{align}
+ P_3&=p(0,a)p(0,w)p(a,w),\notag\\
+ P_5&=P_3\,p(a,u)p(w,u) ,\label{eq:kernelpair}
+\end{align}
+in the two cases respectively. The absolute bound
+\eqref{eq:crudemixed} costs at most $C N$ times
+the same majorant. Indeed the extra site $v$ in
+that formula has factors $p(a,v)p(w,v)^2$, and
+$p(v,u)$ in the second case. Apply \eqref{eq:pchain}
+to $p(a,v)p(w,v)$ and also to $p(v,u)p(w,v)$
+when present. This leaves a sum of products of two
+kernels in $v$, cut off exponentially on scale $R$
+about $w$. It costs $C N$ by Cauchy--Schwarz.
+For a kernel with a displaced pole the same bound
+on its squared sum with this cutoff follows by
+summing in balls centred at $w$ and bounding each
+sum by that on a ball of the same size at its own
+pole. In each of these estimates we retain a factor
+$C\exp(-c\,\mathrm{diam}/R)$ with the diameter of
+all the original locations. Indeed by \eqref{eq:pointtail}
+the original edges of every diagram are exponentially
+cut off and span the locations, with bounded shifts.
+
+Inside a ball of radius $M\ge 2$ the sum of $P_3$
+over $a,w$ is at most $CM^2$. The sum for $P_5$
+over $a,w,u$ has the same bound. For the latter
+sum over $u$ first to obtain at most
+$C(1+\log_+(M/\langle a-w\rangle))$ by the argument
+of \eqref{eq:logconv}. Now fix $a-w$ and sum over
+$a$ for another such bound. The remaining sum is
+bounded by
+\[
+ C\sum_{|d|\le 2M} p(0,d)
+        (1+\log_+(M/\langle d\rangle))^2
+                     \lesssim M^2
+\]
+by dyadic grouping, also sufficient for $P_3$.
+With the exponential cutoff this proves
+$T_3+T_5\lesssim\chi$ and permits discarding diameters
+larger than $RH$ at cost $\mathcal E\chi$.
+If some two original locations have distance
+less than $L_1$ in this ball, the cost without
+the prefactor $C N$ is at most $C L_1^2 N^2$.
+For endpoints of an edge sum its own factor below
+$L_1$, bounding the other variables by at most
+two sums of pairs of kernels at cost $C N$ each.
+For example if that edge is $0a$, sum first over
+$u$ and then over $w$. The case $aw$ was estimated
+above, and all other edges follow by the symmetries
+of the diagram. If $|u|<L_1$, use \eqref{eq:pchain}
+on $p(0,a)p(a,u)$, giving $C p(0,u)$ times a
+sum of two kernels. Sum over $a$ with $p(a,w)$,
+then over $w$ with $p(0,w)p(w,u)$. These estimates
+give the claimed negligible errors.
+
+On the remaining range there are eight positive
+terms from the two orientations and the four terms
+of \eqref{eq:mixbond} in each. Each is exactly of
+the form of \cref{prop:product}. The first two
+components are the disjoint pair $0*,e*$ with
+marks $a,w$. The next three are disjoint, in the
+common graph with the earlier parts of both first
+components deleted. One joins the bonds $ab,wz$.
+Each of the other two joins a remaining end of one
+of these bonds to its target. Thus at $a,w$ the
+integrated rule applies, at zero the ordinary bond
+rule, and also at $u$ the ordinary rule if the
+targets are finite. The product of full correlations
+with sites moved to their locations is \eqref{eq:kernelpair}
+with $G$ instead of $p$. Its sum is $T_3$ or $T_5$:
+in the second case hold $a-w$ fixed and sum in
+$u$ and $a$, obtaining two factors of $G^2(0,a-w)$.
+The errors after summing the majorants on the ball
+of radius $RH$ are $O_{\log}(g\chi)$ inside the
+brackets of the statement. The prefactor is
+$8q(g/2)^2$ or $8q^2(g/2)^2$.
+
+It remains to show that the signed term costs
+no more than this error. Fix one orientation.
+Before the sum over $K,L,a,w$ and the two incident
+integrations its mass, apart from the fixed coefficient,
+is
+\[
+           \sum_{P,Q'} \mathscr J_D^{a X,b Y}(P,Q')
+                            D_D(P,Q';w,z).
+\]
+We first discard configurations in which either $P$
+or $Q'$ meets $w+\Lambda_{L_2}$. If $Q'$ meets this
+ball, use \eqref{eq:crudemixed} with the visit in $P$.
+Conditionally on $P$ the mass of $Q'$ now costs only
+$\mathcal E p(b,Y)$ by \eqref{eq:hitbox} and
+\eqref{eq:pchain}, since all finite ends are at
+distance at least $L_1-1$ from $w$. If $P$ meets
+the ball, exchange the two components and use
+the same argument. Thus even when both approach
+$w$ this costs only $\mathcal E$ times the diagram
+majorants. This use of the other component is
+important because the bound at a single visit
+can be large arbitrarily close to $w$.
+
+For the remaining configurations bound
+$|D_D(P,Q';w,z)|$ by
+$A_P^D(w,z)+A_P^{D-Q'}(w,z)$. Telescope the two
+positive contributions in $P$ using the fixed order.
+At a contributing site $v\in P$ impose $|v-w|>L_2$,
+dropping the other avoidance restrictions for an
+upper bound. We may keep $v$ at least $L_4$ from
+each other original location and within $R H^2/2$
+of zero. To check this use \eqref{eq:crudemixed}
+and the two applications of \eqref{eq:pchain}
+above. For a ball of radius $L_4$ around one original
+location at most one of the two remaining kernels
+can have its pole there, since the only possible
+repeated pole is $w$. The cost is at most
+$C L_4^2 L_1^{-2}$ after taking out the diagram
+majorant. In the exterior use the exponential cutoff.
+
+At each such site express the contribution by
+\eqref{eq:chargeexact}. There is no diagonal correction.
+Again the terms are products in \cref{prop:product}.
+The two disjoint factors with components $P,Q'$
+are in the graph after the first two marked components,
+and $P$ has mark $v$. The new two disjoint factors
+join the bond at $v$ to the two ends of $wz$.
+Their graph has additionally lost $P_{<v}$,
+and in the second case also $Q'$. There are now
+three integrated bonds at $a,w,v$, with the same
+ordinary bonds as before. In particular $P$ is
+the earlier marked component for the two ends at
+$v$. Each factor still has at most one prescribed
+mark. The upper bound is thus $C q g^3$ times the
+majorant with $v$ inserted, and has the extra $q$
+when the targets are finite. The sum over $v$
+of its remaining two kernels costs at most $C H$,
+since $v$ is at least $L_4$ from every pole and
+at most $R H^2$ away. This proves the required
+error by the estimates for \eqref{eq:kernelpair}
+and completes both formulas.
+\end{proof}

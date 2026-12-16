@@ -1,0 +1,30 @@
+\section{Susceptibility and second-moment length}
+\label{sec:thermal}
+\begin{theorem}\label{thm:main}
+Use the nearest-neighbour spin measure of \cref{sec:inputs} with
+unit coupling. With the constants of \eqref{eq:Dlimit},
+\cref{thm:spinlimit,thm:inbubble}, put
+\[
+       A=\frac{b_*^{1/3}}{8Q},\qquad
+       \xi_2^2=\frac1{8\chi}\sum_x\|x\|_2^2G(x).
+\]
+Then $0<A<\infty$ and, for some fixed $\epsilon>0$,
+\begin{align}
+ F'(t)&= A^{-1}T^{-1/3}(1+O(T^{-\epsilon})),\notag\\
+ \chi(\beta_c-t)&=A t^{-1}T^{1/3}(1+O(T^{-\epsilon})),\label{eq:susfinal}\\
+ \xi_2(\beta_c-t)&=\sqrt{D_*A/2}\ t^{-1/2}T^{1/6}
+                                 (1+O(T^{-\epsilon})).\notag
+\end{align}
+\end{theorem}
+\begin{proof}
+Substitute \eqref{eq:asB} in \eqref{eq:inbubble} and then
+use \eqref{eq:Fprime}. The derivative estimate is uniform for
+all sufficiently small positive $t$. Since $F(0+)=0$, integrating
+over $(0,t)$ gives
+$F(t)=A^{-1}t T^{-1/3}(1+O(T^{-\epsilon}))$, decreasing
+$\epsilon$ to at most $1$ if necessary. Indeed
+$|(1+x)^{-1/3}-1|\le x/3$ for $x\ge0$ and
+$\int_0^1\log(1/a)\dd a=1$. Invert this formula. Finally
+$\xi_2^2=D\chi/2$ by coordinate symmetry, so use
+\eqref{eq:Dlimit}, decreasing $\epsilon$ once more if needed.
+\end{proof}

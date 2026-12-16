@@ -1,0 +1,357 @@
+\section{Analytic estimates for coarse observables}\label{sec:blocks}
+
+This section gives bounds uniform in the number of blocks. In these
+bounds the fields are \emph{sources} coupled to the block spins. We
+also give a density estimate for a growing but restricted number of
+smoothed block spins. For the latter the smoothing variance can tend
+to zero. We retain the actual covariance throughout.
+
+Partition the lattice into cubes $Q_i=Li+\{0,\ldots,L-1\}^4$, $i\in\Z^4$,
+$L\ge3$ integral. Use the critical quantities
+\[
+ s_L^\circ=\sum_{x\in\Lambda_L}G_{\beta_c}(x),\quad
+ a_L^\circ=s_L^\circ/L^2,\qquad
+ \tau_L=(L^4 s_L^\circ)^{1/2}.
+\]
+Thus $\tau_L$ is comparable to the standard deviation of the sum
+over a cube in the full critical model. For the lower comparison use
+the inner half of the cube and $s_{L/4}^\circ\gtrsim s_L^\circ$
+from \eqref{eq:slidU} by a limit. Let
+\[
+  w_i(f)=\tau_L\max_{x\in Q_i}|f_x|,\qquad
+  \|f\|_{[L]}=\|w(f)\|_{\ell^{4/3}}.
+\]
+For a free Ising law on a subgraph $D$ with arbitrary edge couplings
+in $[0,\beta_c]$ write $G_D$ for its two-point function and use
+$\sigma=0$ on missing sites. Infinite laws in this section are free
+limits. All fields initially have finite support. Define
+\[
+ R_D(f)=\log\av{\exp(f^\top\sigma)}_D-\tfrac12 f^\top G_D f ,
+\]
+taking the branch from zero.
+
+\begin{theorem}\label{thm:blocks}
+There is a constant $\alpha_0>0$ such that for
+$\eta_L=a_L^\circ(\log L)^{-\alpha_0}$ and an absolute $C_0$ the
+following hold. For $k\ge2$, writing $\kappa_{2k,D}$ for the
+symmetric cumulant tensor, one has
+\begin{equation}\label{eq:blocks}
+ \frac{1}{(2k)!}\sum_{x_1,\ldots,x_{2k}}
+   |\kappa_{2k,D}(x_1,\ldots,x_{2k})|
+   \prod_{j=1}^{2k}|f_{x_j}|
+ \le \frac{1}{k}\big(C_0\eta_L\|f\|_{[L]}^2\big)^k .
+\end{equation}
+Consequently $R_D$ extends to an analytic function on the complex
+ball $C_0\eta_L\|f\|_{[L]}^2<1$ in the completion for this norm.
+On the smaller ball with right side $1/2$ one has
+\[
+  |R_D(f)|\le C\eta_L^2\|f\|_{[L]}^4,\qquad
+  |R_D(f)-\kappa_{4,D}[f^4]/4!|
+                  \le C\eta_L^3\|f\|_{[L]}^6 .
+\]
+These same bounds hold for the corresponding sums of absolute Taylor
+terms. Along any coordinatewise nondecreasing continuous path of
+couplings the sum of the absolute variations of the individual
+terms is bounded by the same majorants.
+\end{theorem}
+
+The completion assertion concerns the subtracted functional. It
+does not require finite variance of an arbitrary infinite linear
+statistic. For $f_x=z_i/\tau_L$ on $Q_i$, the norm is exactly
+$\|z\|_{4/3}$. In particular any fixed volume of sources can be
+studied on a growing complex ball. The fourth power and the scale
+dependence of the constant will be important in the proof.
+
+\subsection{A coefficient comparison on subgraphs}
+We give the argument of the Camia--Jiang--Newman erratum \cite{cjnerr}
+in our notation, since the original paper's proof was corrected and
+we need comparison with arbitrary subgraphs. In a finite graph let
+\[
+  \Phi_D(f)=-\log\av{e^{i f^\top\sigma}}_D .
+\]
+Subscripts following a comma below denote field derivatives. The
+following identity holds as an identity of Taylor series near $0$,
+\begin{equation}\label{eq:cjn}
+ \Phi_{D,xy}
+    =\sum_K W_D^{xy}(K)
+                 \exp\{2(\Phi_D-\Phi_{D\setminus K})\}.
+\end{equation}
+To check it take two independent copies $\sigma,\sigma'$ with the
+same imaginary field. The left side is twice the expectation of
+$t_xt_y$ where $t=(\sigma-\sigma')/2$. With
+$r=(\sigma+\sigma')/2$, each site has just one of $t,r$ nonzero,
+equal to a sign. Expand the pair interactions
+$2J_{uv}(t_ut_v+r_ur_v)$. The $t$-edges at $x$ form a connected
+component $K$ containing $y$, by parity, allowing $x=y$.
+Every site of $K$ must use $t$, and there is no field there.
+No $r$-edge touches it, and the sum off $K$ gives two partition
+functions on its complement. Dividing by the two full partition
+functions accounts for the exponential relative to the zero-field
+coefficient. For a fixed connected multigraph on $K$ with $m$ edge
+units and boundary $xy$, the zero-field factor on $K$, apart from
+the one-current factorial weights, is $2^{1+m-|K|}$ from the two
+in front, the doubled couplings and the spin sums. This is exactly
+the number of two-colourings with respective boundaries $xy$ and
+$\varnothing$, by the binary cycle space dimension. This proves
+\eqref{eq:cjn}, including the isolated singleton.
+
+Put $H_{uv}=\partial_{J_{uv}}\Phi_D$ and suppress $D$ in subscripts
+when there is no ambiguity. Direct differentiation gives
+$H_{uv}=G_D(u,v)-\Phi_{,uv}+\Phi_{,u}\Phi_{,v}$. Differentiating
+\eqref{eq:cjn} for the two pairs $uw,vw$ and averaging gives
+\begin{equation}\label{eq:cjnH}
+ \partial_{f_w} H_{uv}
+  =\sum_K W_D^{uw}(K)e^{2(\Phi_D-\Phi_{D\setminus K})}
+                  \Phi_{D\setminus K,v}
+       +\text{the term with $u,v$ exchanged}.
+\end{equation}
+All coefficients of $H$ and $\Phi$ are nonnegative. Indeed start
+at degree zero. If the assertion for $H$ holds through even degree
+$n-2$ for all graphs, so does nonnegativity for
+$\Phi_D-\Phi_{D\setminus K}$, by turning on the edges touching $K$,
+starting from $\sum_{x\in K}-\log\cos f_x$. Those single-site
+coefficients are nonnegative by the differential equation
+$(\tan z)'=1+\tan^2 z$. Equation \eqref{eq:cjn} gives nonnegativity
+for $\Phi$ through degree $n$. Equation \eqref{eq:cjnH} now gives
+it for $H$ through degree $n$, since the last factor on the right
+has zero constant term. This closes the induction, odd degrees
+vanishing by spin-flip symmetry. In particular
+$(-1)^{k-1}\kappa_{2k,D}$ is entrywise nonnegative and increasing in
+each coupling. Adding vertices also preserves the comparison by
+first adjoining isolated spins. All statements about coefficients
+pass to free limits since each uses finitely many sites.
+
+\subsection{A fourth-order estimate over arbitrarily many blocks}
+Here use the full critical two-point function $G^\circ$ and write
+$a=a_L^\circ$, $\tau=\tau_L$ and $h=|f|$. For $z\in Q_i$ put
+$M(z)=(G^\circ h)(z)$. We first check
+\begin{align}
+ M(z)&\lesssim \frac{\sqrt a}{L}
+         \sum_j\frac{w_j(f)}{(1+|i-j|)^2},
+ &\|M\|_4&\lesssim \sqrt a\|f\|_{[L]}.\label{eq:potblock}
+\end{align}
+For blocks at bounded distance the sum of the correlations is
+$O(s_L^\circ)$ by \eqref{eq:slidU}. At larger distances use
+$G^\circ(x)\lesssim a/|x|^2$ for $|x|\ge L$, which follows from
+\eqref{eq:slidU} and \eqref{eq:mms}. For the norm, the discrete
+fractional integral with kernel $(1+|i-j|)^{-2}$ sends $\ell^{4/3}$
+into $\ell^4$. Here are details. Let $Pw$ be the maximal average of
+$|w|$ on cubes centred at each site. The sum at distances $\le R$
+is bounded by $CR^2Pw(i)$ by dyadic shells, and the rest by
+$C\|w\|_{4/3}/R$ by H\"older. Use
+$R=(\|w\|_{4/3}/Pw(i))^{1/3}$ if $w\ne0$.
+The bound $\|Pw\|_{4/3}\lesssim\|w\|_{4/3}$ follows by covering the
+level set $Pw>\rho$ with triples of disjoint witnessing cubes
+(selected in decreasing order of radius). On each, the sum of
+$|w|\ind_{\{|w|>\rho/2\}}$ is at least $\rho/2$ times the volume.
+Integrating the resulting bound on the level set against
+$\rho^{1/3}\dd\rho$ proves the claimed maximal estimate. This proves
+\eqref{eq:potblock}, accounting for the $L^4$ sites per cube.
+
+For neighbours $u,v$ define the nonnegative disconnection mass
+\[
+ B_h(u,v)=\sum_{x,y} h_x h_y\cW^{xu,yv}[u\nlink v].
+\]
+When taking a critical limit we need only a uniform upper bound
+for its subcritical values. For $|x-u|,|y-v|\ge\sqrt L$,
+\begin{equation}\label{eq:remoteavoid}
+ \limsup_{\beta\uparrow\beta_c}\PP^{xu,yv}(u\nlink v)
+       \lesssim (\log L)^{-\gamma}
+\end{equation}
+with a fixed $\gamma>0$ independent of the sites.
+Indeed impose disconnection only within a box at $u$ of radius
+$L^\epsilon$, for sufficiently small fixed $\epsilon$. Use
+\cref{lem:mix} at outer radius $\lfloor\sqrt L/4\rfloor$,
+once for each endpoint, and then \cref{thm:incipient}. The
+bound $B_{L^\epsilon}^\circ\gtrsim(\log L)^{1/19}$ follows from
+\cref{thm:bubble} and \eqref{eq:bcompare} applied at
+$t=(L^\epsilon)^{-10}$, then by monotonicity. Since the sites are
+fixed when taking the temperature limit, the upper restriction on
+the remote endpoints in \cref{lem:mix} is harmless.
+
+Let $M_0$ be defined like $M$ but summing only at distances
+below $\sqrt L$. By \eqref{eq:mms} and the lower bound
+$a\gtrsim 1/\log L$ from \eqref{eq:dp},
+\[
+ \|M_0\|_4\lesssim \frac{L^2}{\tau}\|w(f)\|_4
+      \lesssim\frac{\log L}{L}\sqrt a\|f\|_{[L]} .
+\]
+Using \eqref{eq:remoteavoid} and the trivial bound for the other
+pairs yields
+\[
+ \limsup_{\beta\uparrow\beta_c}B_h(u,v)\lesssim
+ (\log L)^{-\gamma} M(u)M(v)+M_0(u)M(v)+M(u)M_0(v).
+\]
+Apply \eqref{eq:ag} and sum all four external arguments against $h$.
+For a bond term, replace $G_{K^c}(v,b)$ by $G^\circ(v,b)$, leaving
+$B_h(u,v)$ from the sums over $x,y$, by conditioning on $K$.
+Thus the fourth interaction at criticality is bounded by
+\[
+ \sum_x h_x M(x)^3+
+ \beta_c\sum_{(u,v)} M(v)^2\limsup_{\beta\uparrow\beta_c}B_h(u,v).
+\]
+The bond sum before the limit is dominated by a summable multiple
+of $\sum_{(u,v)} M(v)^3 M(u)$ by \eqref{eq:potblock}.
+Since $\|h\|_4\le L\|w(f)\|_4/\tau$, H\"older gives
+\begin{equation}\label{eq:globalfour}
+ 0\le I_D[h^4]\le I_{\beta_c}[h^4]
+       \lesssim a^2(\log L)^{-\gamma}\|f\|_{[L]}^4,
+\end{equation}
+where the comparison for subgraphs uses \eqref{eq:cjnH}.
+
+
+\begin{proof}[Completion of \cref{thm:blocks}]
+We recall the Lee--Yang argument to specify the control in the
+degree of the coefficients. On a finite graph with $h\ge0$ the zeros
+of $z\mapsto\av{\exp(i z h^\top\sigma)}_D$ are real. In fact the
+edge polynomials
+$e^J(1+uv)+e^{-J}(u+v)$ are nonzero for $|u|,|v|<1$ by
+$|1+e^{-2J}u|\ge |e^{-2J}+u|$.
+Take their product with separate incidence variables and include a
+factor $1+u$ at each isolated site. Contract any two variables at
+the same vertex by $a+bu+cv+duv\mapsto a+dz$.
+For fixed other variables in the disk, $|d|\le |a|$ by considering
+the zeros with $u=v$, and $a\ne0$. This preserves nonvanishing.
+After all contractions we have the spin polynomial in the activities
+of the negative spins. Strictly positive $h$ now gives nonvanishing
+off the real axis by spin reversal, and zero entries follow by
+limits and Hurwitz's theorem.
+
+This even entire function of exponential type is a function of $z^2$
+of order at most $1/2$. Hadamard factorisation and its value $1$ at
+zero therefore give the product $\prod_\ell (1-z^2/r_\ell^2)$
+over its positive zeros with multiplicities, allowing the constant
+product. The degree $2k$ term of $\Phi_D(z h)$ is
+$z^{2k}\sum_\ell r_\ell^{-2k}/k$. In particular
+$\sum_\ell r_\ell^{-4}=I_D[h^4]/6$.
+For $k\ge2$ use $\sum_\ell r_\ell^{-2k}\le
+(\sum_\ell r_\ell^{-4})^{k/2}$ and \eqref{eq:globalfour}.
+Coefficient positivity gives the absolute tensor bound
+\eqref{eq:blocks} with $\alpha_0=\gamma/2$.
+Finite free limits preserve this bound. The geometric sums give
+all the asserted remainders. The homogeneous polynomials extend to
+the completion, for example by polarisation at each degree. Their
+series is uniformly convergent on smaller balls, giving analyticity.
+For finitely supported fields exponentiating the resulting Taylor
+series recovers the moment generating function by the identity
+theorem. Finally the total variation bound follows term by term by
+monotonicity of the signed coefficients. This proves the theorem.
+\end{proof}
+
+\subsection{A density estimate including the first correction}
+Let $X\in\R^n$ consist of the sums of the spins in any $n$ distinct
+blocks divided by $\tau_L$, and let $\Sigma=\E XX^\top$. Write
+$\eta=\eta_L$ and use the independent smoothing
+\[
+  Y=X+\varepsilon Z',\qquad Z'\sim\mathcal N(0,I_n),\qquad
+  \varepsilon=\eta^{1/32},\qquad C=\Sigma+\varepsilon^2 I_n.
+\]
+Use $p$ for the density of $Y$ and $\varphi_C$ for the centred
+normal density with covariance $C$, with entire extensions.
+Write $\mathcal K_4$ for the cumulant tensor of $X$ and
+$\|\,\cdot\,\|$ for the Euclidean norm, Hermitian on complex vectors.
+Multilinear contractions below use no complex conjugation.
+
+\begin{corollary}\label{cor:density}
+For sufficiently large $L$ and $1\le n\le\eta^{-1/12}$, put
+\[
+  P_4(z)=\frac1{4!}\E_Z
+    \mathcal K_4\big[(C^{-1/2}(z+iZ))^4\big],
+    \qquad Z\sim\mathcal N(0,I_n).
+\]
+Then for every $\|z\|\le\eta^{-1/8}$ in $\mathbb C^n$ one has
+\begin{align}
+  |P_4(z)|&\le C_1\eta^{19/24},\notag\\
+  \left|\log\frac{p(C^{1/2}z)}{\varphi_C(C^{1/2}z)}-P_4(z)\right|
+     &\le C_1\eta^{19/16} .\label{eq:density}
+\end{align}
+The logarithm is real at real $z$. For any unit complex direction
+the $k$-th derivative in that direction of the remainder on the
+half-radius ball is at most
+$C_1 k!(2\eta^{1/8})^k\eta^{19/16}$. In addition
+\[
+  \PP\big(\|C^{-1/2}Y\|\ge \tfrac12\eta^{-1/8}\big)
+       \le \exp(-c\eta^{-7/48}).
+\]
+\end{corollary}
+
+\begin{proof}
+Use the exact integration identity with
+$\lambda=C^{-1/2}(z+iZ)$,
+\begin{equation}\label{eq:exactdensity}
+ \frac{p(C^{1/2}z)}{\varphi_C(C^{1/2}z)}
+      =\E_Z\left[e^{-\lambda^\top\Sigma\lambda/2}
+                      \E_X e^{\lambda^\top X}\right].
+\end{equation}
+For real $z$ it follows by Fourier inversion of the law
+exponentially tilted by $C^{-1/2}z$, at $C^{1/2}z$, and a change
+of variables in the Gaussian integral. Alternatively expand the
+smoothing density for each fixed $X$ and complete the square.
+The identity extends to complex $z$ by local absolute convergence
+as justified below.
+
+The estimate $\|\Sigma\|_{\rm op}\lesssim\sqrt n$ follows by
+summing its nonnegative entries in each row, since the entry on
+blocks $i,j$ is at most $C_2(1+|i-j|)^{-2}$ by \eqref{eq:potblock},
+and the $n$ largest such kernel values sum to $O(\sqrt n)$.
+For every real $u$, Griffiths positivity in the moment expansion
+and the Lee--Yang product imply
+\[
+ \E e^{u^\top X}\le\E e^{|u|^\top X}
+       \le e^{|u|^\top\Sigma |u|/2},
+\]
+where the absolute values are coordinatewise. Since
+$\sqrt n/\varepsilon^2\le \eta^{-5/48}$, it follows that
+\[
+\E\exp(u^\top C^{-1/2}Y)\le
+\exp(C_2\eta^{-5/48}\|u\|^2).
+\]
+Use exponential Markov bounds on a $1/2$-net of the real unit
+sphere of size at most $5^n$ (by packing disjoint balls of radius
+$1/4$) to get the claimed tail, as $7/48>1/12$.
+
+Put $B=C^{-1/2}\Sigma C^{-1/2}\le (1-d)I_n$ with
+$d=c_2\eta^{5/48}$ for a sufficiently small fixed $c_2$.
+In \eqref{eq:exactdensity}, writing $z=u+iv$, the absolute integrand
+including the standard normal density is bounded by
+\begin{multline*}
+ (2\pi)^{-n/2}\exp\left\{-\tfrac12\|Z\|^2+
+      \tfrac12(v+Z)^\top B(v+Z)+C_2\eta^{-5/48}\|u\|^2\right\}\\
+ \le (2\pi)^{-n/2}
+     \exp\left\{-\tfrac d4\|Z\|^2+C_3 d^{-1}\|z\|^2\right\}.
+\end{multline*}
+This justifies analytic continuation. On $\|z\|\le\eta^{-1/8}$
+the part $\|Z\|>\eta^{-1/4}$ costs at most
+\[
+ (4/d)^{n/2}\exp\{-d\eta^{-1/2}/8+C_3d^{-1}\eta^{-1/4}\}
+       \le \exp(-c_3\eta^{-19/48}).
+\]
+The same tail is negligible for the integral of $1$ or the quartic
+polynomial, by the Gaussian density and \eqref{eq:blocks}.
+
+On the remaining ball,
+$\|\lambda\|_{4/3}\le n^{1/4}\varepsilon^{-1}
+(\|z\|+\|Z\|)\le 2\eta^{-29/96}$.
+The inner expression in brackets in \eqref{eq:exactdensity} is
+therefore the exponential of
+\[
+   \mathcal K_4[\lambda^4]/4!+O(\eta^{19/16})
+\]
+by \cref{thm:blocks}, with quartic term $O(\eta^{19/24})$.
+Exponentiate, integrate and take the logarithm near $1$. The squared
+quartic error is $O(\eta^{19/12})$. This proves \eqref{eq:density}
+and the bound for $P_4$. The derivative assertion is Cauchy's
+inequality on each complex line.
+\end{proof}
+
+At a real vector $z$ with $C^{-1/2}z\ge0$ coordinatewise the
+homogeneous degree-four part of $P_4$ is nonpositive by the
+cumulant sign. This is not an estimate on a local potential
+uniformly for all large fields. For the full lattice and constant
+fields on many blocks, the source norm grows like the number of
+blocks to the power $3/4$. Moreover the norm estimates are for the
+logarithm of an integrated moment generating function. Inverting a
+Gaussian convolution, deriving locality of the resulting interactions
+and estimating a sum over connected sets of arbitrary size would
+require additional arguments.
+

@@ -1,0 +1,213 @@
+
+\subsection{Proof of the product estimate}
+
+First define local integrals using arbitrary successive
+cutoffs of the form $L_i$, with offsets greater than
+$\max(1100,A+2)$ and strictly increasing in the order
+the factors are taken. Use the same cutoff $s_j$ at
+all locations for a given factor $j$. At a location use
+only its incident factors. Replace an end by a component
+under $W^{x*}$ and a mark by the component of two weighted
+arms from the mark. Delete earlier components as specified
+by the local rule but only inside the ball of radius $s_j$
+for this new factor. Use the indicated strength at the
+location itself. At different locations use a product,
+including the corresponding integrations.
+
+A free location has mass one, since all its incidences
+are evaluated separately on the full graph. An ordinary
+bond has mass $q(1+O(Hg))$ by \eqref{eq:sandwich} and
+\eqref{eq:nearsharpq}, using cutoffs on the two sides
+of the deletion radius, which may be taken at offsets
+differing by one from its offset. At a bond to be
+integrated, take its location as zero, and let
+$l_2\ll_*l_1$ be the cutoffs for the two ends, in
+order. If $P$ is the first component (that of the mark),
+write $D_i=D_u(P_{<0}\cap\Lambda_{l_i})$. The integral
+over the two remaining factors before integrating the bond
+parameters is
+\[
+       \sum_K W_{D_1}^{x*}(K)
+            G_{D_2-(K\cap\Lambda_{l_2})}(y,h^*),
+        \qquad \{x,y\}=\{0,e\}.
+\]
+It is at least $J_{D_1}(h^*,h^*;e)$ by Griffiths.
+For an upper bound retain in the deletion only the
+portion $S$ of $K$ connected to $x$ inside
+$\Lambda_{l_2 e^{-2H}}$. Replace $D_1$ by $D_2$ in
+the first mass by \eqref{eq:sgdom} and \cref{lem:partgap},
+since the test then requires only those local edges.
+By \eqref{eq:survfactor}, with the roots exchanged
+if needed, this gives an upper bound of
+$J_{D_2}^{l_2 e^{-4H}}(h^*,h^*;e)+\mathcal E$.
+The estimate applies to each fixed $P,u,e$.
+The mean integrated mass is therefore
+$(g/2)(1+O(Hg))$ by \eqref{eq:nearsharpg}.
+In particular these evaluations allow different cutoffs
+at different stages. They do not require an independence
+assumption on the later components at the same location.
+
+For $k$ factors let $\mathcal V_i$ be the integral keeping
+the first $i$ factors as in the proposition, then using
+the local integrals for all subsequent factors, for
+$0\le i\le k$. At a location in the local part, use
+earlier components from the first $i$ only if they were
+incident there, taking their true intersection with the
+cutoff ball. Multiply by the full masses of the last
+$k-i$ factors at the original sites. These masses
+depend on the chosen directions, in which case the
+multiplication is inside the integral. Thus $\mathcal V_k$
+is the desired mass. By the preceding evaluations and
+\eqref{eq:grad},
+\[
+  \mathcal V_0=q^b(g/2)^f
+       \big[\mathcal G+O(Hg)\mathcal P_0\big].
+\]
+We compare $\mathcal V_i$ with $\mathcal V_{i-1}$.
+In estimates with error $\mathcal E\mathcal P_0$ we
+can always drop untested subsequent factors in the
+original part at the cost of their majorants, by
+\eqref{eq:one} and Griffiths. Local factors have mass
+at most one before integrating incident parameters.
+All parameter volumes and direction counts are bounded.
+
+For factor $i$ retain only the depletions and changes
+in balls of radius $s_i$ about its original occurrences,
+and there use just the local rules. With error
+$\mathcal E\mathcal P_0$ we may suppose earlier
+nonincident components miss these balls by the projection
+estimates. Hence the operation only drops reductions.
+In this truncated graph the contribution equals
+$\mathcal V_{i-1}$ up to $\mathcal E\mathcal P_0$.
+Indeed the later factors use $K_i$ only within radius
+$s_{i+1}\ll_* s_i$ and we have the product projection
+with its estimate for full intersections. The same projection
+gives $\mathcal V_i\le\mathcal V_{i-1}
++\mathcal E\mathcal P_0$.
+
+For the converse use the mass of a fixed component set
+$K_i$ on the truncated graph, keeping the later factors
+as a nonnegative function of that \emph{set}. When
+$K_i$ avoids the additional holes and the sites incident
+to additional bond changes, its mass can only increase on
+restoring these reductions, by the partition ratio
+argument of \eqref{eq:addcost}. The possible mark at a
+prescribed point is just a restriction of this measure.
+The loss is thus bounded by the tested mass in which
+$K_i$ hits one of these sets. Hits near locations it
+does not use have already been bounded by
+$\mathcal E\mathcal P_0$. All other losses are bounded
+by a sum over $h<i$ of the masses in which
+\[
+        K_i\cap K_h\cap V\ne\varnothing,\qquad
+        V=\Z^4\setminus\bigcup_z (z+\Lambda_{s_i}),
+\]
+where the union is over all locations.
+For a given $h$, count visits $v$ to this intersection
+and divide by its cardinality. Without the division the
+mass for fixed $v$ is at most
+\begin{equation}\label{eq:paircharge}
+            C\mathcal P_0\, k_i(v) k_h(v),
+\end{equation}
+where $k_j$ is the function $k$ for factor $j$.
+This follows by integrating in reverse order and using
+the untested one- and two-visit bounds. With unrestricted
+$v$ the bound permits an additional exponential cutoff
+$C e^{-c\,\dist(v,\{z\})/R}$, by \eqref{eq:pointtail}
+on the leg touching $v$ in these same bounds.
+Outside distance $R H^2$ from all locations this costs
+$\mathcal E\mathcal P_0$ after summation: for instance
+sum the squares of the kernels up to a given distance,
+which costs only a logarithm, and use the exponential
+in shells thereafter. The strips of width $s_i^{9/10}$
+at the boundaries of $V$ cost $\mathcal E\mathcal P_0$
+as well, since the product is $O(s_i^{-4})$ there.
+For the remaining range
+\begin{equation}\label{eq:paircost}
+                     \sum_v k_i(v)k_h(v)\lesssim H
+\end{equation}
+by summing squares between $s_i/2$ and $4RH^2$.
+
+Use for the division the upper bound given by the
+reciprocal intersection count of the two local components
+at $v$ in $v+\Lambda_m$ as in \eqref{eq:extravisit}.
+This box is inside $V$ on the retained range.
+For the factor $i$, all its reductions in the truncated
+graph are far from this box by the strip exclusion.
+For the factor $h$ we may require that all the still
+earlier components miss $v+\Lambda_{2m^2}$.
+Failure for each earlier factor costs a negative power
+of $R$ in units of its majorant, by the untested
+additional-visit estimate summed over that box:
+$C m^8 s_i^{-2}$ suffices. The other factors in
+\eqref{eq:paircharge} retain their upper bounds, since
+they hold conditionally on all earlier data.
+These errors therefore cost $\mathcal E\mathcal P_0$.
+
+We detail the order of the projections with the two
+additional visits. Choose $i$ new cutoffs
+\[
+       s_i\gg_* t_1\gg_*\cdots\gg_*t_i\gg_*s_{i+1},
+\]
+all of the form $L_l$, choosing an extra $s_{k+1}$ if
+needed. Integrate factors $i,i-1,\ldots,1$ in this order,
+retaining for each $l$ only the reductions within radius
+$t_l$ of its occurrences. The previous $s_{i+1},\ldots,s_k$
+in the local factors are unchanged. We may ignore
+nonincident earlier components at these smaller radii
+in the upper bound. For clarity, when a reduction would
+be inside the tested region this last step is justified
+by discarding a negligible event, not by deleting it
+in the comparison of laws. Here are details of that
+discard and of the replacements of component data by
+local paths.
+
+In fact all these restrictions can be imposed
+\emph{before} marking $v$, at the stage of the hit
+indicator. For every factor $l\le i$ require that it
+miss the balls of radius $t_1$ at locations where it
+does not occur. At its own occurrences require that
+membership up to radius $t_{l+1}$ (use $s_{i+1}$ for
+$l=i$) be determined by paths in a ball of radius
+strictly between this cutoff and $t_l$, separated from
+both by gaps. By the projection and detour bounds the
+exception costs $\mathcal E\mathcal P_0$ since the hit
+indicator is bounded by one, the later untested masses
+are bounded, and no extra mark is present yet. After
+marking, keep these restrictions on the earlier factors
+until they have been used. At the integration of factor
+$l$ the subsequent local integrals now depend on it only
+through the above local data. Replace them by the tests
+using local paths on the good event and then drop its
+own restrictions for an upper bound. Thus the projection
+for $l$ needs to retain no global event of that factor.
+The separate restriction on components before $h$ near
+$v$ can likewise be dropped once factor $h$ is integrated.
+
+For $l=i,h$ apply \eqref{eq:extravisit}, valid since
+the additional reductions stay at distance at least
+$m^2$ from $v$. For all others apply the ordinary
+upper projection. At each projection the new local
+component data on the original balls can be interpreted
+as intersections of the new full local components at
+the next smaller cutoffs, by \cref{cor:detnear} in their
+respective local laws. These errors are negligible in
+units of \eqref{eq:paircharge}. The two laws at $v$
+produced in this procedure are independent of all these
+local data and of each other. Hence \eqref{eq:invpower}
+gives the factor $C/B$ in the remaining test, using
+for instance scale $R^{1/5}$ and power $1/20$ in
+\cref{lem:invlocal}. The resulting original-location
+integrals are precisely the local integrals already
+estimated, now with the new cutoffs for factors $1$
+through $i$. The factors from all full masses are
+bounded by $C\mathcal P_0$, with the two extra factors
+$k_i(v)k_h(v)$. Consequently after \eqref{eq:paircost}
+the loss is at most
+\[
+              C\mathcal P_0 q^b g^f H/B
+                         +\mathcal E\mathcal P_0 .
+\]
+This proves the corresponding lower comparison for
+$\mathcal V_i$. Telescoping the bounded number of
+steps proves \cref{prop:product}.\hfill$\square$

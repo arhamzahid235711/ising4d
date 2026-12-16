@@ -1,0 +1,99 @@
+\section{Auxiliary estimates for marked currents}\label{sec:markaux}
+We use two radii
+\[
+ \rho=t^{-1/2}T^{-100},\qquad \rho_2=t^{-1/2}T^{-4}.
+\]
+By integrating the temperature derivative bound $8B$ from
+\cref{sec:inputs} and using \eqref{eq:upper}, we have
+$0\le G^\circ-G\lesssim tT$ uniformly, where $G^\circ=G_{\beta_c}$.
+By \eqref{eq:dp} and \eqref{eq:mms},
+$G^\circ(x)\gtrsim(1+|x|)^{-2}/\log(2+|x|)$.
+It follows that $G\sim G^\circ$ uniformly up to any fixed
+multiple of $\rho_2$.
+
+\subsection{Several visits from the coefficient inequalities}
+For $x,y$ and a list $z_1,\ldots,z_k$, on any finite ferromagnetic
+graph we have
+\begin{equation}\label{eq:manyvisit}
+ \sum_{K\supset\{z_1,\ldots,z_k\}} W^{xy}(K)
+ \le C_k\sum_{\pi\in\mathfrak S_k}
+  G(x,z_{\pi(1)})\left(\prod_{i=1}^{k-1}
+                G(z_{\pi(i)},z_{\pi(i+1)})\right)G(z_{\pi(k)},y).
+\end{equation}
+The point is that the product can be required to form a single
+chain. No sharp combinatorial factor is needed.
+
+To see this, use \eqref{eq:cjn}. Write $\Phi[A]$ for the derivative
+at zero in the list $A$ with occurrences distinguished by labels.
+All its entries are nonnegative. The left hand side of
+\eqref{eq:manyvisit} multiplied by $2^k$ is at most
+$\Phi[x,y,z_1,z_1,\ldots,z_k,z_k]$.
+Indeed take the partition of the $2k$ derivatives of the exponential
+into the indicated pairs. On a visited set each such second
+derivative of $2(\Phi_D-\Phi_{D\setminus K})$ is $2$.
+All other contributions are nonnegative by the coefficient
+comparison. For any two chosen legs $u,v$ of a derivative of even
+order $m\ge4$, denote the remaining list by $C$. Then
+\begin{equation}\label{eq:splitphi}
+   \Phi[u,v,C]\le
+           \sum_{A\sqcup A'=C}\Phi[u,A]\Phi[v,A'] .
+\end{equation}
+This is positivity of the coefficients of $H_{uv}$ proved after
+\eqref{eq:cjnH}. One can add a bond with initial coupling zero if
+needed. For coincident sites it follows with equality from
+$\Phi_{,uu}=1+\Phi_{,u}^2$.
+
+Here is a rule for iterating \eqref{eq:splitphi}. At any stage
+regard each factor as a vertex with its labelled legs. Put a link
+between the two occurrences of each $z_i$, and one more link
+between the $x,y$ legs. Initially this multigraph consists of one
+vertex with loops. It is connected and Eulerian. At a vertex of
+degree at least four choose two legs consecutive through the
+\emph{exterior} of that vertex on an Euler tour, from a departure
+to the next arrival (a loop is allowed). Split at those two legs
+using \eqref{eq:splitphi}. Every nonzero term has even degrees at
+the two new vertices. They remain connected by the exterior part
+of the tour, so the whole graph stays connected. Repetition ends
+with all degrees two, since the total degree is fixed and each
+step increases the number of vertices. The result is one cycle.
+Removing the distinguished $xy$ link gives precisely a product on
+the right of \eqref{eq:manyvisit}. The number of terms is bounded
+in terms of $k$ alone. This proves the estimate.
+
+\subsection{An exchange between a marked loop and a source cluster}
+Write $A_C(x,y)=G(x,y)-G_{C^c}(x,y)$ as in \cref{sec:clocks}.
+At sites $b,c$, the difference between the two-chain upper bound
+\eqref{eq:two} for $0,y$ and the actual unnormalised two-visit mass is
+\begin{equation}\label{eq:loss}
+ D(b,c;y)=\E^{\varnothing,\varnothing}
+                [A_{C_c}(0,b) A_{C_c}(b,y)] .
+\end{equation}
+In fact the proof of \eqref{eq:two} used only the inequality
+$r_1r_2\ge r_1+r_2-1$ on the event $b\notin C_c$. When $b\in C_c$
+both ratios vanish and each of the two individual visit probabilities
+counts this event once. Expanding gives \eqref{eq:loss} on the whole
+space. Equivalently subtract the exact disconnection contribution
+$\E[G_{C_c^c}(0,b)G_{C_c^c}(b,y)]$ from $G(0,b)G(b,y)$
+and expand the two factors. In particular $D$ is at most either
+chain separately, since $A_{C_c}\le G$.
+
+For each $p$ we also have
+\begin{align}
+ \E^{\varnothing,\varnothing}[
+     \ind_{\{p\in C_c\}} A_{C_c}(b,y)]
+   &=G(c,p)^2 G(b,y)
+     -\sum_K W^{by}(K)G_{K^c}(c,p)^2\notag\\
+   &\le 2G(c,p) I(b,y;c,p).\label{eq:loopresponse}
+\end{align}
+Indeed, for the subtracted term use sources $by,\varnothing$ with
+$c$ separated from $b$ and $p$ in the component of $c$. Condition
+first on the component of $c$, or instead first on the component of
+$b$. In its complement the probability of the visit to $p$ is a
+squared correlation. Factoring the difference of squares gives
+the inequality by
+$\sum_K W^{by}(K)A_K(c,p)=I(b,y;c,p)$, which follows by the
+same conditioning. Together with \eqref{eq:hole}, this yields
+\begin{equation}\label{eq:lossbound}
+ D(b,c;y)\le 2\sum_p G(p)G(p,b)G(p,c) I(b,y;c,p).
+\end{equation}
+

@@ -1,0 +1,191 @@
+\subsection{An extra visit with tests at the original ends}
+\label{sec:extravisit}
+
+For a factor let $p_0$ be its individual majorant, and
+let $u_1,\ldots,u_s$ be its finite list entries, including
+the mark, if present. Insert an additional visit at a site
+$v$ at distances between $L_{A'}$ and $R H^3$ from the
+locations, for a fixed $A'>A$. Write
+\[
+        k(v)=\sum_{l=1}^s p(u_l,v),\qquad m=R^{1/100}.
+\]
+In this calculation the locations' tested and retained balls
+are separated by gaps as before and have radii $\ll_* L_{A'}$.
+Allow additional reductions outside the retained balls,
+at distances at least $m^2$ from $v$.
+Keep the local data in the following form. At the
+original occurrences take the components of their respective
+sites using paths within the tested balls. At $v$ use the
+component reached within $v+\Lambda_m$. These tests of the
+sum of the two currents make sense whether or not the
+components connect to one another.
+
+For nonnegative tests bounded by one, the measure with
+the additional visit is bounded above by
+\begin{equation}\label{eq:extravisit}
+        C p_0 k(v)\,\mathcal L\otimes\mu_v^{\rm loc}
+                  + \mathcal E p_0 k(v)
+\end{equation}
+in the sense of the preceding subsection. Here $\mathcal L$
+is the product of the local measures there, restricted to
+the indicated local paths. The last measure is that of
+the local component in two independent weighted arms at $v$
+without reductions. The constant does not depend on any
+of the reductions or positions. An additional factor in a
+test determined by independent data held fixed is allowed.
+Without tests an upper bound $C p_0 k(v)$ is immediate
+from \eqref{eq:one}, \eqref{eq:two} and \eqref{eq:pchain},
+including on arbitrary reduced graphs. If there was no
+previous mark, \eqref{eq:extravisit} follows by switching
+at $v$ and the projection just proved. The new location $v$
+uses the small ball there and may use a gap up to $m^2/2$.
+All the logarithms of these radii are comparable with $N$.
+
+Suppose now that the factor had mark $z$ and ends $x,y$.
+After switching its single currents have sources $zx,zy$
+respectively. Write $\mathcal B$ for the union of the
+tested balls at the original locations used by the factor.
+Condition on the counts of all their internal edges for each
+colour. This fixes the original local data and gives two
+independent current laws on the common remaining graph,
+with respective source sets $A_1,A_2$. For a weighted
+terminal condition first on its value. All but possibly
+that terminal among the new sources are in $\mathcal B$.
+For the visit at $v$ to occur the component of $v$ in
+the remaining graph has to meet $\mathcal B$.
+
+Write $H_v$ for this hit and $F$ for the test after the
+conditioning. It is a nonnegative function bounded by one
+on the edges of $v+\Lambda_m$, determined by the local
+component at $v$. With $\nu_i$ the conditional laws and
+$\nu_o$ the sourceless law on the remaining graph, we have
+\begin{align}
+ (\nu_1\otimes\nu_2)(\ind_{H_v}F)
+ &\le (\nu_1\otimes\nu_o)(\ind_{H_v}F)
+        +(\nu_o\otimes\nu_2)(\ind_{H_v}F) \notag\\
+ &\quad+\left|((\nu_1-\nu_o)\otimes(\nu_2-\nu_o))F\right|.
+                                                   \label{eq:corehit}
+\end{align}
+Indeed on $H_v^c$ the whole component $C_v$ contains
+none of the $A_i$. It could only contain a single one
+of their members outside $\mathcal B$, and then parity
+excludes it. On conditioning on $C_v$ in the two sourceless
+currents, let $r_i$ be the ratio of the source correlation
+with $A_i$ off $C_v$ to the original one, setting it to
+zero if a source is missing. We only use source sets of
+positive mass. The same subtraction as in
+\eqref{eq:testremote} leaves, besides the signed product,
+\[
+   -(\nu_o\otimes\nu_o)
+       \left[\left(\ind_{H_v}
+          +\ind_{H_v^c}(1-r_1)(1-r_2)\right)F\right]\le0
+\]
+by Griffiths. This is why the hit in all three terms must
+use the \emph{same} collection of balls.
+
+We bound the last term of \eqref{eq:corehit} after
+integration over the conditioned counts and the terminal.
+By exposure as in \cref{lem:peel} the variation of each
+single law relative to $\nu_o$ on the test at $v$ is at
+most twice the probability that some single component
+meeting the test carries sources. Indeed the law on absence
+of such a component is dominated by $\nu_o$ there, by the
+ratio for $A_i$ and Griffiths. Such a component has to
+meet $\mathcal B$ by parity. In the original single law,
+after restoring the inside counts, we can therefore bound
+by the probability in mass that some site $u$ of the test
+ball connects to $\mathcal B$. The original two single
+masses are independent. For each, with majorant $p_i$ for
+its one leg, the last bound is at most
+\[
+                    C p_i\, m^4 k(v).
+\]
+To check this, the single source component hitting $u$
+costs at most $C p_i k(v)$ by addition of a supplement
+and \eqref{eq:one}, \eqref{eq:pchain}, including after a
+weighted endpoint sum. For other components expose the
+single source component, add a sourceless copy on its
+complement, and apply \eqref{eq:hitbox} to the repeated
+pair $uu$ at each tested ball in $\mathcal B$. For a ball
+of radius $l$ about $z'$ this costs at most
+$C p_i l^2 L(l)p(v,z')^2$, smaller than $C p_i k(v)$
+by the gap. This also covers a realised trivial pair.
+Multiplying the two bounds costs at most
+$C p_0 m^8 k(v)^2=\mathcal E p_0 k(v)$ since
+$m^8\ll L_{A'}^2$ by a power of $R$.
+
+In the first term on the right of \eqref{eq:corehit}
+restore all the counts of colour 1. The tested counts
+of colour 2 now have their original marginal law on
+$\mathcal B$, independently of colour 1 and of the
+sourceless current on the remaining graph. This remains
+true for the weighted terminal by summing its law with
+its own current. Enlarge each ball of $\mathcal B$ by
+a gap, keeping another gap up to $L_{A'}$, with the
+enlarged balls denoted collectively by $\mathcal B'$.
+For the hit require only a path from $v$ to the boundary
+of $\mathcal B'$ in its exterior. This is a necessary
+condition and the path uses no edges near the original
+tested balls. For the sourceless current on the remaining
+graph we can restore the edges of $\mathcal B$ at
+multiplicative cost $1+\mathcal E$ by
+\eqref{eq:sgdom}, \cref{lem:partgap}. The comparison
+is multiplicative, which matters for this rare visit.
+The counts of colour 2 originally tested in $\mathcal B$
+are still held separately. With the restored supplement,
+either $v$ belongs to the supplemented source component
+of colour 1, or a component off it hits $\mathcal B'$.
+As above, the latter case costs $\mathcal E p_0 k(v)$
+by the repeated-pair hit bound at $v$ and the remaining
+gap. On the former event drop the exterior hit condition
+and switch the source pair of colour 1 at $v$.
+
+There is a constraint on the last switch. We must
+preserve the old counts of colour 1 on the tested
+balls, as \emph{individual} counts. On the new side
+write the pair as $zv,vx$. Retain the old counts on
+the first of these at the ball of $z$ and on the
+second at the ball of $x$. On any unused balls retain
+them on the first. Thus ask for a toggle of boundary
+$vx$ containing all units on the tested edges at $x$
+and none on the other original tested balls. A subgraph
+with these requirements exists except with mass
+$\mathcal E p_0 k(v)$. Indeed on the new side start with
+all units of the second colour. Its source component
+misses the balls where the toggle must be empty, and
+the source component of the first misses the ball of
+$x$, except with the indicated error by \eqref{eq:hitbox}
+and \eqref{eq:pchain}. No other single component of
+either colour meets two different tested balls, to this
+same accuracy by exposing the source component and
+using \cref{lem:neutral} with a copy on the complement.
+So one can omit from the second colour the components
+touching the balls where the toggle must be empty, and
+add from the first the components meeting the ball of
+$x$. All these last changes have even boundary. As in
+\eqref{eq:insfull} these colour-dependent choices only
+certify existence. Use a deterministic toggle on the
+labelled total. On the exceptional totals the untested
+masses agree by the ordinary switch. The test at $v$
+needs only the sum and is preserved.
+
+Project the resulting two single currents with the
+original independent colour 2 on its tested balls.
+At $v$ we obtain the two weighted arms. At $z$ the test
+sees an arm from $z$ in the first new colour together
+with the corresponding arm of the original colour 2.
+At $x$ it sees the arm in the second new colour and a
+sourceless current. At any finite end of the unused
+pair away from $z$ it sees a sourceless current and
+an arm. These are precisely the local laws in
+$\mathcal L$. The mass factor from splitting the first
+leg is bounded by $C p_0 k(v)$ by \eqref{eq:pchain}.
+For the second term on the right of \eqref{eq:corehit}
+use the same construction with the roles exchanged.
+If the active end $y$ is weighted, ask for a toggle
+of boundary $vy$ empty on all original tested balls,
+since no ball at $y$ is needed. Use the summed hit
+bound for the source component of $vy$. One can discard
+values of $y$ on any of the original balls at negligible
+cost after switching, by the weighted row bound.
+This proves \eqref{eq:extravisit}.

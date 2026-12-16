@@ -1,0 +1,216 @@
+\subsection{Concentration of a weighted count}
+
+\begin{lemma}\label{lem:occupation}
+Under $\PP^{0*,\varnothing}$ write $C$ for the full cluster of $0$ in
+the sum. For $D=\{v:l\le |v|\le M\}$, $1\le l\le M$, put
+\[
+  N_D=\sum_{v\in D}G(v)\ind_{\{v\in C\}},\qquad
+  b_D=\sum_{v\in D}G(v)^2 .
+\]
+Then $\E N_D=b_D$ and $\Var N_D\le C_0 b_D$, uniformly in the annulus.
+\end{lemma}
+\begin{proof}
+The first identity is \eqref{eq:one} summed over $x$ and divided by $\chi$.
+The corresponding two-site probability is at most
+$(G(u)+G(v))G(v-u)$ by \eqref{eq:two}. Sum over $|u|\le |v|$ and double.
+The term with $G(v)^2 G(u)G(v-u)$ costs $O(b_D)$, since
+$\sum_{|u|\le |v|}G(u)G(v-u)\lesssim 1$ by splitting according as
+$|u|\ge |v|/2$ or $|v-u|\ge |v|/2$ and using \eqref{eq:mms}.
+For the other term fix $u$ and write $k=|u|\ge1$. We claim
+\[
+ \sum_{k\le |v|\le M}G(v)G(v-u)
+ \le \sum_{k\le |v|\le M}G(v)^2+C.
+\]
+The part up to $2k$ costs $O(1)$ by summing $G(v-u)$ there.
+On $|v|>2k$ use $2ab\le a^2+b^2$ and
+$k\le |v-u|\le 2M$. The extra shell $(M,2M]$ costs $O(1)$.
+Multiplying by $G(u)^2$ and doubling gives $b_D^2+O(b_D)$ because
+each sphere has bounded squared mass. This proves the variance estimate.
+\end{proof}
+
+\subsection{A pivotal unit at the field vertex}
+
+Write $N=\log(1/h)$ here. We prove that, for any fixed
+$C_3$, throughout
+\begin{equation}\label{eq:fieldbootstrap}
+    0<t\le h^{2/3},\qquad M_\beta(h)\le C_3(hN)^{1/3},
+\end{equation}
+one has, at points where \eqref{eq:interderiv} holds,
+\begin{equation}\label{eq:magderiv}
+     0\le h\,\partial_\beta M_\beta(h)
+                \lesssim_{C_3} N^{-1/3}M_\beta(h)^2 .
+\end{equation}
+The extra logarithmic factor is necessary for the comparison
+we will make. We always use a finite graph in the current
+argument at $\mathfrak g$. Limits of these estimates use
+first a fixed $h,\beta$ and fixed spatial cutoffs.
+
+Take the graph with added vertex $\mathfrak g$ and
+edge strengths $h$. Here $G^+$ denotes correlations on
+this graph, \emph{not} a choice of boundary spins.
+Thus $G^+(a,\mathfrak g)=M_D(a,h)$ and
+$G^+(a,b)=\av{\sigma_a\sigma_b}_{D,h}$. Use $J^+$ for
+the corresponding disconnection masses. By
+\eqref{eq:bondrule},
+\begin{equation}\label{eq:fieldpiv}
+   h\partial_h G^+(0,e)=h\sum_x
+       \big[J^+(0x,e\mathfrak g)+J^+(0\mathfrak g,ex)\big].
+\end{equation}
+For the first term insert one unit in the first current
+on the edge $x\mathfrak g$. This edge was empty in both
+currents since the original components were disjoint.
+The resulting currents have sources $0\mathfrak g,e\mathfrak g$
+and that edge has a unique unit, whose removal separates
+zero from $\mathfrak g$. It is the last edge of every
+simple path from zero to $\mathfrak g$ in the sum. Hence
+there is at most one such marking even after summing
+over $x$. In fact the correspondence is reversible on
+this pivotal event. The first current's own path forces
+the unique unit to be in it, and the second still joins
+$e$ to $\mathfrak g$ after removal. Also, $0,e$ are
+disconnected on the physical edges in the resulting sum.
+In contrast with \eqref{eq:onepiv} both currents now have
+a source at $\mathfrak g$. If one were to remove a bond
+of arbitrary multiplicity, both currents might cross the
+cut oddly, leaving $e$ on the side of zero. Such a bond is
+excluded by the single-unit condition here. The other term
+is treated by exchange. Consequently the
+right side of \eqref{eq:fieldpiv} is at most
+\begin{equation}\label{eq:fieldpivupper}
+   2 M_D(0,h)M_D(e,h)
+      \PP_D^{0\mathfrak g,e\mathfrak g}(A_s^{\rm phys}),
+\end{equation}
+where $A_s^{\rm phys}$ tests disconnection in $\Lambda_s$
+using only physical edges, for any $s$.
+
+We bound this last probability in the box limit at
+$s=h^{-1/100}$. For a single current from $a=0$ or $e$ to
+$\mathfrak g$ its law on the physical edges in $a+\Lambda_{2s}$
+differs by $O(N^{-1/2})$ in total variation from the
+critical zero-field law $\PP^{a\infty}$ there, in the
+sense of an upper limit as the graph exhausts the lattice.
+We give the proof. Take
+\[
+       \mathcal A=\{z:h^{-1/40}\le |z-a|\le h^{-1/20}\}.
+\]
+On the larger ball of radius $4h^{-1/20}$ about $a$
+the limiting physical correlations satisfy
+\begin{equation}\label{eq:ghostIR}
+ c\langle x-y\rangle^{-2}\le G^+(x,y)
+                    \le C\langle x-y\rangle^{-2}.
+\end{equation}
+Indeed $G_\beta(x,y)\le G^+(x,y)\le G_\beta(x,y)+M_\beta(h)^2$
+by Griffiths and GHS, so use \eqref{eq:fieldbootstrap},
+\eqref{eq:Gcrit} and \eqref{eq:temperatureG}. The latter
+bound is uniform since $t(1+T)\le C h^{2/3}N$ here.
+
+Add a sourceless supplement including the field edges.
+Use the marker
+\[
+       V=b^{-1}\sum_{z\in\mathcal A}
+          G^+(a,z)\ind_{\{z\in C_a\}},\qquad
+          b=\sum_{z\in\mathcal A}G^+(a,z)^2\asymp N,
+\]
+with the limiting correlations in its definition.
+By \eqref{eq:one}, \eqref{eq:two} its mean tends to
+one and its second moment has upper limit at most
+$1+C/b$. In fact for each site the far ratio
+$G^+(z,\mathfrak g)/G^+(a,\mathfrak g)$ in finite
+boxes tends to one, since the limiting magnetisation
+is translation invariant and positive. The proof of
+\cref{lem:occupation} uses only the inverse-square
+upper bound on this range, which is \eqref{eq:ghostIR}.
+Thus inserting $V$ against any test bounded by one
+costs at most $O(N^{-1/2})$ in the upper limit.
+
+At a marked visit to $z$ switch $z,\mathfrak g$ without
+using the tested physical edges. On the new side with
+sources $az,z\mathfrak g$, failure of such a switch
+requires that the single $z\mathfrak g$ component
+hit $a+\Lambda_{2s}$. Indeed a path in this component
+avoiding the tested box suffices for existence, and
+the actual switch is chosen from the labelled total.
+By \eqref{eq:one} the upper limit of the hit probability
+is at most
+\[
+      \sum_{u\in a+\Lambda_{2s}}G^+(z,u)
+              \lesssim s^4 h^{1/20}\lesssim h^{1/100}.
+\]
+Again the ratios to the field vertex tend to one. The
+tested law after insertion is therefore, up to the
+stated errors, a mixture of $az$ current laws with
+weights $G^+(a,z)^2/b$.
+
+These $az$ laws can use the zero-field graph to negligible
+error in powers of $1/N$ on the tested edges. For clarity
+apply \eqref{eq:sgdom} decreasing all field couplings
+to zero. The logarithm of the ratio there is at most
+$C s^4 M_\beta(h)^2$: interpolate instead the tested
+physical edges from zero to full strength and subtract
+the logarithms of the two partition ratios. Each integrand
+is bounded by the difference of two physical correlations
+with and without field, at most $M_\beta(h)^2$ by GHS
+and Griffiths, including at interpolated couplings.
+The total mass difference is also at most $M_\beta(h)^2$
+for sources $az$. Divide by the zero-field mass in the
+limit, at least $c h^{1/10}$ by \eqref{eq:Gcrit} and
+\eqref{eq:temperatureG}, and use the total variation
+comparison after \eqref{eq:sgcost}. Finally
+\cref{lem:tempTV} and the critical endpoint comparison
+in \cref{sec:avoidance} replace each zero-field $az$
+law by $\PP^{a\infty}$ with error smaller than every
+inverse power of $N$. The logarithmic gaps are fixed
+fractions of $N$ and the outer radii are well below
+$t^{-1/2}$. This proves the asserted comparison.
+
+Apply it independently to the two currents in
+\eqref{eq:fieldpivupper}. The upper limit of the probability
+there is at most $q_s^\circ+C N^{-1/2}\lesssim N^{-1/3}$
+by \cref{thm:inbubble}. The left side of
+\eqref{eq:fieldpiv} converges by the domination following
+\eqref{eq:realbond}. Sum over the four positive
+directions in \eqref{eq:interderiv}. This proves
+\eqref{eq:magderiv}.
+
+\subsection{Completion of the field limit}
+\begin{proof}[Proof of \cref{thm:field}]
+It remains to treat $t/h^{2/3}\to0$. For fixed
+$0<\epsilon<1$ start at $t_0=\epsilon h^{2/3}$.
+By \eqref{eq:subcubic},
+$M_{\beta_c-t_0}(h)/(hN)^{1/3}\to z_\epsilon$, where
+$z_\epsilon$ is the unique positive root of
+\[
+       1=\epsilon A^{-1}(3/2)^{1/3} z_\epsilon
+                                  +z_\epsilon^3/(6 b_*).
+\]
+This follows since $T_0/N\to2/3$ and the cubic is
+strictly increasing on the positive axis.
+Thus $z_\epsilon\to z_0=(6b_*)^{1/3}$ as
+$\epsilon\downarrow0$. Fix $C_3=4z_0$.
+As long as \eqref{eq:fieldbootstrap} holds from that
+starting point, integration of \eqref{eq:magderiv}
+gives for every subsequent $\beta<\beta_c$,
+\[
+    0\le (hN)^{1/3}\left(\frac1{M_{\beta_c-t_0}(h)}
+                       -\frac1{M_\beta(h)}\right)
+                        \le C(C_3)\epsilon .
+\]
+Take $\epsilon$ small enough to keep the right side
+below $1/(4z_0)$. For small $h$ this prevents a first
+exit from the bound on $M$, by continuity on subcritical
+intervals. The estimate extends to the critical point
+by monotone convergence. Taking the field limit and then
+$\epsilon\downarrow0$ proves \eqref{eq:magcritical}
+also along all sequences with $t/h^{2/3}\to0$.
+In this range $\ell/N\to2/3$ and the linear term in
+\eqref{eq:eos} is negligible.
+
+Finally, $M_\beta(h)$ is concave in $h$. In this same
+regime, at fields $a h$ for any fixed $a>0$, the ratio
+$M_\beta(a h)/M_\beta(h)$ tends to $a^{1/3}$. Use the
+chords at $(1\pm\epsilon)h$ and let $\epsilon\downarrow0$
+to obtain $\chi_h\sim M_\beta(h)/(3h)$. This gives
+\eqref{eq:eosd}. Every sequence has a subsequence either
+in this regime or with $h/t^{3/2}$ bounded. The preceding
+arguments therefore give both uniform assertions.
+\end{proof}

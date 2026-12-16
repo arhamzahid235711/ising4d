@@ -1,0 +1,398 @@
+\section{A smaller mixing error for distant endpoints}\label{sec:strongmix}
+Our purpose is to get an additive error smaller than the lower bound
+in \eqref{eq:upper} when $N$ is a small fixed power of $1/t$.
+We first identify the loss in the two-visit estimate. It can be
+bounded by the four-point interaction against three propagators.
+The resulting estimate on a second moment will be used with three
+successive insertions of visits.
+
+\begin{theorem}\label{thm:strongmix}
+There are constants $\delta,\zeta>0$ such that, with the root at $0$,
+$2\le n\le N^\delta$, $N\le R_*$ and $N\le |y|\le 2R_*$, one has
+\begin{align}
+ |\PP^{0y}(I)-\PP^{0*}(I)|&\le C(\log N)^{-1-\zeta},\label{eq:betterend}\\
+ |\PP(I\cap O)-\PP(I)\PP(O)|&\le C(\log N)^{-1-\zeta}\label{eq:bettercov}
+\end{align}
+for any events $I,O$ on the edges inside $\Lambda_n$ and with both
+ends outside $\Lambda_N$, respectively. In \eqref{eq:bettercov}
+one can take either of the two laws. The constants in the estimates
+do not depend on the events.
+\end{theorem}
+
+\subsection{An exchange between a marked loop and a source cluster}
+Write $A_C(x,y)=G(x,y)-G_{C^c}(x,y)$ as in \cref{sec:clocks}.
+At sites $b,c$, the difference between the two-chain upper bound
+\eqref{eq:two} for $0,y$ and the actual unnormalised two-visit mass is
+\begin{equation}\label{eq:loss}
+ D(b,c;y)=\E^{\varnothing,\varnothing}
+                [A_{C_c}(0,b) A_{C_c}(b,y)] .
+\end{equation}
+In fact the proof of \eqref{eq:two} used only the inequality
+$r_1r_2\ge r_1+r_2-1$ on the event $b\notin C_c$. When $b\in C_c$
+both ratios vanish and each of the two individual visit probabilities
+counts this event once. Expanding gives \eqref{eq:loss} on the whole
+space. Equivalently subtract the exact disconnection contribution
+$\E[G_{C_c^c}(0,b)G_{C_c^c}(b,y)]$ from $G(0,b)G(b,y)$
+and expand the two factors. In particular $D$ is at most either
+chain separately, since $A_{C_c}\le G$.
+
+For each $p$ we also have
+\begin{align}
+ \E^{\varnothing,\varnothing}[
+     \ind_{\{p\in C_c\}} A_{C_c}(b,y)]
+   &=G(c,p)^2 G(b,y)
+     -\sum_K W^{by}(K)G_{K^c}(c,p)^2\notag\\
+   &\le 2G(c,p) I(b,y;c,p).\label{eq:loopresponse}
+\end{align}
+Indeed, for the subtracted term use sources $by,\varnothing$ with
+$c$ separated from $b$ and $p$ in the component of $c$. Condition
+first on the component of $c$, or instead first on the component of
+$b$. In its complement the probability of the visit to $p$ is a
+squared correlation. Factoring the difference of squares gives
+the inequality by
+$\sum_K W^{by}(K)A_K(c,p)=I(b,y;c,p)$, which follows by the
+same conditioning. Together with \eqref{eq:hole}, this yields
+\begin{equation}\label{eq:lossbound}
+ D(b,c;y)\le 2\sum_p G(p)G(p,b)G(p,c) I(b,y;c,p).
+\end{equation}
+
+\subsection{The size of the loss on a collection of shells}
+We detail choices of scales because the proof will use local
+versions of the visits as tests in a later insertion.
+Let $L$ be large with $L^{10^5}\le R_*$. Use the records of
+\cref{sec:mix}, now with $L^{2/3}\le 2^i\le L$, retaining the notation
+$D_i,r_i,g_i$ and $s_i=\sum_{b\in D_i}G(b)$. Thus
+$\sqrt L\le r_i$, $s_i\asymp r_i^4g_i$ and the number $h$ of
+records used is comparable to $\log L$.
+Let $Y$ be either a deterministic endpoint with
+$L^{5000}\le |Y|\le 2R_*$, or $*$.
+Use $\overline D(b,c;Y)=D(b,c;Y)/G(Y)$ for a deterministic
+endpoint and $\overline D(b,c;*)=\sum_y D(b,c;y)/\chi$ otherwise.
+Similarly put $f_Y(z)=G(z,Y)/G(Y)$ or $f_*(z)=1$.
+Define the raw marker
+\[
+ V_L=h^{-1}\sum_i |C_0\cap D_i|/s_i
+ \quad\text{under }\PP^{0Y,\varnothing}.
+\]
+
+\begin{proposition}\label{prop:stableV}
+There are constants $\nu>0$ and $d_L\in[0,C/\log L]$ (the latter may
+depend on $\beta$) such that uniformly over $Y$ as above,
+\[
+ \E^{0Y,\varnothing}(1-V_L)^2=d_L+O((\log L)^{-1-\nu}).
+\]
+\end{proposition}
+\begin{proof}
+For $i\le j$ let $E_{ij}$ be the sum of $\overline D(b,c;Y)$ over
+$b\in D_i,c\in D_j$, divided by $s_i s_j$. We already have
+$E_{ij}\lesssim 2^{-(j-i)}$ by bounding the loss by the smaller
+of the two chains, as in the second moment computation of
+\cref{lem:mix}. We will prove for some $\nu_0>0$,
+\begin{equation}\label{eq:lossgain}
+ E_{ij}\lesssim 2^{4(j-i)}(\log L)^{-\nu_0}.
+\end{equation}
+
+Put $R=r_j$ and $a=R^2g_j$. We have $c/\log R\le a\le C$ by
+\eqref{eq:dp} and \eqref{eq:mms}. For $M\ge R$,
+\begin{equation}\label{eq:largeG}
+ S_M\lesssim aM^2,\qquad G(z)\lesssim a |z|^{-2}
+       \quad (|z|\ge R).
+\end{equation}
+The first uses the record property and \eqref{eq:slidU}, and the
+second follows from $|z|^4 G(z)\lesssim S_{|z|}$ by \eqref{eq:mms}.
+We also have
+\begin{equation}\label{eq:fremote}
+ |f_Y(z)-1|\le C L^{-10}\quad(|z|\le 2L^2),\qquad
+ \sum_{|z|\le M} f_Y(z)\lesssim M^4(1+\log(2+M))
+ \quad(M\ge1).
+\end{equation}
+For a fixed endpoint use \eqref{eq:grad} and its lower bound from
+\eqref{eq:dp}. In the sum, if $|Y|\le2M$ use the infrared bound
+on the numerator, otherwise bound the ratio by
+$1+CM\log(2+|Y|)/|Y|$ using \eqref{eq:grad} when $|Y|>4M$
+and \eqref{eq:mms} for the intervening factor of two.
+
+Apply \eqref{eq:ag} with terminals $(b,y;c,p)$, using $G_{K^c}(z,p)
+\le G(z,p)$ and leaving the disconnection probability for the
+other depleted factor. This gives, after the normalisation in
+$\overline D$,
+\begin{equation}\label{eq:localtree}
+ \overline D(b,c;Y)
+ \lesssim \sum_{p,z} G(p)G(p,b)G(p,c)G(p,z)G(z,b)G(z,c) f_Y(z)
+ \,\psi(z;b,c),
+\end{equation}
+where $\psi=1$ except that we can take
+$\psi=(\log L)^{-\nu_0}$ when
+\[
+ |z|\le R^2,\qquad \min(|z-b|,|z-c|)\ge\sqrt R.
+\]
+Indeed the contact term in \eqref{eq:ag} is included by $z=b$.
+For a bond $(u,z)$ replace $G(b,u)$ by $C G(b,z)$ using
+Griffiths. In the indicated range the probability in question is
+$\PP^{ub,zc}(u\nlink z)$. Restrict disconnection to the box of
+radius $R^\kappa$ around $u$, with $\kappa>0$ sufficiently small,
+and use \cref{lem:mix} with outer radius $\lfloor \sqrt R/4\rfloor$
+to replace both remote endpoints. This costs $O((\log L)^{-1/2})$.
+By \cref{thm:power} and \cref{thm:bubble}, the resulting probability
+is $O((\log L)^{-\nu_0})$ for some $\nu_0>0$.
+To justify this last step at a truncated radius $r=R^\kappa$,
+use \eqref{eq:bcompare} and \cref{thm:bubble} at
+$t'=r^{-10}\ge t$, then monotonicity in $\beta$ for $B_r$.
+This reasoning uses only the earlier mixing bound.
+
+Here are the summation details for \eqref{eq:localtree}.
+For $|p|,|z|\le16R$ put $H=G\ind_{\Lambda_{40R}}$.
+Summing freely over $b,c$ after this truncation, the cost without
+$\psi$ is bounded by
+\[
+ C\|H\|_1\sum_x H(x)(H*H)(x)^2
+ \le C\|H\|_1\|H\|_{5/3}^5\lesssim a^2 R^4.
+\]
+For the middle estimate use Young with convolution exponent $5$.
+For the last one $\|H\|_{5/3}\lesssim a^{1/5} R^{2/5}$, by
+summing the infrared bound up to $R\sqrt a$ and using
+$\|H\|_1\lesssim aR^2$ times the supremum of $G^{2/3}$ beyond
+it in the sum of $H^{5/3}$. The contributions with
+$|z-b|<\sqrt R$ or $|z-c|<\sqrt R$ gain a power of $R$ by
+replacing one of the $5/3$ norms by $O(R^{1/5})$.
+Thus this part costs at most $C a^2 R^4 (\log L)^{-\nu_0}$.
+
+
+For the other terms group $p,z$ in dyadic shells of outer radii
+$P,Z$ starting with the balls of radius $4R$. Write
+$\ell_Z=1+\ind_{\{Z>R^2\}}\log(2+Z)$.
+Without $\psi$ the contribution of a shell pair with
+$\max(P,Z)>16R$ is bounded by
+\begin{equation}\label{eq:shellpair}
+ C a^6 R^8 \ell_Z P^{-2} \max(P,Z)^{-2}.
+\end{equation}
+For both radii larger than $4R$, bound
+$G(p)G(p,b)G(p,c)G(z,b)G(z,c)$ by $Ca^5 P^{-6}Z^{-4}$.
+For each $z$ the sum of $G(p,z)$ over the $p$ shell is at most
+$CaP^4/\max(P,Z)^2$ by \eqref{eq:largeG}, distinguishing
+$Z\le4P$ and $Z>4P$. Sum $f_Y(z)$ by \eqref{eq:fremote} and
+count the choices of $b,c$. For the inner $p$ ball, sum
+$G(p,b),G(p,c)$ over $b,c$ first and then $G(p)$, at cost
+$C(aR^2)^3$, bounding the three legs from $z$ by $Ca/Z^2$ each.
+For the inner $z$ ball use $f_Y(z)\lesssim1$, sum the two legs to
+$b,c$ at cost $C(aR^2)^2$ for each $z$, and bound the four legs
+from $p$ by $Ca/P^2$ each. These are also \eqref{eq:shellpair}.
+For $Z\le R^2$ this bound enjoys the additional factor
+$(\log L)^{-\nu_0}$ from $\psi$ unless $Z=4R$.
+In the latter case the bad short legs have a power saving
+by $\sum_{|x|\le\sqrt R}G(x)\lesssim R$.
+The geometric sum of \eqref{eq:shellpair} over $Z>R^2$ is
+$O(a^6 R^2\log R)$. We conclude that the full cost is
+$O(a^2 R^4(\log L)^{-\nu_0})$, as $a$ is bounded.
+Since $s_i s_j\gtrsim 2^{-4(j-i)}a^2 R^4$, this is \eqref{eq:lossgain}.
+
+Interpolating the two estimates on $E_{ij}$, for instance by
+raising \eqref{eq:lossgain} to the power $1/10$ and the earlier
+estimate to $9/10$, gives
+\[
+  E_{ij}\lesssim 2^{-(j-i)/2}(\log L)^{-\nu_0/10}.
+\]
+The total loss in the second moment of $V_L$ is
+$O((\log L)^{-1-\nu_0/10})$. All chain terms are independent
+of $Y$ to error $O(L^{-10})$ after summing, by \eqref{eq:fremote}
+and the bounded second-moment chain sum of \cref{lem:mix}.
+The same holds for the first moment. We can thus take $d_L$ to
+be $\E^{0*,\varnothing}(1-V_L)^2$ and $\nu=\nu_0/10$.
+\end{proof}
+
+\subsection{Localisation and a weighted second moment}
+The following estimates specify the errors when earlier insertions
+are included in the test. The scale $L$ and the choices of $Y$ are
+as in \cref{prop:stableV}. Let
+\[
+   V_L^{\rm loc}=h^{-1}\sum_i |T_{L^{200}}(0)\cap D_i|/s_i .
+\]
+For deterministic or weighted $Y$ the probability of any discrepancy
+from $V_L$ is $O(L^{-20})$ by \cref{lem:detour}. For a deterministic
+endpoint the same proof works since $G(v,Y)/G(Y)\lesssim1$ at
+all the possible return sites $|v|\le L^{200}$, by
+\eqref{eq:grad} and \eqref{eq:dp}. In particular
+$V_L^{\rm loc}\le V_L\le L^3$ for large $L$, and the proposition
+applies equally to $V_L^{\rm loc}$.
+
+Use a test $F$ on the first current inside a box of radius
+$m\le L^{1/1000}$, allowing additional independent randomness
+averaged out in this test. Let $F_b=\E^{0b} F$.
+For $|F|\le1$ and an event $O$ on the first current outside a box
+of radius $N$ with $L^{5000}\le N\le R_*$ and $|Y|\ge N$ in the
+deterministic case,
+\begin{equation}\label{eq:insfull}
+ \E^{0Y,\varnothing}[F\ind_O V_L]
+   =\sum_b \mu(b) F_b\,\PP^{bY}(O)+O(L^{-1/4}),\qquad
+ \mu(b)=\frac{G(b)}{hs_i}\quad(b\in D_i).
+\end{equation}
+The formula holds for $V_L^{\rm loc}$ and
+$\min(V_L^{\rm loc},L^{1/10})$ as well, with error $O(L^{-1/10})$.
+Indeed perform the constrained switch in \cref{lem:mix} with
+the exterior of $\Lambda_{\lfloor N/2\rfloor}$. The short component
+error is bounded by $C/(NG(b))$, the long component error by
+$C m^4/r_i^2$, and the nonroot error by $C m^3/N$.
+For a weighted endpoint the extra cost is $C N^2/\chi$.
+Use \eqref{eq:fremote} to remove the endpoint ratio.
+For the capped version use $\E V_L^2\lesssim1$.
+If $O$ is sure, the same estimates hold with $N=L^{5000}$
+even when the deterministic endpoint is smaller than the eventual
+outer radius used in \cref{thm:strongmix}.
+
+For $0\le F\le1$ let $W_L=\min(V_L^{\rm loc},L^{1/10})$. We claim
+\begin{equation}\label{eq:inssecond}
+ \E^{0Y,\varnothing}[F W_L^2]
+   \le (1+C/\log L)\sup_{b\in\cup_i D_i} F_b+O(L^{-1/4}).
+\end{equation}
+Define $V_L'$ like $V_L$ but using sites joined to $Y$ without
+traversing any inner edge of $\Lambda_m$, with the realised
+endpoint for $*$. Then $0\le V_L'\le V_L$, and the switch
+on each such visit gives
+$\E(V_L-V_L')\lesssim L^{-1}m^4$, by the bound on the
+$ bY$ source component hitting the inner box as above.
+Since $(\min(z,L^{1/10}))^2$ is $2L^{1/10}$-Lipschitz on
+$\R_+$, it suffices to bound the second moment using $V_L'$.
+
+For $b,c$ in the square with $|b|\le|c|$, switch $b,Y$ off
+the inner edges, retaining $c\link b$. The cost is at most
+the left hand side of \eqref{eq:testtwo} with root zero,
+divided by $G(Y)$ or summed over endpoints and divided by $\chi$.
+For $*$, endpoints $0,b,c$ can be discarded before this step at
+cost $O(L^{10}/\chi)$ even after summing, by $V_L\le L^3$
+and the cardinality of the shells. Use \eqref{eq:testtwo} with
+$F$ by layer integration. Its two chain terms have normalised
+sum at most $1+C/\log L$ before inserting $\sup F_b$, as shown
+in \cref{lem:mix}. For shells $i\le j$ the remaining terms after
+division by $s_i s_j$ cost at most
+\[
+ C m^4(\log L)^3/r_j^2
+\]
+by $s_i\gtrsim r_i^2/\log L$, $s_j\gtrsim r_j^2/\log L$
+and \eqref{eq:fremote}. This is enough for \eqref{eq:inssecond}.
+
+
+\subsection{Three successive insertions}
+\begin{proof}[Proof of \cref{thm:strongmix}]
+Take $L_3=N^{1/10^6}$, $L_2=L_3^{1/10^6}$,
+$L_1=L_2^{1/10^6}$, and choose $\delta>0$ so small that
+$n\le L_1^{1/1000}$. Real radii can be used by the rounding convention.
+For each scale use a separate independent sourceless current to
+supplement the same first current. Write
+\[
+ V_1=V_{L_1}^{\rm loc},\qquad V_2=W_{L_2},\qquad V_3=V_{L_3},
+ \qquad P_j=\prod_{l<j}(1-V_l).
+\]
+When $j=1,2,3$, the preceding product is an inner test at scale $L_j$,
+and its supremum norm is at most $C L_j^{1/1000}$.
+The same bound holds for $(1-V_1)^2$ at scale $L_2$.
+All negative powers saved below are fixed powers of $N$, however
+small. The logarithms of the three scales are comparable to $\log N$.
+
+We have
+\begin{equation}\label{eq:productV}
+ \E^{0Y}[(1-V_1)^2(1-V_2)^2]\lesssim
+             (\log N)^{-1-\nu'}
+\end{equation}
+for $\nu'=\min(\nu,1)$, where expectations include the supplements.
+Indeed take $F=(1-V_1)^2$, after averaging the first supplement.
+By \cref{prop:stableV} and localisation,
+$\E^{0Y}F$ and all $F_b$ used at the second scale equal
+$d_{L_1}+O((\log N)^{-1-\nu})$.
+Expand $(1-V_2)^2$ and apply \eqref{eq:insfull} with $O$ sure
+and \eqref{eq:inssecond}, multiplying their errors by $\|F\|_\infty$.
+The coefficient of $d_{L_1}$ is bounded above by $C/\log N$.
+This proves \eqref{eq:productV}. By Cauchy--Schwarz and the raw
+marker estimate at scale $L_3$,
+\[
+ \E^{0Y}|P_4|\lesssim(\log N)^{-1-\nu'/2}.
+\]
+
+Use $1=P_4+\sum_{j=1}^3 P_j V_j$. Put
+$F_{j,b}=\E^{0b}[\ind_I P_j]$ and
+$B_j=\sum_b\mu_j(b)F_{j,b}$ where $\mu_j$ is the law in
+\eqref{eq:insfull} at scale $L_j$.
+Taking $O$ sure in that equation gives
+\[
+ \PP^{0Y}(I)=\sum_{j=1}^3 B_j+O((\log N)^{-1-\nu'/2}).
+\]
+The $B_j$ are independent of the choice of remote endpoint.
+This proves \eqref{eq:betterend} with $\zeta=\nu'/2$.
+
+For clarity, apply \eqref{eq:betterend} at the smaller outer radius
+$\lfloor L_1^{1/3}\rfloor$ when comparing endpoints in the three
+marking ranges. This is valid after decreasing the exponent on $n$
+in the covariance assertion. It gives
+$B_1=\PP^{0Y}(I)+O((\log N)^{-1-\zeta})$.
+For $j=2,3$ and every $b$ in the $j$th range we have
+\[
+ F_{j,b}=\PP^{0b}(I)-\sum_{l<j} B_l+O(N^{-c})
+\]
+by expanding $P_j$ and using \eqref{eq:insfull} at each earlier scale
+with the endpoint $b$. Thus first $F_{2,b}$ and $B_2$, then $F_{3,b}$,
+are $O((\log N)^{-1-\zeta})$. Now apply \eqref{eq:insfull} to
+the full identity for $1$ with both tests. Only the first marking range
+is needed to the stated accuracy, giving
+\[
+ \PP^{0Y}(I\cap O)
+   =\PP^{0Y}(I)\sum_b \mu_1(b)\PP^{bY}(O)
+        +O((\log N)^{-1-\zeta}).
+\]
+Taking $I$ sure identifies the sum up to the same error.
+This proves \eqref{eq:bettercov}. A common smaller exponent $\delta$
+works for both claims.
+\end{proof}
+
+
+\subsection{Transferring a small probability through the critical limit}
+\begin{corollary}\label{cor:critratio}
+There are constants $\delta_0,\zeta>0$ such that, uniformly in
+$2\le R\le t^{-\delta_0}$,
+\[
+ |q_R-q_R^\circ|\le C T^{-1-\zeta},\qquad
+ \frac{q_R}{q_R^\circ}=1+O(T^{-\zeta}).
+\]
+Consequently $F'(t)\le 8q_R^\circ(1+O(T^{-\zeta}))$ in this range.
+\end{corollary}
+\begin{proof}
+Let $N=\lfloor t^{-1/100}\rfloor$ and choose a deterministic
+endpoint at distance $2N$ from the root. By \eqref{eq:betterend}
+at radius $N$, both the subcritical weighted endpoint and its
+incipient limit can be replaced by this endpoint at their respective
+temperatures, to error $O(T^{-1-\zeta})$ on every test supported
+in the box of radius $2R$, provided $2R\le N^\delta$.
+For the incipient limit apply \eqref{eq:betterend} at fixed $N$
+and take the temperature limit.
+
+Here is a direct comparison between the two fixed-endpoint laws.
+Let $E$ be the inner edge set, and $F$ any test with values in $[0,1]$
+on $E$. In a free box $D$ the expectation under sources $0y$ is
+\[
+ \frac{Z^\varnothing_{D,\,E\ {\rm removed}}}
+      {Z^\varnothing_D G_D(0,y)}
+ \sum_{\eta\ {\rm on}\ E} w(\eta) F(\eta)
+   \av{\sigma_{0y\triangle\partial\eta}}_{D,\,E\ {\rm removed}}.
+\]
+The sum is nondecreasing in $\beta$ by Griffiths. The logarithm of the
+first partition ratio decreases between $\beta_c-t$ and $\beta_c$
+by at most $C|E|t(1+T)$. In fact its negative derivative is a sum
+of bond correlations on $E$ and differences of bond correlations
+elsewhere. Interpolating the $E$ couplings for the differences,
+the sum of covariances for each interpolated bond is bounded by
+$8B_\infty(\beta)$ by \cref{sec:inputs} and Griffiths. Integrate
+\eqref{eq:upper}. Also the increase of $G_D(0,y)$ is bounded by
+$Ct(1+T)$ by the same argument. Take boxes to infinity, using
+$G(0,y)\gtrsim N^{-2}/\log N$ at the lower temperature.
+Applying the one-sided comparison to both $F$ and $1-F$
+bounds the absolute difference of probabilities by
+\[
+ C t(1+T)\big(|E|+N^2\log N\big)
+\]
+for small enough $t$. This is a power error.
+Apply the three comparisons independently to each current,
+translating the root and its chosen endpoint as necessary.
+This proves the first assertion with, for example,
+$\delta_0=\min(\delta,1)/200$ after decreasing it slightly
+to absorb rounding. Since $q_R\ge q_\infty\gtrsim1/T$ by
+\eqref{eq:upper}, the other assertions follow.
+\end{proof}
+

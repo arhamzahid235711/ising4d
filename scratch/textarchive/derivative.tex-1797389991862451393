@@ -1,0 +1,277 @@
+\section{Differential scale equations}\label{sec:differential}
+
+A dot denotes the derivative with respect to $\log\chi$,
+at zero field. All constants in the following statements
+use the unit nearest-neighbour normalisation.
+
+\begin{theorem}\label{thm:dotflow}
+For $N=\log\chi$, $q=q_\infty$ and $B=B_\infty$,
+\begin{align}
+     \dot g&=-3b_*g^2+O_{\log}(g^3),&
+     \dot q/q&=-b_*g+O_{\log}(g^2),\label{eq:dotflow}\\
+     \dot B&=b_*+O_{\log}(g),&
+     \dot D&=O_{\log}(g^2).\label{eq:dotspace}
+\end{align}
+Consequently as $t\downarrow0$,
+\begin{align}
+ D&=D_*+O_{\log}(1/N),&
+ B&=b_*N+O_{\log}(1),\notag\\
+ g&=\frac{1}{3 b_* N}+O_{\log}(N^{-2}),&
+ q&=Q(b_* N)^{-1/3}\left(1+O_{\log}(1/N)\right).
+                                                   \label{eq:secondrate}
+\end{align}
+In \cref{thm:main} the relative errors may be taken
+to be $O((\log T)^C/T)$ for some fixed finite $C$.
+\end{theorem}
+
+\subsection{The two derivatives in terms of $T_3$}
+
+The disjoint component probability in
+\eqref{eq:costunder} gives the exact identity
+\begin{equation}\label{eq:gfieldder}
+      4g+\dot g=\chi^{-1}\E_{\mathscr J}
+                \big[4a(K)-D(K,L;h^*,h^*)\big],
+\end{equation}
+where $D(K,L;\cdot,\cdot)$ is the difference
+\eqref{eq:mixed}, distinct from the scalar moment ratio $D$.
+We verify this by a small uniform field $h$.
+In the notation of \cref{sec:field}, \eqref{eq:realcov}
+gives
+\[
+  M(h)=\chi h-\tfrac13\chi^4g h^3+o(h^3).
+\]
+Indeed $2R(K,h)/h^2$ tends to $\chi^2 a(K)$ and is
+bounded by $\chi^2 |K|$ by \eqref{eq:presscomp} and
+\eqref{eq:hole}. Integrate the covariance row in the
+field using dominated convergence. The same computation
+on the depleted graph gives
+\begin{align*}
+ M_{K^c}(e,h)
+    &=\chi m_K(e) h\\
+    &\quad-\tfrac13\chi^3 h^3
+        \sum_L W_{K^c}^{e*}(L)
+               \big(a(K\cup L)-a(K)\big)+o(h^3).
+\end{align*}
+Here the row sums use the full $\chi$ in every terminal
+weight, and the difference of the two $a$'s is the
+response to deleting $L$ on that graph. Both expansions
+hold with the quotient after subtracting the linear
+term and dividing by $h^3$ bounded uniformly on compact
+subcritical intervals, including uniformly in $K$ in
+the second expansion by \eqref{eq:one} and Griffiths.
+
+Now use \eqref{eq:interderiv} and \eqref{eq:realbond}
+to write
+\[
+ \partial_\beta M(h)=
+           8\chi\,\E_W e^{-2R(K,h)} M_{K^c}(e,h)
+\]
+in integrated form. The linear coefficient gives
+$\partial_\beta\chi=8\chi^2 q$. The coefficient of
+$-h^3/3$ gives
+\[
+ \partial_\beta(\chi^4g)=
+   8\chi^4 q\,\E_{\mathscr J}
+       [3a(K)+a(K\cup L)-a(K)] .
+\]
+For this passage subtract the integrated linear identity
+first. The bounds above and $\E_W |K|=\chi$ dominate the
+remaining terms on compact intervals. The limiting
+integrands are continuous by truncating the endpoints
+and component sizes in the zero-field measures. In detail,
+$\mathscr J$ before division by $q$ has marginals dominated
+by the respective supplemented measures and the costs
+are bounded by $C(|K|+|L|)$, with uniformly bounded second
+moments there. All finite-set responses are continuous
+by \eqref{eq:hole} and continuity at fixed terminals.
+This verifies ordinary differentiability. Divide by
+$8\chi^5 q$ and exchange $K,L$ in the expectation by
+symmetry to obtain \eqref{eq:gfieldder}. By
+\eqref{eq:mixstar} and \eqref{eq:costunder} this gives
+\begin{equation}\label{eq:prederg}
+                \dot g=-6g^2 T_3/\chi+O_{\log}(g^3).
+\end{equation}
+
+For the other derivative use the product $\chi^2 q$
+before normalising the two terminal sums. Its temperature
+derivative divided by $\chi^2$ is
+\begin{equation}\label{eq:derqexact}
+  8\chi q(2q+\dot q)=\sum_{u\in\Z^4}
+         \sum_{f\in\{e_1,\ldots,e_4\}}
+     \partial_{J_{u,u+f}} J(0*,e*) .
+\end{equation}
+The right side holds the normalisers at their value at
+the indicated temperature. This follows from finite-box
+differentiation and \cref{lem:mixbond}. The absolute
+bounds by full products and by \eqref{eq:crudemixed}
+are summable on compact subcritical intervals even
+after the two endpoint sums. Indeed the two outer
+terminals can be summed using finite susceptibility
+and the two legs ending at $u,u+f$ have convolution
+bounded by $B$. The same bounds apply before the limit
+and give the derivative as above. The sum of the signed
+terms in \eqref{eq:derqexact} is $O(q^2 g^2\chi)$
+by \eqref{eq:mixpair}.
+
+Consider one of the other terms for fixed $f$:
+\[
+ \begin{split}
+ \sum_u \mathscr T(0u,e*,(u+f)*)
+   &=\sum_{u,K} W^{0u}(K)
+      \big[m_K(e)m_K(u+f)\\
+   &\hspace{42mm}-I_{K^c}(e,h^*;u+f,h^*)\big].
+ \end{split}
+\]
+The first part is $\chi q^2(1+O_{\log}(g^2))$
+by \eqref{eq:twoendcancel}. The interaction term,
+summed in $u,K$, is
+\begin{equation}\label{eq:remaineq}
+                 q^2g\,[T_3+O_{\log}(g\chi)] .
+\end{equation}
+In fact use \eqref{eq:exchangeI} on the complement of
+$K$, telescope the response at $z$ in the component
+from $e$ to $*$ there, and use \eqref{eq:chargeexact}.
+The endpoint correction, at $z=u+f$, costs at most
+$B/\chi$ after summation. The overall majorant at
+$u,z$ is $G(u)G(e,z)G(z,u+f)$ by the visit and hole
+bounds. The discarded close and distant sites therefore
+cost $\mathcal E\chi$ as for $P_3$ in \eqref{eq:kernelpair}.
+Use \cref{prop:product} on the remainder with ordinary
+bonds at $0,u$ and an integrated one at $z$. The first
+component $0u$ is removed for each later factor. The
+second, $e*$ marked at $z$, contributes its earlier
+part to the two mutually disjoint factors of the response
+at $z$. There are two assignments of ends there. This
+gives \eqref{eq:remaineq}.
+All four triple terms have the same resulting estimate
+by translation, allowing signs on the directions.
+Summation over the four choices of $f$ now gives
+\begin{equation}\label{eq:prederq}
+           \dot q/q=-2g T_3/\chi+O_{\log}(g^2).
+\end{equation}
+In particular the sums in the two derivatives have
+the same spatial coefficient $T_3/\chi$ before taking
+a limit.
+
+
+\subsection{The rate for the spatial coefficients}
+
+The variation estimate \eqref{eq:TVsharp} also holds with
+right side $O_{\log}(g^2)$ on tests bounded by
+$1+\|X-Y\|_2^2/\chi$. Indeed on $|X-Y|\le RH$ use
+the bound on the test, and in the remaining tail use
+\eqref{eq:pointtail} and the polynomial cost of $1/q$.
+Thus \eqref{eq:dchi} gives $\dot D=O_{\log}(g^2)$ and
+integration, using the already known limit, gives
+$D-D_*=O_{\log}(1/N)$.
+
+We claim
+\begin{equation}\label{eq:dotbubble}
+                 \dot B=2T_3/\chi+O_{\log}(g).
+\end{equation}
+Apply \eqref{eq:dchi} to the derivative of the bubble,
+with test $\chi G(X-Y)$ and final multiplier two.
+The derivative is justified by the same compact-interval
+domination used for \eqref{eq:dchi}. On
+$|X-Y|\ge R\sqrt{g}$ this test is bounded by $C/g$.
+Use \eqref{eq:TVsharp} there.
+On $|X-Y|<R\sqrt{g}$ its unrestricted expectation is
+$O_{\log}(g)$ by
+\[
+   \sum_z G(z) G(z+v)\lesssim 1+
+               \log_+(R/\langle v\rangle)
+\]
+as in \eqref{eq:logconv}. Indeed the difference distribution
+has this bound shifted by one step and divided by $\chi^2$.
+Summing against $\chi G$ in dyadic shells gives
+$C g(1+\log(1/g))$.
+
+To get the same upper bound on disconnection after
+division by $q$, first take realised terminal legs of
+length between $L_1$ and $RH$, with correlations at
+least $N^{-M}$ times their inverse-square majorants.
+Conditionally on these terminals the probability of
+disconnection is at most $Cq$ by relaxing to a local
+test with radius $L_{1100}$, applying \cref{thm:fastmix}
+to both currents to replace the terminals, and using
+\eqref{eq:nearsharpq}. The excluded mass of each terminal
+before conditioning is negligible for the distance cutoffs
+by \eqref{eq:pointtail}, and of arbitrarily high polynomial
+accuracy for the lower cutoff on the leg by summation of
+$p$, choosing $M$ large. To control the unbounded test
+on these exceptions note that for fixed $X$ its expectation
+over the second unrestricted terminal is at most $B$ by
+Cauchy--Schwarz, and likewise in the other order. Thus
+even after division by $q$ the resulting error is negligible.
+It follows that in the bubble derivative we can use the
+unrestricted law up to $O_{\log}(g)$. The resulting
+quantity is $2\operatorname{av}_e G^3(0,e)/\chi$.
+Its difference from $2T_3/\chi$ is negligible since
+$\sum_x|G(x+e)-G(x)|\lesssim R H+\mathcal E\chi$
+by \eqref{eq:grad} up to $RH$ and \eqref{eq:pointtail}
+thereafter, and the two remaining legs cost at most
+$B$. This proves \eqref{eq:dotbubble}.
+
+It remains to show that
+\begin{equation}\label{eq:T3}
+                  T_3/\chi=b_*/2+O_{\log}(1/N).
+\end{equation}
+Repeat the derivation of \eqref{eq:FourierODE}, now
+using \eqref{eq:TVsharp} and its weighted version above,
+with error $O_{\log}(N^{-2})\min(1,s)$ for $s=u\chi$,
+$u=\|k\|_2^2$. With $J=\log(1/u)$ the resulting estimate
+on $J^{-1}\le s\le J$ is
+\begin{equation}\label{eq:finespace}
+        \frac1{u\widehat G(k)}
+             =\frac1s+\frac{D_*}2+O((\log J)^C/J).
+\end{equation}
+For clarity, $N=J+\log s$ is comparable with $J$ all
+along this interval. At $s_0=J^{-1}$ the fourth moment
+and the improved bound on $D-D_*$ give the estimate
+by Taylor expansion. As in \eqref{eq:match},
+$u\widehat G(k)\gtrsim\min(1,s)$ because the integrated
+negative derivative is bounded by $C(\log J)^C/J$
+after any fixed small positive $s$. Thus in the
+derivative of the difference of reciprocals we integrate
+an error bounded by
+\[
+        C u/s^2+C(\log J)^C J^{-2}/\min(1,s).
+\]
+This proves \eqref{eq:finespace}.
+
+By Fourier inversion $T_3/\chi$ is the integral of
+$(\widehat G(p'/R)/\chi)^3$ against
+$\dd p'/(2\pi)^4$ in the frequency cube of radius
+$\pi R$. For $2/N\le\|p'\|_2^2\le N/2$ use
+\eqref{eq:finespace}, with $J=N-\log\|p'\|_2^2$,
+to replace the kernel before cubing by
+$(1+D_*\|p'\|_2^2/2)^{-1}$ to relative error
+$O_{\log}(1/N)$. The discarded integrals, including
+the extension to $\R^4$ for the latter kernel,
+are $O(1/N)$ by the majorant $C(1+\|p'\|_2^2)^{-3}$
+from the infrared bound and the susceptibility.
+Radial integration gives
+\[
+ \int_{\R^4}(1+D_*\|p'\|_2^2/2)^{-3}
+                \frac{\dd p'}{(2\pi)^4}
+       =\frac1{8\pi^2 D_*^2}=\frac{b_*}2.
+\]
+This proves \eqref{eq:T3}.
+
+\begin{proof}[Completion of \cref{thm:dotflow}]
+Substitute \eqref{eq:T3} in \eqref{eq:prederg},
+\eqref{eq:prederq} and \eqref{eq:dotbubble}.
+The result on $D$ was already proved. Integrating
+$\dot B$ and the derivative of $1/g$ yields
+$B=b_* N+O_{\log}(1)$ and
+$1/g=3 b_* N+O_{\log}(1)$. Thus the derivative of
+$\log q+\tfrac13\log(b_* N)$ is $O_{\log}(N^{-2})$.
+Use the limiting constant from \cref{thm:inbubble} and
+integrate back from infinity. This proves
+\eqref{eq:secondrate}. Since $N=T+O(\log T)$,
+substitute in \eqref{eq:Fprime} and integrate just as
+in \cref{thm:main}. The decreasing error envelope
+$(\log T)^C/T$ is uniform on the whole integration
+interval for large $T$. This proves the last assertion.
+\end{proof}
+

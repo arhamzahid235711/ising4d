@@ -1,0 +1,532 @@
+\section{A second-order correction for a visit to a site}
+\label{sec:exactpalm}
+
+Here is a more precise analysis of the normalisation in
+\cref{thm:intersections}. A marked site on a double sourceless
+component gives two arms with the \emph{same} prescribed terminal.
+We shall approximate its deletion response in mean square.
+The leading second moment then involves a convergent
+two-loop integral. The appearance of this integral concerns
+the relative visit probability, not a proposed second coefficient
+of the beta function.
+
+As before, let $m(v)$ be the probability that two independent
+currents from zero to weighted terminals visit $v$ in their
+sum component of zero. Define $m^\circ(v)$ analogously with
+independent limiting currents of law $\PP^{0\infty}$.
+At criticality use the event of a finite connecting path.
+Put $\overline B_R^\circ=\tfrac14\sum_{\Lambda_R}m^\circ(v)^2$.
+
+\begin{theorem}\label{thm:visitcorrection}
+At criticality, and also for $d=|v|\to\infty$ with
+$d/\sqrt\chi\to0$, we have
+\begin{equation}\label{eq:visitcorr}
+   \frac{m(v)}{G(v)}
+       =2-\frac{\zeta(3)}{3(\log d)^2}(1+o(1)).
+\end{equation}
+Use circles on both functions at criticality. There is a
+constant $C_m\in(0,\infty)$ such that
+\begin{align}
+ B_R^\circ-\overline B_R^\circ
+      &= C_m-\frac{2b_*\zeta(3)}{3\log R}
+                                       +o((\log R)^{-1}),\label{eq:constpalm}\\
+ B-\overline B&= C_m-\frac{4b_*\zeta(3)}{3 T}+o(T^{-1}).
+                                          \label{eq:constpalm2}
+\end{align}
+\end{theorem}
+
+\begin{corollary}\label{cor:palmB}
+In \cref{prop:annular,thm:intersections} all the barred
+bubbles may be replaced by ordinary bubbles. In particular
+for independent $K,K'$ of law $\mu_0$ we have
+\[
+   \frac{|K\cap K'|}{2B}\ \Longrightarrow\ \operatorname{Gamma}(2,1),
+   \qquad 2B\E\frac1{|K\cap K'|}\ \longrightarrow\ 1 .
+\]
+\end{corollary}
+\begin{proof}[Deduction of \cref{cor:palmB} from \cref{thm:visitcorrection}]
+The nonnegative difference $B_R-\overline B_R$ is bounded
+above by $B-\overline B=O(1)$. Thus
+$\overline B_R/B_R\to1$ and the ratios
+$\overline B_r/\overline B_R$ and $B_r/B_R$ differ by
+$o(1)$ uniformly in $0\le r\le R$ in \cref{prop:annular}.
+The conclusion follows since $B\to\infty$.
+\end{proof}
+
+\subsection{A calculation with three visits}
+
+Throughout this proof work at $t>0$ first. Let $C=C_v$ be the
+component of $v$ in a double sourceless current. Write
+\[
+ Z=\sum_{p\in C}G(p),\qquad D=(A_C h^*)(0),\qquad
+ P(p)=G(p)G(p,v),\qquad n=\log d.
+\]
+In particular $2G(v)-m(v)=\E D^2$ by \eqref{eq:palmpair}.
+For the three-point membership probability we have
+\begin{align}
+ \PP(p,q\in C)&=2G(v,p)G(v,q)G(p,q)
+                      -\E A_{C_v}(p,q)^2 .\label{eq:triplevisit}
+\end{align}
+Indeed take the component at $p$, mark $q$, and switch to
+two currents of sources $pq,pq$. Use exposure of the component
+of $v$ on a miss as in \eqref{eq:palmpair}. The resulting
+difference is $G(p,q)^2-\E G_{C_v^c}(p,q)^2$, which gives
+\eqref{eq:triplevisit} by \eqref{eq:one} and the single-clock
+formula. This also covers repeated sites. In particular
+\begin{equation}\label{eq:Z2upper}
+      \E Z^2\le 2\sum_{p,q} P(p)G(p,q)P(q).
+\end{equation}
+
+We use the discrete fractional integration estimate
+with $\mathfrak h(z)=\langle z\rangle^{-2}$,
+\begin{equation}\label{eq:hls}
+       \|\mathfrak h*f\|_4\lesssim \|f\|_{4/3}.
+\end{equation}
+For completeness take a finitely supported nonzero $f$ and let $Pf$
+be the maximal average of $|f|$ on centred lattice cubes. Split at
+$R=(\|f\|_{4/3}/Pf(i))^{1/3}\ge1$. The part of the sum at $i$
+within $R$ costs $C R^2 Pf(i)$ by dyadic shells and the tail costs
+$C\|f\|_{4/3}/R$ by H\"older, using $\mathfrak h(z)\lesssim\langle z\rangle^{-2}$.
+Also $\|Pf\|_{4/3}\lesssim\|f\|_{4/3}$. Indeed select disjoint
+witnessing cubes for the level set $Pf>\lambda$ in decreasing
+order of radius, whose triples cover that set. On each the sum
+of $|f|\ind_{\{|f|>\lambda/2\}}$ is at least $\lambda/2$ times
+its volume. Multiply the resulting level-set estimate by
+$\lambda^{1/3}$ and integrate. These bounds prove \eqref{eq:hls},
+with extension by approximation.
+
+Write
+\[
+ \mathcal A_L=\{p:d/L\le |p|,|p-v|\le Ld\},\qquad L\ge4.
+\]
+The following estimates are uniform in $L,d$:
+\begin{align}
+ \|P\|_{4/3}\lesssim d^{-1},\qquad
+ \|P\ind_{\mathcal A_L^c}\|_{4/3}\lesssim d^{-1}/L,\qquad
+ \|P\ind_{\mathcal A_L}\|_2^2\lesssim d^{-4}(1+\log L).
+                                              \label{eq:annHLS}
+\end{align}
+For the first two use $C d^{-2}\langle p\rangle^{-2}$
+within $d/2$ of zero, the corresponding estimate about
+$v$, $C d^{-4}$ elsewhere up to $2d$, and $C |p|^{-4}$
+beyond. The last follows by summing their squares away
+from the two poles. Therefore $\E Z^2\lesssim d^{-2}$.
+In \eqref{eq:Z2upper} restricting to both sites in
+$\mathcal A_L$ and to $|p-q|\ge d/L$ costs
+$O(d^{-2}/L)$. Indeed use \eqref{eq:hls} for either
+site outside, and for short separations use Cauchy--Schwarz
+on the shifted product times $S_{d/L}$, here for $L\le d$.
+We need this last truncation only for $4\le L\le d$.
+
+When $p,q$ are in this restricted range for fixed $L$,
+the subtracted term of \eqref{eq:triplevisit} is
+$o_L(d^{-6})$ uniformly. To see this apply
+\eqref{eq:hole} to one factor and \eqref{eq:loopresponse}
+to the other, giving
+\begin{equation}\label{eq:threeerror}
+ \E A_{C_v}(p,q)^2
+ \le 2\sum_y G(p,y)G(q,y)G(v,y)\,I(p,q;v,y).
+\end{equation}
+Apply \eqref{eq:cjnH} and \cref{thm:four} to the interaction
+when $y$ has distance at least $\sqrt d$ from each of $p,q,v$.
+This costs $C/\log d$ times the critical tree. Elsewhere
+use the tree bound without the improvement. With
+$P_3(y)=\mathfrak h(p-y)\mathfrak h(q-y)\mathfrak h(v-y)$, we have
+$\|P_3\|_{4/3}\le C_L d^{-3}$, and the restriction of
+$P_3$ to the three exceptional balls costs only
+$C_L d^{-7/2}$ in that norm. Indeed within distance
+$d/(3L)$ of a pole, two factors are at most $C_L d^{-2}$,
+and the third has norm at most the radius times a constant.
+Off those balls use $C_L d^{-6}$ through distance $3Ld$
+and the inverse sixth power thereafter. Thus \eqref{eq:hls}
+applied to $P_3$ and its two restrictions gives the claim.
+By summing on the fixed ranges, then sending $L\to\infty$,
+we obtain
+\begin{equation}\label{eq:Z2}
+     \E Z^2=2\sum_{p,q} P(p)G(p,q)P(q)+o(d^{-2}).
+\end{equation}
+The error on the fixed range is indeed $o_L(d^{-2})$
+after multiplication by $G(p)G(q)$ and summation over at
+most $C_Ld^8$ pairs.
+
+\subsection{Comparison in mean square}
+
+We prove
+\begin{align}
+  \E D^2&\le w^2\E Z^2+o(d^{-2}n^{-2})
+                     &&(d\le t^{-1/2}T^{100}),\label{eq:uppermoment}\\
+  \E (D-w Z)^2&=o_{C_0}(d^{-2}n^{-2})
+                     &&(d\le C_0\sqrt\chi),\label{eq:middlemoment}
+\end{align}
+where
+\[
+ \Delta=n^{1/100},\qquad j=n-400\Delta,\qquad
+  H=j^{1/100},\qquad w=w_j(t)
+                     \sim\frac1{3 B_d^\circ}.
+\]
+The scale $r_i$ below is at $j$. We have $T/2\ge n-O(\log n)$
+throughout the larger range, hence $T/2\ge j+300H$ for large $n$.
+The equivalent for $w$ follows from \eqref{eq:wprecise}
+and \eqref{eq:criticalw}, since $B^\circ_d-b_j=O(\Delta)$.
+To apply the latter comparison here, note that its proof
+for $w_j(t)$ requires no upper bound on $T/2$ relative to $j$.
+It uses only box moments in \eqref{eq:Pmoms}, the comparisons
+in gaps about $j$, and \cref{lem:tempTV}. In particular we use
+$B_d^\circ$, not $B$, in this equivalent.
+
+For each $p\in C$ write
+\[
+ a_p=\frac{C(C,p;\ind_{\{\cdot=0\}},h^*)}{G(p)},\qquad
+ U_p=U_j(C-p),\qquad
+ D=\sum_{p\in C}G(p)a_p .
+\]
+Here the first $C$ in the numerator denotes the contribution
+in \cref{sec:charges}. Both $a_p$ and $U_p$ are bounded
+nonnegative, with $a_p\le1$. Under the condition $p\in C$,
+of probability $G(v,p)^2$, the law of $C$ is exactly the
+sum component at $p$ of two independent currents each
+with sources $pv$, by switching. Denote expectation under
+this law by $\E_p$.
+
+\paragraph{Tests at one mark.}
+Call $p$ regular if $p\in\mathcal A_{\exp\Delta}$
+and both $G(p),G(p,v)$ exceed $n^{-20}$ times the
+inverse square weights at their respective displacements,
+using $\langle\cdot\rangle$ for the denominators.
+For all regular $p$ we have
+\begin{equation}\label{eq:singlemark}
+             \E_p(a_p-U_p)_+=\mathcal E,\qquad
+             \E_p U_p=w+\mathcal E.
+\end{equation}
+All $\mathcal E$ here are negligible in $n$. For the first
+claim use the pointwise part of \cref{prop:price}(iii)
+after translating $p$ to zero. Both arm terminals for
+the holes are $v$, the two contact terminals are zero
+and $*$ in the original coordinates. In detail, the
+distances are between $r_{398}$ and $r_{402}$ for large
+$n$. Relax disconnection to $r_{-4}$,
+drop the holes beyond $r$ by \eqref{eq:sgdom}, and apply
+\cref{thm:gap} with the two contact normalisers, one
+$G(p)$ and one $\chi$. The relevant gap ends before
+$r_{10}$, so no upper bound on the terminal distances
+relative to $\rho_2$ is necessary with the retained
+normalisers. The result is precisely the upper comparison
+by $U_p$. For its mean localise $C$ within radius $r$
+to paths in the concentric ball of radius $r_2$ and
+apply \eqref{eq:betterend} to each arm.
+
+For fixed $L,C_0$ we will also use
+\begin{equation}\label{eq:singlemarklower}
+     \E_p |a_p-U_p|\lesssim_{L,C_0}\Delta/n^2
+         \qquad(p\in\mathcal A_L,\ d\le C_0\sqrt\chi).
+\end{equation}
+These sites are regular for large $d$ by
+\eqref{eq:crossover}. We give the details for the
+two variations in the hypotheses of \cref{prop:price},
+since one terminal is doubled and $T$ can be arbitrarily
+large compared with $n$.
+
+As in the proof of \eqref{eq:globalrough}, start with
+$U_p$, replace one weighted contact end by the deterministic
+terminal at zero, and extend disconnection from $r_{-4}$
+to infinity with $l_1=r_{-8}$. Then add the earlier holes
+outside $r$. For either order of the contact terminals,
+each product of visit weights in \eqref{eq:costsum}
+involves at least one deterministic terminal and, if
+two, \emph{distinct} ones. Indeed $A=A'=v$ occur in
+separate summands, with $X,Y$ consisting of $0,*$.
+The only effects of the two coincident leg ends in the
+proof of \cref{prop:price} are thus identical distance
+exclusions and two terms with the same visit weight.
+The formula \eqref{eq:testremote} applies to these two
+source pairs since the endpoints within each pair differ.
+The hole-set moment proof still removes one leg on each
+portion of the path through the root.
+
+Use coordinates centred at $p$. Outside radius $r_{420}$
+the uncorrected marked sums cost $\mathcal E$ by themselves.
+In fact a deterministic visit weight is bounded there by
+$C_{L,C_0}d^2|z|^{-4}$, and the weighted one by $C|z|^{-2}$.
+This also bounds the uncorrected error for hits on the
+additional holes by \eqref{eq:testremote} with constant
+test. On the remaining marks we may repeat the proof of
+\cref{prop:price}(i),(ii) with inverse gain $C/n$.
+More explicitly, the moment and summed error estimates
+of \cref{sec:charges} only use a fixed power of $n$ on
+that range. In place of the whole-lattice convolution
+cost $B$ use
+\[
+ \sup_{x,y}\sum_{z\in\Lambda_{r_{420}}}
+           G(x,z)G(y,z)\lesssim n
+\]
+by Cauchy--Schwarz and summing the fourth inverse power
+on a ball of the given volume. The weighted outer sizes
+of the hole set use only the box estimates at all radii.
+The mark strips are at $r_{-8}$ and $r$, both far inside
+the deterministic poles. The far cut at $r_{420}$ is
+taken \emph{after} inserting the reciprocal, so does
+not require a new strip. All intermediate denominators
+are treated as in that proof, discarding small legs on
+this range and using \cref{thm:gap} only in gaps below
+$r_{10}$ about the respective centres. Indeed a switch
+at a remote site requires the endpoint comparison there
+at radii up to $r^{1/5}$ and the middle separation can
+be made below $r_{-30}$ at $p$. For \eqref{eq:invpower}
+use $B_{r^{1/5}}\asymp n$ by \eqref{eq:temperatureG}
+and \eqref{eq:Gcrit}. For the inner survival factor
+use $w_{j-70H}(t)\lesssim 1/n$, as for $w$ above.
+Thus the proof gives a bound by $C_{L,C_0}n^{-2}$
+times \eqref{eq:costsum}, plus $\mathcal E$.
+
+The cost sum from $r_{-8}$ to $r_{420}$ is $O_{L,C_0}(\Delta)$.
+Each weight is bounded by a constant times an inverse square
+at $p$ plus, if present, one at its deterministic pole, by
+\eqref{eq:crossover} in the denominator. Two powers at $p$
+give $O(\Delta)$ on this range, and with two different poles
+use balls of radius $d/(4L)$ about them and Cauchy--Schwarz
+on the remaining $O_L(\Delta)$ shells, as in the proof
+of \cref{thm:four}. This proves the mean lower comparison.
+Along with \eqref{eq:singlemark} it gives
+\eqref{eq:singlemarklower}.
+
+
+\paragraph{Averaging the other mark.}
+In the following sums write $p\sim' q$ if both sites are
+regular and $|p-q|\ge d\exp(-\Delta)$. The notation is
+used only in this proof. We also allow the stronger
+restriction that both belong to $\mathcal A_L$ and
+$|p-q|\ge d/L$ for fixed $L$. In either case, for
+$b_q=1$ or $b_q=U_q$ set
+\[
+       Y_p=\sum_{q\in C:\ p\sim' q}G(q)b_q .
+\]
+We claim, uniformly in the regular $p$,
+\begin{align}
+  \E_p[U_p Y_p]&=w\,\E_p Y_p+\mathcal E,
+               &\E_p[(a_p-U_p)_+ Y_p]&=\mathcal E .
+                                                \label{eq:pdecouple}
+\end{align}
+The second assertion also holds with $b_q=a_q$.
+Indeed under $\E_p$ the sum with $b_q=1$ has all fixed
+moments bounded by powers of $n$, by the forest proof
+and the truncated convolution bound above.
+The positive part is bounded, so \eqref{eq:singlemark}
+and Cauchy--Schwarz give that assertion.
+
+For the first assertion truncate $Y_p$ at a polynomial
+threshold, making the error smaller than any requested
+power by these moment bounds. Localise $U_p$ at radius
+$r_2$ about $p$. The truncated $Y_p$ is an exterior
+test up to negligible errors. In fact all $q$ in it
+and the $r$-neighbourhoods needed for $U_q$ lie beyond
+radius $r_{390}$ about $p$. Test membership in $C$
+there by reaching radius $r_{100}$ in the exterior
+as in (iii) of \cref{sec:gap}. No spurious membership
+occurs except for a neutral crossing of negligible
+probability. This holds simultaneously at all the
+required sites. The two arms have the common root $p$,
+and all cutoffs in this argument up to $r_{100}$ are
+below $\rho_2$. Apply \eqref{eq:bettercov} to both,
+then \eqref{eq:singlemark}. This proves \eqref{eq:pdecouple}.
+In particular the independence estimate was only applied
+to a capped \emph{sum} over $q$. An additive error of this
+size for each separate $q$ could not be used in its place.
+
+In summing over the first mark we have
+\begin{equation}\label{eq:psumloop}
+     \sum_p G(p)G(p,v)^2\lesssim (1+n)d^{-2}.
+\end{equation}
+Use the two balls of radius $d/2$ about $0,v$, and then
+the region outside them as in \eqref{eq:annHLS}. If
+$p\in\mathcal A_L$ for fixed $L$, the factor $1+n$
+may be replaced by $C_L$. For any pair of bounded
+nonnegative functions $b_p,c_q$ of $C$, the identity
+\[
+ \E\!\sum_{\substack{p,q\in C\\ p\sim' q}}
+    G(p)G(q)b_p c_q
+  =\sum_p G(p)G(p,v)^2\,\E_p\!
+       \left[b_p\!\sum_{\substack{q\in C\\p\sim' q}}G(q)c_q\right]
+\]
+is just marking at $p$. We can equally well mark at $q$.
+
+In $\E D^2$ first take the regular range of pairs.
+The rest costs $o(d^{-2}n^{-2})$ by \eqref{eq:Z2upper}
+and the truncation after \eqref{eq:annHLS} with
+$L=\exp\Delta$. Any single small leg in the regularity
+test gives the gain $n^{-20}$ on the same inverse-power
+majorant. On the retained range replace $a_p$ by $U_p$
+for an upper bound by \eqref{eq:pdecouple} with $b_q=a_q$,
+at integrated cost $\mathcal E d^{-2}$ by \eqref{eq:psumloop}.
+Exchange the marks and do the same with $a_q$. Apply
+\eqref{eq:pdecouple} to replace $U_p$ by $w$, exchange
+the marks again and replace $U_q$ by $w$. Restoring
+the dropped terms with these new weights proves
+\eqref{eq:uppermoment}.
+
+For the reverse bound suppose $d\le C_0\sqrt\chi$.
+Use the mixed moment $\E DZ$, which requires just one
+lower comparison. Restrict this time to the pairs in
+the fixed range at $L$. For $p$ in this range
+$\E_p Y_p^4=O_{L,C_0}(1)$ with $b_q=1$. Indeed
+$G(q)\le C_L d^{-2}$ there and the fourth moment
+of the count in the ball of radius $Ld$ is
+$O_{L,C_0}(d^8)$ since the deterministic denominator
+$G(v,p)$ is bounded below by $c_{L,C_0}d^{-2}$.
+Hence H\"older and \eqref{eq:singlemarklower} give
+\[
+ \E_p[|a_p-U_p|Y_p]\lesssim_{L,C_0}
+                    (\Delta/n^2)^{3/4}=o_{L,C_0}(n^{-1}).
+\]
+Replace $U_p$ by $w$ using \eqref{eq:pdecouple}.
+Use \eqref{eq:psumloop} on this fixed range, then
+\eqref{eq:annHLS} for its complement. Thus
+\[
+ \E DZ\ge w\,\E Z^2-O(w d^{-2}/L)
+                             -o_{L,C_0}(d^{-2}n^{-1}).
+\]
+Expand $\E (D-wZ)^2$, use \eqref{eq:uppermoment}, and
+let $L\to\infty$ after $d\to\infty$. This proves
+\eqref{eq:middlemoment}, and in particular
+\begin{equation}\label{eq:D2}
+       \E D^2=w^2\E Z^2+o_{C_0}(d^{-2}n^{-2})
+                 \qquad(d\le C_0\sqrt\chi)
+\end{equation}
+by Cauchy--Schwarz and $\E Z^2\lesssim d^{-2}$.
+
+\subsection{Evaluation of the integral and the tail}
+
+For $d/\sqrt\chi\to0$ write $a=1/(2\pi^2 D_*)$,
+$D_v=\|v\|_2$ and $e=(1,0,0,0)$. By \eqref{eq:Z2}
+and \eqref{eq:crossover} we have
+\begin{align}
+    \E Z^2&=2a^5 D_v^{-2}\big(\mathcal J+o(1)\big),
+                                           \label{eq:loopasym}\\
+ \mathcal J&=\int_{\R^4\times\R^4}
+ \frac{\dd x\,\dd y}
+  {\|x\|_2^2\|x-e\|_2^2\|y\|_2^2\|y-e\|_2^2\|x-y\|_2^2}.
+                                                 \label{eq:Jloop}
+\end{align}
+Indeed one can take any subsequence along which $v/D_v$
+converges. Apply a Riemann sum with mesh $1/D_v$
+on the fixed restricted region after \eqref{eq:annHLS},
+whose limiting boundaries have measure zero. All distances
+on it are comparable to $D_v$. Let the restriction expand
+using the same truncation bound and monotone convergence.
+A rotation of the resulting integral shows that the answer
+is independent of the direction, giving the full limit.
+
+Here are details of $\mathcal J=6\pi^4\zeta(3)$.
+Use normalised spherical measure on $S^3$ and
+$U_k(\cos\theta)=\sin((k+1)\theta)/\sin\theta$
+in this paragraph. Its elementary addition identity is
+\[
+  \int_{S^3} U_k(b\cdot u)U_j(u\cdot c)\,\dd u
+    =\frac{\ind_{\{k=j\}}}{k+1}U_k(b\cdot c)
+                   \qquad(b,c\in S^3).
+\]
+Indeed for angles $\theta$ between $u,b$ and $\phi$
+between $b,c$, condition on $\theta$.
+The dot product $u\cdot c$ then has law
+$\cos\theta\cos\phi+z\sin\theta\sin\phi$ with
+$z$ uniform on $[-1,1]$, by uniform measure on $S^2$.
+Integration in $z$, using the primitive
+$\cos((j+1)\arccos x)/(j+1)$ of $U_j(x)$, gives
+$U_j(\cos\theta)U_j(\cos\phi)/(j+1)$.
+The remaining identity follows by sine orthogonality
+against the angular density $(2/\pi)\sin^2\theta$,
+with endpoint cases by continuity.
+
+For distinct radii $r,s>0$ the kernel between $ru,sw$ is
+\[
+  \frac{1}{\|ru-sw\|_2^2}
+      =\frac1{rs}\sum_{k\ge0}
+            e^{-(k+1)|\log r-\log s|} U_k(u\cdot w)
+\]
+by the geometric series, absolutely convergent for
+these radii. Set $r=\|x\|_2$, $s=\|y\|_2$ and apply
+this to the three kernels between $x,y,e$ for radii
+$r,s,1$ pairwise distinct. After averaging the two
+directions only equal indices remain, with weight
+$1/(k+1)$ since $U_k(1)=k+1$. Now all terms are
+nonnegative. The volume factors, the two remaining
+inverse squares and the three radial prefactors leave
+$(2\pi^2)^2\dd u\,\dd v'$ with $u=\log r$, $v'=\log s$.
+Thus the last integral for index $k$ is
+\[
+ \int_{\R^2} e^{-(k+1)(|u|+|v'|+|u-v'|)}
+              \dd u\,\dd v'=\frac{3}{2(k+1)^2}.
+\]
+Each of the six orders of $0,u,v'$ contributes
+$1/(4(k+1)^2)$ by using consecutive gaps.
+This proves the value in \eqref{eq:Jloop}.
+
+As $B_d^\circ\sim 2\pi^2 a^2\log d$ and
+$G(v)\sim a D_v^{-2}$, equations \eqref{eq:D2}
+and \eqref{eq:loopasym} give
+\[
+  \frac{\E D^2}{G(v)}
+    \sim\frac{12\pi^4 a^4\zeta(3)}
+                 {9(2\pi^2 a^2)^2(\log d)^2}
+    =\frac{\zeta(3)}{3(\log d)^2}.
+\]
+This proves the subcritical assertion in \eqref{eq:visitcorr}.
+
+
+At fixed $v$, $m(v)\to m^\circ(v)$. Indeed localise
+membership to radius $M$ and then let $M\to\infty$.
+The error vanishes in this order by \cref{cor:detnear}
+with the endpoint discard, and any finite path in the
+limiting currents is eventually tested. Consequently
+\eqref{eq:visitcorr} holds at criticality as well, by
+first choosing $t$ sufficiently small for each fixed $v$
+in any sequence of sites.
+
+Writing $R_v=2G(v)-m(v)$ gives
+$G(v)^2-m(v)^2/4=G(v)R_v-R_v^2/4$.
+At criticality this is asymptotic to
+$G^\circ(v)^2\zeta(3)/(3\log^2|v|)$ at infinity.
+It is summable and nonnegative. Define its sum to be
+$C_m$. This is positive already from $v=0$.
+The critical tail after radius $R$ is asymptotic to
+$2 b_*\zeta(3)/(3\log R)$ by summation by parts using
+$B_R^\circ\sim 2 b_*\log R$. This gives
+\eqref{eq:constpalm}.
+
+For the temperature limit, let $h=T^{1/100}$ in
+this paragraph and put $R=t^{-1/2}e^{-10h}$.
+Then
+\begin{equation}\label{eq:palmthermal}
+ B_R^\circ-B_R=\mathcal E,\qquad
+ \overline B_R^\circ-\overline B_R=\mathcal E
+\end{equation}
+in inverse powers of $T$. The first follows by
+\eqref{eq:temperatureG}. For the second compare the
+mean intersection count inside $\Lambda_R$ for two
+independent pairs of weighted arms, since its mean
+is $4\overline B_R$. The second moment is $O(T^2)$
+uniformly at \emph{all} temperatures $\beta_c-t'$
+with $0<t'\le t$, by the proof of \eqref{eq:roughXs}.
+That upper bound uses just the chain inequality and
+$B_{2R}^\circ\lesssim T$.
+One can thus cap at any sufficiently high polynomial
+in $T$ before testing. Localise both pairs to paths
+within $\Lambda_{R e^{2h}}$, then replace all terminals
+by the same deterministic site at distance
+$\lfloor R e^{5h}\rfloor$, using \cref{cor:detnear}
+and \eqref{eq:betterend}. The gaps and lower bound on
+the normalising correlation hold uniformly in $t'$.
+Use \cref{lem:tempTV} to compare the four resulting
+local laws to their critical counterparts, using also
+\eqref{eq:temperatureG} for the normalisers. This
+shows negligible change between the means at $t$ and
+$t'$. Now pass to the limit $t'\downarrow0$ at fixed
+$R$ by pointwise convergence of $m$, proving
+\eqref{eq:palmthermal}.
+
+The subcritical terms beyond $R$ up to $t^{-1/2}T^{100}$
+in $B-\overline B$ cost $O(h/T^2)$ by
+\eqref{eq:uppermoment} and the infrared bound, since
+$R_v\lesssim |v|^{-2}(\log |v|)^{-2}$ there.
+The remaining bubble is at most $C\chi t T^{-200}$.
+Since $\log R\sim T/2$, this proves \eqref{eq:constpalm2}
+and completes the proof of \cref{thm:visitcorrection}.

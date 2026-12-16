@@ -1,0 +1,225 @@
+\paragraph{Transporting a weighted disconnection.}
+We claim
+\begin{align}
+ \E_{\mu_0}\Bigg|
+   &\int_0^\beta\sum_{e\sim0}
+        \big[T_D(0,e;v,w)+T_D(e,0;v,w)\big]\,\dd u\notag\\
+   &\hspace{7mm}-\tfrac12 U_j(P)
+       \big[T_{D^+}(a,b;v,w)+T_{D^+}(b,a;v,w)\big]\Bigg|
+                      \lesssim \eta/B .\label{eq:Ttransfer}
+\end{align}
+
+On disconnection, membership in $K,L$ at all sites
+outside $S$ can be read from exterior counts at radii
+at least $m$ up to negligible exceptional mass, for
+either pair of roots. Give a site the first label if
+in the sum it is joined in that exterior to a path of
+the first current crossing from $m$ to $l$ there.
+Use the other colour for the second label.
+Every such single crossing belongs to its own single
+source component except with negligible probability,
+by the first part of \cref{lem:detect}. Thus on
+disconnection no label is spurious. For a true visit,
+follow a path from the site to its root. Its portion
+crossing the annulus from $M$ to $l$ touches, or
+is joined inside that annulus to, a single source
+component except for the neutral crossing error of
+\cref{lem:neutral}. On disconnection this component has
+the correct colour. Follow its single-current path
+towards its root just to radius $m$, to obtain the
+witnessing single arm. These assertions hold simultaneously
+on the exterior since the exceptional crossings do not
+depend on which sites use them. Terminals near the roots
+have negligible mass as in \cref{lem:detect}.
+
+Remove $S$ in both pressure differences by
+\eqref{eq:smallsetfield}. The remaining graph is the
+same for $D,D^+$ and $D'$ of \eqref{eq:gest}. The
+sets outside $S$ in these differences now have the
+label descriptions just given. Thus the exponential
+in \eqref{eq:Tdef} can be replaced on disconnection
+by a common exterior test $H_{v,w}$ in $[0,1]$, to
+negligible error in mass. If the detected sets intersect
+or are infinite set the test to zero. For the reversed
+order of roots use the same colour labels and reverse
+the roles of the two sets in the exponential. These
+tests may depend on $W$.
+
+To verify the error, put $s=r_{-4}$ and
+$J_{\rm in}=J_{D_u(P_{<0}\cap\Lambda_r)}^s(h^*,h^*;e)$.
+For $P$ fixed and a test $0\le H'\le1$ on the indicated
+exterior counts write
+\[
+    \nu(H')=\cW_D^{0*,e*}[\ind_{A_\infty} H'],\qquad
+    \nu'(H')=J_{\rm in}\,
+              \cW_{D^+}^{a*,b*}[\ind_{O^c} H'].
+\]
+For every such test we have a common one-sided bound
+$\nu(H')\le\nu'(H')+\varepsilon(P)$ with
+$\E\varepsilon(P)=\mathcal E$, uniformly in the
+incident parameters. Indeed use \eqref{eq:cutexc} to
+bound above with $A_s\cap O^c$, then drop the middle
+reductions by \eqref{eq:sgdom} as in \eqref{eq:gest}.
+Now use \eqref{eq:gap} with the two displaced exterior
+roots. The test is supported on the exterior edges
+already used there, and the errors are uniform on the
+sparse sets of that proof. On the other sets take a
+constant bound. Also by the two directions of
+\eqref{eq:gest} and \eqref{eq:gap},
+\[
+      \left|\E_P\int_0^\beta\sum_{e\sim0}
+                  \big(\nu(1)-\nu'(1)\big)\,\dd u\right|
+                          \lesssim H/B^2+\mathcal E.
+\]
+Apply the one-sided estimate also to $1-H'$ to bound
+$|\nu(H')-\nu'(H')|$ by
+$\nu'(1)-\nu(1)+2\varepsilon(P)$. After integration and
+averaging this gives error $O(\eta/B)$ even with the
+absolute value inside, since $B\asymp T$. The argument
+allows a different test at each value of the parameters.
+
+To pass on the displaced side from $O^c$ to global
+disconnection, the absolute error in the exterior factor
+is at most the mass $E(W)$ of a connection within
+$\Lambda_R$, plus $\mathcal E$, by \eqref{eq:cutexc}.
+The mean of $E(W)$ is $O(H/B)$ by the proof of
+\eqref{eq:extshift}. For every bounded function $f$ of
+$W$,
+\begin{equation}\label{eq:fieldfactor}
+      \E_P[U_j(P) f(W)]
+           = w_j(t)\,\E_P f(W)+\mathcal E\|f\|_\infty .
+\end{equation}
+Use the two localisations of $P$ in the proof of
+\eqref{eq:quarticstep} followed by \eqref{eq:bettercov}.
+Thus the cost after integration, using
+$\int_0^\beta\sum_e J_{\rm in}\,\dd u=U_j(P)/2$,
+is $O(\eta/B)$. Finally restore the pressure differences
+on disconnection on this side by the same label
+argument. This proves \eqref{eq:Ttransfer}.
+
+\paragraph{The outer response.}
+Apply \eqref{eq:fieldint} in $D^+$ at $a,b$.
+The right side differs from
+$\partial_v M_{D^+}(a,v)\,M_{D^+}(b,v)$ by at most
+\[
+     v\chi^2\sum_K W_{D^+}^{a*}(K) A_K^{D^+}(b,h^*)
+       =v\chi^2 I_{D^+}(a,h^*;b,h^*)\lesssim v\chi^2\eta .
+\]
+Use \eqref{eq:fieldcomp}, \eqref{eq:exchangeI},
+\eqref{eq:cjnH} and \cref{lem:endpoint}. For both
+orders together the main term is the derivative of
+the product of magnetisations. Integration in $v$ gives
+$M_{D^+}(a,h)M_{D^+}(b,h)$ with error $O(h^2\chi^2\eta)$.
+Replacing that product by $M(h)^2$ costs at most
+\[
+          h^2\chi^2 \big(2-G_{D^+}(a,h^*)-G_{D^+}(b,h^*)\big)
+\]
+by \eqref{eq:fieldcomp}. The parenthesis has mean
+$O(\eta)$ by \eqref{eq:twoloss} and \eqref{eq:hole},
+using the full cluster containing $W$ in the upper
+bound. Use \eqref{eq:fieldfactor} and $w_j(t)\lesssim1/B$.
+Together with \eqref{eq:Ttransfer}, \eqref{eq:siteint} and
+$\log\cosh h\le h^2/2$ this proves \eqref{eq:dfield}.
+
+\subsection{Summing the site contributions}
+
+Let $K$ have law $W^{0*}$, a probability at zero field.
+For functions of finite sets containing zero write
+$f_p(K)=f(K-p)$ for $p\in K$. Translating a mark gives
+\begin{equation}\label{eq:changepalm}
+      \E_{W^{0*}}\sum_{p\in K} f_p(K)
+                       =\chi\,\E_{\mu_0} f(P).
+\end{equation}
+Indeed the old first endpoint becomes a second summed
+endpoint without its factor $1/\chi$. This works first
+for nonnegative functions and then under integrability.
+In particular $\E|K|=\chi$. For $f(P)=U_j(P)-w_j(t)$,
+\begin{equation}\label{eq:conccharge}
+     \E_{W^{0*}}\left(\chi^{-1}\sum_{p\in K} f_p(K)\right)^2
+                                       =\mathcal E .
+\end{equation}
+The left side equals
+$\chi^{-1}\E_{\mu_0}[ f(P)\sum_{z\in P} f_z(P)]$.
+The contribution of $|z|\le r_{20}$ is
+$O(r_{20}^2/\chi)=\mathcal E$ by \eqref{eq:meanmeet}.
+The remaining sum divided by $\chi$ can be capped in
+absolute value at $j$ at negligible cost since
+$\E_{\mu_0}|P|^k\lesssim_k\chi^k$ by \eqref{eq:pathmu},
+summing in free path coordinates. Membership at $z$ and
+the set within radius $r$ of every such $z$ can both
+be read from the exterior of $\Lambda_{r_{10}}$ by
+part (iii) of \cref{sec:gap}, up to one common negligible
+exception. Keep the cap in this replacement.
+Localise $f(P)$ at radius $r_2$. By \eqref{eq:bettercov}
+on both arms we can factor the expectation up to negligible
+error. The first factor is centred, proving
+\eqref{eq:conccharge}.
+
+Telescope the pressure increment in the chosen order,
+so $R(K,h)=\sum_{p\in K}d_p(K,h)$ in the full lattice.
+By \eqref{eq:dfield}, \eqref{eq:changepalm},
+\eqref{eq:conccharge} and \eqref{eq:wnarrow},
+\begin{equation}\label{eq:pressurelln}
+      \E_{W^{0*}}\big|2R(K,h)-g M(h)^2 |K|\big|
+            \lesssim h^2\chi^3\,\eta/B\lesssim_{C_0}\eta .
+\end{equation}
+Here we used $M(h)\le h\chi$ and $\E|K|/\chi=1$.
+Thus the average site estimate can indeed be used to
+replace a random exponent.
+
+\subsection{Size of a supplemented component}
+
+For $\lambda\ge0$ let
+$L_0(\lambda)=\E_{W^{0*}}\exp(-\lambda |K|/\chi)$.
+For $\lambda$ in bounded intervals,
+\begin{equation}\label{eq:clusterexpo}
+          L_0(\lambda)=(1+\lambda)^{-1}+O(\eta).
+\end{equation}
+Indeed $-L_0'(\lambda)=\E_{\mu_0}\exp(-\lambda |P|/\chi)$
+by \eqref{eq:changepalm}. In this last expectation
+move the two roots from zero to $a,b$, counting in the
+new law the union of the two source components in the
+sum. To see why this costs negligibly, ignore sites
+in $\Lambda_{r_{90}}$ at cost $C\lambda r_{90}^2/\chi$
+by the union-visit estimate after \eqref{eq:testremote},
+both before and after moving. Further out test membership
+by connection to radius $r_{80}$ in the exterior. True
+memberships are counted and spurious ones require a
+neutral crossing off the union. After exposure the two
+currents there are sourceless on a common graph. Use
+\cref{lem:neutral}, then \eqref{eq:rootmove} for the
+two currents. All count tests use bounded exponentials.
+
+For the displaced pair the joint masses of two separate
+components on disconnection are
+$W^{a*}(K)W_{K^c}^{b*}(L)$. They dominate
+$W^{a*}(K)W^{b*}(L)$ on $K\cap L=\varnothing$, by
+the partition ratio argument of \eqref{eq:addcost}.
+This latter disjoint product has mass at least
+$1-C\eta$ by \eqref{eq:twoloss}, translating to the
+two displaced roots. On disjoint sets the union size
+is the sum of sizes. Hence $|L_0'(\lambda)+L_0(\lambda)^2|
+\lesssim\eta$. Compare with the solution from $L_0(0)=1$
+using the integrating factor for the difference, whose
+damping coefficient $L_0(\lambda)+(1+\lambda)^{-1}$ is
+nonnegative. This proves \eqref{eq:clusterexpo}.
+
+Finally \eqref{eq:realcov} and \eqref{eq:pressurelln}
+give, uniformly in \eqref{eq:fieldwindow},
+\begin{equation}\label{eq:fieldsub}
+   \frac{\chi_h}{\chi}
+      =\E_{W^{0*}} e^{-2R(K,h)}
+      =L_0(g\chi M(h)^2)+O_{C_0}(\eta)
+      =\frac1{1+g\chi M(h)^2}+O_{C_0}(\eta).
+\end{equation}
+Here we used the Lipschitz bound for $e^{-x}$ on $x\ge0$
+and $0\le g\chi M(h)^2\lesssim C_0$ by
+\eqref{eq:gbound}. Multiply by the denominator and
+integrate using $\partial_h M=\chi_h$. This gives
+\begin{equation}\label{eq:subcubic}
+        M(h)/\chi+g M(h)^3/3=h(1+O_{C_0}(\eta)).
+\end{equation}
+In particular \eqref{eq:eos} and \eqref{eq:eosd} hold
+whenever $h/t^{3/2}$ is bounded. In that case
+$\ell=T+O(1)$ and \eqref{eq:fieldwindow} holds with a
+fixed constant by \cref{thm:spinlimit,thm:main}.

@@ -1,0 +1,277 @@
+\section{A nonlinear response limit on the lattice scale}
+\label{sec:pde}
+
+Here we derive a continuum quartic variational problem for
+spatially varying sources of one sign. The sources are stronger
+by a factor of order $\sqrt{\log L}$ than the ones used to
+obtain a Gaussian field. Thus a fixed fourth-order Taylor
+approximation of the pressure is not adequate.
+
+For $L\to\infty$ take $0<\beta=\beta(L)\le\beta_c$ and set
+\[
+     s_L=L^2/\chi\longrightarrow s\in[0,\infty),\quad
+     J_L=2b_*\log L,\quad
+     h_L(x)=L^{-3}\sqrt{J_L}\,f(x/L),
+\]
+with the convention $1/\chi=0$ at criticality.
+Here $f\ge0$ is Lipschitz of compact support on $\R^4$.
+Consider the original spins in these external fields,
+and view $u_L$ as a piecewise constant function, with
+\[
+      u_L(v)=\frac{L}{\sqrt{J_L}}
+          \av{\sigma_{\lfloor Lv\rfloor}}_{\beta,h_L}.
+\]
+Define on real functions of compact support
+\[
+     {\cal I}_s(w)=\int_{\R^4}
+       \left(\frac{D_*}{4}|\nabla w|_2^2
+                         +\frac{s}{2}w^2+\frac1{36}w^4\right)\dd v .
+\]
+Here $|\nabla w|_2$ denotes Euclidean length.
+
+\begin{theorem}\label{thm:pde}
+The functions $u_L$ converge uniformly on $\R^4$ to the
+unique bounded continuous solution tending to zero at infinity
+of
+\begin{align}
+  u=K_s*(f-u^3/9),\qquad 0\le u\le K_s*f ,\label{eq:integralPDE}
+\end{align}
+with $K_s$ of \eqref{eq:kernel}. Thus in distributions
+\[
+    -\frac{D_*}{2}\Delta u+s u+\frac{u^3}9=f .
+\]
+Moreover
+\begin{equation}\label{eq:nonlinpressure}
+  \lim_{L\to\infty}\frac1{J_L}
+    \log\av{\exp\left(\sum_x h_L(x)\sigma_x\right)}_{\beta,0}
+   =\sup_{w\in C_c^\infty(\R^4;\R)}
+                   \left(\int f w-{\cal I}_s(w)\right).
+\end{equation}
+For $s>0$, if $\tau_L$ denotes the spin covariance at fields
+$h_L$ and $a$ is a bounded uniformly continuous real test,
+the functions
+\begin{equation}\label{eq:pdeCov}
+        v\longmapsto \frac1{L^2}\sum_y
+             \tau_L(\lfloor Lv\rfloor,y)a(y/L)
+\end{equation}
+converge uniformly to the unique bounded solution
+$w=K_s*(a-u^2w/3)$.
+\end{theorem}
+
+\subsection{The positive-mass limit}
+At $s>0$, $T=2\log L+O(\log\log L)$,
+$B\sim J_L$ and $gJ_L\to 1/3$ by the main results.
+We may apply \cref{thm:nonconstant}, taking
+$h=L^{-3}\sqrt{J_L}\|f\|_\infty$ and normalising the
+profile to have supremum one, or using the zero profile if
+$f=0$. Indeed $h^2\chi^3=O(B)$ and $r_{60}/L=\mathcal E$.
+For $v,w\in\R^4$ define the rescaled operator
+$\mathcal G_L$ by its integral kernel
+\[
+          L^2 G_\beta(\lfloor Lv\rfloor,\lfloor Lw\rfloor).
+\]
+Applied to functions constant on lattice cells this is just
+$G_\beta/L^2$. We have
+\begin{equation}\label{eq:L1kernel}
+    \sup_v\int_{\R^4}|\mathcal G_L(v,w)-K_s(v-w)|\,\dd w
+                        \longrightarrow 0 .
+\end{equation}
+Indeed the row at $v=0$ converges pointwise off zero by
+\eqref{eq:crossover}, and the integrals converge to
+$1/s=\int K_s$. Use nonnegativity to get $L^1$
+convergence, then continuity under translations of the
+$L^1$ limit kernel for the rounding of $v$.
+
+Write $\bar f_L(v)=f(\lfloor Lv\rfloor/L)$.
+Uniformly in $L$,
+\begin{equation}\label{eq:uprofile}
+       0\le u_L\le\mathcal G_L \bar f_L
+                         \lesssim_f(1+\|v\|_2)^{-2}
+\end{equation}
+by the covariance domination in \eqref{eq:realcov}
+and \eqref{eq:mms}, summing over a fixed compact set of
+cell locations. This bound also holds when $s=0$.
+Now \eqref{eq:fieldcubic} gives in uniform norm
+\[
+        u_L=\mathcal G_L\left(\bar f_L-
+                          \frac{gJ_L}{3}u_L^3\right)+o(1).
+\]
+The residual here is at most a constant times
+$\eta\chi/L^2=o(1)$. By \eqref{eq:L1kernel} we can use
+$K_s*$ in the equation with an error still $o(1)$.
+Convolution with this kernel maps bounded sets in
+$L^\infty$ into uniformly equicontinuous bounded sets.
+Consequently there is a subsequential limit in uniform norm,
+using compactness on each ball and \eqref{eq:uprofile}.
+Each such limit satisfies \eqref{eq:integralPDE}.
+
+For uniqueness at any $s\ge0$, the difference $w$ of two
+solutions satisfies $w=-K_s*(V w)$ with
+$V=(u_1^2+u_1u_2+u_2^2)/9$ bounded and nonnegative.
+For $c>0$ larger than $\|V\|_\infty$ we get
+\begin{equation}\label{eq:shiftres}
+        w=K_{s+c}*((c-V)w).
+\end{equation}
+Indeed $K_s-K_{s+c}=c K_{s+c}*K_s$ by integration of the
+Gaussian semigroup. All the convolutions converge absolutely
+by \eqref{eq:integralPDE} and the decay of $K_0*f$.
+For $s>0$ use the contraction constant $c/(s+c)$.
+For $s=0$ the modulus of a nonzero $w$ has a positive
+maximum, but \eqref{eq:shiftres} bounds it there by a
+strictly smaller number using decay at infinity and
+strict positivity of $K_c$ away from zero. Thus $w=0$.
+This proves convergence along the whole sequence at $s>0$.
+
+For \eqref{eq:pdeCov}, denote the function on the left by
+$w_L$. It is bounded by $\|a\|_\infty/s_L$.
+Multiplying \eqref{eq:fieldoperator} by $\chi/L^2$,
+applying to the test and rescaling gives
+\[
+      w_L=\mathcal G_L(\bar a_L-gJ_L u_L^2 w_L)+o(1)
+          =K_s*(a-u^2 w_L/3)+o(1)
+\]
+in uniform norm. Applying $I-cK_{s+c}*$ yields
+$w_L=K_{s+c}*a+K_{s+c}*((c-u^2/3)w_L)+o(1)$.
+For $c>\|u^2/3\|_\infty$ the right side without the
+error is a strict contraction on bounded functions.
+Hence $w_L$ converges uniformly and the limit solves
+the asserted equation. Uniqueness follows by applying
+the same contraction to any two solutions.
+
+
+\subsection{The critical limit}
+Suppose $s_L\to0$. For fixed $\delta>0$, take
+$\beta'(L)<\beta_c$ with $L^2/\chi(\beta'(L))=\delta$.
+This is possible for large $L$ by monotonicity and
+continuity, and eventually $\beta'(L)\le\beta(L)$.
+Keep the fields $h_L$ unchanged and write $u'_L$ for
+the corresponding functions. Then
+\begin{equation}\label{eq:fieldtemp}
+       0\le u_L-u'_L\le
+                  (\mathcal G_L^\circ-\mathcal G'_L)\bar f_L .
+\end{equation}
+Indeed for each increase of a bond strength and any
+nonnegative site fields $a_y$, the increase of the
+magnetisation at $x$ is bounded by the change of
+$\sum_y G_D(x,y)a_y$. This follows exactly as in
+\eqref{eq:fieldcomp}, retaining $a_y$ in the row sum
+bounding $M_{D-K}$. Use finite boxes first, then the
+free limits. All fields here have finite support.
+By \eqref{eq:Gcrit} and \eqref{eq:mms},
+$\mathcal G_L^\circ\bar f_L$ tends uniformly to $K_0*f$.
+One can remove a ball of radius $\epsilon$ about the
+evaluation point, whose contribution is
+$O_f((\epsilon+L^{-1})^2)$, and use uniform convergence
+of the kernel on compact annuli. Outside a large ball
+use the common bound of \eqref{eq:uprofile}.
+
+Consequently
+$\limsup\|u_L-u'_L\|_\infty\le
+\|(K_0-K_\delta)*f\|_\infty$, which tends to zero
+as $\delta\downarrow0$ by the same cutoff argument.
+Since $u'_L$ converges uniformly for each $\delta$,
+$u_L$ has a uniform limit equal to the limit of these
+positive-mass solutions as $\delta\downarrow0$. The
+integral equation passes to this limit by dominated
+convergence at each point. Indeed the cubic terms
+are bounded by a constant times $(1+\|v\|_2)^{-6}$,
+and one can dominate the kernel by $K_0$. This proves
+\eqref{eq:integralPDE} in the critical case as well.
+The equation in distributions follows at all $s\ge0$
+by the heat-kernel representation.
+
+\subsection{Limit of the log Laplace transform}
+We include the variational details to control both the
+constant in front of the quartic term and the class of tests.
+Write $u_a$ for the solution with source $a f$, $a\ge0$,
+and
+\[
+       \mathcal J(a)=\sup_{w\in C_c^\infty(\R^4;\R)}
+                 \left(a\int f w-{\cal I}_s(w)\right).
+\]
+This supremum equals the value at $u_a$. In detail,
+$g_a=a f-u_a^3/9$ belongs to $L^1\cap L^2$ by
+\eqref{eq:uprofile}. It follows that $\nabla u_a\in L^2$,
+and $u_a\in L^2$ for $s>0$. Indeed use the Fourier
+multiplier $(s+D_*\|p\|_2^2/2)^{-1}$ on $g_a$.
+Even for $s=0$ the squared gradient multiplier is
+integrable near zero and bounded away from a neighbourhood
+of zero, with $\widehat g_a$ bounded and square integrable.
+The multiplier formula at $s=0$ follows in distributions
+by decreasing the positive mass with $g_a$ fixed, using
+the integrable singularity against smooth rapidly decaying
+tests. We also have $u_a\in L^4$ by \eqref{eq:uprofile}.
+Approximate $u_a$ by smooth compactly supported functions
+in all the indicated norms, first cutting off at radius $R$
+with a smooth cutoff equal to one on the ball of radius
+$R$, zero beyond $2R$ and gradient bounded by $C/R$.
+The squared energy error from differentiating the cutoff is
+$O_a(R^{-2})$ by the same decay bound. Then mollify.
+The weak equation for $u_a$ extends by these approximations
+to tests of the form $w-u_a$, $w\in C_c^\infty$.
+Convexity of each term in $\mathcal I_s$ therefore gives
+\[
+        {\cal I}_s(w)-{\cal I}_s(u_a)
+                     \ge a\int f(w-u_a).
+\]
+The approximation proves that the optimal value is indeed
+attained in this completion.
+
+By comparing the value at two different maximisers,
+for $b>a\ge0$ we have
+\[
+    \int f u_a\le\frac{\mathcal J(b)-\mathcal J(a)}{b-a}
+                                         \le\int f u_b .
+\]
+The integral $\int f u_a$ is continuous in $a$ since
+the corresponding profiles on the lattice are uniformly
+Lipschitz in $a$ by zero-field covariance domination
+and the bound on $\mathcal G_L^\circ\bar f_L$.
+In particular $\mathcal J(1)=\int_0^1\int f u_a\,\dd v\,\dd a$.
+For the finite-$L$ log Laplace transform in
+\eqref{eq:nonlinpressure}, with fields $a h_L$, the
+derivative after division by $J_L$ is exactly the
+integral of $\bar f_L$ times the corresponding lattice
+profile. This is a finite-support tilt of the free
+state. Integrate from zero to one and use the proved
+convergence and \eqref{eq:uprofile}. This proves
+\eqref{eq:nonlinpressure} and completes the proof
+of \cref{thm:pde}.
+
+\begin{corollary}\label{cor:moderate}
+Suppose $f$ is as above and nonzero. Set
+\[
+  Y_L=\frac{1}{L^3\sqrt{J_L}}\sum_x f(x/L)\sigma_x .
+\]
+Under the zero-field measures, $Y_L$ satisfies a large
+deviation principle on $\R$ with speed $J_L$ and good
+rate function
+\begin{equation}\label{eq:ratefn}
+          I_f(y)=\sup_{a\in\R}\big(ay-\mathcal J(|a|)\big).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The limit of $J_L^{-1}\log \E e^{a J_L Y_L}$ is
+$\mathcal J(|a|)$ for every real $a$, by the theorem
+and spin reversal. This is a finite differentiable
+convex function, including at zero since $u_0=0$.
+Its derivative ranges over $\R$. Indeed testing a
+fixed nonnegative smooth bump having positive pairing
+with $f$, multiplied by a sufficiently small constant
+times $a^{1/3}$, gives $\mathcal J(a)\gtrsim a^{4/3}$
+for large positive $a$.
+The exponential upper bound on compact sets follows
+by applying exponential Markov with a near-optimal $a$
+at each point and covering by finitely many small
+neighbourhoods. Exponential tightness follows by taking
+$a=\pm 1$ in that bound, and $I_f$ has compact sublevel
+sets by the same two affine lower bounds and lower
+semicontinuity. For the lower bound at $y$ take $a$
+with derivative $y$ and tilt by $e^{a J_L Y_L}$.
+Under this tilt $Y_L$ tends in probability to $y$
+by exponential Markov at small positive and negative
+increments of $a$, using differentiability. Removing
+the tilt on $|Y_L-y|<\epsilon$ costs at most
+$I_f(y)+|a|\epsilon+o(1)$ in the negative normalised
+logarithm. This proves the lower bound on open sets.
+\end{proof}

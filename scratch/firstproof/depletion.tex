@@ -1,0 +1,150 @@
+\section{A four-point estimate with a random deleted set}\label{sec:depletion}
+
+This section examines the other direction of the problem. The
+Aizenman--Graham estimate, in the form reproduced in
+\cite[Remark 4.4]{iic}, bounds the fourth Ursell function by a
+temperature response times two propagators, plus contact terms.
+We give a version that retains a domain restriction on one of the
+propagators. The switching order is inspired by the three-replica
+argument of Crawford and Ioffe \cite[Section 4, case 3(b)]{ci}.
+The proof below is for the classical model. It does not use a
+monotonicity assertion for single currents.
+
+For arbitrary sites write
+\[
+ I(x,a;y,b)=\cW^{xa,yb}[x\link y]
+ =G(x,a)G(y,b)-\cW^{xa,yb}[x\nlink y]
+ =-\tfrac12 U_4(x,a,y,b).
+\]
+The terminal order on the left can be permuted. Let $K$ be the
+$x$-component of a double current of sources $xu,\varnothing$.
+The correlation $G_{K^c}$ is zero if an endpoint is missing.
+In the following statement we allow arbitrary finite graphs with
+couplings $J_{uv}\ge0$ in the exponent, counted once per bond.
+We sum over both orientations.
+
+\begin{proposition}\label{prop:ag}
+For all $x,a,y,b$ one has
+\begin{align}
+ I(x,a;y,b)
+ &\le G(x,a) G(y,x) G(x,b) \notag\\
+ &\quad+\sum_{(u,v)} J_{uv} G(v,a)G(x,u)
+    \E^{xu,\varnothing}\big[G_{K^c}(y,v)G_{K^c}(v,b)\big].
+ \label{eq:ag}
+\end{align}
+\end{proposition}
+\begin{proof}
+Work under $\cW^{xa,yb,\varnothing}$ and write $C$ for the
+$y$-component of the second and third currents. The mass of
+$x\in C$ is the contact term, by \eqref{eq:one}.
+
+If $x\notin C$ and the first and third currents together
+connect $x$ to $a$ off $C$, switch $x,a$ between those two currents
+off $C$. The cluster $C$ in the last two currents is unchanged,
+since all switched edges have both endpoints outside $C$.
+The transformation is reversible by choosing a path on the
+uncoloured total off this fixed cluster. The resulting mass is at
+most $\cW^{xa,yb}[x\nlink y]$, after discarding constraints on
+the new sourceless first current. This includes the trivial path
+when $x=a$.
+
+In the remaining case the first current has a path from $x$ to $a$
+hitting $C$. Count all its units on bonds $(u,v)$ with $v\in C$ and
+$u$ joined to $x$ in the first current off $C$. This count is at
+least one by the first entrance of any such path.
+Removing the counted unit contributes $J_{uv}$ by
+$kJ_{uv}^k/k!=J_{uv}J_{uv}^{k-1}/(k-1)!$.
+The connection from $x$ to $u$ off $C$ remains. Switch $x,u$
+between the first and third currents off $C$ as above. The new
+sources are $va,yb,xu$. Retain only $v\in C$, $x\notin C$.
+The first current can now be integrated out at cost $G(v,a)$.
+In the last two currents condition on the $x$-component $K$,
+which contains $u$. The $yb$ pair is off $K$. Its contribution in
+the complement, including the visit to $v$, is exactly
+$G_{K^c}(y,v)G_{K^c}(v,b)$ by \eqref{eq:one}.
+What remains is the $xu,\varnothing$ cluster mass. Subtracting
+the disconnection term proves \eqref{eq:ag}. The same argument
+covers repeated terminal vertices, with clusters defined also for
+coincident endpoints.
+\end{proof}
+
+For the infinite lattice and $K$ now the $u$-cluster under
+$\PP^{u*,\varnothing}$ put
+\[
+ L_K(v)=\frac{\sum_z G_{K^c}(v,z)}{\chi},\qquad
+ T_K(v,b)=\frac{G_{K^c}(v,b)}{G(v,b)}.
+\]
+Both belong to $[0,1]$. Define
+$q(a,b)=\PP^{a*,b*}(a\nlink b)$, so that $q(0,e)=q_\infty$
+and $q(a,a)=0$. Conditioning on $K$ gives
+\begin{align}
+ \E^{u*,\varnothing} L_K(v)&=q(u,v),\label{eq:qL}\\
+ \E^{u*,\varnothing}\big[L_K(v)G_{K^c}(v,b)\big]
+ &=\PP^{u*,b*}(u\nlink b,\ b\link v).\label{eq:LGT}
+\end{align}
+The second line uses \eqref{eq:one} in the complement of $K$.
+If $v=b$ it is the first line. Summing \eqref{eq:ag} over $x,y$
+and dividing by $\chi^2$ gives
+\begin{align}
+ 1-q(a,b)
+ &\le \frac{1}{\chi}\sum_x G(x,a)G(x,b) \notag\\
+ &\quad+\beta\sum_{(u,v)} G(v,a)G(v,b)
+        \E^{u*,\varnothing}\big[L_K(v)T_K(v,b)\big].
+ \label{eq:ag-dep}
+\end{align}
+The intermediate term before averaging over $x$ is bounded by
+$G(v,a)G(x,u)G(y,v)G(v,b)$. This bound is summable over
+$x,y,(u,v)$ at fixed subcritical temperature. Domain correlations
+in the cluster expressions converge by truncating the cluster to
+a fixed box and then using the tail bound in \cref{sec:inputs}.
+These facts justify the limits in \eqref{eq:qL}--\eqref{eq:ag-dep}.
+
+Taking $a=b=0$ gives
+\begin{equation}\label{eq:ag-bound}
+ 1\le B_\infty/\chi+ 8\beta B_\infty q_\infty.
+\end{equation}
+This recovers the classical order of the susceptibility upper bound
+without a separate mass upper estimate. Indeed
+$B_\infty-B_R\le C\chi/R^2$ by \eqref{eq:mms}. Taking $R=\lceil
+\sqrt{\chi}\rceil$ gives $B_\infty\lesssim 1+\log\chi$.
+Since $\chi\to\infty$, \eqref{eq:Fprime} implies
+\[
+ (1+\log(1/F))F'\gtrsim 1.
+\]
+Integrating, $F(2+\log(1/F))\gtrsim t$. The function on the
+left is increasing for small positive $F$ and takes a value
+$\sim c t$ at $F=ct/T$, whence
+\begin{equation}\label{eq:upper}
+ \chi\lesssim T/t,\qquad B_\infty\lesssim T,\qquad
+ q_\infty\gtrsim B_\infty^{-1}.
+\end{equation}
+In fact
+\begin{equation}\label{eq:bcompare}
+ B_\infty\asymp B_{R_*},\qquad
+ \log T\lesssim B_\infty\lesssim T .
+\end{equation}
+For the first estimate use the shell proof of \eqref{eq:slide} in
+\cref{sec:mix}, which works at all subcritical radii, and
+$\sqrt\chi\le R_*^6$ for sufficiently small $t$ by \eqref{eq:upper}.
+The second uses \cref{lem:hardy}. Thus \eqref{eq:power} implies
+$q_\infty\lesssim B_\infty^{-c}$.
+
+\paragraph{A quantitative obstruction.}
+For each nearest-neighbour pair $(u,v)$ let $\nu_{u,v}$ denote the
+probability on $K$ with density $L_K(v)/q_\infty$ relative to its
+law under $\PP^{u*,\varnothing}$. With the convention that $(u,v)$
+is oriented, define
+\[
+ \mathcal D_\beta=
+ \frac{1}{8 B_\infty}\sum_{(u,v)}G(v)^2
+        \int T_K(v,0)\,\dd\nu_{u,v}(K).
+\]
+It follows from \eqref{eq:ag-dep} that
+$1-B_\infty/\chi\le 8\beta B_\infty q_\infty\mathcal D_\beta$.
+In particular $\mathcal D_\beta\lesssim B_\infty^{-\epsilon}$
+for some $\epsilon\in(0,1)$ would give
+$\chi\lesssim t^{-1}T^{1-\epsilon}$ by integration.
+This is a conditional implication. A bound under the original law
+of $K$ cannot be inserted here without accounting for the density,
+which can be as large as $1/q_\infty$.
+

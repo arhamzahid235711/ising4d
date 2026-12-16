@@ -1,0 +1,101 @@
+\section{Normalisation of the intersection law}\label{sec:exactpalm}
+
+\begin{corollary}\label{cor:palmB}
+In \cref{prop:annular,thm:intersections} all the barred
+bubbles may be replaced by ordinary bubbles. In particular
+for independent $K,K'$ of law $\mu_0$ we have
+\[
+   \frac{|K\cap K'|}{2B}\ \Longrightarrow\ \operatorname{Gamma}(2,1),
+   \qquad 2B\E\frac1{|K\cap K'|}\ \longrightarrow\ 1 .
+\]
+\end{corollary}
+\begin{proof}
+It suffices to show
+\begin{equation}\label{eq:exactpalm}
+      B_R-\overline B_R=o(B_R)
+        \qquad (R\to\infty,\ R\le\rho).
+\end{equation}
+Indeed $B_\rho/B\to1$ and $0\le B_R-\overline B_R$
+is nondecreasing in $R$. For an inner cutoff $r$ in
+\cref{prop:annular}, $B_r-\overline B_r\le B_R-\overline B_R$
+suffices even if $r$ stays bounded.
+
+For the square term in \eqref{eq:palmpair} use \eqref{eq:hole} on one factor, then
+\eqref{eq:loopresponse} on the other. This gives
+\[
+     \E^{\varnothing,\varnothing} d_{C_v}^2
+       \le 2 \sum_z G(z)G(v,z)\sum_y h_y I(0,y;v,z) .
+\]
+Apply \eqref{eq:ag} with the fixed roots $0,v$. For a
+bond $(u,w)$ replace the depleted correlation to $z$ by the
+full one. Use $G(u)\lesssim G(w)$, $Gh=1$ and
+\eqref{eq:Jdef}. The bond term after summing $y$ costs at most
+\[
+        C G(w)G(v,w)G(z,w)
+                     \PP^{0u,vw}(u\nlink w).
+\]
+The contact term $G(v)G(z)$ can be included at $w=0$.
+Put $P(z)=G(z)G(v,z)$. We have obtained
+\begin{equation}\label{eq:twostar}
+   \E^{\varnothing,\varnothing} d_{C_v}^2
+       \lesssim \sum_{w,z} P(z)G(z,w)P(w)\psi(w),
+\end{equation}
+where $\psi(w)\le 1$ and $\psi(w)=o(1)$ uniformly for
+$\min(|w|,|w-v|)\to\infty$, $\max(|w|,|w-v|)\le\rho_2$.
+Indeed for $w\ne0$ take the largest disconnection probability
+over neighbours $u$, using one if either arm is trivial.
+For the improvement impose disconnection only in a box about
+$w$ with radius the square root of the minimum distance.
+The terminals $0,v$ are admissible at outer cutoff
+one quarter of the minimum distance. By \eqref{eq:betterend},
+shifting the centre by one step for one arm, the probability
+is bounded by that with weighted terminals plus $o(1)$.
+This tends to zero, since the range forces $t\to0$
+and $q_n(t)$ tends to $q_n^\circ$ at each fixed $n$,
+with $q_n^\circ\to0$ by \cref{thm:inbubble}. Use
+monotonicity in $n$ to pass to the joint limit.
+
+We use the discrete fractional integration estimate
+with $H(z)=\langle z\rangle^{-2}$,
+\begin{equation}\label{eq:hls}
+       \|H*f\|_4\lesssim \|f\|_{4/3}.
+\end{equation}
+For completeness take a finitely supported nonzero $f$ and let $Pf$
+be the maximal average of $|f|$ on centred lattice cubes. Split at
+$R=(\|f\|_{4/3}/Pf(i))^{1/3}\ge1$. The part of the sum at $i$
+within $R$ costs $C R^2 Pf(i)$ by dyadic shells and the tail costs
+$C\|f\|_{4/3}/R$ by H\"older, using $H(z)\lesssim\langle z\rangle^{-2}$.
+Also $\|Pf\|_{4/3}\lesssim\|f\|_{4/3}$. Indeed select disjoint
+witnessing cubes for the level set $Pf>\lambda$ in decreasing
+order of radius, whose triples cover that set. On each the sum
+of $|f|\ind_{\{|f|>\lambda/2\}}$ is at least $\lambda/2$ times
+its volume. Multiply the resulting level-set estimate by
+$\lambda^{1/3}$ and integrate. These bounds prove \eqref{eq:hls},
+with extension by approximation.
+
+For $d=|v|\to\infty$, $d\le R$, we have
+\begin{equation}\label{eq:Pbudget}
+   \|P\|_{4/3}\lesssim \frac{S_d}{d^3},\qquad
+   \|P\psi\|_{4/3}=o(1/d).
+\end{equation}
+On $|z|\le 2d$ at least one distance is at least $d/2$.
+The corresponding factor is bounded by $C S_d/d^4$ by
+\eqref{eq:mms}, while the other has norm at most $C d$ there
+by summing $\langle z\rangle^{-8/3}$ on a ball of radius $3d$.
+On an outer dyadic shell of scale $s\ge 2d$ the cost is at
+most $C S_s/s^3\lesssim S_d/(s d^2)$ by \eqref{eq:slidU}.
+For the second bound use $S_d\lesssim d^2$ and the smallness
+of $\psi$ except in the balls of radius $\sqrt d$ about the
+two poles or where one distance exceeds $\rho_2$. The former
+cost $O(d^{-3/2})$ in norm, and the latter costs
+$O(1/\rho_2)=o(1/d)$ since $d\le\rho$.
+By \eqref{eq:hls}, the sum in \eqref{eq:twostar} is bounded by
+$C\|P\|_{4/3}\|P\psi\|_{4/3}=o(S_d/d^4)$.
+In a shell $D/2<|v|\le D$ its product with $G(v)$
+sums to $o((S_D/D^2)^2)$, uniformly as $D\to\infty$,
+truncating the last shell at $R$. The sum of the squared
+quantities is at most $CB_R$ by the dyadic estimate after
+\eqref{eq:slidU}. As $B_R\to\infty$, this proves
+\eqref{eq:exactpalm} by \eqref{eq:palmpair}.
+
+\end{proof}

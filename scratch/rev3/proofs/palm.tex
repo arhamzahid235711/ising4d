@@ -1,0 +1,493 @@
+\section{An intersection law and a bound on the fourth cumulant}
+\label{sec:intersection}
+
+For this section take $\beta<\beta_c$, write
+$h_x=1/\chi$ and $B=B_\infty$. For a finite vertex set $K$ let
+\[
+ \mu(K)=\sum_{x,y} h_x h_y W^{xy}(K),\qquad
+ \mu_p(K)=\mu(K)\ind_{\{p\in K\}} .
+\]
+As in \cref{lem:clock}, $W^{xy}$ uses an independent sourceless
+supplement. The measure $\mu$ has infinite mass on the lattice,
+but $\mu_p$ is a probability by \eqref{eq:one}. In fact it is the
+law of the component at $p$ for $\PP^{p*,p*}$, by switching at $p$.
+This is a law biased by a visit, also called a Palm law.
+In all uses of $h$ on an induced subgraph the normalisation is kept
+at the full-lattice value. Define the dimensionless interaction
+\[
+ g=\frac{1}{\chi^4}\sum_{x,y,z} I(0,x;y,z).
+\]
+
+\begin{theorem}\label{thm:intersections}
+Let $K,K'$ be independent with law $\mu_p$.
+For $X=|K\cap K'|$ the following limits hold as $t\downarrow0$,
+\begin{equation}\label{eq:gamma}
+   X/(2B)\ \Longrightarrow\ \operatorname{Gamma}(2,1),
+       \qquad 2B\,\E(1/X)\longrightarrow 1 .
+\end{equation}
+The limiting density is $x e^{-x}\ind_{\{x>0\}}$.
+In particular
+\begin{equation}\label{eq:gbound}
+    0\le g\le \frac{1+o(1)}{2B}.
+\end{equation}
+\end{theorem}
+
+The two currents in each component law have the \emph{same} root.
+The two components are built from four independent currents.
+This experiment differs from the one for $q_\infty$.
+To obtain \eqref{eq:gbound}, we use a one-sided comparison between
+a deleted-set response and a probability of intersection.
+No identity of these two quantities is presumed.
+
+In particular $B_\rho/B\to1$, where the radii are as in \eqref{eq:bcompare}. Indeed the tail beyond
+$t^{-1/2}T^2$ is at most $C\chi t T^{-4}=O(T^{-3})$, and the
+intervening dyadic shells cost $O(B\log T/T)$ by the argument
+after \eqref{eq:slidU}. 
+The main step is the following annular form of the distributional
+limit. In little-oh statements concerning an annulus, constants are
+uniform in its inner radius, and the limit is as $R\to\infty$ with
+$R\le\rho$ (in particular $t\to0$).
+\begin{proposition}\label{prop:annular}
+For $0\le r<R\le\rho$, put $A=\{x:r<|x-p|\le R\}$. For every fixed
+$s\ge0$,
+\begin{equation}\label{eq:annular}
+  \E\exp\left(-s\frac{|K\cap K'\cap A|}{2B_R}\right)
+    =\left(\frac{1+s B_r/B_R}{1+s}\right)^2+o(1).
+\end{equation}
+\end{proposition}
+We prepare estimates for its proof.
+
+\subsection{Tree estimates for the Palm law}
+In particular for $p_0,\ldots,p_k$ the mass
+$\sum_K\mu(K)\prod_{i=0}^k\ind_{\{p_i\in K\}}$ is at most
+\begin{equation}\label{eq:pathmu}
+ C_k \sum_{\pi\in\mathfrak S_{k+1}}
+                   \prod_{i=0}^{k-1} G(p_{\pi(i)},p_{\pi(i+1)}),
+\end{equation}
+where permutations now act on $0,\ldots,k$. This follows in the
+lattice limit by summing $x,y$ against $h$ and $Gh=1$.
+The current limits at fixed subcritical temperature are as in
+\cref{sec:inputs}.
+
+\subsection{The mean number of common visits}
+Let $m(v)=\mu_0(v\in K)$. We claim that
+\begin{equation}\label{eq:meanmeet}
+ 0\le m(v)\le 2G(v),\qquad
+ \sum_{|v|\le R}\big(4 G(v)^2-m(v)^2\big)=o(B_R)
+                       \quad (R\to\infty,\ R\le\rho).
+\end{equation}
+The coefficient in this estimate will determine the cost
+of each successive merger in the moment calculation.
+
+Let $C_v$ be the component of $v$ in a double sourceless
+current. Write $d_C=(A_C h)(0)$, $0\le d_C\le1$.
+As in \eqref{eq:two}, the probability under $\mu_0$ of
+missing $v$ is $\E^{\varnothing,\varnothing}(1-d_{C_v})^2$.
+In fact, on a miss the component of $v$ contains none of the
+sources, and the mass on its complement is the square of
+the remaining row sum against $h$. Also
+$\E^{\varnothing,\varnothing}d_{C_v}=G(v)$ by the
+single-site version of \eqref{eq:clockG} at time zero,
+since $Gh=1$. Hence
+\begin{equation}\label{eq:palmpair}
+          m(v)=2G(v)-\E^{\varnothing,\varnothing}d_{C_v}^2 .
+\end{equation}
+These identities hold in the subcritical lattice limit by
+truncating the row sums first.
+
+For the square term use \eqref{eq:hole} on one factor, then
+\eqref{eq:loopresponse} on the other. This gives
+\[
+     \E^{\varnothing,\varnothing} d_{C_v}^2
+       \le 2 \sum_z G(z)G(v,z)\sum_y h_y I(0,y;v,z) .
+\]
+Apply \eqref{eq:ag} with the fixed roots $0,v$. For a
+bond $(u,w)$ replace the depleted correlation to $z$ by the
+full one. Use $G(u)\lesssim G(w)$, $Gh=1$ and
+\eqref{eq:Jdef}. The bond term after summing $y$ costs at most
+\[
+        C G(w)G(v,w)G(z,w)
+                     \PP^{0u,vw}(u\nlink w).
+\]
+The contact term $G(v)G(z)$ can be included at $w=0$.
+Put $P(z)=G(z)G(v,z)$. We have obtained
+\begin{equation}\label{eq:twostar}
+   \E^{\varnothing,\varnothing} d_{C_v}^2
+       \lesssim \sum_{w,z} P(z)G(z,w)P(w)\psi(w),
+\end{equation}
+where $\psi(w)\le 1$ and $\psi(w)=o(1)$ uniformly for
+$\min(|w|,|w-v|)\to\infty$, $\max(|w|,|w-v|)\le\rho_2$.
+Indeed for $w\ne0$ take the largest disconnection probability
+over neighbours $u$, using one if either arm is trivial.
+For the improvement impose disconnection only in a box about
+$w$ with radius the square root of the minimum distance.
+The terminals $0,v$ are admissible at outer cutoff
+one quarter of the minimum distance. By \eqref{eq:betterend},
+shifting the centre by one step for one arm, the probability
+is bounded by that with weighted terminals plus $o(1)$.
+This tends to zero by \cref{thm:weakq}, since the range
+forces $t\to0$.
+
+We use the discrete fractional integration estimate
+with $H(z)=\langle z\rangle^{-2}$,
+\begin{equation}\label{eq:hls}
+       \|H*f\|_4\lesssim \|f\|_{4/3}.
+\end{equation}
+For completeness take a finitely supported nonzero $f$ and let $Pf$
+be the maximal average of $|f|$ on centred lattice cubes. Split at
+$R=(\|f\|_{4/3}/Pf(i))^{1/3}\ge1$. The part of the sum at $i$
+within $R$ costs $C R^2 Pf(i)$ by dyadic shells and the tail costs
+$C\|f\|_{4/3}/R$ by H\"older, using $H(z)\lesssim\langle z\rangle^{-2}$.
+Also $\|Pf\|_{4/3}\lesssim\|f\|_{4/3}$. Indeed select disjoint
+witnessing cubes for the level set $Pf>\lambda$ in decreasing
+order of radius, whose triples cover that set. On each the sum
+of $|f|\ind_{\{|f|>\lambda/2\}}$ is at least $\lambda/2$ times
+its volume. Multiply the resulting level-set estimate by
+$\lambda^{1/3}$ and integrate. These bounds prove \eqref{eq:hls},
+with extension by approximation.
+
+For $d=|v|\to\infty$, $d\le R$, we have
+\begin{equation}\label{eq:Pbudget}
+   \|P\|_{4/3}\lesssim \frac{S_d}{d^3},\qquad
+   \|P\psi\|_{4/3}=o(1/d).
+\end{equation}
+On $|z|\le 2d$ at least one distance is at least $d/2$.
+The corresponding factor is bounded by $C S_d/d^4$ by
+\eqref{eq:mms}, while the other has norm at most $C d$ there
+by summing $\langle z\rangle^{-8/3}$ on a ball of radius $3d$.
+On an outer dyadic shell of scale $s\ge 2d$ the cost is at
+most $C S_s/s^3\lesssim S_d/(s d^2)$ by \eqref{eq:slidU}.
+For the second bound use $S_d\lesssim d^2$ and the smallness
+of $\psi$ except in the balls of radius $\sqrt d$ about the
+two poles or where one distance exceeds $\rho_2$. The former
+cost $O(d^{-3/2})$ in norm, and the latter costs
+$O(1/\rho_2)=o(1/d)$ since $d\le\rho$.
+By \eqref{eq:hls}, the sum in \eqref{eq:twostar} is bounded by
+$C\|P\|_{4/3}\|P\psi\|_{4/3}=o(S_d/d^4)$.
+In a shell $D/2<|v|\le D$ its product with $G(v)$
+sums to $o((S_D/D^2)^2)$, uniformly as $D\to\infty$,
+truncating the last shell at $R$. The sum of the squared
+quantities is at most $CB_R$ by the dyadic estimate after
+\eqref{eq:slidU}. As $B_R\to\infty$, this proves
+\eqref{eq:meanmeet} by \eqref{eq:palmpair}.
+
+\subsection{A decomposition of the moments by successive mergers}
+
+\begin{proof}[Proof of \cref{prop:annular}]
+Set $p=0$ by translation, $b=B_R$ and $x=B_r/b$.
+Let $X_R=|K\cap K'\cap\Lambda_R|$ and $X_{r,R}=X_R-X_r$.
+For an integer $k\ge1$ define
+\[
+ T(z_0,\ldots,z_k)=
+         \mu\big(\{K:z_0,\ldots,z_k\in K\}\big)^2 .
+\]
+It is symmetric in all $k+1$ labels, translation invariant,
+and
+\begin{equation}\label{eq:msum}
+ \E X_{r,R}^k
+      =\sum_{\substack{z_0=0\\ r<|z_i|\le R,\ 1\le i\le k}}
+                                     T(z_0,\ldots,z_k).
+\end{equation}
+In particular the summation permits ties. By \eqref{eq:pathmu}
+and Cauchy--Schwarz, $T$ is bounded by $C_k$ times the sum
+over paths through all labels of the product of $G^2$ on
+the $k$ path increments. With any one site fixed, these
+increments are free coordinates, one vector per edge.
+Allowing each increment up to $2R$ gives
+\begin{equation}\label{eq:roughXs}
+                    \E X_R^k\le C_k b^k,
+\end{equation}
+since $B_{2R}\le b+C$. This estimate applies at every order.
+
+\paragraph{Grouping the radii.}
+Fix a large integer $N$, which will go to infinity only
+after $R$. Set $R_0=0$, $R_N=R$ and let $R_i$ be the first
+integer with $B_{R_i}\ge i b/N$ for $1\le i<N$.
+Then for $1\le i\le N$,
+\[
+         B_{R_i}-B_{R_{i-1}}=b/N+O(1),
+\]
+by the bounded overshoots. The radii $R_i$, $i\ge1$, tend to
+infinity and $R_{i+1}\ge R_i^{1+c_N}$ for $1\le i<N$ by
+\eqref{eq:slide}. One can take $R$ integer throughout by
+rounding. Use the intervals numbered $i$ from $R_{i-1}$
+to $R_i$, open on the left. Let $i_*$ be the one containing
+$r$ (take $i_*=1$ for $r=0$). In particular
+$|i_*/N-x|\le 1/N+O(1/b)$.
+
+Start with $k+1$ singleton groups, the labels $0,\ldots,k$.
+A history consists of $k$ successive mergers of two unordered
+distinct groups, together with strictly increasing indices
+$i_1<\cdots<i_k$. Use only indices avoiding $1,N,i_*$,
+with successive differences at least two. At indices below
+$i_*$ neither merged group may contain label zero.
+Represent each group by its smallest label. For each merger
+at index $i$ impose the \emph{single} constraint on the two
+representatives $a,b'$ just before that merger
+\begin{equation}\label{eq:bin}
+       4R_{i-1}<|z_a-z_{b'}|\le R_i/4 .
+\end{equation}
+The constraints form a tree on the labels. Call the set
+they describe, with $z_0=0$, the sector of the history.
+
+The sectors are disjoint and lie in the sum \eqref{eq:msum}
+for $R$ large at fixed $k,N$. Indeed on any tree path its
+largest increment, in interval $i$, dominates the sum of
+the lengths of the others. The latter is at most
+$k R_{i-2}/4=o(R_{i-1})$ because indices differ by at least
+two. Thus each pairwise distance lies in the interval of
+the largest increment on its path. In particular two labels
+are in the same group after the mergers through $i$ exactly
+when their distance is at most $R_i$. This recovers the
+history. The restriction on label zero gives the annulus
+condition automatically.
+
+The omitted mass is at most
+\begin{equation}\label{eq:badsectors}
+                  (C_k/N+o_{k,N}(1)) b^k .
+\end{equation}
+To see this fix one of the bounding paths for $T$. If its
+increments lie in the tighter ranges
+$(8 R_{i-1}, R_i/8]$ with the same index exclusions and
+separations, the tuple in \eqref{eq:msum} is already counted.
+In fact process the path edges in increasing order of interval
+index, each joining two as yet disjoint groups. The chosen
+representatives need not be endpoints of the joining edge.
+Their distance differs from its length by at most
+$k R_{i-2}/8$, which puts the representatives in
+\eqref{eq:bin}. No merger involving label zero can occur
+below $i_*$, by the lower cutoff in \eqref{eq:msum} and the
+same dominance of the largest edge.
+Thus for this path at least one increment falls in the
+excluded ranges, or two interval indices are equal or adjacent.
+The $G^2$ sum up to radius $2R$ over the excluded ranges
+is at most $3b/N+O(N)$, using the bounded cost of each
+fixed-ratio boundary layer and including zero. Each interval
+has mass at most $b/N+C$. Two increments whose indices are
+equal or adjacent therefore cost at most
+$3N(b/N+C)^2$. Use free coordinates on this path and
+sum the bounds over the finitely many paths and choices
+of one or two increments. This proves \eqref{eq:badsectors}.
+
+\paragraph{Evaluation of one sector.}
+Each has mass
+\begin{equation}\label{eq:onesector}
+                     (4b/N)^k+o_{k,N}(b^k).
+\end{equation}
+For the first merger translate the origin to the surviving
+representative $z_a$. This is a bijection between rooted
+tuples, since shifting back to set $z_0=0$ recovers the
+original one. All conditions now involve only differences
+and $T$ is unchanged. In the remaining tree the discarded
+label $b'$ does not occur. Thus the sum of $T$ on the sector
+is exactly the expectation under $\mu_0\otimes\mu_0$ of
+$Y_1 Y_2$, where $Y_1$ counts sites of $K\cap K'$ in
+\eqref{eq:bin} about zero for index $i_1$, and $Y_2$ counts
+tuples of the other $k-1$ sites in $K\cap K'$ satisfying
+the remaining constraints, with $z_a=0$. In particular
+\[
+                \E Y_1=4b/N+o_{N}(b)
+\]
+by \eqref{eq:meanmeet} and the bounded bubble costs of
+the margins. This already suffices for $k=1$.
+
+For $k\ge2$, every site counted in $Y_2$ has distance
+at least $R_{i_2-1}$ from zero and at most $R$.
+We show that $\E(Y_1Y_2)-\E Y_1\,\E Y_2=o_{k,N}(b^k)$.
+First cap $Y_1/b,Y_2/b^{k-1}$ at a fixed $C>0$.
+The cost in the normalised product and in its factors goes
+to zero uniformly as $C\to\infty$, by \eqref{eq:roughXs}.
+Between $R_{i_1}$ and $R_{i_2-1}$ choose radii $l<m$
+separated from one another and from the ends by fixed
+power gaps, possible by the bound on successive radii.
+For $Y_1$ use paths from zero within $\Lambda_l$.
+This changes the capped variable with probability $o(1)$,
+by \cref{cor:detnear} for both pairs of arms, discarding
+terminals in $\Lambda_{4l}$ at cost $O(l^2/\chi)$.
+For $Y_2$ test visits using paths to radius $m$ staying
+at radii at least $m$. True visits are counted. A spurious
+one requires a crossing from $m$ to $R_{i_2-1}$ off the
+component of zero. On its complement the two currents
+are sourceless on a common graph since both full arms
+are in the component of zero. By \cref{lem:neutral} the
+probability of any discrepancy is $o(1)$. Apply this to
+both pairs. For the resulting bounded tests use
+\eqref{eq:bettercov} with cutoffs $l,\lfloor m/2\rfloor$
+and telescope over the four independent currents. At fixed
+$C,k,N$ the error tends to zero. Removing the caps proves
+the factorisation.
+
+The expectation of $Y_2$ is the analogous rooted sum
+for the remaining tree. The same argument applies to it
+because all its constraints are still precisely the separate
+conditions \eqref{eq:bin}. This proves \eqref{eq:onesector}
+inductively. There are finitely many sectors at fixed $k,N$,
+even allowing all choices of the threshold $i_*$.
+
+\paragraph{Counting the histories.}
+For $k-m$ mergers below the threshold $i_*$ and $m$ above
+it, $1\le m\le k$, the number of ways to choose the indices
+is
+\[
+   N^k\frac{x^{k-m}(1-x)^m}{(k-m)!\,m!}
+                             + O_k(N^{k-1})+o_{k,N}(1).
+\]
+Indeed one can use binomial coefficients on the two sides
+of $i_*$, then discard $O_k(N^{k-1})$ choices for exclusions
+and adjacent indices, and replace $i_*/N$ by $x$ as above.
+The number of ordered choices of merging pairs is
+\[
+        \prod_{l=m+1}^k \binom l2
+              \prod_{l=2}^{m+1}\binom l2.
+\]
+In the first product only groups other than the one
+containing zero are available. In the second product
+all remaining groups are available. Equations
+\eqref{eq:badsectors} and \eqref{eq:onesector} now give,
+first taking $R$ large and then $N$ large,
+\begin{align}
+ \E\left(\frac{X_{r,R}}{2b}\right)^k
+   &= k!\sum_{m=1}^k \binom{k-1}{m-1}(m+1)x^{k-m}(1-x)^m+o(1)
+                 \notag\\
+   &= k!(1-x)\big(2+(k-1)(1-x)\big)+o(1).\label{eq:annmom}
+\end{align}
+Along any sequence with $x\to x_0$ these are the moments
+of the sum of two independent variables, each zero with
+probability $x_0$ and otherwise a mean-one exponential.
+Indeed the possibilities of one or two exponentials have
+probabilities $2x_0(1-x_0)$ and $(1-x_0)^2$, with moments
+$k!$ and $(k+1)!$ respectively. This law is determined by
+its moments, since it has a finite exponential moment.
+The method of moments gives weak convergence and hence
+convergence of the Laplace transforms. Compactness of
+$[0,1]$ and continuity of the resulting transform in $x_0$
+prove \eqref{eq:annular} uniformly.
+\end{proof}
+
+\subsection{The lower tail and the inverse moment}
+\begin{proof}[Proof of \cref{thm:intersections}]
+First take $r=0,R=\rho$ in \cref{prop:annular}. The extra
+intersection at $p$ contributes $1$ and
+$\E |(K\cap K')\setminus(p+\Lambda_\rho)|\le 4(B-B_\rho)$ by
+\eqref{eq:palmpair} and independence. Thus the limiting Laplace
+transform of $X/(2B)$ is $(1+s)^{-2}$ and we obtain weak
+convergence. The inverse moment requires a separate argument.
+
+Translate to $p=0$ and write $X_R=|K\cap K'\cap\Lambda_R|$,
+$X_{r,R}=X_R-X_r$. There are constants $C,\lambda>0$ such that
+\begin{equation}\label{eq:inverseUI}
+     \PP(X\le u)\le C (u/B)^{1+\lambda}
+             \qquad(1\le u\le B).
+\end{equation}
+The power strictly larger than one here uses the mixing
+improvement in \cref{thm:nearmix}.
+
+We explain localisation for the Palm law.
+If $s\le l^{1/100}$, $l\le R_*$, the full cluster of two arms
+from $0$ to weighted endpoints agrees inside $\Lambda_s$ with
+its version restricted to $\Lambda_l$, except with probability
+at most $C l^{-1/10}$. Use \cref{cor:detnear}, allowing $C l^2/\chi$
+for near endpoints. For exterior localisation on $r<|x|\le R$
+take $m=\lfloor r^{1/10}\rfloor$ and replace membership by a
+connection to radius $m$ staying at radii at least $m$.
+All true memberships are counted, and a spurious one requires
+a crossing from $m$ to $r$ off the rooted component. Given
+this component the two remaining currents are sourceless on
+its complement, since all the sources lie in it.
+By \cref{lem:neutral} the probability of any discrepancy is
+at most $C r^{-1}$. Apply both arguments to both copies.
+
+Choose a large fixed $K_0$, and a much larger fixed $D>K_0$.
+Let $R_i$ be the first radius where $B_{R_i}\ge D^i$, up to the
+last such $R_J\le R_*$. For $2\le i\le J$ let $r_i$ be the
+first radius with $B_{r_i}\ge K_0 D^{i-1}$. From
+\eqref{eq:slide} with bounded overshoot $B_{R_i}-D^i=O(1)$,
+by taking $K_0$ large we have $r_i\ge R_{i-1}^{C_0}$ for
+$C_0$ as large as needed. In particular
+$R_{i-1}^{200}\le\lfloor r_i^{1/10}/2\rfloor^\delta$, where
+we may use $\delta=1/2$ and \cref{thm:nearmix} in such a
+gap with error $O((\log N)^{-1-\zeta})$, say with $\zeta=1$.
+Apply the covariance estimate to the four independent currents
+by telescoping one law at a time, with the preceding localisations at
+$l=\lceil R_{i-1}^{200}\rceil$ and $m=\lfloor r_i^{1/10}\rfloor$,
+decreasing the outer radius to $\lfloor m/2\rfloor$.
+Enlarge $C_0$ to accommodate rounding. This gives
+\begin{equation}\label{eq:iterUI}
+ \PP(X_{R_i}\le u)
+    \le \PP(X_{R_{i-1}}\le u)\PP(X_{r_i,R_i}\le u)
+                             +C_D D^{-i(1+\zeta)}.
+\end{equation}
+In fact the left event implies the two events on the right,
+and $\log r_i\gtrsim K_0 D^{i-1}$ by the infrared bound.
+
+For $u\le D^{i-1}$ use \cref{prop:annular} with $s=D/K_0$.
+Exponential Markov gives, for sufficiently large $i$ with
+$D,K_0$ fixed,
+\[
+ \PP(X_{r_i,R_i}\le u)\le
+ e^{1/(2K_0)}
+   \left[\left(\frac{1+s B_{r_i}/B_{R_i}}{1+s}\right)^2+o(1)\right]
+       \le 10 K_0^2/D^2.
+\]
+Here the little-oh is uniform because $B_{R_i}\ge D^i$.
+Fix $0<\lambda<\min(1,\zeta)$ and take $D$ large enough that
+$10 K_0^2/D^2\le \tfrac12 D^{-1-\lambda}$. Iteration of
+\eqref{eq:iterUI} now gives $\PP(X_{R_J}\le u)\lesssim
+(u/D^J)^{1+\lambda}$. More explicitly start with the trivial
+bound one up to the larger of a fixed index and
+$\lceil\log_D u\rceil$. The subsequent errors are bounded by a
+geometric sum after multiplication by $D^{i(1+\lambda)}$.
+If the initial index exceeds $J$, increase the constant.
+Since $B\lesssim B_{R_*}\lesssim D^J$ by \eqref{eq:bcompare}
+and the choice of $J$, this proves \eqref{eq:inverseUI}.
+Together with $X\ge1$ it proves uniform integrability of $2B/X$.
+The limiting inverse moment is $\int_0^\infty e^{-x}\dd x=1$.
+
+Finally, condition on a source component $K$ with law
+$W^{xy}$. For any $z,w$,
+\[
+ A_K(z,w)\le\sum_{K'} W^{zw}(K')\ind_{\{K\cap K'\ne\varnothing\}}
+\]
+by the proof of \eqref{eq:hole} before the union bound.
+Use $I(x,y;z,w)=\sum_K W^{xy}(K) A_K(z,w)$ and sum the four
+endpoints against $h$, per unit volume. To make this last step
+precise, first anchor $x=0$, and replace the indicator of a
+nonempty intersection by
+$\sum_{p\in K\cap K'}1/|K\cap K'|$ (zero for the empty sum).
+Translate each summand by $-p$. The sum over $p$ now sums over
+the first endpoint, and all four endpoints are free, with both
+components required to contain zero. By nonnegativity and
+translation invariance the resulting expression is exactly
+$\E_{\mu_0\otimes\mu_0}(1/X)$. This proves
+\eqref{eq:gbound}.
+\end{proof}
+
+\begin{corollary}[Local inverse moment]\label{lem:invlocal}
+Let $s\to\infty$ with $s\le\rho$. Start four independent
+currents at $p$, each with weighted terminal or an admissible
+terminal of \cref{thm:nearmix} at distance at least $s$.
+Pair the four into two groups. In each sum take the component
+of $p$ using only edges of $p+\Lambda_{s^\delta}$ for fixed
+$0<\delta<1$. If $X_{\rm loc}$ is the cardinality of their
+intersection, there is a fixed $\kappa>0$ such that
+\begin{equation}\label{eq:localinverse}
+              \E X_{\rm loc}^{-1-\kappa}\lesssim_\delta B_s^{-1-\kappa}.
+\end{equation}
+The implicit constant also depends on the fixed terminal parameters.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:betterend} with arbitrarily high exponent to
+reduce to weighted terminals, at negligible cost since
+$X_{\rm loc}\ge1$ and $B_s\lesssim\log s$. Put
+$S=s^{\delta/2}\wedge R_*$. In the proof of
+\eqref{eq:inverseUI} stop with the last $R_J\le S$.
+Since $B_s\lesssim_\delta B_S\lesssim_D D^J$ by
+\eqref{eq:slide} and \eqref{eq:bcompare}, this gives
+$\PP(X_S\le u)\lesssim_\delta (u/B_s)^{1+\lambda}$.
+The probability that either local component misses any vertex
+of the corresponding global one in $p+\Lambda_S$ is bounded
+by an inverse power of $s$ by \cref{cor:detnear}, including
+the endpoint cost $C s^{2\delta}/\chi$. Taking
+$0<\kappa<\lambda$ and summing the lower-tail bound on
+dyadic intervals proves \eqref{eq:localinverse}.
+\end{proof}

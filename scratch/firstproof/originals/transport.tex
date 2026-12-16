@@ -1,0 +1,113 @@
+\section{Transport identities for the thermal and quartic responses}
+\label{sec:transport}
+We continue with arbitrary finite induced states in the preceding process.
+The formulas below also apply on any finite ferromagnetic graph with
+nonnegative couplings. In this section all statements are exact and
+finite-volume. In particular no claim is made that the error terms
+needed for an asymptotic renormalisation flow have been controlled.
+
+For a current component $K$ define
+\[
+ A_K=G_D-G_{D\setminus K}.
+\]
+For a four-index tensor use the notation
+\[
+ J_{xy,zw}=\cW_D^{xy,zw}[x\nlink z],\qquad
+ I_{xy,zw}=G_D(x,y)G_D(z,w)-J_{xy,zw}.
+\]
+As before, $I$ is symmetric in all four indices and is minus one half
+the fourth cumulant. We write $G$ for $G_D$ in formulas about a
+single state. Define the bilinear jump term
+\[
+ \Gamma_{xy,zw}=\sum_{p\in D}\E_D^{\varnothing,\varnothing}
+                         [A_{C_p}(x,y) A_{C_p}(z,w)].
+\]
+For $i=1,\dots,4$ write $G\cdot_i I$ for multiplication by $G$
+on the $i$-th index. All source weights are zero on missing sites,
+also when a list contains repetitions.
+
+\begin{proposition}\label{prop:fourflow}
+The generator of the deletion process satisfies
+\begin{align}
+ \mathcal L I_{xy,zw}+\sum_{i=1}^4 (G\cdot_i I)_{xy,zw}
+   &= \Gamma_{xy,zw}
+       +\sum_K W_D^{zw}(K)(A_K^2)(x,y)\notag\\
+   &\qquad+\sum_K W_D^{xy}(K)(A_K^2)(z,w).
+ \label{eq:fourflow}
+\end{align}
+All three terms on the right are nonnegative, and the sum is symmetric
+under every permutation of the four arguments.
+\end{proposition}
+\begin{proof}
+At a fixed time, exposing the clusters meeting the clock marks as in
+\cref{lem:clock} gives
+\[
+ P_s J_{xy,zw}(D)=
+ \cW_D^{xy,zw}\big[\ind_{\{x\nlink z\}}
+            e^{-s(|C_x|+|C_z|)}\big].
+\]
+Indeed neither source component may be hit. At time zero the derivative
+from the factor involving $|C_x|$ is
+$-\sum_K W_D^{zw}(K)(G_{D\setminus K}^2)(x,y)$,
+by exposing the component of $z$ and applying \eqref{eq:one} on its
+complement. The other term is obtained by exchanging $xy$ and $zw$.
+Also, by the generator product rule,
+\[
+ \mathcal L(G(x,y)G(z,w))
+  =-(G^2)(x,y)G(z,w)-G(x,y)(G^2)(z,w)+\Gamma_{xy,zw}.
+\]
+Expand $G_{D\setminus K}^2=(G-A_K)^2$ in the first calculation.
+The linear terms give the four terms on the left in
+\eqref{eq:fourflow}, since
+$I_{xy,zw}=\sum_K W_D^{zw}(K)A_K(x,y)$. The constant terms cancel,
+giving the result. Nonnegativity is entrywise by Griffiths.
+\end{proof}
+
+\subsection{An adapted choice of the external test}
+Start with a deterministic nonnegative vector $h_0$ on the finite
+graph. Evolve $h_s$ continuously, with derivative
+$h'_s=G_{D_s}h_s$ between jumps, and set $m_s=G_{D_s}h_s$.
+When stating instantaneous drifts omit the time labels.
+The vector $m_s$ is a martingale since $\mathcal L G=-G^2$.
+Integrability on bounded time intervals is immediate by the finite
+graph size and Gronwall's inequality for $h$.
+
+\begin{corollary}\label{cor:transport}
+Two nonnegative submartingales are given by
+\[
+ \mathcal I=\sum_{x,y,z,w}h_xh_yh_zh_w I_{xy,zw},\qquad
+ \mathcal Q(u,v)=\sum_{x,y}h_xh_y J_{ux,vy}
+\]
+for any fixed sites $u,v$. Their drifts, respectively, are
+\begin{align}
+ &\sum_p \E_D^{\varnothing,\varnothing}
+               [(h^\top A_{C_p}h)^2]
+       +2\sum_{z,w}h_z h_w \sum_K W_D^{zw}(K)
+                             \|A_K h\|_2^2,\label{eq:hdrift}\\
+ &\sum_y h_y \sum_K W_D^{vy}(K)
+      \big(G_{D\setminus K} A_K h\big)(u)
+       \ +\ \text{the term with $u,v$ exchanged}.\label{eq:qdrift}
+\end{align}
+\end{corollary}
+\begin{proof}
+For $\mathcal I$ the four contributions from differentiating $h$
+cancel the four linear terms of \eqref{eq:fourflow}. For
+$\mathcal Q$ use the formula for $\mathcal L J$ from the proof. For the
+$ux$ pair the new contribution from $h'_x$ replaces
+$-G_{D\setminus K}^2 h$ by
+$G_{D\setminus K}(G-G_{D\setminus K})h$.
+This proves both formulas. The drift terms are nonnegative and all
+processes are bounded on fixed finite time intervals.
+\end{proof}
+
+For a translation-invariant finite graph with $h_0$ constant and
+equal to the reciprocal row sum of $G$, $m_0=1$ and
+$\mathcal Q_0(u,v)$ is exactly the weighted disconnection probability.
+The normalisation of $\mathcal I_0$ per site is the fully summed
+fourth cumulant per site divided by $-2\chi^4$. The coefficient two
+in \eqref{eq:hdrift} counts the two choices of a source component.
+The third term has a different law, involving a sourceless component.
+These identities do not by themselves identify a ratio of the
+thermal and quartic flow coefficients. In particular signs alone give
+no comparison of the three contributions after rescaling.
+

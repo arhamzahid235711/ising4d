@@ -1,0 +1,145 @@
+\section{Analytic control for the block-spin law}
+\label{sec:blocks}
+
+For integer $L\ge3$ partition the lattice into
+$Q_i=Li+\{0,\ldots,L-1\}^4$ and use the actual block spins
+\[
+ X_i=L^{-3}\sum_{x\in Q_i}\sigma_x,\qquad
+ w_i(f)=L^3\max_{x\in Q_i}|f_x|,\qquad
+             \|f\|_{[L]}=\|w(f)\|_{4/3}.
+\]
+The normalising power is fixed by \eqref{eq:Gcrit}.
+For $f_x=z_i/L^3$ on each block this norm equals $\|z\|_{4/3}$.
+All fields initially have finite support. Write
+$J=\log L$ in this section only and $H=J^{1/100}$.
+Allow a free Ising law on any subgraph $D$ with couplings
+in $[0,\beta_c]$, using $\sigma_x=0$ on missing sites.
+Use $G_D$ for its covariance matrix. Define
+\[
+ R_D(f)=\log\av{\exp(f^\top\sigma)}_D-\tfrac12 f^\top G_D f ,
+\]
+taking the branch from zero.
+
+\begin{theorem}\label{thm:blocks}
+With an absolute $C_0$ and $\eta=J^{-1/2}$, for $k\ge2$
+the cumulant tensor satisfies
+\begin{equation}\label{eq:blocks}
+ \frac{1}{(2k)!}\sum_{x_1,\ldots,x_{2k}}
+   |\kappa_{2k,D}(x_1,\ldots,x_{2k})|
+   \prod_{j=1}^{2k}|f_{x_j}|
+       \le \frac{1}{k}\big(C_0\eta\|f\|_{[L]}^2\big)^k .
+\end{equation}
+In particular $R_D$ extends analytically to
+$C_0\eta\|f\|_{[L]}^2<1$ in the complex completion. For
+$C_0\eta\|f\|_{[L]}^2\le1/2$,
+\[
+    |R_D(f)-\kappa_{4,D}[f^4]/4!|
+                          \le C J^{-3/2}\|f\|_{[L]}^6.
+\]
+This bound holds also for the sum of the absolute
+Taylor terms of the remainder, and for the sum of their
+absolute variations under coordinatewise monotone
+increases of couplings.
+
+For the full model at criticality or $T/2\ge J+500H$,
+and fields of support diameter at most $L e^{H/4}$,
+there is an $\epsilon>0$ such that
+\begin{equation}\label{eq:quartblock}
+ \frac{\kappa_{4,\beta}[f^4]}{4!}
+       =-\frac1{36 B_L^\circ}\sum_z ((G^\circ f)(z))^4
+                   +O(J^{-1-\epsilon})\|f\|_{[L]}^4 .
+\end{equation}
+The error bound applies to the corresponding absolute
+tensor difference.
+\end{theorem}
+
+\begin{proof}
+Write $h=|f|$, $M=G^\circ h$ and $s=L e^{-H/8}$. For a cut
+on one pair of external sites use the function
+\[
+ M_s(z)=\sup_a\sum_{|x-a|<s}G^\circ(z,x)h_x .
+\]
+For $z\in Q_i$ one has
+\begin{align}
+   M(z)&\le \frac C L\sum_j \frac{w_j(f)}{(1+|i-j|)^2},&
+   M_s(z)&\le \frac{C(s/L)^2}L\sum_j
+                                      \frac{w_j(f)}{(1+|i-j|)^2}.
+                                               \label{eq:potblock}
+\end{align}
+Indeed for blocks within two index steps the full row
+sum on a block costs $O(L^2)$, and the restricted one at
+most $C s^2$, by the infrared bound summed on a translated
+ball. For other blocks every correlation costs
+$C L^{-2}|i-j|^{-2}$ and there are at most $L^4$ or
+$C s^4$ contributing sites. By \eqref{eq:hls} on block
+indices,
+\[
+       \|M\|_4+(L/s)^2\|M_s\|_4\lesssim\|f\|_{[L]} .
+\]
+Consequently the tree sum $\sum\mathcal T(\mathbf x)\prod h_{x_i}$
+costs at most $C\|f\|_{[L]}^4$. The part with a pair of
+sites closer than $s$ costs at most $6\sum_z M(z)^3 M_s(z)$,
+which gains a factor $C(s/L)^2$.
+By $I^\circ\le\mathcal T$ this controls the near pairs.
+For the rest use \eqref{eq:fourupper} and monotonicity
+of the critical bubble to get
+\begin{equation}\label{eq:globalfour}
+       0\le I_D[h^4]\le I^\circ[h^4]\lesssim J^{-1}\|f\|_{[L]}^4 ,
+\end{equation}
+using \eqref{eq:cjnH} and \eqref{eq:Gcrit}. For the
+assertion with restricted diameter, on every remaining
+tuple the ratio of the largest to the smallest separation
+is at most $e^{3H/8}\le \exp((\log s)^{1/100})$
+for large $L$. The critical bubble at the smallest
+separation differs from $B_L^\circ$ by $O(H)$.
+Apply \eqref{eq:fourlower} and $\kappa_4=-2 I$ to get
+\eqref{eq:quartblock}, decreasing $\epsilon$ if necessary.
+
+We recall the Lee--Yang argument to specify the control in the
+degree of the coefficients. On a finite graph with $h\ge0$ the zeros
+of $z\mapsto\av{\exp(i z h^\top\sigma)}_D$ are real. In fact the
+edge polynomials
+$e^J(1+uv)+e^{-J}(u+v)$ are nonzero for $|u|,|v|<1$ by
+$|1+e^{-2J}u|\ge |e^{-2J}+u|$.
+Take their product with separate incidence variables and include a
+factor $1+u$ at each isolated site. Contract any two variables at
+the same vertex by $a+bu+cv+duv\mapsto a+dz$.
+For fixed other variables in the disk, $|d|\le |a|$ by considering
+the zeros with $u=v$, and $a\ne0$. This preserves nonvanishing.
+After all contractions we have the spin polynomial in the activities
+of the negative spins. Strictly positive $h$ now gives nonvanishing
+off the real axis by spin reversal, and zero entries follow by
+limits and Hurwitz's theorem.
+
+This even entire function of exponential type is a function of $z^2$
+of order at most $1/2$. Hadamard factorisation and its value $1$ at
+zero therefore give the product $\prod_\ell (1-z^2/r_\ell^2)$
+over its positive zeros with multiplicities, allowing the constant
+product. The degree $2k$ term of $\Phi_D(z h)$ is
+$z^{2k}\sum_\ell r_\ell^{-2k}/k$. In particular
+$\sum_\ell r_\ell^{-4}=I_D[h^4]/6$.
+For $k\ge2$ use $\sum_\ell r_\ell^{-2k}\le
+(\sum_\ell r_\ell^{-4})^{k/2}$ and \eqref{eq:globalfour}.
+Coefficient positivity gives the absolute tensor bound
+\eqref{eq:blocks}.
+Finite free limits preserve this bound. The geometric sums give
+all the asserted remainders. The homogeneous polynomials extend to
+the completion, for example by polarisation at each degree. Their
+series is uniformly convergent on smaller balls, giving analyticity.
+For finitely supported fields exponentiating the resulting Taylor
+series recovers the moment generating function by the identity
+theorem. Finally the total variation bound follows term by term by
+monotonicity of the signed coefficients. This proves the theorem.
+\end{proof}
+
+Here the covariance itself is continuous in the stated norm,
+since $\|f\|_{4/3}\le\|f\|_{[L]}$ on sites and
+\eqref{eq:hls} applies. Along the homogeneous temperature
+curve the covariance derivative in each entry is the
+nonnegative sum of the two disconnection masses of
+\eqref{eq:bondrule}, summed over bonds. It is bounded by
+$8B$ in the subcritical interval. These statements give
+analytic and variation estimates for \emph{source}
+coefficients. We next pass to probabilities of spin
+averages.
+

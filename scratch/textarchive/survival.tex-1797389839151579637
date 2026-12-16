@@ -1,0 +1,176 @@
+\section{Cancellation of the fluctuations at an end}\label{sec:survival}
+
+Use the abbreviations
+\[
+ \begin{split}
+    m_K(y)&=G_{K^c}(y,h^*),\qquad d_K(y)=1-m_K(y),\\
+    a(K)&=A_K(h^*,h^*),\qquad
+    Z(K)=\chi^{-1}\big(a(K)-g |K|\big).
+ \end{split}
+\]
+Let $(X,K)$ denote a weighted terminal and the corresponding
+supplemented component from zero. We write $W$ for their
+law. By \eqref{eq:one}, \eqref{eq:Jdef} and
+\eqref{eq:exchangeI},
+\begin{equation}\label{eq:basicmean}
+  \E_W m_K(e)=q,\qquad
+  \E_W |K|=\chi,\qquad \E_W a(K)=\chi g,\qquad
+  \E_W Z(K)=0.
+\end{equation}
+Also $0\le a(K)\le |K|$ by \eqref{eq:hole}.
+At this single root we will need a cancellation one
+order beyond the estimates in \cref{prop:product}.
+
+\begin{proposition}\label{prop:cancel}
+For every two coordinate unit vectors $e,f$,
+\begin{align}
+ \left|\E_W Z(K) m_K(e)\right|&\le O_{\log}(qg^3),
+                                                \label{eq:centercharge}\\
+ \E_W m_K(e)m_K(X+f)&=q^2\left[1+O_{\log}(g^2)\right].
+                                                \label{eq:twoendcancel}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Use the cutoffs of \cref{sec:networks}. Put $r=L_{1200}$,
+$s=r e^{-4H}$, and let $U(P)$ denote the same function as
+in \eqref{eq:localw} at $r,s$, with the present values
+of $H$ and $t$. Write $w=\E_{\mu_0}U(P)$, so
+$w=g+O(Hg^2)$ by \eqref{eq:nearsharpg}. For $v\in K$
+write $U_v=U(K-v)$ and $F_v=U_v-w$. First, we have
+\begin{align}
+ \E_W\left(\chi^{-1}\sum_{v\in K} F_v\right)^2
+       &=\mathcal E,\label{eq:varU}\\
+ \E_W\left(\sum_{v\in K} c(v) F_v\right)^2
+       &=\mathcal E,\qquad
+ c(v)=G(e,v)\ind_{\{L_{1100}<|v|\le RH\}} .
+                                           \label{eq:varweighted}
+\end{align}
+For \eqref{eq:varU} use the proof of \eqref{eq:conccharge}
+with \cref{thm:fastmix}. Explicitly, translating the first
+mark as in \eqref{eq:changepalm} gives
+\[
+        \E_{\mu_0} F_0(P)\chi^{-1}\sum_{z\in P}F_z(P).
+\]
+Here and below we display the argument of $F_v$ when the
+underlying cluster could be ambiguous. The sum up to
+$L_{1190}$ costs $O(L_{1190}^2/\chi)$ by \eqref{eq:meanmeet}.
+For the rest use exterior paths for all sites in the
+sum including the neighbourhoods of radius $r$ used in
+the functions, with a boundary at $L_{1194}$. For
+$F_0(P)$ use paths within radius $L_{1199}$. These
+replacements have negligible probability of any failure
+by \cref{sec:gap}. Cap the normalised sum in absolute
+value at $N$ before doing them. This costs $\mathcal E$
+by the moments of $|P|/\chi$ from \eqref{eq:pathmu}.
+Factoring by \cref{thm:fastmix} as in \eqref{eq:bettercov}
+and reversing the replacements gives \eqref{eq:varU}
+by centring.
+
+For \eqref{eq:varweighted} expand the square and take
+the first mark $v$. Its contribution is
+\[
+  c(v)G(v)\E^{v0,v*}
+    \left[F_v(K)\sum_{z\in K}c(z) F_z(K)\right]
+\]
+by switching. The integrated cost of $|v-z|\le L_{1190}$
+is negligible. Indeed in \eqref{eq:two} summed over the
+terminal one term has factors $G(v)G(v,z)$, the other
+$G(z)G(z,v)$. Use symmetry in $v,z$,
+$\sum c(v)G(v)\le B$, and
+$\sup c\lesssim L_{1100}^{-2}$.
+We may discard all $v$ with $G(v)<N^{-M}p(0,v)$
+at arbitrarily high polynomial accuracy by choosing $M$.
+In both terms the common multiplier $c(v)$ is bounded
+by $C G(v)$ by Griffiths. Use the small factor there
+and sum the remaining two kernels at a time by
+Cauchy--Schwarz, using $\sum_{|v|\le RH}p(0,v)^2\le C N$.
+For the retained $v$, under $\PP^{v0,v*}$ the sum
+of $c(z)$ over $z\in K$ can be capped at a fixed
+large power of $N$ with negligible error by the forest
+bound \eqref{eq:Pmoms}. As before, after omitting
+$|v-z|\le L_{1190}$, this capped test and $F_v$ can
+be localised on the two sides of a gap about $v$.
+The same exterior path argument works for the two
+arms from $v$ since their sources are contained in
+the full rooted component. The deterministic terminal
+zero is at distance at least $L_{1100}$. Thus
+\cref{thm:fastmix} factors the law and replaces this
+terminal by a weighted one in the inner factor, giving
+$\E F_v=\mathcal E$ there. This estimate is uniform
+on the retained set and sums against $c(v)G(v)$.
+This proves \eqref{eq:varweighted}.
+
+We will use the following two bounds:
+\begin{align}
+    \E_W |Z(K)|&\lesssim Hg^2,\label{eq:loneZ}\\
+ 0\le M_0-m_K(e)&\le C g(\log N)^C M_0'+E(K),
+                 \qquad \E_W E(K)=\mathcal E,\quad 0\le E(K)\le 1,
+                                           \label{eq:survhigh}
+\end{align}
+where
+\[
+       M_0=m_{K\cap\Lambda_{L_{1100}}}(e),\qquad
+       M_0'=m_{K\cap\Lambda_{L_{1110}}}(e).
+\]
+For the first, telescope $a(K)$ over the sites $v\in K$.
+The contribution at $v$ is at most $U_v+\mathcal E$,
+uniformly in $K$, by relaxing disconnection, dropping
+all holes outside radius $r$ by \cref{lem:partgap} and
+including the negligible $1/\chi^2$ term. Thus
+\eqref{eq:varU} and $|w-g|\lesssim Hg^2$ give
+$\E_W Z_+\lesssim Hg^2$. Now use the centring in
+\eqref{eq:basicmean}.
+
+For \eqref{eq:survhigh} delete the set
+$K\cap\Lambda_{L_{1100}}$ first and then the remaining
+sites $v$ in the usual order. By \eqref{eq:hole} a
+contribution at $v$ is bounded by $G(e,v)$.
+The total expected cost of the strip of width $L_{1110}$
+at the cutoff and of $|v|> RH$ is negligible by
+$\PP_W(v\in K)=G(v)$ and \eqref{eq:pointtail}.
+For each of the other sites the normalised contribution
+is bounded by the product of two local factors, namely
+\begin{equation}\label{eq:survsite}
+    \text{contribution at }v
+      \ \le\ G(e,v)M'_0 U_v+\mathcal E p(0,v).
+\end{equation}
+In fact in the contact formula at $v$, relax the
+disconnection to radius $s$ about it. In the current
+with a terminal $e$ retain the earlier holes up to
+radius $r$ about $v$ and up to $L_{1110}$ at zero.
+Use \eqref{eq:sgdom} and \cref{lem:partgap}
+for all others, and \cref{thm:fastmix} to separate
+the two ends. This gives $M'_0$ in the outer factor
+in the normalisation with $G(e,v)$, up to the indicated
+error. In the other current just keep the holes up
+to $r$ about $v$. The earlier holes in this last ball
+are precisely the lexicographically earlier ones, by
+the strip exclusion. These are the projections of
+\cref{sec:networks}, with a bounded root displacement.
+If a root has already been removed the bound is immediate.
+All errors sum in expectation by $\sum_{|v|\le RH}
+G(v)p(0,v)\lesssim N$.
+
+By \eqref{eq:varweighted} the sum of $c(v)U_v$
+over $K$ is $w\sum_{v\in K}c(v)$ up to a negligible
+$L^1$ error. In addition
+\begin{equation}\label{eq:polylogtail}
+       \PP_W\left(\sum_{v\in K} c(v)> C H(\log N)^4\right)
+                        =\mathcal E .
+\end{equation}
+For this use the total chain count \eqref{eq:chaincount}
+in \eqref{eq:manyvisit}, summing the final terminal
+against $h^*$. Removing successive sites from the end
+of each chain costs at most
+$\sup_u\sum_v G(u,v)c(v)\lesssim H$. To see this
+use the proof of \eqref{eq:sharpconv} with cutoff
+$L_{1100}/2$, and \eqref{eq:pointtail}. Thus the
+$k$th moment is bounded by $(C k^2 H)^k$. Take
+$k=\lfloor\log N\rfloor$ and use Markov's inequality.
+The contribution of the upper tail to the mean is
+negligible as well by Cauchy--Schwarz. Summing
+\eqref{eq:survsite} now proves \eqref{eq:survhigh},
+taking $E(K)$ to be the positive excess over the
+displayed main bound since the left side is at most one.
+

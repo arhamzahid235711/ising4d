@@ -1,0 +1,179 @@
+\section{A half power as an upper bound on logarithmic growth}
+\label{sec:half}
+
+\begin{theorem}\label{thm:half}
+For every $\epsilon>0$ there is $c_\epsilon>0$ such that
+for all sufficiently small $t>0$,
+\begin{equation}\label{eq:half}
+ q_\infty\ge c_\epsilon B^{-1/2-\epsilon},\qquad
+ \chi(\beta_c-t)\le C_\epsilon t^{-1} T^{1/2+\epsilon}.
+\end{equation}
+For the critical incipient currents we also have
+$q_n^\circ\ge c_\epsilon(B_n^\circ)^{-1/2-\epsilon}$.
+\end{theorem}
+
+\subsection{Detecting a connection from outside}
+Fix a small $\theta\in(0,1/20)$. For $r\le\rho^{1-4\theta}$
+large choose integer radii
+\[
+   m=\lfloor r^{1-3\theta}\rfloor,\quad
+   l=\lfloor r^{1-2\theta}\rfloor,\quad
+   M=\lfloor r^{1-\theta}\rfloor.
+\]
+For $R>r$ (also $R=\infty$), use the graph with
+$m\le |v|\le R$. Let $O_{r,R}$ be the event that in this graph
+there are paths from radius $m$ to radius $l$, one in each
+\emph{single} current, connected to each other in the sum there.
+This is an exterior event, independent of any knowledge of the
+sources if the exterior edge configurations are given.
+
+\begin{lemma}\label{lem:detect}
+Uniformly in these radii,
+\[
+     \Q((A_r\setminus A_R)\setminus O_{r,R})
+                          \le C_\theta r^{-c_\theta}.
+\]
+\end{lemma}
+\begin{proof}
+We may require both endpoints outside $\Lambda_{2r}$ since
+$r^2/\chi$ is a power error. By \cref{cor:detnear}, except for
+a power error, all vertices of each single source component
+in $\Lambda_M$ are joined to their own root within $\Lambda_r$.
+By \cref{lem:neutral} every component of the restricted sum in
+$l\le |v|\le M$ crossing from $2l$ to $\lfloor M/2\rfloor$
+touches at least one single source component, up to another
+power error.
+
+On $A_r$ every path of the sum from radius $m$ to radius $r$
+staying between those radii has a unique root to which it
+is connected within $\Lambda_r$. Indeed the path crosses the
+indicated smaller annulus. A contact of its local component
+there with a single source component gives such a connection,
+and $A_r$ prevents having both. Moreover, this path is joined
+outside the interior of $\Lambda_{m-1}$, using only vertices
+of radius at least $m$ and at most $r$, to a path of the
+corresponding single current crossing from $m$ to $l$.
+Follow the single source connection from the contact towards
+its root in $\Lambda_r$ and stop at its first hit of radius $m$.
+
+On $A_r\setminus A_R$ take a finite path from $0$ to $e$
+in $\Lambda_R$. Split it into excursions away from
+$\Lambda_{m-1}$ and consider in order the excursions that reach
+radius $r$. There is at least one since the connection leaves
+$\Lambda_r$. Assign each such excursion an initial and a final
+root using its two end segments from radius $m$ to radius $r$
+in the two directions. The first initial root is $0$ and the last
+final root is $e$. The final root of one and the initial root
+of the next agree since the intervening path stays in $\Lambda_r$.
+Thus one excursion has distinct initial and final roots.
+It and the two single arms just found witness $O_{r,R}$.
+\end{proof}
+
+For $R\le\rho^{1-4\theta}$ choose $U=2^{i-4}$ with $i$ a record
+as before and
+\[
+                   R^{1+\theta}\le U\le R^{1+2\theta}.
+\]
+Such a record exists for all sufficiently large $R$ by the
+running maximum estimate of \cref{lem:mix}. Put
+$\ell=\lfloor r^{1-4\theta}\rfloor$.
+When $R=\infty$ put $B_U=B$ and keep the weighted endpoints.
+For $B_U/B_\ell$ bounded we claim
+\begin{equation}\label{eq:price}
+           \Q(O_{r,R})\le \tfrac12\log(B_U/B_\ell)+o(1).
+\end{equation}
+Indeed first move the roots to $\pm\ell e$ by \eqref{eq:rootmove}
+with exterior radius $\lfloor m/2\rfloor$. Then in the finite
+case replace the endpoints by $\pm Ue_2$ by
+\cref{thm:nearmix} at the new roots, since the event is supported
+within distance $2R$ of either root and the new endpoints are
+farther by a fixed power. All costs here need only be $o(1)$.
+Under these new laws a witnessing arm which does not belong to
+its own single source component occurs with probability at most
+$C_\theta r^{-c_\theta}$. To see this, condition on the single
+source component, add a sourceless copy on the complement and
+use \cref{lem:neutral} on the intervening annulus. If a weighted
+endpoint equals its root, discard it at cost $1/\chi$.
+Otherwise $O_{r,R}$ gives a global connection.
+The hypotheses in \cref{prop:encounter} hold, with a possibly
+smaller fixed power gap, so this proves \eqref{eq:price}.
+
+\subsection{Iteration with small increments}
+\begin{proof}[Proof of \cref{thm:half}]
+We use first the rough lower bound
+\begin{equation}\label{eq:qrough}
+                 q_r\gtrsim 1/B_r\qquad(2\le r\le\rho).
+\end{equation}
+For $r\le t^{-\delta_0}$ this follows from \cref{cor:critratio},
+\cref{thm:incipient} and the comparison with $G^\circ$ in
+\cref{sec:intersection}. Beyond that range use $q_r\ge q_\infty
+\gtrsim1/B$ and $B\lesssim B_r$ by the shell comparison.
+
+Fix $\lambda>0$ small, $d=1+\lambda$, and take
+$\theta=\lambda^3$. Let $R_i$ be the first integer radius with
+$B_{R_i}\ge d^i$, up to the last such $R_J\le\rho^{1-4\theta}$.
+Use $Q_i=q_{R_i}$ and $Q_{J+1}=q_\infty$.
+For all sufficiently large $i$,
+\[
+ d^i\le B_{R_i}\le d^i+C,\qquad
+ \log R_i\gtrsim d^i,\qquad R_{i-1}\le R_i^{1-c\lambda}
+\]
+with absolute $c>0$. The last bound follows from the shell
+comparison since $B_{R_i}/B_{R_{i-1}}\ge1+\lambda/2$
+when $i$ is large. The index $J$ tends to infinity as $t\downarrow0$.
+
+Apply \cref{lem:detect} with $r=R_i$ and $R=R_{i+1}$ or
+$R=\infty$ for $i=J$. We may retain $A_{R_{i-1}}$ in the
+probability of $O_{r,R}$. Since $\theta=\lambda^3$,
+the last separation bound permits use of \eqref{eq:bettercov}
+in \cref{thm:nearmix} for both currents with the outer test
+radius $\lfloor m/2\rfloor$ and inner radius $R_{i-1}+2$.
+Thus
+\[
+ Q_i-Q_{i+1}
+  \le Q_{i-1}\Q(O_{r,R})
+            +O_\lambda((\log r)^{-1-\zeta}+r^{-c_\theta}).
+\]
+The error is $o(Q_{i-1})$ by \eqref{eq:qrough}. This is the step
+for which a mixing error merely tending to zero would not suffice.
+
+By the shell bound, $B_r/B_\ell\le 1+C\theta$ and, for finite
+$R$, $B_U/B_R\le 1+C\theta$, with absolute $C$.
+At the last step $B_{\rho^{1-4\theta}}<d^{J+1}$ and
+$B/B_{\rho^{1-4\theta}}\le1+C\theta+o(1)$.
+Using \eqref{eq:price}, in both cases we obtain, for a sufficiently
+large fixed $i_0(\lambda)$ and all sufficiently small $t$,
+\begin{equation}\label{eq:qrecur}
+     Q_i-Q_{i+1}\le p Q_{i-1},\qquad
+     p=\tfrac12\lambda+C\lambda^2,\qquad i_0\le i\le J .
+\end{equation}
+Here $C$ can be taken absolute since all the errors tending to
+zero with $\lambda$ fixed can be made at most $\lambda^2$.
+
+There is an index $i_0\le i\le i_1(\lambda)$ with
+$Q_i/Q_{i-1}\ge1-2\lambda$, for a fixed $i_1$ and $J\ge i_1$.
+Otherwise $Q_{i_1}\le(1-2\lambda)^{i_1-i_0+1}$,
+contrary to \eqref{eq:qrough} for $i_1$ large since
+$d(1-2\lambda)<1$. Thereafter \eqref{eq:qrecur} yields inductively
+\[
+     Q_{k+1}/Q_k\ge 1-p/(1-2\lambda)\ge1-2\lambda .
+\]
+The initial $Q_i$ is bounded below by a constant depending only
+on $\lambda$ by \eqref{eq:qrough}. We obtain
+$Q_{J+1}\gtrsim_\lambda B^{-\alpha_\lambda}$, where
+\[
+ \alpha_\lambda
+   =-\frac{\log(1-p/(1-2\lambda))}{\log(1+\lambda)}
+   =\tfrac12+O(\lambda).
+\]
+The same estimate with $B_{R_i}$ holds at all earlier radii of
+the sequence, and between them by bounded bubble ratios.
+Consequently for any fixed $n$ we can pass $t\to0$ in the
+uniform bound for $q_n$, giving the critical assertion.
+
+Choose $\lambda$ sufficiently small in terms of $\epsilon$.
+Since $B\lesssim T$, \eqref{eq:Fprime} gives
+$F'(t)\gtrsim_\epsilon T^{-1/2-\epsilon}$.
+Integrate on $[t/2,t]$ to get \eqref{eq:half}.
+\end{proof}
+

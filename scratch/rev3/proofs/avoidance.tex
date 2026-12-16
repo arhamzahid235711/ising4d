@@ -1,0 +1,248 @@
+\section{Qualitative decay of the disconnection probability}
+\label{sec:avoidance}
+We need a strictly qualitative input to the scale calculation.
+We prove it directly for single source currents.
+This also identifies where even a very slowly divergent
+bubble is enough.
+
+For a site $a$ let
+$\PP^{a\infty}$ denote the local weak limit of the single-current
+law with sources $ay$ at $\beta_c$ as $|y|\to\infty$.
+See \cite[Theorem 3.1]{iic}. In fact \cref{thm:nearmix} suffices here.
+For fixed $a,y$, the free current with those sources converges locally
+as $\beta\uparrow\beta_c$ by the finite-edge generating functions in
+\cref{sec:currents}, since all fixed free spin products converge.
+Two deterministic endpoints with $|y|,|y'|\ge N$ can both be compared
+to the same weighted endpoint by \eqref{eq:betterend} at sufficiently
+small $t$. Taking $t\downarrow0$ gives the Cauchy criterion in total
+variation on any fixed finite edge set, by letting $N\to\infty$.
+The limits are consistent, and the weighted laws $\PP^{a*}$ have
+the same local limit by a final application of \eqref{eq:betterend}.
+
+Use two independent limiting currents and put
+\[
+ q_n^\circ=(\PP^{0\infty}\otimes\PP^{e\infty})(A_n),\qquad
+ B_n^\circ=\sum_{x\in\Lambda_n}G_{\beta_c}(x)^2 .
+\]
+Only connections \emph{within} $\Lambda_n$ are tested.
+
+
+\begin{theorem}\label{thm:weakq}
+We have $q_n^\circ\to0$ as $n\to\infty$. Therefore
+$q_n(t)\to0$ jointly as $t\to0$ and $n\to\infty$, with
+$q_n(t)=q_n$ as in \cref{sec:currents}. In particular $q_\infty(t)\to0$.
+\end{theorem}
+
+For the joint assertion use $q_n(t)\le q_m(t)$ for $n\ge m$,
+take $t\to0$ at fixed $m$, then let $m\to\infty$.
+
+\subsection{Transferring visits to a shorter pair}
+
+
+\begin{lemma}\label{lem:occupation}
+Under $\PP^{0*,\varnothing}$ write $C$ for the full cluster of $0$ in
+the sum. For $D=\{v:l\le |v|\le M\}$, $1\le l\le M$, put
+\[
+  N_D=\sum_{v\in D}G(v)\ind_{\{v\in C\}},\qquad
+  b_D=\sum_{v\in D}G(v)^2 .
+\]
+Then $\E N_D=b_D$ and $\Var N_D\le C_0 b_D$, uniformly in the annulus.
+\end{lemma}
+\begin{proof}
+The first identity is \eqref{eq:one} summed over $x$ and divided by $\chi$.
+The corresponding two-site probability is at most
+$(G(u)+G(v))G(v-u)$ by \eqref{eq:two}. Sum over $|u|\le |v|$ and double.
+The term with $G(v)^2 G(u)G(v-u)$ costs $O(b_D)$, since
+$\sum_{|u|\le |v|}G(u)G(v-u)\lesssim 1$ by splitting according as
+$|u|\ge |v|/2$ or $|v-u|\ge |v|/2$ and using \eqref{eq:mms}.
+For the other term fix $u$ and write $k=|u|\ge1$. We claim
+\[
+ \sum_{k\le |v|\le M}G(v)G(v-u)
+ \le \sum_{k\le |v|\le M}G(v)^2+C.
+\]
+The part up to $2k$ costs $O(1)$ by summing $G(v-u)$ there.
+On $|v|>2k$ use $2ab\le a^2+b^2$ and
+$k\le |v-u|\le 2M$. The extra shell $(M,2M]$ costs $O(1)$.
+Multiplying by $G(u)^2$ and doubling gives $b_D^2+O(b_D)$ because
+each sphere has bounded squared mass. This proves the variance estimate.
+\end{proof}
+
+
+Use $s=M^{64}$, $R=s^{64}$, with $M$ a large integer. We
+first take $t$ small at fixed $M$, in particular $R\le R_*$.
+For a local cluster $T_s(a)$ in a sum, only use paths
+within $\Lambda_s$. If $2\le|v|\le M$ we have
+\begin{equation}\label{eq:short}
+ \frac1\chi\sum_y\cW^{0v,ey}
+       [0\link e,\ 0\notin T_s(e)]\lesssim s^{-1/6}.
+\end{equation}
+Indeed the single $0v$ component stays inside radius
+$s^{1/5}$ up to mass $O(s^{-2/5} L(s))$ by \eqref{eq:exitbox}.
+The $ey$ single source component within radius $s^{1/2}$ is
+connected to $e$ in $\Lambda_s$ except for mass at most
+$C s^{-1/4} L(s)^2+C s^2/\chi$ by \cref{cor:detnear},
+allowing for near endpoints. On the event in \eqref{eq:short}
+take a path from $0$ to the exterior of $\Lambda_s$.
+A component of the sum restricted to the annulus with radii
+$2s^{1/5}$ and $s^{1/2}$ crosses its middle part on this path.
+It touches neither single source component, since a contact
+with the long one would connect $0$ to $e$ locally.
+Use \cref{lem:neutral} to obtain \eqref{eq:short}.
+
+Set
+\begin{equation}\label{eq:h}
+       h(v)=\frac1\chi\sum_y J(0v,ey).
+\end{equation}
+For an annulus $D$ in \cref{lem:occupation} with
+$l\ge2$, $b_D\ge1$, we claim
+\begin{equation}\label{eq:local}
+ \sum_{v\in D}G(v)h(v)\ge
+    \frac{b_D}{2}\left(q_R-\frac{C}{b_D}-C M^{-2}\right).
+\end{equation}
+
+
+Use first the comparison
+\begin{equation}\label{eq:localdrop}
+ \Q(A_R,\ T_s(0)\in\mathcal H)
+ \le\PP^{0*,\varnothing}(T_s(0)\in\mathcal H)+CR^{-1/10}
+\end{equation}
+for any family of subsets $\mathcal H$. On $A_R$, the second current's
+source cluster can touch $T_s(0)$ only by an excursion as in
+\cref{cor:detnear}. Discard this exceptional event. For fixed first current
+and fixed $S=T_s(0)$ the event specifying $S$ uses only second-current
+edges incident to $S$ in $\Lambda_s$. Drop $A_R$ while keeping the
+avoidance of $S$ by the second source cluster, then apply
+\cref{lem:peel} to that current. Sum over $S$ and endpoints, proving
+\eqref{eq:localdrop}. By \cref{cor:detnear} the full and local clusters
+under the measure on the right agree inside $\Lambda_M$ except with
+probability $Cs^{-1/10}$. In each application of
+\cref{cor:detnear} we allow for endpoints within four times
+the outer radius $u$ at additional cost $C u^2/\chi\lesssim u^{-8}$. Chebyshev and \cref{lem:occupation} give
+\begin{equation}\label{eq:tail}
+ \Q\left(A_R,\ \sum_{v\in D\cap T_s(0)}G(v)< b_D/2\right)
+ \le C/b_D+Cs^{-1/10}.
+\end{equation}
+
+We now show for $v\in D$ that
+\begin{equation}\label{eq:transfer}
+ \Q(A_R,\ v\in T_s(0))\le h(v)+C(s^{-1/6}+R^2/\chi).
+\end{equation}
+Discard pairs with at least one endpoint in $\Lambda_{4R}$ at a total cost $O(R^2/\chi)$. Under sources $0X,eY$ switch
+$0,v$ on the event on the left, which is invariant as a function of the
+sum. The sources become $vX,0v eY$. In particular the cluster
+$T_s(e)$ contains neither $0$ nor $v$. In the first current the
+$vX$ cluster can touch $T_s(e)$ only by returning from outside
+$\Lambda_R$, since $v$ is still connected to $0$ inside $\Lambda_s$.
+The total exceptional mass after summing and dividing by $\chi^2$
+is $O(R^{-1/10})$ by \cref{cor:detnear} and
+$\sum_Y\av{\sigma_0\sigma_v\sigma_e\sigma_Y}\le 3\chi$.
+For each possible $T_s(e)$ use \cref{lem:peel} on the first current,
+keeping only the specification of this local cluster and avoidance of
+it by the $vX$ cluster. Sum over $X$ using $\sum_XG(v,X)=\chi$.
+This leaves at most
+\[
+ \frac1\chi\sum_{Y\notin\Lambda_R}
+ \cW^{\varnothing,0v eY}\big[0,v\notin T_s(e)\big].
+\]
+If $0$ and $v$ are connected globally, switch them. We obtain currents
+of sources $0v,eY$. The disconnected part costs at most $h(v)$ and
+the connected part costs at most $Cs^{-1/6}$ by \eqref{eq:short}.
+If $0$ and $v$ are disconnected globally, parity pairs $e$ with
+exactly one of them, say $z$. Switch $e,z$ to obtain $ez$ in one
+current and the other near endpoint paired with $Y$ in the other.
+The short trail from $e$ to $z$ must leave $\Lambda_s$. Its
+unnormalised weight is at most $C/s$ by the single-visit bound on
+$\partial\Lambda_s$ and \eqref{eq:mms}. The sum over $Y$ cancels the
+denominator. This proves \eqref{eq:transfer}.
+
+Finally multiply \eqref{eq:transfer} by $G(v)$ and sum. The total error
+is at most $CM^2(s^{-1/6}+R^2/\chi)\le CM^{-2}$ since $R\le R_*$ and $\chi\gtrsim1/t$
+and the stated powers. The opposite bound follows from \eqref{eq:tail}
+by counting $b_D/2$ on its complementary event inside $A_R$.
+
+
+\subsection{One pivotal bond and a second moment}
+
+Consider the pair $\PP^{a*,\varnothing}$, with far endpoint denoted by
+$X$. An ordered bond $f=(u,u')$ is marked if the sum has exactly one
+unit on the bond and deleting that unit splits the source cluster into
+separate components with $a,u$ on one side and $u',X$ on the other.
+There are no marks if $X=a$. Write $P_a(f)$ for the probability of
+this event.
+Every marked bond lies on the path joining the sources in the
+\emph{first current alone}, as every such path must traverse the cut.
+The unit therefore belongs to the first current.
+
+\begin{lemma}\label{lem:onepiv}
+For $f=(-v,e-v)$,
+\[
+ P_0(f)=\beta h(v).
+\]
+\end{lemma}
+\begin{proof}
+Remove the unique unit. The resulting sources are $0,u,u',X$ in one
+current and none in the other. The disjoint components pair $0,u$ and
+$u',X$. Switch $u',X$. Conversely in a pair with sources $0u,u'X$
+and separated roots, the bond is empty and the switch followed by the
+insertion of one unit gives the marked mass. The weight factor is
+$\beta$. Translation by $v$ and summation over $X$ give the identity.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:weakq}]
+Suppose $\lim_n q_n^\circ>0$. In \eqref{eq:local} choose
+\[
+       l=\lfloor\exp(\sqrt{\log\log M})\rfloor .
+\]
+Thus $b_D\sim B_M\to\infty$ for large $M$ and sufficiently
+small $t$, by \cref{lem:hardy} and $B_l\lesssim\log l$.
+Also $q_R$ is bounded away from zero, by first taking $t$
+sufficiently small with $M$ fixed.
+
+Consider now just the two single currents of $\Q$. Let $Z$
+count $v\in D$ for which $e-v$ is in both single source
+components, including the root component when a terminal
+coincides with its root. Enlarge each current independently
+by a sourceless supplement. Marks on $(-v,e-v)$ for the
+first pair and on its translate by $e$ for the second force
+this common visit. Consequently by \cref{lem:onepiv},
+Cauchy--Schwarz and \eqref{eq:local},
+\[
+         \E Z\ \ge\ \beta^2\sum_{v\in D} h(v)^2
+             \ \gtrsim\ b_D .
+\]
+Every single visit is also a visit in its supplemented pair.
+By \eqref{eq:two} and $G(v-e)\lesssim G(v)$ from Griffiths,
+\[
+   \E Z^2
+       \lesssim\sum_{v,w\in D}(G(v)+G(w))^2G(v-w)^2
+       \lesssim B_M B_{2M}\lesssim b_D^2.
+\]
+Hence $\Q(Z>0)\ge p$ for a constant $p>0$.
+
+Let $m=\lfloor l^{1/2}\rfloor$ and $n=\lfloor l^{1/4}\rfloor$.
+Test in each single current for a path from the same site
+$e-v$, $v\in D$, to radius $m$ staying at radii at least $m$.
+Call the event of such a witness $V$. Then $\Q(V)\ge p$.
+The probability that some witnessing path is off its own
+source component is $o(1)$ as $M\to\infty$. Condition on that
+component, add a sourceless copy on the complement, and use
+\cref{lem:neutral} across the gap from $m$ to $l-1$. Endpoints
+equal to their roots can simply be discarded at cost $2/\chi$.
+If both witnessing paths belong to their source components,
+\cref{cor:detnear} ensures they connect their common point to
+the roots within $\Lambda_R$, except with probability $o(1)$.
+In particular $\Q(A_R\cap V)=o(1)$. All errors are uniform
+for sufficiently small $t$ depending on $M$.
+
+The tests of $A_n$ and $V$ are separated. Apply
+\eqref{eq:bettercov} to both independent currents, shifting
+the centre by one step for the second and using outer radius
+$\lfloor m/2\rfloor$. We get
+\[
+      q_R\le\Q(A_n\cap V^c)+o(1)\le (1-p)q_n+o(1).
+\]
+Take $t\downarrow0$ at fixed $M$, then $M\to\infty$.
+The positive limit would be at most $1-p$ times itself,
+a contradiction.
+\end{proof}
+

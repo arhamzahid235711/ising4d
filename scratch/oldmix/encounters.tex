@@ -1,0 +1,156 @@
+\section{An upper bound on encounters of separated source pairs}
+\label{sec:encounter}
+
+We now compare a connection in a sum of \emph{two} currents
+with intersections under a law of \emph{four} independent currents.
+We use a local version of the inverse-moment estimate so that
+ordinary endpoint replacement can be applied.
+
+\begin{lemma}\label{lem:invlocal}
+Let four independent currents start at a site $p$. Each terminal
+is either weighted as in $\PP^{p*}$, or at distance at least
+$D$ from $p$ and admissible in \cref{thm:nearmix} for $N=D$
+with fixed $C_0$. Suppose $D\le\rho$ and $D\to\infty$.
+Pair the currents in two groups and take the components of $p$ in
+the two sums. If $X$ counts their common vertices then
+\begin{equation}\label{eq:invlocal}
+           \E(1/X)\le \frac{1+o(1)}{2 B_D}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First use four weighted endpoints. For $S\le\rho$ tending to
+infinity, let $X_S$ denote the number of common sites in
+$p+\Lambda_S$, with connections still tested globally.
+We have
+\[
+ X_S/(2B_S)\ \Longrightarrow\ \operatorname{Gamma}(2,1),
+       \qquad 2B_S\E(1/X_S)\to1 .
+\]
+The distributional limit follows from \cref{prop:annular}.
+For uniform integrability use the proof of \eqref{eq:inverseUI}
+stopping with $R_J\le S\wedge R_*$. We still have
+$B_S\lesssim D_0^J$ where $D_0$ denotes the fixed ratio called
+$D$ in that proof, by \eqref{eq:bcompare} when $S>R_*$.
+Thus the same lower-tail bound applies with $X_S,B_S$ in place
+of $X,B$.
+
+Fix $0<\eta<1/8$, take $S=D^{1-2\eta}$, and require both
+connections for each counted site to stay in
+$p+\Lambda_{D^{1-\eta}}$. By \cref{cor:detnear} this changes
+the inverse moment by a power error under the four weighted
+laws. Indeed the probability of any endpoint within distance
+$2D^{1-\eta}$ is $O(D^{2-2\eta}/\chi)$, a power error.
+The root is always counted. By \cref{thm:nearmix} this new
+expectation changes by $O_\eta((\log D)^{-1-\zeta})=o(1/B_D)$
+when the given endpoints are restored one at a time.
+The resulting expectation bounds the one in \eqref{eq:invlocal}
+from above. Since $B_D/B_S\le 1+C\eta$ by the shell comparison,
+taking first the upper limit and then $\eta\downarrow0$ proves
+the lemma. The bound is uniform in the indicated choices.
+\end{proof}
+
+Write $e_2$ for the second coordinate unit vector. Let
+$x=\ell e$, $y=-\ell e$, and consider two independent single
+currents from $x,y$ to $X,Y$. We use two choices.
+\begin{enumerate}[label=(\roman*)]
+\item For a deterministic upper scale, take
+$X=Ue_2,\ Y=-Ue_2$, where $U=2^{i-4}$ for a record $i$ of
+\cref{lem:mix}. We require $U\le\rho^{1-\theta}$,
+$\ell\le U^{1-\theta}$ for fixed $0<\theta<1/4$.
+Set $B_{\rm out}=B_U$.
+\item For the whole lattice use $X=Y=*$ independently,
+with $\ell\le\rho^{1-\theta}$.
+Set $B_{\rm out}=B$.
+\end{enumerate}
+These scales are integers, and $\ell\to\infty$.
+We use the bound for $B_{\rm out}/B_\ell$ in a bounded range.
+
+\begin{proposition}\label{prop:encounter}
+Uniformly in either setting just described,
+\begin{equation}\label{eq:encounter}
+ \PP^{xX,yY}(x\link y)
+       \le \tfrac12 \log (B_{\rm out}/B_\ell)+o(1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At fixed endpoints a disconnection has mass
+$\sum_K W^{xX}(K)G_{K^c}(y,Y)$, by conditioning.
+Consequently a connection has mass at most the mass of an
+intersection of the two independently supplemented source
+components by the hit bound at the end of
+\cref{sec:intersection}. Count that intersection using a marked
+common vertex $z$ and the reciprocal of the total number of
+common vertices. Switch at $z$ in each pair. This gives
+\begin{equation}\label{eq:encmark}
+  \PP^{xX,yY}(x\link y)\le
+  \sum_z G(x,z) G(y,z) f_X(z) f_Y(z)\, a(z),
+\end{equation}
+where $f_X=G(z,X)/G(x,X)$ for a deterministic endpoint and $1$
+for $*$, and similarly for $f_Y$ with root $y$.
+Here $a(z)$ is the inverse moment under the laws from $z$
+to $x,X$ and $y,Y$, as in \cref{lem:invlocal}. This includes
+weighted endpoints by summation with weight $1/\chi$.
+In all cases $a(z)\le1$.
+
+We give the summations for \eqref{eq:encmark}. Write $r=|z|$.
+In case (i), putting $g_i=G(2^ie)$, the record property gives
+\begin{align*}
+ G(x,X),G(y,Y)&\asymp g_i,&
+ S_{8U}&\lesssim U^4g_i,\\
+ G(v)&\lesssim g_i\, U^2/|v|^2 &&(|v|\ge U/8).
+\end{align*}
+Use \eqref{eq:largeG} beyond $U$ and the record bound at
+smaller comparable distances. For $r\le U/4$ the relative
+gradient bound of \cref{lem:mix} gives
+\[
+      |f_X(z)-1|+|f_Y(z)-1|\lesssim(r+\ell)/U .
+\]
+In case (ii) these differences vanish.
+
+On $r\le 2\ell$ the product $G(x,z)G(y,z)$ sums to $O(1)$
+by the infrared bound and separation. The portion within
+$\sqrt{\ell}$ of either root costs $O(\ell^{-1})$ by the same
+argument. Elsewhere in this region \cref{lem:invlocal} with
+$D=\lfloor\sqrt\ell\rfloor$ gives $a(z)=o(1)$.
+For the main range take $2\ell< r\le U/4$ in case (i) or
+$2\ell<r\le\rho$ in case (ii).
+The factors $G(x,z)G(y,z) f_X(z) f_Y(z)$ differ from $G(z)^2$
+by an error with absolute sum $O(1)$, using \eqref{eq:grad},
+the relative bound above and the infrared bound. Specifically
+the error per dyadic shell in (i) is $O(\ell/r+r/U)$ and in
+(ii) is $O(\ell/r)$.
+The lemma applies here at $D=\lfloor r/2\rfloor$,
+so $a(z)\le (1+o(1))/(2B_r)$ by the bounded dyadic increment.
+Thus this range contributes at most
+\[
+ o(1)+\frac{1+o(1)}2\sum_{\ell<j,\ B_j\le B_{\rm out}}
+                      \frac{B_j-B_{j-1}}{B_j}
+ \le o(1)+\frac12\log(B_{\rm out}/B_\ell).
+\]
+The error is uniform because the ratio is bounded.
+
+For case (i) and $U/4<r\le 4U$, the sum before $a(z)$ is
+$O(1)$. Indeed the initial two factors cost $O(U^{-4})$,
+at least one terminal leg is $O(g_i)$, and summing the other
+costs $O(U^4 g_i)$. Within distance $\sqrt U$ of a terminal
+we can replace the last cost by $O(U)$, gaining a power
+since $g_i\gtrsim U^{-2}/\log U$. For the rest use the lemma
+with $D=\lfloor\sqrt U\rfloor$. For $r>4U$ the summand before
+$a(z)$ is $O(U^4 r^{-8})$. Up to $r=U^{1+\theta/2}$ the same
+inverse bound applies, since all terminals are at distances
+$O(\rho_2)$ from $z$. Farther out use the power tail of this
+summable bound. This finishes (i).
+
+For case (ii) beyond $\rho$, discard first $r>t^{-1/2}T^2$ at
+cost $C\chi t T^{-4}=o(1)$. In the intervening region the sum
+of $G(x,z)G(y,z)$ is $o(B)$ by Cauchy--Schwarz and
+$B_{\rho/2}/B\to1$. For any of the legs from $z$ to $x,y$
+at distance larger than $2\rho_2$ which fails the additional
+lower bound in \cref{thm:nearmix}, discard the summand using
+$a(z)\le1$. Indeed the failure and the infrared bound give
+$O(T^{-4} r^{-4})$, and the range consists of $O(\log T)$
+dyadic shells. On what remains, use \cref{lem:invlocal} with
+$D=\lfloor\rho/2\rfloor$ to obtain $a(z)\lesssim 1/B$.
+This proves (ii).
+\end{proof}
+

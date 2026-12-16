@@ -1,0 +1,234 @@
+\section{Avoidance for two incipient currents}\label{sec:incipient}
+This section concerns a separate limiting experiment. For a site $a$ let
+$\PP^{a\infty}$ denote the local weak limit of the single-current
+law with sources $ay$ at $\beta_c$ as $|y|\to\infty$.
+See \cite[Theorem 3.1]{iic}. In fact \cref{lem:mix} suffices here.
+For fixed $a,y$, the free current with those sources converges locally
+as $\beta\uparrow\beta_c$ by the finite-edge generating functions in
+\cref{sec:inputs}, since all fixed free spin products converge.
+Two deterministic endpoints with $|y|,|y'|\ge N$ can both be compared
+to the same weighted endpoint by \eqref{eq:replace} at sufficiently
+small $t$. Taking $t\downarrow0$ gives the Cauchy criterion in total
+variation on any fixed finite edge set, by letting $N\to\infty$.
+The limits are consistent, and the weighted laws $\PP^{a*}$ have
+the same local limit by a final application of \eqref{eq:replace}.
+
+Use two independent limiting currents and put
+\[
+ q_n^\circ=(\PP^{0\infty}\otimes\PP^{e\infty})(A_n),\qquad
+ B_n^\circ=\sum_{x\in\Lambda_n}G_{\beta_c}(x)^2 .
+\]
+Only connections \emph{within} $\Lambda_n$ are tested.
+
+\begin{theorem}\label{thm:incipient}
+For some $c,C,\delta>0$, uniformly for $n\ge2$,
+\[
+ \frac{c}{B_n^\circ}\le q_n^\circ\le C(B_n^\circ)^{-\delta}.
+\]
+In particular the roots are connected almost surely in the sum.
+\end{theorem}
+
+The upper bound follows from \cref{thm:power} at fixed $n$ by passing to
+the limit. For the lower bound the additive error of
+\cref{lem:mix} need not be small compared with the probability of
+interest. We will instead compare the mass of a local event with
+the same mass averaged over endpoints in a large box. The proof
+requires a form of the two-visit estimate which keeps an arbitrary
+local test in the leading terms.
+
+\subsection{Two visits with an inner test}
+In the proof below $a$ is the root and $F$ is an event on edges of
+$a+\Lambda_m$ of the first current. Write $F_z=\PP^{az}(F)$.
+We work below criticality for cluster computations, with estimates
+uniform as $\beta\uparrow\beta_c$. Let $b,c$ be sites at distances
+$r_b,r_c$ from $a$ with $r_c\ge r_b\ge 4m\ge4$. If $y$ is a remote
+endpoint distinct from $a,b,c$, then
+\begin{align}
+ &\cW^{ab,by}[F,\ c\link b]\notag\\
+ &\quad\le G(a,c)G(c,b)G(b,y)F_c+
+             G(a,b)G(b,c)G(c,y)F_b\notag\\
+ &\qquad+C m^4G(b,y)\left(
+    r_c^{-4}r_b^{-2}
+    + G(a,b)\frac{\log(2+r_c)}{r_c^4}
+                  \right).
+ \label{eq:testtwo}
+\end{align}
+For $b=c$ the second main term suffices.
+
+To prove the assertion, assume $b\ne c$. For the cluster $K=C_c$ in a
+double sourceless current put
+\[
+ r=\frac{G_{K^c}(b,y)}{G(b,y)},\qquad
+ R_F=\frac{\cW_{K^c}^{ab}[F]}{G(a,b)} .
+\]
+In $R_F$ extend the current by zero on removed edges and set the
+expression to zero if either endpoint is removed.
+If $K$ avoids $a+\Lambda_m$, conditioning on the cluster in the
+disconnection event gives the factors $R_F r$, since every source
+pair contains $b$. The corresponding factor for sources $ab,\varnothing$
+is $R_F$. In either computation the mass after normalisation coming
+from $K$ hitting $a+\Lambda_m$ on the disconnection event is at most
+$\PP^{\varnothing,\varnothing}(C_c\cap(a+\Lambda_m)\ne\varnothing)$
+by dropping the test and using Griffiths. This probability is bounded
+by $Cm^4 r_c^{-4}$. Consequently
+\begin{align*}
+ \PP^{ab,by}(F,c\link b)
+ &\le \PP^{ab,\varnothing}(F,c\link b)
+       +\E^{\varnothing,\varnothing}[R_F(1-r)]
+       +C m^4r_c^{-4}.
+\end{align*}
+The expectation of $1-r$ equals
+$\PP^{\varnothing,by}(c\link b)=G(b,c)G(c,y)/G(b,y)$.
+
+We claim that
+\begin{equation}\label{eq:testdistort}
+ \E^{\varnothing,\varnothing}(R_F-F_b)_+
+ \lesssim m^4 r_c^{-4}\log(2+r_c).
+\end{equation}
+It suffices to treat $K$ missing $a+\Lambda_{2m}$, by the same
+sourceless estimate. Fix a specification of all inner edge counts,
+and let $E_0$ denote that set of edges. The remaining source set is
+fixed by the specification. In the partition ratio for this term,
+deleting $K$ can only decrease the correlation of that remaining
+source set on the graph with $E_0$ removed. The possible increase of
+the term thus comes only from
+\[
+ \frac{Z^\varnothing_{D\setminus K,\,E_0\ {\rm removed}}/
+       Z^\varnothing_{D\setminus K}}
+      {Z^\varnothing_{D,\,E_0\ {\rm removed}}/Z^\varnothing_D}.
+\]
+The logarithm of this ratio is in $[0,Cm^4\sum_{z\in K}(1+|z-a|)^{-4}]$.
+Indeed interpolate the couplings in $E_0$ and apply \eqref{eq:hole}
+to the difference for each bond, using \eqref{eq:mms}.
+Sum over the specifications for $F$.
+By $R_F,F_b\le1$, the positive part in \eqref{eq:testdistort}
+is at most the logarithmic bound, using $1-e^{-x}\le x$.
+Its expectation is at most
+\[
+ Cm^4\sum_z (1+|z-a|)^{-4}(1+|z-c|)^{-4}
+ \le C'm^4 r_c^{-4}\log(2+r_c),
+\]
+where the convolution estimate follows by separating the two balls
+of radius $r_c/2$ and their complement. The partition calculation
+can first be done in a finite free box $D$ and passed to the limit
+by \cref{sec:inputs}.
+
+To handle $\PP^{ab,\varnothing}(F,c\link b)$ switch $b,c$.
+When possible use a labelled subgraph avoiding the inner edges.
+If there is no such subgraph, then under the switched law with
+sources $ac,cb$ the second source component hits the inner box.
+Its unnormalised mass on that event is at most
+$\sum_{z\in a+\Lambda_m}G(c,z)G(z,b)\lesssim m^4 r_c^{-2}r_b^{-2}$
+by adding a sourceless current. The first current costs $G(a,c)$.
+For a successful switch the weight is at most
+$G(a,c)G(c,b) F_c$. Restoring the normalisations now gives
+\eqref{eq:testtwo}.
+
+
+\subsection{A one-sided comparison without a logarithmic additive error}
+Fix $L=m^{20}$, and put $h_x=\ind_{\Lambda_L}(x)/S_L$, with $S_L$
+as in \cref{sec:mix}. We henceforth take $\beta$ so close to
+criticality that $100 L^3<R_*$, or take $\beta=\beta_c$ for the
+fixed-site limits. By \eqref{eq:dp} and \eqref{eq:mms},
+\[
+ S_L\gtrsim L^2/\log L,\qquad M(a):=\sum_x G(a,x)h_x\lesssim 1
+\]
+uniformly in $a$. For the second estimate use $S_{4L}\lesssim S_L$
+if $|a|\le3L$ and axial monotonicity otherwise.
+
+\begin{lemma}\label{lem:IICcomp}
+At $\beta=\beta_c$, for $m$ large enough and $|a|\le 2L^2$,
+\begin{equation}\label{eq:iiccompare}
+ M_F(a):=\sum_b h_b G(a,b)F_b
+ \le C\PP^{a\infty}(F)+C L^{-1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $|y|>10 L^2$, under $\PP^{ay,\varnothing}$ let
+\[
+ D_y=\sum_{b:\,r_b\ge\sqrt L} h_b
+    \ind_{\{b\link y\ \text{without using edges of }a+\Lambda_m\}}.
+\]
+First use $\beta<\beta_c$, take $\beta\uparrow\beta_c$ with
+$m,a,y$ fixed and then send $|y|$ to infinity. We give moment
+bounds in that order, using only upper and lower limits. In
+particular we need no continuity assertion for the connection event
+in $D_y$ at criticality. For the finitely many $b$ in the sum, the
+ratio $G(b,y)/G(a,y)$ tends to $1$ by \eqref{eq:grad} and
+\eqref{eq:dp} in this order of limits.
+
+For the first moment with $F$, switch $b,y$ off the inner edges.
+In the image with sources $ab,by$ the only discarded configurations
+lack such a connection. The $by$ source component then touches the
+inner box, which costs at most
+$\sum_{z\in a+\Lambda_m}G(b,z)G(z,y)$ in that current's
+unnormalised mass. Dividing by $G(a,y)$ gives a limiting cost at most
+$C m^4/L$ before the factor $G(a,b)$. The missing $r_b<\sqrt L$
+terms have mass at most $CL/S_L$. Thus
+\[
+ \liminf_{|y|\to\infty}\liminf_{\beta\uparrow\beta_c}
+   \E^{ay,\varnothing}[\ind_F D_y]\ge M_F(a)-C L^{-1/2}.
+\]
+
+For the second moment take $b,c$ in the sum, with $r_b\le r_c$.
+Switch $b,y$ off the inner edges, retaining $c\link b$ in the sum,
+and apply \eqref{eq:testtwo}. In the limit, summing each main term
+against $h_bh_c$ after division by $G(a,y)$ costs at most
+$M_F(a)\sup_z M(z)$, by dropping the ordering restriction. To see
+the error bound, use
+\[
+ \sum_{b:r_b\ge\sqrt L} h_b r_b^{-2}\lesssim L^2/S_L,\qquad
+ \sum_{c:r_c\ge\sqrt L} h_c r_c^{-4}\log(2+r_c)
+ \lesssim (\log L)^2/S_L.
+\]
+Here the sites in the second sum have $r_c\le 3L^2$. The errors
+therefore cost at most $C m^4 L^{-2}(\log L)^4$ in total.
+Including the opposite ordering gives
+\[
+ \limsup_{|y|\to\infty}\limsup_{\beta\uparrow\beta_c}
+   \E^{ay,\varnothing}[\ind_F D_y^2]\le C M_F(a)+C L^{-1/2}.
+\]
+Now $\E[\ind_F D_y]^2\le\PP^{ay}(F)\E[\ind_F D_y^2]$,
+and $\PP^{ay}(F)$ tends to $\PP^{a\infty}(F)$ in the indicated
+limits. Distinguish $M_F(a)$ at most twice the error in the first
+moment from the complementary case to obtain \eqref{eq:iiccompare}.
+\end{proof}
+
+\begin{proof}[Completion of \cref{thm:incipient}]
+Take $m=n+2$. In \eqref{eq:ag} put $a=b=0$, multiply by $h_xh_y$
+and sum over $x,y$. The left hand side is $M(0)^2=1$. The contact
+term costs at most $B_L/S_L$. Bound $G_{K^c}(v,0)\le G(v)$.
+The other factors involving $x,y$ after summation give the disjoint
+mass of currents from $u,v$ to the weighted endpoints, as in
+\eqref{eq:qL}. Bound this mass by the one imposing disconnection
+only in $u+\Lambda_n$, denoted by $J_n^h(u,v)$.
+We may now take the limit $\beta\uparrow\beta_c$, since the events
+are local, and
+\[
+ \begin{split}
+ J_n^h(u,v)&\le M(u)M(v),\\
+ M(u)&\lesssim \frac{L^4}{S_L |u|^2}\qquad(|u|\ge 3L).
+ \end{split}
+\]
+The tail of $\sum_{(u,v)}G(v)^2J_n^h(u,v)$ over $|u|>L^2$ is
+$O(L^{-4}(\log L)^2)$ uniformly in the limit. At the remaining
+oriented bonds the local disconnection is an event on the two inner
+boxes of radius $m$. Apply \cref{lem:IICcomp} to one current with the
+other fixed and then in reverse order. Translation and lattice
+symmetry give $J_n^h(u,v)\le C q_n^\circ+C L^{-1/2}$.
+Consequently
+\[
+  1\le o(1)+C B_{2L^2}^\circ(q_n^\circ+L^{-1/2})
+       \le o(1)+C' B_n^\circ q_n^\circ ,
+\]
+using \eqref{eq:slide} at fixed powers, by a subcritical limit.
+This proves the lower bound for all large $n$. Monotonicity of $q_n^\circ$
+then covers the smaller ones. The almost sure assertion follows by
+\cref{lem:hardy} and continuity of probabilities from above.
+\end{proof}
+
+This result estimates the critical local probability appearing in
+\cite[Section 1.4.2]{iic}. It leaves open the comparison of that
+probability at a power of the correlation length with the subcritical
+probability of avoidance on the entire lattice.
+

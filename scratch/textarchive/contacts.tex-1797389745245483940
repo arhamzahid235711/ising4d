@@ -1,0 +1,259 @@
+\section{Several disjointness tests at macroscopic separations}
+\label{sec:networks}
+
+We give further estimates for the original unit-coupling
+system. This part of the proof starts with the leading
+asymptotics already established. It addresses errors for
+changes in the two couplings even over infinitesimal temperature
+intervals. A difficulty with differentiating the scale formulas
+themselves is that a remainder uniform in temperature need not
+have a small derivative. We use separate identities for the
+derivatives. They involve several visits and disconnections
+in the same diagram.
+
+\subsection{Conventions for the estimates}
+
+Here and below write
+\[
+ N=\log\chi,\qquad R=\sqrt\chi,\qquad H=(\log N)^5,\qquad
+ L_i=R e^{-iH}\ (i>0),\quad
+ p(x,y)=(1+|x-y|)^{-2}.
+\]
+Use $p(x,*)=G(x,h^*)=1$. For this part of the work, $\mathcal E$
+means $O_A(N^{-A})$ for every fixed $A$ and
+$O_{\log}(u)$ means $O((\log N)^C u)$ for a fixed finite $C$.
+We have $B\asymp N$, $g\asymp N^{-1}$, $q=q_\infty\asymp N^{-1/3}$.
+The constants in a fixed finite list of offsets $i$ can be
+arbitrarily large. Radii $L_i$ with distinct offsets are
+separated by gaps in the sense that \cref{thm:fastmix}
+applies on any such intervening annulus with error $\mathcal E$.
+The same holds for a fixed number of subdivisions at intermediate
+offsets. We continue to write $\ll_*$ for such separations,
+now using $H$ above. We will also use
+\begin{equation}\label{eq:pointtail}
+               G(x,y)\le C p(x,y)e^{-c|x-y|/R}.
+\end{equation}
+For $d=|x-y|\ge R$ use \eqref{eq:tiltmatch} at small
+fixed $s>0$ with tilt in the positive first direction.
+In the tilted sum take the sites with first coordinate in
+$[d/4,d/2]$ and transverse $\ell^1$ norm at most $d/4$.
+Their correlations are at least $G(x,y)$ by \eqref{eq:mms}.
+Thus $c d^4 e^{c d/R}G(x,y)\le C\chi$. At $d<R$
+use \eqref{eq:mms}.
+
+Here are the consequences of \cref{prop:narrow} with these
+smaller gaps that we will use. For fixed $i>1000$, write $r=L_i$,
+$s=r e^{-4H}$, $P\sim\mu_0$, $D=D_u(P_{<0}\cap\Lambda_r)$.
+Write $\int_e$ for integration in $u$ from zero to $\beta$
+and summation over incident directions, \emph{without} the
+two choices of terminals. Then
+\begin{align}
+ q_s&=q(1+O(Hg)),\label{eq:nearsharpq}\\
+ 2\E_P\int_e J_D^s(h^*,h^*;e)
+        &=g+O(Hg^2),&
+ 2\E_P\int_e J_D(h^*,h^*;e)
+        &=g+O(Hg^2).\label{eq:nearsharpg}
+\end{align}
+Indeed take $j=\log r$. Throughout the narrow comparison
+at this temperature keep $H$ fixed when shifting
+$j$ to $j-70H$ a bounded number of times. The only
+restriction on gap size in \cref{sec:charges,sec:cost}
+is that any fixed fraction of it suffice for the mixing
+and spatial comparisons to have errors smaller than
+every power of $1/j$. This holds by \cref{thm:fastmix},
+since $\log j\sim\log N$ and
+$T/2=\log R+O(\log N)$. The cost of the remaining
+bubble after $r_{-8}$ is $O_i(H)$ by the infrared bound
+and \eqref{eq:pointtail}. Thus the proof of
+\eqref{eq:globalrough}, \eqref{eq:qroughstep} and their
+fixed iterations applies, proving the first two assertions.
+For the third use \cref{prop:price}(i) in this graph.
+The same replacement of $H$ is valid in
+\cref{lem:endpoint} and \eqref{eq:TVwave}, with
+$\eta\asymp H/N$. The comparisons to the
+local critical tests in \eqref{eq:criticalw} use
+\cref{lem:tempTV} with the enlarged radius separated
+by a fixed fraction of $H$, which the proof there permits.
+For \eqref{eq:wupper} one can use \eqref{eq:nearsharpg}
+directly at the subcritical temperature in question.
+All other errors use just \eqref{eq:pointtail},
+inverse moments at fixed power scales, the gap estimates,
+and a fixed number of $O(H)$-shell sums. One may keep
+$w_j(t)$ in place of $w(j)$ in the endpoint proof.
+In particular at $j=\log R-1200H$ it gives
+\begin{equation}\label{eq:TVsharp}
+ \left\|\Q(X-Y\in\cdot\mid A_\infty)-\Q(X-Y\in\cdot)\right\|
+                          \lesssim H^2 g^2.
+\end{equation}
+
+\subsection{Products of component measures}
+
+Consider a bounded number of locations $z\in\Z^4$, with
+mutual distances between $L_A$ and $R H^2$ for some fixed
+$A>0$. The following rules describe finite products of measures.
+No spatial independence is assumed at this stage.
+\begin{enumerate}
+\item A factor is a supplemented component measure $W_D^{xy}(K)$,
+where $x$ is fixed and $y$ is fixed or has weight $h^*$.
+Possibly require one further fixed site $z\in K$, called its
+mark. Each finite end and each mark is assigned to a location,
+within one lattice step of it. Marks are at the location itself.
+A given factor uses each location at most once. Its list is
+$(x,y)$ or $(x,z,y)$ respectively, with $*$ for a weighted end.
+Use the product of $G$ on consecutive members of its list as
+its full mass, by \eqref{eq:one}. Use $p$ instead of $G$
+to give a majorant with a bounded constant. We use the
+letters $\mathcal G,\mathcal P_0$ for the corresponding
+products for all factors with the sites moved to the
+locations. Moving a site by one costs $\mathcal E$ times
+the majorant in the formula for the full mass by
+\eqref{eq:grad}.
+\item The measures are taken in a fixed order, summing over
+their components $K_i$. For factor $i$ remove
+\[
+                    \bigcup_{l<i}(K_l\cap E_{il})
+\]
+from the underlying graph, where $E_{il}$ are deterministic.
+Terminals at a removed site have zero mass. The same is
+true for a mark on such a site. We use the following local
+rules in balls of radius $L_{A+1}$, only for incidences
+at a common location. Outside those rules the sets $E_{il}$
+are unrestricted.
+\item At a location with an ordinary bond, two ends occur
+at its two endpoints, one in each of two factors.
+The later removes the entire local part of the earlier.
+Use full coupling strength there. At a location with a
+bond to be integrated there is first a factor with a mark
+at the location, then two ends in two further factors
+at the two endpoints of a bond incident to that location.
+Both these factors remove the local part of the marked
+component \emph{earlier than the location} in the
+lexicographic order. The last also removes the whole
+local part of the preceding incident component. For these
+two factors use strength $u$ on all surviving bonds at
+the location, with the operation $\int_e$ above.
+Earlier factors, including the marked one, have the original
+couplings there when incident. The choice of which end has
+the neighbour as its site can be fixed either way. Reductions
+of incident strengths at a location a factor does not use can
+be arbitrary. All bonds away from the indicated locations
+have their original strengths, apart from the site removals.
+We also allow locations with just one end or mark and no other
+incidence, and no alteration of couplings there.
+\end{enumerate}
+
+\begin{proposition}\label{prop:product}
+Let $\mathcal V$ denote the total mass of this prescription,
+including the indicated integrations. If $b$ is the number of
+ordinary bonds and $f$ the number of integrated bonds, then
+\begin{equation}\label{eq:network}
+       \mathcal V=q^b(g/2)^f
+            \left[\mathcal G+O(Hg)\mathcal P_0\right] .
+\end{equation}
+The constants can depend on the number of factors and on $A$.
+\end{proposition}
+
+The one-mark condition is on each factor separately.
+We need to put an additional mark on two of these factors
+in bounding the error. We give the necessary estimates
+before proving the proposition.
+
+\subsection{Projection at the different locations}
+
+Use disjoint balls about a fixed number of locations as above.
+Test inside each of them, keeping reductions in larger
+concentric balls, separated from one another and from their
+respective tested balls by gaps. Here the radii of the larger
+balls are $\ll_*$ all distances between the locations.
+For a single current with ends at two different locations,
+the joint measure on the tests in the graph with just the
+retained reductions is, up to $\mathcal E$ times its
+$p$ majorant, its full mass times the following product
+of local measures:
+\begin{itemize}
+\item at each finite end, the current with that starting
+site and weighted terminal, in the graph with just the
+reductions retained there, divided as usual by the full
+$\chi$ in the terminal summation,
+\item at other locations a sourceless current in the
+corresponding local graph.
+\end{itemize}
+This applies also to a weighted terminal, with just one
+finite end, and to a sourceless current. The errors are
+in variation. If further reductions are imposed beyond
+the larger balls we retain this as an upper bound on
+nonnegative tests bounded by one. In all such assertions
+an upper bound with additive error $\mathcal E$ times a
+majorant means that the positive part of the difference of
+measures has at most this mass.
+
+Here is the justification. By \cref{lem:partgap} we can
+discard further reductions in the upper bound. At a location
+without an end we can separate the test by swapping with
+an independent sourceless copy on components of the sum
+that meet the test ball. Use an intermediate ball separated
+from both the test and the other locations. The exchange
+preserves the sources and leaves all other tests unchanged
+unless a component meeting the test reaches outside the
+intermediate ball or meets a designated source. The exceptional
+mass is negligible in units of the majorant. In fact the
+source component in the sum hits the test with this error by
+\eqref{eq:hitbox} and separation. For fixed ends $x,y$
+and a centre $u$ use
+\begin{equation}\label{eq:pchain}
+   p(x,u)p(u,y)\le C p(x,y)(p(x,u)+p(u,y)).
+\end{equation}
+For the weighted end use the summed hit bound. The other
+components have the neutral crossing bound after exposing
+the source component. The good event for the exchange
+depends only on the sum and the end sites, and the operation
+there is an involution. A trivial source pair at a repeated
+site can still have its component designated. We repeat
+this procedure with distinct copies. On the separated
+sourceless tests we drop distant changes by
+\cref{lem:partgap} and the comparison of total masses.
+To treat the remaining end tests we can discard the
+reductions near locations without ends in variation,
+using \eqref{eq:hole} and \eqref{eq:hitbox} for total mass
+differences. For two finite ends apply \cref{thm:fastmix}
+about the first, using the second test as exterior and
+retaining the reductions near the second end. Use the
+same theorem at the second end for its marginal, without
+reductions at the first. If the full leg is smaller than
+$N^{-M}$ times the majorant, use the total mass bounds
+instead, increasing $M$ for each requested accuracy.
+Otherwise the terminal is admissible with constants
+depending on $M$. This proves the comparison. With one
+finite end and a weighted terminal the remaining law is
+already the required one.
+
+Apply this result to the two currents giving a factor,
+switching at a mark if there is one. The local component
+at a finite end is consequently a supplemented component
+to a weighted terminal. At a mark it is the component of
+two weighted arms from that mark. In both cases use
+only the reductions retained in the corresponding larger
+ball. We may use the intersection of the full component
+with a small test ball as the local data, instead of
+requiring paths in the test ball, provided that there
+is room to enlarge that ball by a gap before evaluating
+the projection. Indeed take the paths within an intermediate
+ball and use \cref{cor:detnear} with the full terminal
+normalisations. Small legs are discarded as above.
+At a finite end in the marked case one of the two switched
+currents has no end there. Its single source component
+misses the intermediate ball except for negligible mass
+by \eqref{eq:hitbox}. Use the single-arm detour estimate
+for the other current. A further error in the sum requires
+a neutral crossing as in the last step of the proof of
+\cref{cor:detnear}. At a mark both arms have that root
+and the corollary applies directly. Also a factor misses
+balls of radius $\ll_* L_A$ at locations it does not use
+except for negligible mass in units of its majorant.
+For this statement when the factor has a mark apply
+the hit estimate to each single source component in a
+larger ball, and \cref{lem:neutral} for the remaining
+possibility of a crossing to the smaller ball.
+
+\input{higher/extra}
+\input{higher/contact_proof}

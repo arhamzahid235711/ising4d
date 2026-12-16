@@ -1,0 +1,163 @@
+\section{Energy correlations and specific heat}\label{sec:energy}
+
+Take any coordinate unit vectors $e,f$, of either sign.
+Use $E_e(x)=\sigma_x\sigma_{x+e}$. The dimensionless specific
+heat per site at zero external field is defined by
+\[
+ c_V(\beta)=\beta^2\frac{\dd}{\dd\beta}
+                   \sum_{i=1}^4\av{E_{e_i}(0)}_\beta .
+\]
+Here $e_i$ are the four positive directions and the definition
+uses unit Boltzmann constant. The spin energy is the negative
+of the sum of bond products, with each bond counted once.
+
+\begin{theorem}\label{thm:energy}
+For $r=|x|\to\infty$, $j=\log r$, $H=j^{1/100}$,
+uniformly when $T/2\ge j+300H$, and also at criticality,
+\begin{equation}\label{eq:energycov}
+ \Cov_\beta(E_e(0),E_f(x))
+     \sim 2 Q^2 (B_r^\circ)^{-2/3}\, G^\circ(x)^2 .
+\end{equation}
+In particular
+\begin{equation}\label{eq:specific}
+     c_V(\beta_c-t)\sim
+                 96\beta_c^2 Q^2 (b_* T)^{1/3}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First let $t>0$. By \eqref{eq:bondrule} the covariance is
+the sum of $J(0c,ed)$ for $(c,d)=(x,x+f),(x+f,x)$.
+Work with one such pair of currents normalised by
+$G(c)G(e,d)$. Write $A^0_s,A^c_s$ for disconnection of
+$0,e$ inside $\Lambda_s$ and of $c,d$ inside $c+\Lambda_s$,
+respectively, and $A$ for global disconnection of $0,e$.
+All four terminals are distinct at the distances under
+consideration. In particular $A$ implies both local events.
+
+Take $s=r e^{-4H}$. We have
+\begin{equation}\label{eq:energynear}
+     \PP^{0c,ed}(A^0_s\cap A^c_s)
+                           =(q_s^\circ)^2+\mathcal E .
+\end{equation}
+Indeed use \eqref{eq:bettercov} separately for both currents
+with the outer cutoff $r/3$ about their respective first
+roots and with inner radius $s+2$. The second ball is
+in the exterior in each case. The cutoffs obey all the gap
+conditions and $r\ll_*\rho_2$, including for arbitrarily
+large $T$ at fixed $j$. Use \eqref{eq:betterend} to replace
+the remote ends for each marginal, with the root at the
+corresponding end. To pass to the critical local probabilities
+use \cref{lem:tempTV} on deterministic terminals at distance
+comparable to $r$, and the critical endpoint comparison in
+\cref{sec:avoidance}. The argument for the second ball uses
+also the lattice symmetries.
+
+We claim that
+\begin{equation}\label{eq:energymid}
+       \PP^{0c,ed}((A^0_s\cap A^c_s)\setminus A)
+                                      \lesssim H/j .
+\end{equation}
+The point of the estimate is that a loss of order $1/\log r$
+per dyadic shell suffices between the two balls. No sharp
+coefficient in that loss is required.
+
+Put $l=r e^{-12H}$ and $l'=r e^{-8H}$. Let
+$D_l=\Lambda_l\cup(c+\Lambda_l)$ and $K_l=K\cap D_l$.
+As in the first inequality of \eqref{eq:sandwich},
+\begin{equation}\label{eq:bothballs}
+ \PP^{0c,ed}(A^0_s\cap A^c_s)
+     \le\frac{\sum_K W^{0c}(K)\,G_{K_l^c}(e,d)}
+                    {G(c)G(e,d)}+\mathcal E .
+\end{equation}
+In detail, take $S$ to be the union of the two components
+of $0,c$ in the sum restricted to the respective balls of
+radius $l'$ about these points. Except with negligible
+probability, on both local disconnections the single $ed$
+source component misses $S$. This follows by applying
+\cref{cor:detnear} at both ends, with outer radius $s$.
+Expose the whole union of second-current components
+meeting $S$, as in \cref{lem:sandwich}. Its vertex set $U$
+contains $S$, the rest contributing $G_{U^c}(e,d)$ after
+the second current is made sourceless. The event specifying
+$S$ uses only the first current and the exposed counts,
+and we have dropped all other constraints of the two local events.
+In the supplemented $0c$ pair, $K_l\subset S$ up to negligible
+probability by \cref{cor:detnear} with outer radius $l'$,
+at both ends again. Use $G_{U^c}(e,d)\le G(e,d)$ on the
+exceptional set. This proves \eqref{eq:bothballs}.
+
+Subtract the exact formula for $\PP^{0c,ed}(A)$ in
+\eqref{eq:Jdef}. By \eqref{eq:hole} the resulting upper
+bound, apart from negligible errors, is
+\[
+   \sum_K\frac{W^{0c}(K)}{G(c)}
+         \sum_L\frac{W^{ed}_{K_l^c}(L)}{G(e,d)}
+                    \ind_{\{K\cap L\ne\varnothing\}}.
+\]
+Mark $v\in K\cap L$, dividing by $|K\cap L|$.
+Every mark is outside $D_l$. Without the division, the
+mass at $v$ is at most
+\[
+ \frac{G(v)G(c,v)G(e,v)G(d,v)}{G(c)G(e,d)}
+          \lesssim \frac{r^4}{\langle v\rangle^4\langle v-c\rangle^4},
+\]
+by the one-visit rule, Griffiths, \eqref{eq:Gcrit} and
+\eqref{eq:temperatureG}. The sum outside $D_l$ is $O(H)$.
+Indeed in either ball of radius $r/3$ use the inverse fourth
+power from $l$ to $r/3$, and elsewhere the sum is bounded.
+The parts with $|v|>r e^H$ or in the two strips of thickness
+$l^{9/10}$ at the boundaries of $D_l$ have negligible total
+weight, of order $e^{-4H}+l^{-1/10}$.
+
+At every remaining mark we gain a factor $C/j$ in the
+bound on the mass. We give the details since $T$ is allowed
+to be arbitrarily large compared with $j$. Switch both
+visits as in \eqref{eq:one}, first generating $K$ from the
+arms $v0,vc$, then using arms $ve,vd$ in $K_l^c$ for $L$.
+Use as local inverse $Z_v$ the reciprocal count from
+\cref{sec:charges} with box radius $m=r^{1/100}$. This is an
+upper bound on $1/|K\cap L|$. All four full leg correlations
+are bounded below by $c_1$ times the inverse-square kernel,
+uniformly in this range, by \eqref{eq:Gcrit} and
+\eqref{eq:temperatureG}, since $t(1+T)r^2e^{2H}$ is negligible.
+For the local test at $v$ in the two currents defining $L$,
+\eqref{eq:sgdom} and \cref{lem:partgap} now permit dropping
+the reductions from $K_l$ at negligible cost. They are all
+at distance at least $l^{9/10}$ from $v$. The two
+local components are now tested under four independent
+full currents from $v$. By \cref{lem:invlocal} with
+scale $r^{1/5}$ and $\delta=1/20$ the mean of $Z_v$ is
+at most $C/B_{r^{1/5}}\lesssim 1/j$, using
+\eqref{eq:Gcrit} and \eqref{eq:temperatureG}. This proves
+the gain, and summation proves \eqref{eq:energymid}.
+
+By \cref{thm:inbubble}, $(q_s^\circ)^2\sim
+Q^2(B_r^\circ)^{-2/3}$, since the omitted $O(H)$ shells
+cost $o(j)$ in the critical bubble. Moreover
+$H/j=o(j^{-2/3})$ and $G(c)G(e,d)\sim G^\circ(x)^2$
+uniformly. Combining \eqref{eq:energynear} and
+\eqref{eq:energymid} for each assignment proves
+\eqref{eq:energycov}. Its critical version follows by the
+uniform estimates and taking $t\downarrow0$ at fixed $x$.
+
+At each fixed $t>0$, the derivative in the definition of $c_V$
+is the absolutely convergent covariance sum over $x$ and
+the $4\cdot4$ assignments of directions, by the same argument
+as for \eqref{eq:Fprime}. Take $J$ such that
+$J+300J^{1/100}=T/2$. For $|x|>e^J$ the bound by the two
+products in \eqref{eq:bondrule} costs
+$O(T^{1/100}+\log T)=o(T^{1/3})$ in total, by
+\eqref{eq:mms} up to $t^{-1/2}T^2$ and the bubble tail
+bound thereafter, also with bounded shifts. For the remaining
+sum use the uniform asymptotic just proved and
+\[
+      \sum_{|x|\le e^J} G^\circ(x)^2 (B_{|x|}^\circ)^{-2/3}
+                    \sim 3 (B_{e^J}^\circ)^{1/3}.
+\]
+Indeed the increments of the increasing bubble are bounded
+and its value tends to infinity, so the sum agrees to leading
+order with the integral of $b^{-2/3}\dd b$.
+Since $B_{e^J}^\circ\sim b_*T$, multiplying the factors
+$\beta_c^2$, $16$, $2Q^2$ and $3$ gives \eqref{eq:specific}.
+\end{proof}

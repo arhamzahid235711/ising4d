@@ -1,0 +1,53 @@
+\subsection{Transferring a small probability through the critical limit}
+\begin{corollary}\label{cor:critratio}
+There are constants $\delta_0,\zeta>0$ such that, uniformly in
+$2\le R\le t^{-\delta_0}$,
+\[
+ |q_R-q_R^\circ|\le C T^{-1-\zeta},\qquad
+ \frac{q_R}{q_R^\circ}=1+O(T^{-\zeta}).
+\]
+Consequently $F'(t)\le 8q_R^\circ(1+O(T^{-\zeta}))$ in this range.
+\end{corollary}
+\begin{proof}
+Let $N=\lfloor t^{-1/100}\rfloor$ and choose a deterministic
+endpoint at distance $2N$ from the root. By \eqref{eq:betterend}
+at radius $N$, both the subcritical weighted endpoint and its
+incipient limit can be replaced by this endpoint at their respective
+temperatures, to error $O(T^{-1-\zeta})$ on every test supported
+in the box of radius $2R$, provided $2R\le N^\delta$.
+For the incipient limit apply \eqref{eq:betterend} at fixed $N$
+and take the temperature limit.
+
+Here is a direct comparison between the two fixed-endpoint laws.
+Let $E$ be the inner edge set, and $F$ any test with values in $[0,1]$
+on $E$. In a free box $D$ the expectation under sources $0y$ is
+\[
+ \frac{Z^\varnothing_{D,\,E\ {\rm removed}}}
+      {Z^\varnothing_D G_D(0,y)}
+ \sum_{\eta\ {\rm on}\ E} w(\eta) F(\eta)
+   \av{\sigma_{0y\triangle\partial\eta}}_{D,\,E\ {\rm removed}}.
+\]
+The sum is nondecreasing in $\beta$ by Griffiths. The logarithm of the
+first partition ratio decreases between $\beta_c-t$ and $\beta_c$
+by at most $C|E|t(1+T)$. In fact its negative derivative is a sum
+of bond correlations on $E$ and differences of bond correlations
+elsewhere. Interpolating the $E$ couplings for the differences,
+the sum of covariances for each interpolated bond is bounded by
+$8B_\infty(\beta)$ by \cref{sec:inputs} and Griffiths. Integrate
+\eqref{eq:upper}. Also the increase of $G_D(0,y)$ is bounded by
+$Ct(1+T)$ by the same argument. Take boxes to infinity, using
+$G(0,y)\gtrsim N^{-2}/\log N$ at the lower temperature.
+Applying the one-sided comparison to both $F$ and $1-F$
+bounds the absolute difference of probabilities by
+\[
+ C t(1+T)\big(|E|+N^2\log N\big)
+\]
+for small enough $t$. This is a power error.
+Apply the three comparisons independently to each current,
+translating the root and its chosen endpoint as necessary.
+This proves the first assertion with, for example,
+$\delta_0=\min(\delta,1)/200$ after decreasing it slightly
+to absorb rounding. Since $q_R\ge q_\infty\gtrsim1/T$ by
+\eqref{eq:upper}, the other assertions follow.
+\end{proof}
+

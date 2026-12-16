@@ -1,0 +1,103 @@
+\section{Local limits and a lower bound on the interaction}
+\label{sec:avoidance}
+
+For a site $a$ let
+$\PP^{a\infty}$ denote the local weak limit of the single-current
+law with sources $ay$ at $\beta_c$ as $|y|\to\infty$.
+See \cite[Theorem 3.1]{iic}. In fact \cref{thm:nearmix} suffices here.
+For fixed $a,y$, the free current with those sources converges locally
+as $\beta\uparrow\beta_c$ by the finite-edge generating functions in
+\cref{sec:currents}, since all fixed free spin products converge.
+Two deterministic endpoints with $|y|,|y'|\ge N$ can both be compared
+to the same weighted endpoint by \eqref{eq:betterend} at sufficiently
+small $t$. Taking $t\downarrow0$ gives the Cauchy criterion in total
+variation on any fixed finite edge set, by letting $N\to\infty$.
+The limits are consistent, and the weighted laws $\PP^{a*}$ have
+the same local limit by a final application of \eqref{eq:betterend}.
+
+Use two independent limiting currents and put
+\[
+ q_n^\circ=(\PP^{0\infty}\otimes\PP^{e\infty})(A_n),\qquad
+ B_n^\circ=\sum_{x\in\Lambda_n}G_{\beta_c}(x)^2 .
+\]
+Only connections \emph{within} $\Lambda_n$ are tested.
+
+Set
+\begin{equation}\label{eq:gdef}
+      g=\frac1{\chi^4}\sum_{x,y,z}I(0,x;y,z).
+\end{equation}
+This nonnegative quantity is the response at fourth order
+in the normalisation that will be used for the scale equations.
+It is finite below criticality by
+\eqref{eq:exchangeI}, \eqref{eq:hole} and \eqref{eq:one}.
+The following estimate will prevent a spurious zero solution
+in those equations. It uses only subcritical current identities
+and translation invariance.
+
+\begin{proposition}\label{prop:pivlower}
+For $0<\beta<\beta_c$ one has
+\begin{equation}\label{eq:pivlower}
+              4 B g\ \ge\ (\chi^{-1}+4\sinh(2\beta)q_\infty)^4
+                       \ \ge\ (8\beta q_\infty)^4 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Under $\PP^{0*,\varnothing}$ write $X$ for the terminal.
+Mark an oriented bond $(u,u+e)$ if it is occupied in
+the sum and removing all its units splits the component
+of zero with $0,u$ on one side and $u+e,X$ on the other.
+Here $e$ ranges over the eight signed directions.
+The probability of this mark is
+\begin{equation}\label{eq:onepiv}
+            \frac{\sinh\beta\cosh\beta}\chi\sum_x J(0u,(u+e)x).
+\end{equation}
+Indeed across the cut the first current must have an
+odd number of units, the second an even number, by parity.
+After removing them, switch $u+e,X$ on their separate
+side. In the reverse direction start with the two source
+pairs separated. The bond is empty. Switch $u+e,X$,
+then insert any odd count in the first current and
+any even count in the second. These choices restore the
+mark with total factor $\sinh\beta\cosh\beta$. This
+includes coincidences on either side. There is no marking
+if $X=0$. If we had required exactly one unit, the same
+argument would give just $\beta$ in the numerator.
+
+Summing \eqref{eq:onepiv} over $u,e$ gives $4\sinh(2\beta)\chi q_\infty$
+by translation. Every mark lies in its indicated orientation
+on any chosen simple path between the sources in the
+\emph{single} first current. Thus if $S$ is its single
+source component, with zero designated even for $X=0$,
+\begin{equation}\label{eq:singlelower}
+         \E |S|\ge 1+4\sinh(2\beta)\chi q_\infty .
+\end{equation}
+
+In particular this expectation is finite, since
+$\E |S|\le\sum_z G(z)=\chi$ by adding the supplement
+and using \eqref{eq:one}. One also obtains the simple
+upper bound $4\sinh(2\beta)q_\infty\le1-\chi^{-1}$.
+For the next step it is important to retain $S$ itself.
+Take an independent copy $S'$ of $S$ and for $b\in\Z^4$
+put $Z_b=|S\cap(b+S')|$. A positive $Z_b$ implies connection
+between the two roots in the sum of the two single currents.
+Consequently
+\[
+   \sum_b \PP(Z_b>0)\le
+       \sum_b I(0,h^*;b,h^*)=\chi^2 g,\qquad
+   \sum_b\E Z_b=(\E|S|)^2.
+\]
+Also, with $d$ a relative displacement,
+\[
+   \sum_b\E Z_b^2
+     =\sum_d\left(\sum_x\PP(x,x+d\in S)\right)^2
+     \le \sum_d(2\chi G(d))^2=4\chi^2 B.
+\]
+The equality follows by summing the two marks in each copy
+at common displacement $d$. For the bound enlarge the single
+component by a sourceless supplement and use \eqref{eq:two}
+with the terminal summed. The two terms are
+$G(x)G(d)$ and $G(x+d)G(d)$. All rearrangements are of
+nonnegative series. Apply Cauchy--Schwarz in the joint sum
+and expectation to $Z_b\ind_{\{Z_b>0\}}$ and use
+\eqref{eq:singlelower}. This proves \eqref{eq:pivlower}.
+\end{proof}

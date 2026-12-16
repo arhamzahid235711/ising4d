@@ -1,0 +1,145 @@
+\section{The two-point function in a field}\label{sec:fieldcov}
+
+Write $\tau_h(x)=\Cov_{\beta,h}(\sigma_0,\sigma_x)$, with
+$\chi_h$ as in \cref{sec:field}. When $h=0$ take $\tau_0=G$.
+For $s\ge0$ and $v\ne0$ use the continuum kernel
+\begin{equation}\label{eq:kernel}
+ K_s(v)=\int_0^\infty
+       (2\pi D_* a)^{-2}\exp(-sa-\|v\|_2^2/(2D_* a))\,\dd a.
+\end{equation}
+In particular $K_1$ has integral one.
+
+\begin{theorem}\label{thm:fieldcov}
+As $(t,h)\to(0,0)$ with $t,h\ge0$ and $t+h>0$,
+\begin{align}
+  \frac{\widehat\tau_h(p/\sqrt{\chi_h})}{\chi_h}
+       &\longrightarrow \frac{1}{1+D_*\|p\|_2^2/2}
+                       \qquad(p\in\R^4), \label{eq:fieldwave}\\
+  R^2\tau_h(x)&=K_{R^2/\chi_h}(e)+o(1),
+                \qquad R=\|x\|_2\to\infty,\quad R^2/\chi_h\le C .
+                                                    \label{eq:fieldcross}
+\end{align}
+The first convergence is uniform on compact sets of $p$.
+In particular, for any such sequence the densities obtained
+by putting the masses $\tau_h(x)/\chi_h$ uniformly in unit
+lattice cells and scaling positions by $1/\sqrt{\chi_h}$
+converge to $K_1$ in $L^1(\R^4)$.
+\end{theorem}
+
+\subsection{The Fourier transform at bounded scaled field}
+First suppose $t>0$ and $0\le h\le C_1 t^{3/2}$.
+Apply \eqref{eq:fieldoperator} with the constant profile
+to a plane wave of frequency $k$. Since $\widehat G\ge0$
+and the field is uniform,
+\[
+  \frac{\widehat\tau_h(k)}\chi =
+     \frac{\widehat G(k)/\chi}
+             {1+g\chi M(h)^2\widehat G(k)/\chi}
+                                  + O_{C_1}(\eta).
+\]
+The coefficient $g\chi M(h)^2$ is bounded. Now
+$\chi/\chi_h=1+g\chi M(h)^2+O_{C_1}(\eta)$ by
+\eqref{eq:fieldsub}, so we may use the displayed estimate
+at $k=p/\sqrt{\chi_h}$. The convergence in
+\eqref{eq:massfourier} holds uniformly on compact sets
+by \eqref{eq:Dlimit}, which bounds first moments of
+the rescaled position. Substitution proves
+\eqref{eq:fieldwave} in this regime.
+
+\subsection{Comparison up to criticality}
+We give the argument for $h>0$ with $t/h^{2/3}\to0$.
+For fixed small $\epsilon>0$ put $\beta'=\beta_c-\epsilon h^{2/3}$,
+so $\beta\ge\beta'$ eventually. A prime denotes evaluation
+at $\beta'$ and we put $\Delta_M=M_\beta(h)-M_{\beta'}(h)$.
+For $0<d<1/2$ and $0\le f\le1$ on $\Z^4$, one has
+\begin{align}
+ \sum_x f(x)\tau'_{(1+d)h}(x)-\frac{\Delta_M}{dh}
+ \ \le\ \sum_x f(x)\tau_h(x)
+ \ \le\ \sum_x f(x)\tau'_{(1-d)h}(x)+\frac{\Delta_M}{dh}.
+                                                   \label{eq:fchord}
+\end{align}
+Indeed in a finite box the magnetisation at zero
+with fields $h+u f(x)$ is concave in $u$ on $[-dh,dh]$
+by \eqref{eq:realcov}. Its derivative at zero is the
+middle sum. Bound it below by the right chord, then
+decrease $\beta$ in the value at $u=dh$. In the resulting
+chord at $\beta'$ bound the derivative below by the
+one at uniform field $(1+d)h$, using the monotonicity
+following \eqref{eq:realcov}. This proves the lower
+bound, and the chord on $[-dh,0]$ gives the upper one
+by the same monotonicities. Pass to the free limit by
+\eqref{eq:fieldtail}.
+
+For $N=\log(1/h)$, \cref{thm:field} gives
+\[
+ \limsup_{h\downarrow0}\frac{\Delta_M}{h\chi_h}\le C\epsilon,\qquad
+ \limsup_{h\downarrow0}\frac{\chi'_{(1-d)h}-\chi'_{(1+d)h}}{\chi_h}
+           \le C d .
+\]
+For the first inequality use the comparison at $t_0$ in
+the proof there. For the second, the limiting values of
+$M_{\beta'}(a h)/(hN)^{1/3}$ for $a\in[1/2,3/2]$ solve
+$a=\epsilon A^{-1}(3/2)^{1/3}z+z^3/(6b_*)$.
+The positive roots and their reciprocals are bounded and
+smooth with bounded first derivatives for small $\epsilon$
+including zero. Apply \eqref{eq:eosd}.
+Taking $d=\sqrt\epsilon$ in \eqref{eq:fchord} and using
+monotonicity of $\tau'$ in the field, we obtain
+\[
+     \limsup_{h\downarrow0}
+         \frac1{\chi_h}\sum_x|\tau_h(x)-\tau'_h(x)|
+                                   \le C\sqrt\epsilon .
+\]
+Indeed the bounds hold for tests of both signs by splitting
+into positive and negative parts. In particular the ratio
+of the two susceptibilities differs from one by at most
+this order in the upper limit. Apply the preceding
+subcritical convergence at $\beta'$ on compact sets of
+frequencies. The rescaling factors differ by at most
+$O(\sqrt\epsilon)$ in relative value and the limiting
+transform is uniformly continuous there. Sending $\epsilon$
+to zero proves \eqref{eq:fieldwave} in the remaining case.
+
+\subsection{From weak convergence to a spatial limit}
+By \eqref{eq:fieldwave}, the rescaled position converges
+weakly to the probability density $K_1$. This follows
+from the Gaussian transform in \eqref{eq:kernel} and
+the continuity theorem. We have uniformly
+$\tau_h(x)\lesssim \langle x\rangle^{-2}$ and
+\begin{equation}\label{eq:fieldgrad}
+      |\tau_h(x+v)-\tau_h(x)|\lesssim |v||x|^{-3},
+                    \qquad 1\le|v|\le |x|/4 .
+\end{equation}
+Indeed use GHS for the first bound. For the second, the
+moment argument in \cref{sec:extension} for axial layers
+applies to centred spins in a homogeneous field. Reflection
+positivity persists by splitting the field into reflected
+halves and its part on the plane, in symmetric free boxes
+and then in the limit. The comparison in real space in
+that section holds as well, since only the symmetric spin
+variable feels the field, and subtracting the constant
+$M_\beta(h)^2$ preserves comparisons. Thus the diagonal
+difference and transverse comparison proof of
+\eqref{eq:grad} gives \eqref{eq:fieldgrad}.
+
+On each compact annulus in rescaled coordinates,
+$\chi_h\tau_h(\lfloor v\sqrt{\chi_h}\rfloor)$ therefore
+converges uniformly to $K_1(v)$. For instance average
+over a small ball in that annulus, use weak convergence
+and then let the ball radius decrease to zero using
+\eqref{eq:fieldgrad}. The bounds give equicontinuity
+up to $O(1/\sqrt{\chi_h})$ and hence uniform convergence.
+The density claim follows by taking annuli that exhaust
+the mass of $K_1$. By the change of heat-kernel scale
+this proves \eqref{eq:fieldcross} when $R^2/\chi_h$ stays
+away from zero.
+
+If $R^2/\chi_h\to0$, increase the field at the given
+temperature until $\chi_{\widetilde h}=R^2/\epsilon$ for
+a fixed $\epsilon>0$. Such a field exists for large
+$R$ by continuity, monotonicity and \eqref{eq:fieldtail},
+and tends to zero by the same bound. Then
+$\tau_{\widetilde h}(x)\le\tau_h(x)\le G^\circ(x)$.
+Use the result at $\epsilon$ and \eqref{eq:Gcrit}, and
+let $\epsilon\downarrow0$ in \eqref{eq:kernel}.
+This proves \cref{thm:fieldcov}.

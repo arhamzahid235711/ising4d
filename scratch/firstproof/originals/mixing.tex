@@ -1,0 +1,227 @@
+\section{Two estimates across scales}\label{sec:mix}
+We give the estimates used in the proof, including their derivations,
+to specify the required uniformity. The second is a restricted version
+of \cite[Theorem 6.4]{adc}. In our application endpoint replacement
+only compares moderately distant deterministic endpoints and a
+susceptibility-weighted endpoint. It is important that the covariance
+estimate be uniform in the exterior test.
+
+\subsection{Control of a change of scale}
+We recall a short route to the power separation consequence of
+\eqref{eq:slide}. Write $S_r=\sum_{\Lambda_r}G$ and
+$U(r)=r^{-2}\widehat G(e/r)$, where $\widehat G$ is the Fourier series
+with frequencies in $[-\pi,\pi]^4$. The transfer matrix implies that
+$\widehat G$ is nonnegative, decreases in each absolute frequency,
+and $p^2\widehat G(pe)$ is increasing for $p\in[0,\pi]$. Indeed at
+fixed transverse frequencies the dependence on $p$ is a positive
+mixture of
+\[
+ \frac{1-\lambda^2}{(1-\lambda)^2+2\lambda(1-\cos p)},
+ \qquad 0\le\lambda<1 .
+\]
+We spell out the comparison used with these observations
+\cite[Propositions 5.3--5.4]{adc}. For $|p|\le c$,
+\begin{equation}\label{eq:fouriercone}
+ \widehat G(\|p\|_1e)-C\le\widehat G(p)\le\widehat G(|p|e).
+\end{equation}
+To see the lower bound, take two nonnegative frequencies $p_1,p_2$
+and keep their sum fixed. On $x_1+x_2$ even use coordinates
+$(x_1+x_2)/2,(x_1-x_2)/2$ with conjugate frequencies $p_1+p_2,p_1-p_2$.
+The transform on this sublattice equals
+$\frac12(\widehat G(p)+\widehat G(p+\pi(e_1+e_2)))$.
+It decreases as $|p_1-p_2|$ increases to $p_1+p_2$, for small frequencies.
+Indeed consecutive layers of constant $x_1-x_2$ have the two
+alternating transverse grids, at integers and half-integers. On a
+periodic transverse cylinder the two successive transfer matrices
+are transposes (the couplings across the layers join positions offset
+by $\pm1/2$, and within-layer weights are split equally). The
+two-step transfer matrix on the integer layers is therefore positive
+semidefinite, giving the same mixture after normalising by its top
+eigenvalue. The shifted term is bounded by the infrared bound, since
+at least one of its frequencies is away from zero. Collapse pairs
+of frequencies to their sum three times. This gives \eqref{eq:fouriercone}.
+
+For precision, the cylinder argument can always be made with
+\emph{fixed finite} transverse tests $v$ on the integer layers. If $T$
+is the normalised positive transfer matrix between such layers, $w$
+its positive unit top eigenvector and $D_v$ multiplication by
+$\sum_x v_x\sigma_x$, the cross-layer correlation of this test with
+itself at distance $j$ equals
+$\langle D_v w,T^{|j|}D_v w\rangle$. In the axial case positivity
+follows by tensoring the two-by-two matrix with entries
+$\exp(\beta\sigma\sigma')$ and including positive diagonal factors.
+Cylinder limits give the unique subcritical state. The measures
+on $[0,1]$ representing these moments have uniformly bounded mass
+for each fixed test, so the moment representation passes to the limit.
+Normalised plane waves cut off on increasingly large transverse cubes
+then give the transverse Fourier series, by absolute summability.
+The resulting sequence in $j$ is absolutely summable as well.
+Summing the moments over $j$ at frequency zero gives integrability of
+$(1+\lambda)/(1-\lambda)$, justifying the displayed mixture at all
+frequencies. This also gives the finite-test representation used below.
+
+In particular $U(r)$ is nonincreasing and
+\begin{equation}\label{eq:slidU}
+ c\,U(r)\le S_r/r^2\le C\,U(r)\qquad (r\ge1).
+\end{equation}
+In fact the Gaussian weighted sum with weights
+$\exp(-\|x\|_2^2/r^2)$ is comparable to $S_r$ by \eqref{eq:mms}
+and the axis monotonicity (the tail is bounded using $G(\lfloor r\rfloor e)$,
+which occurs as a lower bound on $\Lambda_{r/4}$).
+By Poisson summation the weighted sum is comparable to
+$r^4\int e^{-r^2\|p\|_2^2/4}\widehat G(p)\,\dd p$ over the frequency
+cube. The upper estimate follows from
+$\widehat G(p)\le \max(1,(r|p|)^{-2})\widehat G(e/r)$.
+For the lower estimate integrate over $|p|\le c/r$ and use
+\eqref{eq:fouriercone}. The bounded additive error is absorbed by $S_r\ge1$.
+
+Now $\sum_{m<|x|\le2m}G(x)^2\lesssim(S_m/m^2)^2$ by
+\eqref{eq:mms}, and
+\[
+ \sum_{i=0}^{\lfloor\log_2 r\rfloor}(4^{-i}S_{2^i})^2\lesssim B_r .
+\]
+For the latter bound, split $S_{2^i}$ into dyadic shells and apply
+Cauchy--Schwarz in each. The resulting bound for $4^{-i}S_{2^i}$
+is the convolution of the square roots of the shell bubble masses
+with $4^{-j}\ind_{\{j\ge0\}}$, up to a constant. Use the $\ell^1$
+norm of this kernel. By \eqref{eq:slidU}, every dyadic shell from $r$
+onward has bubble mass at most $CB_r/\log r$. In particular for
+$R\ge 2r\ge4$ this proves \eqref{eq:slide} in the range we need.
+
+We also use
+\begin{equation}\label{eq:grad}
+ |G(z+h)-G(z)|\lesssim |h||z|^{-3}
+ \quad(1\le |h|\le |z|/4).
+\end{equation}
+Here are details of this consequence of the same positivity.
+Write $z=(m,z_\perp)$ with $m=|z|$. For the difference in the
+first coordinate the layer kernel $G(m,\cdot)-G(m+1,\cdot)$ is
+positive semidefinite by the moment representation. Its modulus
+is at most its diagonal, which is bounded by
+$C m^{-1}G(\lfloor m/2\rfloor e)$ by
+$(1-\lambda)\lambda^m\le C m^{-1}\lambda^{\lfloor m/2\rfloor}$.
+For transverse unit changes apply the axial and diagonal reflection
+monotonicities of \cite[Proposition 5.1, (5.50)]{adc}: the change
+in absolute value is bounded by
+$G(z-4e)-G(z+4e)$ when $m\ge 8$. This bound also follows by
+reflecting across the diagonal through the two midpoints for a
+unit transfer between coordinates and using axial monotonicity.
+Sum unit differences, treating bounded distances by changing $C$.
+
+\subsection{A mixing lemma for the required endpoints}
+\begin{lemma}\label{lem:mix}
+There is a fixed $\alpha$ (one may take $4096$) with the following
+property. Suppose $2\le n^\alpha\le N\le R_*$ and $a\in\Lambda_n$.
+Use a single current with sources $ay$ where $N\le |y|\le 2R_*$,
+or the law $\PP^{a*}$. Let $I$ be an event on edges of $\Lambda_n$
+and $O$ one on edges with both ends outside $\Lambda_N$.
+Then uniformly over the choices,
+\begin{align}
+ |\PP^{ay}(I)-\PP^{a*}(I)|&\le C(\log N)^{-1/2},\label{eq:replace}\\
+ |\PP(I\cap O)-\PP(I)\PP(O)|&\le C(\log N)^{-1/2}.\label{eq:cov}
+\end{align}
+The same assertions hold for a fixed finite number of independent
+such currents, with a constant depending on the number.
+\end{lemma}
+\begin{proof}
+We use the switching idea of \cite[Section 6]{adc} with a common
+selection of intermediate sites for all endpoints. Prove first the
+following approximation under the weaker condition $n\le N^{1/100}$.
+With $Y$ denoting either $y$ or $*$ there is a probability $\mu_a$
+on vertices $N^{1/20}\le|v|\le N^{1/8}$ independent of $Y,I,O$ such that
+\begin{equation}\label{eq:bridge}
+ \PP^{aY}(I\cap O)
+ =\sum_v\mu_a(v)\PP^{av}(I)\PP^{vY}(O)
+      +O((\log N)^{-1/2}).
+\end{equation}
+Only large $N$ need be considered.
+
+\smallskip
+\noindent\emph{Choice of shells.}
+By \eqref{eq:dp} and \eqref{eq:mms},
+$G(x)\gtrsim(1+|x|)^{-2}/\log(2+|x|)$ up to distance $2R_*+N^{1/8}+2$
+(enlarge the constant $10$ in \eqref{eq:Rstop} if necessary).
+Call $i$ a record if $2^{3i}G(2^ie)$ equals the maximum of this
+sequence from $0$ to $i$. Its running maximum grows by at most a
+factor $8$ per step, is at most $C2^i$ and at least $c2^i/(i+1)$.
+There are therefore $h\gtrsim\log N$ records with
+$N^{1/16}\le2^i\le N^{1/8}$. Use the shells $D_i=\{r_i\le|v|<2r_i\}$
+where $r_i=2^{i-4}$. On each, $G(a,v)\asymp g_i=G(2^ie)$ and
+$S_{8r_i}\lesssim r_i^4 g_i$, since
+$G(2^je)\le 2^{3(i-j)}g_i$ for $j\le i$. Furthermore the proof of
+\eqref{eq:grad} gives the bound $C g_i/r_i$ for unit differences
+on the shell enlarged to $r_i/2\le |x|\le 3r_i$, by the same record
+property. Put $s_i=\sum_{D_i}G(a,v)$ and
+$\mu_a(v)=G(a,v)/(hs_i)$ on $D_i$.
+
+\smallskip
+\noindent\emph{Marking a visit.}
+Enlarge the current by a sourceless one. Write $C_a$ for the
+component of $a$ in the sum, and $D=h^{-1}\sum_i |C_a\cap D_i|/s_i$.
+For fixed $y$ the ratio $G(v,y)/G(a,y)$ on all the shells is
+$1+O(N^{-1/2})$ by \eqref{eq:grad} and the lower bound on $G$,
+using $\log(2+|y|)/|y|\lesssim\log N/N$. In the weighted case
+the ratio is replaced by $1$ exactly after summing. Thus
+$\E D=1+O(N^{-1/2})$ by \eqref{eq:one}.
+By \eqref{eq:two} the two-visit probability is at most
+\[
+ (1+C N^{-1/2})(G(a,u)+G(a,v))G(u,v).
+\]
+For shells $i\le j$ with $j-i\le4$ its sum over $u,v$ divided
+by $s_i s_j$ is bounded by a constant, using
+$S_{8r_j}\lesssim r_j^4g_j$ and $g_i\asymp g_j$.
+For $j-i>4$ use the unit difference bound on the larger shell to get
+$G(u,v)\le G(a,v)(1+C2^{i-j})$.
+Here one needs to control the second summand with factor $G(a,v)$.
+To do this, use \eqref{eq:slidU} and $S_{8r_i}\lesssim r_i^4 g_i$,
+which imply $r_j^2 g_j\lesssim r_i^2 g_i$.
+Consequently the normalised sum is at most
+$1+C(2^{i-j}+N^{-1/2})$. Summing the geometric errors gives
+$\E[(D-1)^2]\lesssim h^{-1}$. Inserting $D$ in the expectation
+of $\ind_I\ind_O$ therefore costs at most $C/\sqrt{h}$.
+
+\smallskip
+\noindent\emph{Constrained switch.}
+For a visit to $v$ switch $v,y$ between the two currents. For the
+weighted law this is done separately for each realised endpoint $y$.
+The new sources are $av,vy$. To retain the old first current inside
+and to place its exterior edges in the second current we use a
+labelled subgraph of the sum with boundary $vy$, zero on inner edges
+and equal to the sum on exterior edges. Whenever it exists use a
+deterministic choice depending only on the labelled total and the sites.
+On this event the switch is a bijection. The complementary masses
+on the two sides are also equal without the tests, by ordinary switching
+under a visit. We estimate them under the law with sources $av,vy$.
+
+The required subgraph exists if $y\notin\Lambda_N$, the $av$ source
+component in its single current misses the exterior, the $vy$ source
+component in its single current misses the interior, and no other
+component of either single current meets both. Take in each colour
+the components meeting the exterior. The $av$ exception costs
+$C/(N G(a,v))$ by \eqref{eq:one} on the boundary of $\Lambda_N$,
+adding a sourceless current. For $vy$ the analogous bound on
+$\Lambda_n$ is $C n^4/|v|^2$, by the same ratio estimate used
+above, or by the exact endpoint average. For a nonroot component
+apply \cref{lem:peel} at each site of the inner boundary and then
+sourceless switching, at cost $C n^3/N$. For a random endpoint
+$|y|\le N$ has probability at most $C N^2/\chi$ under $\PP^{v*}$.
+For fixed endpoints on the boundary $|y|=N$, use the exterior of
+$\Lambda_{\lfloor N/2\rfloor}$ in this construction, which still
+exchanges all tested exterior edges. These costs are all $O(N^{-c})$
+for some $c>0$. In summing with the inserted mark the normalisation
+is precisely $\mu_a(v)G(v,y)/G(a,y)$ for a deterministic endpoint,
+or $\mu_a(v)$ for a weighted endpoint. This proves \eqref{eq:bridge}.
+
+Setting $O$ to the sure event proves \eqref{eq:replace} already for
+$n\le N^{1/100}$. For \eqref{eq:cov} apply this endpoint comparison
+to $\PP^{av}(I)$ in \eqref{eq:bridge} with outer radius
+$\lfloor N^{1/24}\rfloor$. The hypothesis follows from
+$n\le N^{1/4096}$. Thus the inner factor can be replaced by
+$\PP^{aY}(I)$ with the stated error. Equation \eqref{eq:bridge}
+with $I$ sure treats the remaining sum. For several independent
+currents change one law at a time. For covariance, replace the
+inner and exterior data of each current by those from independent
+copies of that current. With all other currents fixed, the two tests
+are separate inner and exterior events for the current being replaced.
+The errors therefore add.
+\end{proof}

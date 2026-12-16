@@ -1,0 +1,401 @@
+\section{Encounters with specified endpoints}
+\label{sec:wave}
+
+\subsection{Two currents starting far apart}
+In \eqref{eq:window}, put
+\[
+       \pi_t(x)=G(x)/\chi,\qquad q=q_\infty(t),
+   \qquad r_{30}\le |a-b|\le r_{80}.
+\]
+For independent currents with weighted terminals $X,Y$ from
+$a,b$ set
+\[
+ P(a,b)=I(a,h^*;b,h^*)=\PP^{a*,b*}(a\link b).
+\]
+The meaning of $P$ with arguments will be distinct from a
+random set $P$. Let $Z,Z'$ be independent with law $\pi_t$.
+Write
+\[
+        h(a,b)=w(j)\sum_z G(a,z)G(b,z)\lesssim\theta_j.
+\]
+Use \eqref{eq:wupper} and \eqref{eq:sharpconv} for the bound.
+Write $\mathcal N_{ab}$ for the measure of $X-Y$ on
+$\{a\link b\}$ under $\PP^{a*,b*}$. We will exploit the fact
+that a common translation of $X,Y$ drops out of this test.
+
+\begin{lemma}\label{lem:endpoint}
+The following bounds hold uniformly, where a positive part of
+a signed measure is evaluated in total mass:
+\begin{align}
+ \big(\mathcal N_{ab}-h(a,b)\operatorname{Law}(Z-Z')\big)_+(\Z^4)
+          &=\mathcal E,\label{eq:plusend}\\
+ \big\|\mathcal N_{ab}-h(a,b)\operatorname{Law}(Z-Z')\big\|
+          &\lesssim\theta_j^2 .\label{eq:TVend}
+\end{align}
+\end{lemma}
+\begin{proof}
+For fixed $X=x,Y=y$ use
+$I(a,x;b,y)=\sum_P W^{ax}(P) A_P(b,y)$ by
+\eqref{eq:exchangeI}. Telescope the deletion response in
+lexicographic order and sum against $1/\chi^2$. Use
+$h^{u,z}(v)=\ind_{\{v=u\}}/G(z,u)$.
+The joint contribution at $z$ for these endpoints is
+\begin{equation}\label{eq:commonshift}
+ G(a,z)G(b,z)\,\pi_t(x-z)\pi_t(y-z)\,
+       \E^{za,zx} C(P,z;h^{b,z},h^{y,z}) .
+\end{equation}
+Indeed the first marked component switches to the two arms
+from $z$, while $G(z,y)$ is put into the terminal normaliser
+of the second response. The normalised contribution in the
+expectation is between zero and one. The common initial point
+$z$ of the two endpoint weights is essential. Summing out the
+actual endpoints at each $z$ instead gives
+\begin{equation}\label{eq:Pratez}
+      G(a,z)G(z,b)\,\E^{za,z*} C(P,z;h^{b,z},h^*) .
+\end{equation}
+In each expectation $P$ is the component of $z$ in the sum.
+
+We can require all four terminal distances to $z$ to be at
+least $r_{20}$, at most $t^{-1/2}T^{100}$, and each leg to
+satisfy the $j^{-M}$ lower threshold from \cref{sec:charges}.
+For the legs to $a,b$ the discarded weights have negligible
+sum. Indeed the inner balls cost $C r_{20}^2/r_{30}^2$,
+the far tail is controlled by \eqref{eq:sharpdecay} and
+\eqref{eq:bcompare}, and each small leg has $\ell^2$ norm
+$O(j^{-M}\sqrt T)$ within the remaining range. For $x,y$ use
+$S_{r_{20}}/\chi$ and exponential decay. For the lower
+threshold use the inverse-square kernel on the retained ball.
+Its sum divided by $\chi$ is polynomial in $T$, so $M$
+can be increased for each requested accuracy. On the retained
+set the expectation in \eqref{eq:commonshift} is at most
+$w(j)+\mathcal E$. Indeed the proof of \cref{prop:price}(iii)
+works for two deterministic terminals in each pair. In the
+contact pair relax the test to the small box, drop all earlier
+holes beyond $r$ by \eqref{eq:sgdom}, and use \cref{thm:gap}
+for each arm. For the first pair use \eqref{eq:Pmoms} with
+two deterministic terminals, localisation, and
+\eqref{eq:betterend} on both arms, obtaining \eqref{eq:criticalw}.
+These upper bounds use no separation between different
+terminals. This proves \eqref{eq:plusend} by the change of
+variables $(x,y)\mapsto(x-z,y-z)$.
+
+For the mass lower bound sum in $x,y$ first as in
+\eqref{eq:Pratez}. Crucially, keep \emph{all} the good $z$
+above, including near the two poles and at the thermal length.
+The two finite terminals are separated by at least $r_{30}$.
+Thus \cref{prop:price}(i),(ii) apply with the additional
+terminal convention in \cref{sec:charges}, with cost over
+$|v-z|>r_{-8}$. To make explicit
+the use of the proposition, start with just the earlier
+holes of $P$ up to radius $r$ about $z$. Extend disconnection
+to infinity using (i), then add the rest of the holes by
+(ii); the only new finite cutoff in (ii) is $r$.
+The mean inner mass for the single deterministic terminal
+in each pair is $w(j)+\mathcal E$ by the two comparisons
+in the upper bound, with no holes to drop.
+The sum of the costs, multiplied by $G(a,z)G(b,z)$, is
+bounded, using \eqref{eq:wupper}, by
+\[
+ \frac{C}{B^2}\sum_{|v-z|>r_{-8}}
+          G(v,z)^2
+       \sum_{u_1,u_2\in\{v,z\}}G(a,u_1)G(b,u_2)
+                  \ \lesssim\ (B\theta_j)^2/B^2 .
+\]
+Indeed each visit weight from $z$ has a factor $G(v,z)$.
+Its other factor is one or cancels one of $G(a,z),G(b,z)$
+replacing its argument $z$ by $v$. Each deterministic terminal
+can occur only once in a product in \eqref{eq:costsum}.
+The sum in $z$ is restricted to the good set. Hold $v-z$
+fixed. For the term with both arguments $v$ use separation
+of the poles in \eqref{eq:sharpconv}. In all other terms
+one argument is $z$, where the corresponding distance is
+at least $r_{20}$. The final sum over $v-z$ uses
+\eqref{eq:sharpshell}. This proves the mass bound from
+below with error $O(\theta_j^2)$, which together with
+\eqref{eq:plusend} proves \eqref{eq:TVend}.
+\end{proof}
+
+\subsection{Detecting a connection in the exterior}
+In subsequent uses take
+\[
+ a=\lfloor r_{50}\rfloor e_2,\quad b=-a,\quad
+ m=r_{80},\quad l=r_{85},\quad M=r_{90},\quad R=r_{95}.
+\]
+Use $O$ for the event that among the vertices of radii
+at least $m$ there exist two paths from radius $m$ to radius $l$,
+one in each \emph{single} current, connected to one another in
+their sum in this same exterior. In all path tests here take
+integer parts of all the radii. For two specified roots in
+$\Lambda_{m/2}$, let $A_s$ mean that they are disconnected
+in the sum restricted to $\Lambda_s$.
+
+\begin{lemma}\label{lem:detect}
+For any fixed reductions of couplings and independent currents
+from the two specified roots, each with a weighted terminal
+and the usual full normaliser,
+\begin{equation}\label{eq:cutexc}
+  \cW(A_\infty\cap O)+
+        \cW((A_R\setminus A_\infty)\setminus O)
+                                    =\mathcal E .
+\end{equation}
+The same holds if the four cutoffs are changed, maintaining
+$m\ll_* l\ll_* M\ll_* R\ll_*\rho_2$ and the other conventions
+of \cref{sec:gap}.
+\end{lemma}
+\begin{proof}
+Discard terminals in $\Lambda_{4R}$ at cost $O(R^2/\chi)$.
+For the first event some crossing arm of a single colour
+is off its own single source component. Expose that component
+and add a sourceless copy in its complement. Apply
+\cref{lem:neutral} on an intervening annulus. For the second
+event we may require that every vertex of a single source
+component in $\Lambda_M$ is joined to its root in that single
+current within $\Lambda_R$, by \cref{cor:detnear}. Also, by
+\cref{lem:neutral}, every component of the sum in
+$l\le |v|\le M$ crossing from $2l$ to $\lfloor M/2\rfloor$
+touches a single source component, up to a negligible exception.
+
+On $A_R$ every path in the sum from radius $m$ to radius $R$
+staying between those radii has a unique root to which it
+is connected within $\Lambda_R$. A contact in the middle annulus
+just described gives such a connection, and $A_R$ prevents
+having both. Moreover the path is joined, using only vertices
+of radius at least $m$ and at most $R$, to a path of the
+corresponding single current crossing from $m$ to $l$.
+Follow the single source connection from the contact towards
+its root in $\Lambda_R$ and stop at its first hit of radius $m$.
+
+On $A_R\setminus A_\infty$ take a finite connecting path.
+Split it into excursions away from $\Lambda_{m-1}$ and
+consider in order those that reach radius $R$. There is at
+least one. Assign each such excursion an initial and a final
+root from its two end segments reaching $R$, read in the
+two directions. The first initial root is the starting root
+of the path and the last final root is its other root.
+The final root of one excursion and the initial root of the
+next agree since the intervening path stays in $\Lambda_R$.
+Thus one excursion has different initial and final roots.
+It and the two single arms just found witness $O$.
+\end{proof}
+
+\subsection{The error in transmitting an endpoint test}
+
+For the rest of this section choose $j$ by
+$T/2=j+400H$, so $\theta_j\lesssim\eta=H/T$.
+Write $s=r_{-4}$. Below we use both laws
+$\Q$ and $\PP^{a*,b*}$ with $a=-b=\lfloor r_{50}\rfloor e_2$.
+Call them laws 1 and 2, with the same choices of events
+defined using the appropriate roots. We use the following
+inner events, in which $A_R$ always tests separation in
+$\Lambda_R$:
+\[
+ E_1=A_s,\quad E_2=\text{the whole space},\qquad
+       D_i=E_i\setminus A_R .
+\]
+Write $p_i$ for the probability of $E_i$ in the respective law.
+Then
+\begin{equation}\label{eq:shortwave}
+             \PP_i(D_i)\lesssim p_i\eta,\qquad p_1\asymp q .
+\end{equation}
+For $i=2$ use \cref{lem:endpoint}. For $i=1$ use
+$\PP_1(D_1)\le q_s-q$ and \eqref{eq:qnarrow}.
+
+Define $m'=r_{110}$, $l'=r_{115}$, $M'=r_{120}$, $R'=r_{125}$.
+Let $O'$ require the paths for $O$ to lie within $\Lambda_{R'}$,
+and let $O''$ be the exterior test $O$ with $m',l'$ replacing
+$m,l$. We have in both laws
+\begin{equation}\label{eq:outerno}
+  \PP_i((O\setminus O')\setminus O'')=\mathcal E,\qquad
+                        \PP_i(O'')\lesssim\eta .
+\end{equation}
+For the second bound move the roots to $a,b$ by
+\eqref{eq:rootmove}. As in \eqref{eq:cutexc} a witnessing
+single arm off the corresponding source component is
+negligible, and \cref{lem:endpoint} bounds the connection
+probability.
+
+For the first bound use the same good events as in
+\cref{lem:detect} with $m',l',M',R'$. Thus every crossing
+of the middle annulus in the sum there is joined within the
+annulus to a single source component, and each vertex of
+such a source component in $\Lambda_{M'}$ is joined to its
+root in the corresponding single current inside $\Lambda_{R'}$.
+These exceptions have negligible probability by
+\cref{lem:neutral} and the detour estimate in \cref{sec:gap}.
+Give a component in the sum restricted to $m\le |v|\le R'$
+label 1 or 2 if it contains an arm from $m$ to $l$ in that
+single current. On $(O')^c$ no component has both labels.
+A segment from $m'$ to $R'$ staying between those radii
+belongs to a labelled component. Indeed use the contact
+in the middle annulus and follow the single path to its
+root just until radius $m$. This supplies an arm from $m$
+to $l$ and, by stopping earlier at radius $m'$, an arm
+from $m'$ to $l'$ joined to the segment outside $\Lambda_{m'-1}$.
+
+On $O\setminus O'$ take a path in $|v|\ge m$ between two
+witnessing arms of different colours, starting and ending on
+the portions from $m$ up to their first hit of $l$.
+Consider in order its excursions away from $\Lambda_{m'-1}$
+which reach $R'$. There must be at least one. Their initial
+and final segments reaching $R'$ are labelled as just
+described. The first initial label and the last final label
+differ. Consecutive final and initial labels agree since the
+intervening portion stays within $\Lambda_{R'}$ and above
+or at $m$. Hence one excursion has different labels at its
+two ends. It witnesses $O''$ together with the two new
+arms. No uniqueness of a crossing of a single colour is needed.
+
+For any $|f|\le1$ on $\Z^4$, abbreviate $f(X-Y)$ by $f$ in an
+expectation or covariance. On both laws the endpoints can be
+read from the exterior of any of the above cutoffs up to
+negligible probability. Indeed an endpoint outside the cutoff
+plus two is the unique odd vertex there of the corresponding
+current, with all its incident counts visible. The discarded
+probability is $O((R'+3)^2/\chi)$. It follows that
+\begin{equation}\label{eq:covtrans}
+ \Cov_i(f,\ind_{A_\infty})=
+          -p_i\Cov_i(f,\ind_O)+O(p_i\eta^2).
+\end{equation}
+In detail, by \eqref{eq:cutexc}, up to negligible error the
+indicator of $A_\infty$ equals
+$\ind_{E_i}\ind_{O^c}-\ind_{D_i}\ind_{O^c}$.
+Replace $O$ by $O'$ in the second term only.
+The cost is bounded by
+$\PP_i(D_i\cap O'')+\mathcal E\lesssim p_i\eta^2$ by
+\eqref{eq:bettercov}, \eqref{eq:shortwave} and
+\eqref{eq:outerno}. This second term is now local, so its
+covariance with the endpoint test is negligible by
+\eqref{eq:bettercov}, with exterior cutoff $r_{150}$.
+In the first term factor the inner test $E_i$ from the
+exterior joint test of $O$ and the endpoints by the same
+estimate. This gives \eqref{eq:covtrans}.
+
+The joint tests of $O$ and $f$ under the two laws differ in
+expectation negligibly by \eqref{eq:rootmove}. In law 2,
+$1-\ind_{A_\infty}$ defines $\mathcal N_{ab}$, and the
+unconditional law of $X-Y$ differs from that of $Z-Z'$ by
+negligible total variation. For the last statement apply
+\eqref{eq:rootmove} just to the exterior endpoint test, moving
+both roots to zero. Thus \cref{lem:endpoint} gives
+$|\Cov_2(f,\ind_{A_\infty})|\lesssim\eta^2$.
+Applying \eqref{eq:covtrans} first in law 2 and then in law 1
+proves
+\begin{equation}\label{eq:TVwave}
+  \left\|\Q(X-Y\in\cdot,\ A_\infty)
+                 -q\,\Q(X-Y\in\cdot)\right\|
+                       \lesssim q\eta^2 .
+\end{equation}
+
+
+\subsection{Uniform integrability on the spatial scale}
+
+Write, for $k\ge1$,
+\[
+       M_{2k}=\sum_x x_1^{2k}G(x),\qquad
+       m_{2k}=M_{2k}/\chi,\qquad D=M_2/\chi^2.
+\]
+The symbol $m_{2k}$ here is a moment, distinct from a cutoff.
+We first have the rough bounds
+\begin{equation}\label{eq:roughmom}
+         m_2\gtrsim\chi,\qquad
+      \E\|Z\|_2^{2k}\le C_k T^{C_k} m_2^k .
+\end{equation}
+Indeed $\PP(|Z|\le c\sqrt\chi)\le Cc^2$ by the infrared
+bound, so $m_2=\E\|Z\|_2^2/4\gtrsim\chi$. For the upper bound
+use \eqref{eq:sharpdecay} with $L_*\lesssim t^{-1/2}T$ outside
+$t^{-1/2}T^{100}$ and $\chi\gtrsim1/t$.
+All estimates with negligible errors on bounded endpoint
+tests therefore also apply to tests bounded by a fixed
+polynomial in $\|X-Y\|_2/\sqrt{m_2}$ under either law,
+whenever the compared errors come from negligible probabilities
+or negligible total variation between measures with such
+moment bounds. Truncate at $\|X-Y\|_2/\sqrt{m_2}=T^{102}$,
+using the same exponential tail. In particular this applies
+to the \emph{upper} estimate \eqref{eq:plusend}, since
+$\mathcal N_{ab}$ is dominated by the unrestricted endpoint
+law. The polynomial bounds alone do not warrant this step
+for the order $\eta^2$ estimate.
+
+For a positive coordinate direction $e$ write $\Q_e$ for
+the corresponding law 1; we use also the negative directions
+and write $\operatorname{av}_e$ for the mean over all eight.
+For $\phi\ge0$ given by $\phi(v)=v_1^{2k}$, or bounded $\phi$,
+the switching computation for \eqref{eq:Fprime} gives
+\begin{equation}\label{eq:dchi}
+ \frac{\dd}{\dd\chi}\sum_v\phi(v)G(v)
+       =\frac1q\operatorname{av}_e
+           \E_{\Q_e}\big[\phi(X-Y)\ind_{A_\infty}\big].
+\end{equation}
+Here $\chi$ is used as parameter on a subcritical interval
+ending at $\beta_c$ since $\partial_\beta\chi=8q\chi^2>0$.
+Indeed orient each differentiated bond both ways, with the
+endpoint going to the fixed spin taken first, and translate.
+The two covariance products each have the disconnection
+indicator by switching. If the sign of the argument is
+reversed the average is unchanged by inversion.
+Absolute convergence of all differentiated sums on compact
+subcritical intervals follows as before, including polynomial
+weights by exponential decay.
+
+We claim that
+\begin{equation}\label{eq:m2first}
+       \frac{\dd M_2}{\dd\chi}=(2+O(\eta))m_2 .
+\end{equation}
+For the upper bound replace $A_\infty$ by $E_1$.
+This event has probability $p_1=q(1+O(\eta))$
+by \eqref{eq:qnarrow}. Factor $E_1$ from the endpoint test, with
+negligible error on the scale $m_2$ by \eqref{eq:roughmom}.
+The unrestricted second moment is $2m_2+e_1^2$,
+where $e_1$ in this expression denotes the first component
+of the direction. For the lower bound it suffices to
+control the loss on $D_1$ and on $E_1\cap O$. On the first
+use the local factorisation and \eqref{eq:shortwave}.
+On the second, factor $E_1$ and move the roots in the outer
+test to $a,b$ as in \eqref{eq:covtrans}. Up to negligible
+error $O$ implies connection of those roots. By the positive
+upper estimate \eqref{eq:plusend} with the second moment
+test the cost before the factor $p_1$ is at most
+$2 h(a,b)m_2+\mathcal E m_2$. This proves \eqref{eq:m2first}.
+
+For all fixed $k\ge1$ we now have
+\begin{equation}\label{eq:unifmom}
+                  m_{2k}\lesssim_k m_2^k .
+\end{equation}
+Induct on $k$, using only the upper bound by $E_1$ for $k>1$.
+Factor it as above. In the unrestricted moment the two leading
+terms are $2m_{2k}$, since the centred terminal laws are
+independent. All other terms cost $O_k(m_2^k)$ by symmetry
+and the induction hypothesis, expanding the shift by one
+as well. Thus
+\[
+  \frac{\dd M_{2k}}{\dd\chi}
+        \le (2+O(\eta))m_{2k}+C_k m_2^k .
+\]
+By \eqref{eq:m2first},
+$\dd\log m_2/\dd\log\chi=1+O(\eta)$.
+For $R_k=m_{2k}/m_2^k$ this gives
+$\dd R_k/\dd\log\chi\le -(k-1) R_k/2+C_k$
+for all large enough $\chi$, which proves the assertion.
+
+By symmetry \eqref{eq:unifmom} controls moments in Euclidean
+norm as well. The variation measure in \eqref{eq:TVwave}
+is dominated by $(1+q)$ times the unrestricted law of $X-Y$.
+H\"older with exponent eight therefore gives
+\begin{equation}\label{eq:weightedTV}
+ \left|\Cov_{\Q_e}\left(f(X-Y),\ind_{A_\infty}\right)\right|
+       \lesssim (q\eta^2)^{7/8}\lesssim qT^{-3/2},
+    \qquad |f(v)|\le \|v\|_2^2/m_2 .
+\end{equation}
+Indeed $q\gtrsim T^{-1}$ by \eqref{eq:upper}, so
+$q^{-1/8}\eta^{7/4}\lesssim T^{1/8-0.99\cdot7/4}
+\lesssim T^{-3/2}$.
+In particular by \eqref{eq:dchi},
+\[
+      \frac{\dd\log D}{\dd\log\chi}
+            =O(m_2^{-1}+T^{-3/2}).
+\]
+Since $T\sim\log\chi$, this is absolutely integrable at
+infinity. We have proved the strictly positive finite limit
+\begin{equation}\label{eq:Dlimit}
+             D=D_*+O(T^{-1/2}),\qquad 0<D_*<\infty .
+\end{equation}

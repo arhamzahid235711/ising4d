@@ -1,0 +1,253 @@
+\section{Exponential correlation length and the two-point crossover}
+\label{sec:mass}
+
+The small-frequency limit \eqref{eq:massfourier} does not by
+itself control exponential decay. Small spectral weights near
+zero could change an exponential rate without affecting that
+limit. Here the common translation at a meeting gives a second
+method of controlling the scale, using real exponential weights
+of opposite signs.
+
+For $x\in\Z^4$ write
+\[
+       m_\beta(x)=-\lim_{n\to\infty} n^{-1}\log G_\beta(nx).
+\]
+It extends to a norm on $\R^4$ for $0<\beta<\beta_c$. In fact
+$-\log G$ is subadditive by Griffiths, even, and bounded above
+and below by positive multiples of $\|\cdot\|_2$ at fixed
+temperature, using nearest-neighbour paths and exponential
+decay for the two bounds. Subadditivity gives the limit and
+the same bounds, the triangle inequality, homogeneity on
+integer multiples and then a unique continuous extension from
+rational vectors. In particular
+$G(x)\le \exp(-m_\beta(x))$ on the lattice.
+
+\begin{theorem}\label{thm:mass}
+Uniformly for Euclidean unit vectors $v$,
+\begin{equation}\label{eq:mass}
+    \sqrt\chi\,m_\beta(v)
+           =\sqrt{2/D_*}+O(T^{-1/4}).
+\end{equation}
+Thus $\xi_{\rm exp}=1/m_\beta(e)$ and $\xi_2$ have ratio
+$1+O(T^{-1/4})$. In particular
+$\xi_{\rm exp}\sim\sqrt{D_*A/2}\,t^{-1/2}T^{1/6}$.
+
+For $R=\|x\|_2\to\infty$, uniformly when $0\le R^2/\chi\le C$
+for any fixed $C$, including the free critical limit, we have
+\begin{equation}\label{eq:crossover}
+    R^2 G(x)=
+      \int_0^\infty
+        \frac{\exp(-a R^2/\chi-1/(2D_*a))}{(2\pi D_*a)^2}\,\dd a
+       +O_C((\log R)^{-1/100}).
+\end{equation}
+\end{theorem}
+
+\subsection{The critical tilt of a susceptibility sum}
+
+Set $C_\lambda(\beta)=\sum_x G_\beta(x)e^{\lambda\cdot x}$
+for $\lambda\in\R^4$. Work first where this is finite, and set
+\[
+   h_\lambda^a(x)= e^{\lambda\cdot(x-a)}/C_\lambda ,
+          \qquad G(z,h_\lambda^a)=e^{\lambda\cdot(z-a)} .
+\]
+In particular $C_{-\lambda}=C_\lambda\ge\chi$ and the current
+mass from $a$ with terminal weight $h_\lambda^a$ is a
+probability. Denote this terminal choice by $\lambda$, centring
+the weight at the starting site unless otherwise indicated.
+
+\begin{lemma}\label{lem:tilt}
+In \cref{thm:nearmix} one can allow either sign of such a
+terminal with $\|\lambda\|_2 N\le C_1$, for fixed $C_1$,
+normalising at the respective roots in \eqref{eq:rootmove}.
+The errors are uniform even if $C_\lambda/\chi$ is unbounded.
+\end{lemma}
+\begin{proof}
+We detail the changes in the induction. In the normalisations
+of the marker and in \eqref{eq:pairmass} the function $f_Y(z)$
+is now $e^{\lambda\cdot z}$. On every region at radii
+$\ll_* N$ this equals $1+\mathcal E$, and on $\Lambda_{2N}$
+it is bounded by a fixed constant. At a vertex $b$ in a band
+the terminal is still of the stated form on recentering, with
+factor $e^{\lambda\cdot b}$. An endpoint within an intermediate
+radius $D$ around zero with $|b|\le D\ll_*N$ has mass
+at most $C D^2/\chi$ from $b$, by $C_\lambda\ge\chi$ and
+\eqref{eq:mms}. In the hit bound for the switched long arm
+used in \eqref{eq:insfull} the far factor on $\Lambda_{2m}$
+is at most $G(z,h_\lambda^0)\le C$, also after the coupling
+decrease in \eqref{eq:weakcollar}. These facts give the same
+exception and moment bounds. In \eqref{eq:testedloss} work at
+fixed realised endpoint, then sum with the new nonnegative
+weights. The error estimates there use only $f_Y$ on the
+bands. In the estimate on neighbouring shell pairs in
+\eqref{eq:gainTV} the recentered terminal at $b$ satisfies
+the same tilt hypothesis at the smaller outer cutoff
+$\lfloor N/2\rfloor$. Thus the induction for the endpoint
+assertion holds simultaneously for these terminals, from
+the same trivial exponent zero. The subsequent joint-test
+expansion and exterior root comparison use only the same
+estimates. This proves the lemma. All summations may first
+be truncated at finite endpoints and then passed to the
+limit at a fixed finite $C_\lambda$.
+\end{proof}
+
+Let $q_{\lambda,e}$ be the probability of global disconnection
+for currents from $0,e$ with respective terminal choices
+$\lambda,-\lambda$. Recall $q=q_\infty$. We claim that for
+$\|\lambda\|_2\sqrt\chi\le C_2$ and $C_\lambda<\infty$,
+\begin{equation}\label{eq:tiltq}
+  q_{\lambda,e}=q(1+O(T^{-0.99})).
+\end{equation}
+Choose $T/2=j+400H$, $\eta=H/T$, and take $a,b,m,l,M,R,O$
+as at \cref{lem:detect}. Every cutoff through $r_{150}$
+satisfies the tilt hypothesis with room to spare. In
+particular \eqref{eq:cutexc} holds under these two terminal
+choices for the original or displaced roots. Indeed the
+only estimates involving the endpoints in its proof are
+the discard bound within $\Lambda_{4R}$ and the bound in
+\cref{cor:detnear}, both valid by the explicit tilted row sum.
+
+We bound the probability of a connection for the displaced
+roots by $C\eta$. By \eqref{eq:exchangeI} and the hit
+inequality of \eqref{eq:hole}, it is at most the probability
+of intersection of two independent supplemented arms with
+these terminal laws. Mark a site $z$ of intersection and
+divide by the total multiplicity. The uncorrected mass at
+the mark is exactly
+\[
+   G(a,z)G(b,z)
+        e^{\lambda\cdot(z-a)-\lambda\cdot(z-b)}
+    =G(a,z)G(b,z)e^{\lambda\cdot(b-a)}
+\]
+by \eqref{eq:one}. In particular it has no exponential
+dependence on $z$. Discard marks within $r_{20}$ of either
+root, beyond $t^{-1/2}T^{100}$ of both, or with a small
+deterministic leg, with negligible error as in
+\cref{lem:endpoint}. On the remainder switch the two visits.
+The local reciprocal at $z$ of \eqref{eq:invpower} bounds the
+reciprocal of the total intersection. Its four arms from $z$
+have terminals $a,b,\lambda,-\lambda$ with the tilts now
+centred at $z$. By \cref{lem:tilt} both tilted arms can use
+weighted terminals in this bounded local test, at outer
+cutoff $r^{1/5}$. Thus the mean reciprocal costs at most
+$C/B$ by \eqref{eq:invpower}. Sum using \eqref{eq:sharpconv}
+and $\theta_j\lesssim\eta$. This proves the bound.
+
+For the original roots the probability of $O$ is then at
+most $C\eta$, by \eqref{eq:rootmove} in \cref{lem:tilt}
+and the first part of \eqref{eq:cutexc} at the displaced
+roots. For $s=r_{-4}$ the probabilities of $A_s$ and
+$A_R$ differ negligibly from those at zero tilt by
+\cref{lem:tilt}. They are both $q(1+O(\eta))$ by
+\eqref{eq:qnarrow} and $A_\infty\subset A_R\subset A_s$
+under the original law. The loss from $A_R$ to global
+disconnection under the tilt is at most the probability
+of $A_s\cap O$ plus a negligible error by \eqref{eq:cutexc}.
+Factor these two events by the tilted version of
+\eqref{eq:bettercov}. This costs at most $C q\eta+\mathcal E$
+for the loss. Use $q\gtrsim1/T$ to obtain \eqref{eq:tiltq}.
+
+\subsection{The interval of finiteness}
+For fixed $\lambda$ the set of subcritical $\beta$ with
+$C_\lambda<\infty$ is an open initial interval. For
+openness at any such point, take in a finite free box the
+maximum $U$ over sites $a$ of
+$\sum_x e^{\lambda\cdot(x-a)}G_\Lambda(a,x)$.
+It is at most $C_\lambda$ there. By \eqref{eq:bondrule}
+its upper right derivative is at most
+$8\exp(\|\lambda\|_2)U^2$, by summing the two products.
+Equivalently integrate this inequality for the locally
+Lipschitz maximum, using a maximising site at differentiability
+points. This gives a uniform finite bound a short distance to
+the right, so the same holds for the infinite sum by Griffiths.
+Monotonicity gives the interval assertion, and at a subcritical
+right endpoint the sum diverges on approach by monotone
+convergence. On compact subintervals the differentiated
+products are summable using the upper temperature endpoint
+for $\beta$, exactly as for \eqref{eq:dchi}. Thus
+\[
+ \frac{\dd C_\lambda}{\dd\chi}
+     =\left(\frac{C_\lambda}{\chi}\right)^2
+        \frac1q\operatorname{av}_e e^{-\lambda\cdot e}q_{\lambda,e}
+     =\left(\frac{C_\lambda}{\chi}\right)^2(1+O(T^{-0.99}))
+\]
+when $\|\lambda\|_2\sqrt\chi\le C_2$ and $\chi$ is large.
+
+Put $u=\|\lambda\|_2^2>0$, $J=\log(1/u)$, $s=u\chi$,
+and let $u\downarrow0$. At $s_0=J^{-1/4}$ we have
+\begin{equation}\label{eq:tiltstart}
+    C_\lambda/\chi=1+D_*s_0/2+O(s_0^2).
+\end{equation}
+To verify finiteness and the error, combine
+\eqref{eq:coarselow} with \eqref{eq:unifmom} and
+\eqref{eq:Dlimit} to get, for any fixed positive integer $k$,
+\[
+       L_*^{2k+2}/\log(2+L_*)\lesssim_k \chi^{k+1}.
+\]
+Indeed use the annulus with radii $L_*/64,L_*/32$
+in the Euclidean moment sum. Thus at $s_0$, where
+$T\sim J$, $L_*\lesssim\sqrt\chi J^{1/32}$ by taking
+$k=15$. In particular $\sqrt u L_*=o(1)$, and outside
+$\Lambda_{\sqrt\chi J^{1/16}}$ the tilted tail divided by
+$\chi$ is negligible by \eqref{eq:sharpdecay}. The same
+bound holds for the degree-two Taylor terms. Inside the
+box the tilt exponent is $O(J^{-1/16})$. Expand the
+hyperbolic cosine, use \eqref{eq:unifmom} at order four,
+symmetry and \eqref{eq:Dlimit}, proving \eqref{eq:tiltstart}.
+
+For $s_0\le s\le C_2^2$ while the sum is finite, we have
+$T\sim J$ uniformly. Integrate the differential estimate for
+$1/(u C_\lambda)$ from \eqref{eq:tiltstart}. This gives
+\begin{equation}\label{eq:tiltmatch}
+       \frac{1}{u C_\lambda}
+        =\frac1s-\frac{D_*}{2}+O(J^{-1/4}),
+\end{equation}
+since the derivative of the left side in $s$ is
+$-(1+O(J^{-0.99}))/s^2$. Take $C_2^2>4/D_*$. Positivity
+in \eqref{eq:tiltmatch} prevents finiteness through the
+upper endpoint. Thus the supremum of $s$ with finite sum
+is $2/D_*+O(J^{-1/4})$ by divergence at the boundary.
+All the errors are uniform in the direction.
+
+For fixed $\beta$ near criticality let
+$\mathcal D_\beta=\{\lambda:C_\lambda(\beta)<\infty\}$.
+Using the last conclusion on rays at lengths
+$(\sqrt{2/D_*}\pm C T^{-1/4})/\sqrt\chi$ with a sufficiently
+large fixed $C$, and convexity by H\"older, sandwiches
+$\mathcal D_\beta$ between the two Euclidean balls of those
+radii. Its support function equals $m_\beta$. Indeed any
+$\lambda\in\mathcal D_\beta$ has $\lambda\cdot v\le m_\beta(v)$
+first on integer vectors by considering their multiples,
+then everywhere by continuity. Conversely a strict inequality
+for all unit vectors implies summability by compactness and
+$G(x)\le e^{-m_\beta(x)}$. Every linear functional dominated
+by the norm is a limit of such strict ones, by multiplication
+by constants increasing to one from below. Norm duality now
+gives the assertion. This proves \eqref{eq:mass}.
+
+\subsection{The crossover}
+\begin{proof}[Completion of \cref{thm:mass}]
+Use the inversion in \eqref{eq:invert} with $N=\log R$,
+$M=N^{1/100}$ and $h=R^2/\chi$. For
+$N^{-5/4}\le h\le C$ and $M^{-1}\le\|p\|_2\le M^2$
+we have $J=\log(R^2/\|p\|_2^2)\sim 2N$ and
+$s=\|p\|_2^2/h$ lies in the range of \eqref{eq:match}.
+Thus the rescaled Fourier kernel equals
+\[
+        (h+D_*\|p\|_2^2/2)^{-1}
+                       +O_C(N^{-1/4}\|p\|_2^{-2}).
+\]
+The integral estimates outside this region are unchanged.
+The continuum inverse of the first term at $v\ne0$ is the
+integral in \eqref{eq:crossover} with $1$ in the numerator of
+$1/(2D_*a)$ replaced by $\|v\|_2^2$, by integrating the heat
+kernel. Its first spatial derivatives are uniformly bounded
+near the unit sphere, by direct differentiation in that
+integral. Hence the averaging and removal of the smooth
+test have the same errors as in \eqref{eq:invert}. For
+$0\le h<N^{-5/4}$ use monotonicity of $G$ between the two
+endpoint values and monotonicity of the integral. The two
+integrals differ by $O(N^{-5/4}(1+\log N))$, by integrating
+$\min(1,aN^{-5/4})$ times the zero-mass integrand.
+The value at zero mass agrees with \eqref{eq:Gcrit}.
+This proves \eqref{eq:crossover}.
+\end{proof}

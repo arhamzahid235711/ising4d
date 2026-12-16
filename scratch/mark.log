@@ -1,0 +1,7 @@
+1 vertices, 0 bonds. {'Palm transform': 1, 'spin derivative': 1, 'two exposures': 1, 'marked cluster': 1, 'ordered sum': 3}
+3 vertices, 2 bonds. {'pivotal': 12, 'Palm transform': 18, 'local peeling': 216, 'spin derivative': 36, 'two exposures': 108, 'remote test': 39, 'marked cluster': 27, 'ordered sum': 18}
+4 vertices, 2 bonds. {'pivotal': 24, 'Palm transform': 40, 'local peeling': 660, 'spin derivative': 100, 'two exposures': 400, 'remote test': 252, 'marked cluster': 64, 'ordered sum': 30}
+4 vertices, 4 bonds. {'pivotal': 48, 'Palm transform': 40, 'local peeling': 4940, 'spin derivative': 100, 'two exposures': 400, 'remote test': 468, 'marked cluster': 64, 'ordered sum': 30}
+4 vertices, 6 bonds. {'pivotal': 72, 'Palm transform': 40, 'local peeling': 7200, 'spin derivative': 100, 'two exposures': 400, 'remote test': 1116, 'marked cluster': 64, 'ordered sum': 30}
+5 vertices, 6 bonds. {'pivotal': 120, 'Palm transform': 75, 'local peeling': 53550, 'spin derivative': 225, 'two exposures': 1125, 'remote test': 6980, 'marked cluster': 125, 'ordered sum': 45}
+All checks passed. {'Palm transform': 214, 'spin derivative': 562, 'two exposures': 2434, 'marked cluster': 345, 'ordered sum': 156, 'pivotal': 276, 'local peeling': 66566, 'remote test': 8855}

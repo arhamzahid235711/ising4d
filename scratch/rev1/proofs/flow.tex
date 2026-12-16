@@ -1,0 +1,251 @@
+\section{Comparison of the thermal and fourth-order scale changes}
+\label{sec:flow}
+
+Use $q(j)=q_{r_{-4}}^\circ$ and keep the conventions of
+\cref{sec:charges}. In particular $b_j=B_r^\circ$ and
+$p_j=w(j)(B-b_j)$. We obtain the following two estimates
+for the same range of temperatures \eqref{eq:window}:
+\begin{align}
+ q_\infty(t)&=q(j)\big[1-p_j+O(\tau^{1+\gamma}+H/B)\big]
+                         +\mathcal E ,\label{eq:thermalstep}\\
+ g(t)&=w(j)(1-3p_j)
+              +O\big(B^{-1}(\tau^{1+\gamma}+H/B)\big)
+                         +\mathcal E .\label{eq:quarticstep}
+\end{align}
+Here $\tau=(B-B_r+H)/B$ and $0<\gamma<1$ is fixed. We have
+allowed an additive error in the second formula. Using a
+relative error without first giving a lower bound on $w(j)$
+would not be justified.
+
+\subsection{The two cutoffs for the connection test}
+
+Use $a,b,m,l,M,R$ and the exterior test $O$ from
+\cref{lem:detect}, with the original specified choices of
+offsets $50,80,85,90,95$.
+
+For later use, with $W=P_{<0}\setminus\Lambda_{r_{70}}$,
+$P\sim\mu_0$, we have
+\begin{equation}\label{eq:extshift}
+  \E_P \cW_{W^c}^{a*,b*}(O^c)
+      =\E_P J_{W^c}(a h^*,b h^*)+O(H/B) .
+\end{equation}
+This applies also with $W=\varnothing$. By \eqref{eq:cutexc}
+it remains to estimate the mass of a connection in $\Lambda_R$.
+By the second inequality of \eqref{eq:sandwich}, now using
+$K$ from $a$ and the other arm from $b$, the latter is
+at most the mass of hits between two independently supplemented
+source components in $W^c$ within $\Lambda_{r_{100}}$,
+up to negligible error. Indeed subtract the lower bound for
+disconnection from the product of full arm masses in $W^c$
+and use \eqref{eq:hole} before the union bound. The proof of
+that part of the sandwich only needs the roots to be inside
+the smaller box. Mark the hits and work just as in
+\cref{prop:price}(i), now with no inner test and no $K$-dependent
+additional deletion. To detail the bound, the marked weights
+are at most $G(a,v)G(b,v)$. Within $r_{20}$ of either pole
+their sum is negligible, and on the remainder of this range
+the sum is $O(H)$. For $|v|\ge r_{20}$ the failure of
+\eqref{eq:atv} for $P$ or its meeting $v+\Lambda_{16m_0}$,
+$m_0=r^{1/100}$, costs a negative power of $r$ uniformly as
+in that proof. For smaller $|v|$ the reductions are all beyond
+$r_{70}$ with negligible cost. At each other mark use
+\eqref{eq:sgdom} near $v$, followed by \eqref{eq:betterend}
+and \eqref{eq:invpower}. In counting hits within a region
+one must also discard its boundary strip as in
+\cref{prop:price}, at negligible cost. The gain is $C/B$,
+proving \eqref{eq:extshift}.
+
+\subsection{Transmission of the disconnection probability}
+First take the graph without holes. Up to negligible error,
+$q_{r_{-4}}=q(j)$ by the same local comparison as
+\eqref{eq:criticalw}. The price of extending the test to $R$
+satisfies
+\begin{equation}\label{eq:qshort}
+       0\le q_{r_{-4}}-q_R\lesssim (H/B)q_{d}+\mathcal E,
+                \qquad d=\exp(j'-4(j')^\alpha).
+\end{equation}
+Indeed repeat \eqref{eq:extendcost} with $l_1=r_{-8}$,
+$l_2=r_{100}$ and the proof of \cref{prop:price}(i),
+without integrating the incident bonds and without any prior
+reductions. The factor in \eqref{eq:survfactor} is now $q_d$,
+and the sum of squared weights on this range is $O(H)$.
+
+In fact $q_d\lesssim q(j)$. Compare the two radii $d,r_{-4}$
+at the auxiliary temperature with $\widetilde T/2=j+400H$.
+Use \eqref{eq:qnarrow} at $j,j'$ with this one temperature,
+and then \eqref{eq:criticalw} at both temperatures to compare
+the two local quantities. Negligible errors are absorbed by
+\eqref{eq:wupper}. Thus the extension to $R$ costs
+$O(q(j)H/B)+\mathcal E$.
+
+It follows by \eqref{eq:cutexc} that $q_\infty$ differs from
+$\Q(A_{r_{-4}}\cap O^c)$ by at most this order of error.
+Apply \cref{thm:gap} in the absence of reductions, or
+\eqref{eq:bettercov} and \eqref{eq:rootmove}, to separate
+the tests and move the exterior roots to $a,b$. Now
+\eqref{eq:extshift} with no holes and \eqref{eq:Prate} give
+\eqref{eq:thermalstep}.
+
+\subsection{Transmission of the fourth-order response}
+Use \eqref{eq:gw} with $P\sim\mu_0$ and abbreviate
+\[
+  D=D_u(P_{<0}),\qquad
+  D'=D_u\big((P_{<0}\cap\Lambda_r)\cup W\big).
+\]
+We claim that, under $\E_P\int_{\rm bond}$,
+\begin{equation}\label{eq:gest}
+       J_D(h^*,h^*;e)
+       \quad\text{can be replaced by}\quad
+       \cW_{D'}^{0*,e*}( A_{r_{-4}}\cap O^c )
+\end{equation}
+with error $O(H/B^2)+\mathcal E$ after integration.
+For the upper bound use \eqref{eq:cutexc}, then drop all
+reductions between $r$ and $r_{70}$. The test is supported
+inside $r_{-4}$ and outside $r_{80}$, so \eqref{eq:sgdom}
+applies with negligible logarithmic cost. For the inner
+test sum the outer weighted bound in \eqref{eq:Pmoms}
+from radius $r$, and for the exterior test use its size
+bound through $r_{70}$ times $C L(m)m^{-2}$.
+For the lower bound first use \cref{prop:price}(ii) with the
+same gap, to see that $J_D$ costs at most $C H w'/B$
+less than $J_{D'}$ after integration. Then apply
+\eqref{eq:cutexc} and \cref{prop:price}(i) in $D'$,
+with $l_1=r_{-8},l_2=r_{100}$. The loss is again at most
+$C H w'/B+\mathcal E$. Since $w'\lesssim1/B$ by \eqref{eq:wupper},
+this proves \eqref{eq:gest}.
+
+By \cref{thm:gap} the expectation on the right of
+\eqref{eq:gest}, including the integration over bonds, equals
+\[
+       \E_P\left[ U_j(P)
+               \cW_{W^c}^{a*,b*}(O^c)\right]+\mathcal E .
+\]
+Indeed $\Lambda_r$ contains the inner defects and
+the outer defects are beyond $r_{70}$, with sparsity given by
+\eqref{eq:Pmoms}. Now $U_j(P)$ and the exterior factor can be
+separated under the law $\mu_0$. Localise the former at radius
+$r_2$; in the latter replace the exterior portion of $P$
+by its test from the exterior of radius $r_{60}$ using (iii)
+of \cref{sec:gap}. Both functions are bounded. An exterior
+set specified by paths reaching the intermediate boundary is
+finite almost surely at fixed subcritical temperature, and all
+tests can first be taken in finite boxes. The total variation
+estimate \eqref{eq:bettercov} factors this expectation up to
+negligible error. Hence by \eqref{eq:extshift} and
+\eqref{eq:threeprice} we obtain
+\[
+    g(t)=w(j)\left(1-3p_j+O(\tau^{1+\gamma}+H/B)\right)
+                       +O(H/B^2)+\mathcal E .
+\]
+This proves \eqref{eq:quarticstep}. Each of the three terms
+in the linear loss has now been identified. They arise from
+two separate arm losses and the connection of those arms.
+
+
+\subsection{Solving the two recursions}
+
+\begin{theorem}\label{thm:inbubble}
+There exist $Q\in(0,\infty)$ and $\epsilon>0$ such that
+\begin{equation}\label{eq:inbubble}
+    Bg=\tfrac13+O(B^{-\epsilon}),\qquad
+    q_\infty=Q B^{-1/3}(1+O(B^{-\epsilon})).
+\end{equation}
+Also $q_n^\circ\sim Q(B_n^\circ)^{-1/3}$ as $n\to\infty$,
+and
+\begin{equation}\label{eq:chibubble}
+           t\chi(\beta_c-t)\sim (8Q)^{-1}B^{1/3}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We have $b_j\asymp j$ by \eqref{eq:asB}. Starting at a large $j_1$ take $j_{i+1}$
+to be the logarithm of the first integer radius with
+critical bubble at least $b_{j_i}+b_{j_i}^{3/4}$.
+Then $j_{i+1}-j_i\asymp j_i^{3/4}$, since each large dyadic
+shell contributes between two strictly positive constants
+by \eqref{eq:Gcrit}. Use
+\[
+       b_i'=b_{j_i},\qquad
+       d_i=b_{i+1}'/b_i'-1,\qquad
+       u_i=b_i'w(j_i),\qquad v_i=q(j_i).
+\]
+Thus $d_i=(b_i')^{-1/4}+O((b_i')^{-1})$ by the bounded
+overshoot, $u_i$ is nonnegative and bounded, and
+$\sum_i d_i=\infty$, $\sum_i d_i^{1+\gamma}<\infty$.
+Indeed $\log(b_{i+1}'/b_i')\sim d_i$, and one can compare
+the latter sum with the integral of $b^{-\gamma/4}\dd\log b$.
+
+Put $T_i/2=j_i+400j_i^\alpha$ and $t_i=\exp(-T_i)$.
+At $t_i$ we have $B=b_i'+O(j_i^\alpha)$,
+\[
+ g(t_i)=w(j_i)+O(j_i^\alpha/(b_i')^2),\qquad
+ q_\infty(t_i)=v_i(1+O(j_i^\alpha/b_i')) .
+\]
+These assertions follow from \eqref{eq:criticalw},
+\cref{prop:narrow} and the narrow bubble bound.
+Now apply \eqref{eq:thermalstep} and \eqref{eq:quarticstep}
+at $j=j_i$ with temperature $t_{i+1}$. The conditions
+\eqref{eq:window} hold for large $i$. The errors
+$j_{i+1}^\alpha/b_i'$ are $O((b_i')^{-1+\alpha})$ and
+are absorbed in $O(d_i^{1+\gamma})$. In particular
+$p_{j_i}=u_i d_i+O((b_i')^{-1+\alpha})$ at that temperature.
+For the fourth-order formula multiply by $b_{i+1}'$.
+For the thermal formula divide by $v_i\gtrsim1/b_i'$.
+Using boundedness of $u_i$ and $\gamma<1$ we obtain
+\begin{align}
+ u_{i+1}&=u_i+d_i u_i(1-3u_i)+O(d_i^{1+\gamma}),\label{eq:udisc}\\
+ v_{i+1}&=v_i(1-d_i u_i+O(d_i^{1+\gamma})).
+                                             \label{eq:vdisc}
+\end{align}
+
+We include the argument excluding zero, since the error in
+\eqref{eq:udisc} is additive. Write $X_i=|u_i-1/3|$ and let
+$e_i$ be that additive error. For all large $i$,
+$0\le 3d_i u_i\le 1$, so
+\begin{align*}
+ X_{i+1}&\le X_i-3 d_i u_i X_i+|e_i|,\\
+ |u_{i+1}-u_i|&\le 3d_i u_i X_i+|e_i| .
+\end{align*}
+Summing the first bound shows $\sum d_i u_i X_i<\infty$.
+The second then shows that $u_i$ has a limit.
+By \cref{thm:weakq} $v_i\to0$. Since
+\[
+ \log v_{i+1}-\log v_i=-d_i u_i+O(d_i^{1+\gamma}),
+\]
+we must have $\sum d_i u_i=\infty$. The limit of $u_i$
+is therefore $1/3$. In particular $u_i\ge1/6$ eventually,
+so $\sum d_i X_i<\infty$. Thus
+\[
+  \log\big(v_{i+1}(b_{i+1}')^{1/3}\big)
+        -\log\big(v_i(b_i')^{1/3}\big)
+      = d_i(1/3-u_i)+O(d_i^{1+\gamma})
+\]
+has absolutely summable increments. The limiting logarithm
+is finite, giving a strictly positive finite constant $Q$.
+
+For a rate, now use
+$X_{i+1}\le(1-d_i/2)X_i+C d_i^{1+\gamma}$.
+For $0<\epsilon<\gamma/4$, induction gives
+$X_i\le C'(b_i')^{-\epsilon}$. Indeed
+$(1+d_i)^{-\epsilon}\ge1-\epsilon d_i$ and $C'$ can absorb
+both the initial error and
+$C d_i^\gamma (b_i')^\epsilon/(1/2-\epsilon)$ on the tail.
+The logarithm above then tends to its limit with error
+$O((b_i')^{-\epsilon})$ by the same integral comparison
+for $\sum_{l\ge i}d_l(b_l')^{-\epsilon}$.
+
+For arbitrary $t$ between $t_{i+1}$ and $t_i$ the bubble
+lies between the two endpoint values by Griffiths. Apply
+\eqref{eq:thermalstep} and \eqref{eq:quarticstep} at $j_i$
+with this $t$. Then $|\Delta|/B=O(d_i)$ and the same
+asymptotics follow, with a possible further decrease in
+$\epsilon$. For $q_n^\circ$ use monotonicity between the
+successive radii $\exp(j_i-4j_i^\alpha)$, whose bubbles
+are asymptotic to $b_i'$.
+
+Finally $B(\beta_c-u t)/B(\beta_c-t)\to1$ for fixed $0<u\le1$
+by \eqref{eq:asB}. By monotonicity the inverse cube root
+of this ratio is bounded by one. Use \eqref{eq:Fprime},
+$F(0+)=0$ and dominated convergence in $\int_0^1 F'(ut)\dd u$
+to obtain \eqref{eq:chibubble}.
+\end{proof}
