@@ -682,3 +682,31 @@ $$
  g(\beta)\le w(\beta,d,r)+32\beta\,\text{gapError}(d,r)+\chi(\beta)^{-2}.
 $$
 Both star terminals at the deleted origin contribute the last term. The global lower bound requires further work.
+
+## 16. A signed lower comparison at each retained mark
+
+[SignedPin.lean](../formal/SignedPin.lean) and [SignedContact.lean](../formal/SignedContact.lean) use the lower sign of the joint comparison. At a mark $z$, a pin at $b$ has mass $1/G(b-z)$ on its endpoint. For the corresponding finite-volume row from $z$ define
+$$
+ d_S(z,b)=1-G_S(z,b)/G(b-z).
+$$
+If $G(b-z)>0$, this lies in $[0,1]$ and tends to zero along free exhaustion. Let the arbitrary edge changes be supported in the inner window of radius $m$, let the mask lie in that window, and let $b$ be unmasked. For any current test in the window with $0\le F\le t_0$, `signedPin_of_comparison` bounds the masked weighted-row integral by its masked pinned counterpart plus $t_0(\epsilon+d_S(z,b))$. Indeed the product comparison supplies the weighted integral times $1-d_S(z,b)$, and the weighted integral is at most $t_0$. Both rows vanish for a missing inner root. In `SignedPin.local` the test includes the second masked row of the **joint** disconnection detector. The row cap is one even with the prescribed holes. Sum both orientations of the incident edges and integrate the strength in $[0,\beta]$ to obtain the cost $16\beta(\epsilon+d_S(z,b))$. Reversing the two rows of the detector leaves the earlier holes fixed.
+
+[SignedMark.lean](../formal/SignedMark.lean) takes $r+1\le m$, detector $d\le m$, retained poles beyond $R\ge4m$ with $G(x)(1+|x|)^2\ge\xi>0$, and the path and pin comparisons of [PinPath.lean](../formal/PinPath.lean). For the first pin $a$ the complemented local test costs $16\beta(\text{pinError}+d_S(z,a))$. The second pin comparison holds for each earlier set inside the $r$-box. Thus the total cost is
+$$
+ 16\beta[\text{pinError}+\epsilon+d_S(z,a)+d_S(z,b)] .
+$$
+[PinIdentity.lean](../formal/PinIdentity.lean) multiplies back $G(a-z)G(b-z)$ and proves the exact identity with `Endpoint.siteMass` using all earlier holes and the global price. The removed isolated diagonal is zero because $b\ne z$. After subtracting, `pinDeficit` is precisely the signed difference of local and global costs under the first pinned measure, multiplied by this product of the two ambient correlations. [PinDeficit.lean](../formal/PinDeficit.lean) proves `PinRemainder.lower`. A bound $(\zeta+u)\,\text{poleWeight}+\delta\,\text{lossWeight}$ on that deficit, for each $u>0$ eventually in free volume, gives `UniformLower` with $\alpha=16\beta(\text{pinError}+\epsilon)+\zeta$ and the same $\delta$. No depleted probability is inverted. Uniform convergence here is over a finite set of marks after fixing temperature and the far cutoff.
+
+[MarkedLeg.lean](../formal/MarkedLeg.lean) and [MarkedComparison.lean](../formal/MarkedComparison.lean) address the moving pin in the two remaining relative-price estimates. For a remote pin $x$ measured in units $G(x)$ and a second mark $v$, the multiplier $2+G(v-x)/G(x)$ need not be bounded. `MarkedLeg.pair` and `MarkedLeg.side` keep the multiplier on both the survival term and errors. The ambient factor $G(x)$ cancels its denominator before summation. These local estimates alone do not bound the full `pinDeficit`. Summing the shifted products, paying discarded legs, and retaining the earlier disconnection in the average remain necessary.
+
+The physical radii, equations and current assembly status are recorded in [price-grid-interface.md](price-grid-interface.md). [RatePins.lean](../formal/RatePins.lean) constructs the signed pin products for any two fixed positive offsets, using the smaller temperature distance $s$ for all rows and the larger distance $t$ for both radii. [RateGrid.lean](../formal/RateGrid.lean) constructs the two complete meshes in `PriceGrid`. [RateDiscard.lean](../formal/RateDiscard.lean) bounds both actual omitted masses by $1/\sqrt{B(t)}$ with the ordered boundary strip counted. [RateRegion.lean](../formal/RateRegion.lean) checks the remaining radius inequalities at the three pole pairs. These are Lean consequences of the earlier spin and grid infrastructure.
+
+## 17. The two physical comparisons at the same price
+
+[RateResponse.lean](../formal/RateResponse.lean) now checks the implication in [price-grid-interface.md](price-grid-interface.md) under two remaining inputs on the actual current laws. [RateTime.lean](../formal/RateTime.lean) pays the dyadic count in the shift estimate. [RateScore.lean](../formal/RateScore.lean) clips the exterior score at $T^6$. The mixed error is multiplied by $T^6$ and its complement costs $6B(s)^2/T^6$. Since $B(s)\le T^2$ in this window, both terms are at most constants times $1/\sqrt{B(t)}$. [RateUpper.lean](../formal/RateUpper.lean) then closes the two separate ordered upper errors. [PinRadius.lean](../formal/PinRadius.lean) separates the cutoff for the shifted loss from the cutoff on the earlier holes. This is needed because extending the local disconnection test detects intersections in a slightly larger set than the remote earlier holes.
+
+[RateLower.lean](../formal/RateLower.lean) writes $x=B(s)/B(t)-1$ and $y=1/\sqrt{B(t)}$. Each exterior bubble divided by $B(t)$ costs at most $x+y$ by the physical cutoff theorem. The normalised near-pole cost is at most $y$. Thus the two terms left by the retained estimate, after bounding their coefficients by a fixed constant, cost at most
+$$
+ (x+y)y + 4(x+y)(x+2y)\le16(x^2+y).
+$$
+[RateMark.lean](../formal/RateMark.lean) proves the retained estimate from the stated deficit. [RateRaw.lean](../formal/RateRaw.lean) pairs each sign of the ordered comparison with the matching interaction lower estimate. [SquarePrice.lean](../formal/SquarePrice.lean) supplies all six ordinary squares at this scale. [RateResponse.lean](../formal/RateResponse.lean) combines them. No positive slope for the ordinary bubble is assumed. Pinned Lake builds and transitive axiom checks passed for these declarations. The mixed pinned disconnection and remote-hole deficit in `WindowRemainder` still needs its model-specific proof.

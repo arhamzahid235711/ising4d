@@ -121,3 +121,7 @@ The full direct comparison at `7ae40aa` used `python3 -B context/build/audit.py 
 |---|---:|---:|---:|---:|
 | 4,811 public theorems | 55 | 25 | 83 | 4,648 |
 | 376 proof projections | 29 | 0 | 7 | 340 |
+
+## Physical window snapshot, 07:55 UTC
+
+The indexed umbrella contained 666 modules, including the five original ones. The committed change to `MarkTotals.lean` uses `ThinLoss.lean` to permit different radii for disconnection and erasure. All new source files had a successful separate Lake build before inclusion. With the same Lean 4.19.0 and dependencies, `python3 -B context/build/audit.py --trust-zero --indexed --shared-axioms --write` exited 0 in 1m55.7s. The build succeeded, the traversal read 11,787 project declarations, and actual types and dependencies were checked for 5,570 public theorems and 517 proof fields. Of the former, 55 used no axioms, 25 used `propext`, 84 used `propext` with `Quot.sound` and 5,406 used the three standard foundations. The corresponding field counts were 29, 0, 7 and 481. The 96 individual `#print axioms` checks agreed with the shared graph. This does not discharge structure premises such as `PricesAt`. The new TeX source including the spectral reduction and displaced-root estimate rebuilt with `latexmk`, exit 0, 148 pages, no warning or overfull box. The index command returned 0 with 66 named results, 464 labels and 1,435 references, all resolved.

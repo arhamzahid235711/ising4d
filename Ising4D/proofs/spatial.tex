@@ -1,6 +1,17 @@
 \section{The two-point amplitude}
 \label{sec:spinlimit}
 
+The susceptibility argument needs a positive finite slope for
+the subcritical spin bubble. We separate two routes to it.
+The first also gives the critical correlation at a single site,
+using the full endpoint comparison of \cref{sec:wave}.
+The second, in \cref{sec:powerbubble,sec:boundedcuts}, starts
+directly from bounded tests and computes the slope by differentiating
+the bubble. Its conclusions can be used in \cref{prop:physicalflow}
+even if the pointwise inversion is left open. In both routes
+the endpoint and survival comparisons must be justified for the
+actual current measures.
+
 \begin{theorem}\label{thm:spinlimit}
 With $D_*$ from \eqref{eq:Dlimit} put $b_*=1/(4\pi^2D_*^2)$.
 For $\epsilon=1/100$ we have
@@ -161,3 +172,5 @@ Moreover $B-B_R=O(\log T)$ by the dyadic estimate and the
 tail bound in \cref{sec:intersection}. As
 $\log R=T/2-100\log T$ this proves the bubble formula.
 \end{proof}
+
+\input{notes/spectral-reduction}

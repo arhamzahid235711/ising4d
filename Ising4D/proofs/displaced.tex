@@ -1,0 +1,184 @@
+\subsection{Two temperatures and displaced roots}
+\label{sec:displaced}
+
+We give the estimates which move the disconnection test in
+\cref{prop:physicalflow}. They have a useful division of labour.
+The loss near the original roots must be small \emph{relative} to
+$q(t)$. After moving the roots we need only an absolute error.
+The distinction is important when the first component supplies
+random holes.
+
+Keep the range of $s,t$ in \cref{prop:physicalflow}, write
+$T=T(t)$, $H=T^{1/100}$, $\eta=H/T$ and set
+\[
+ R_k=R_k(t)=\lfloor\exp(T/2-kH)\rfloor,\qquad
+ \gamma=\beta_c-s,\qquad B_0=B(t).
+\]
+Larger indices mean smaller boxes. All constants below are
+uniform in this window. Write $B_s(L)=\sum_{x\in\Lambda_L}G_\gamma(x)^2$.
+A terminal at temperature $s$ has weight $1/\chi(\gamma)$,
+even in a box or a depleted domain. A missing label contributes
+zero. Write $J_s^W(a,b)$ for the resulting two-row disconnection
+mass with the sites of $W$ removed. In the undepleted case this
+is one minus the interaction mass.
+
+\begin{lemma}[An inner bubble at the warmer scale]\label{lem:innerwindow}
+For every fixed $k>0$, eventually
+\[
+ |B_s(R_k)-B_0|\le\sqrt{B_0}.
+\]
+This bound needs only $0<s\le t$. Under the additional window
+condition $T(s)\le3T/2$ one has $B_0\le B(s)\le C B_0$.
+\end{lemma}
+\begin{proof}
+Let $F_+(t)=\lfloor t^{-1/2}T^2\rfloor$.
+By the infrared bound the square tail beyond $F_+(t)$ costs
+$O(\chi(\beta_c-t)/F_+(t)^2)$. The coarse susceptibility bound
+$\chi(\beta_c-t)\lesssim T/t$ makes this $O(T^{-3})$.
+Apply \eqref{eq:slide} up to $F_+(t)$ at the warmer temperature.
+The logarithmic width above $R_k$ is $O_k(H)$ and
+$\log R_k\ge T/4$. Thus
+$0\le B_0-B_t(R_k)\lesssim_k\eta B_0=o(\sqrt{B_0})$,
+since $B_0=O(T)$. Monotonicity gives the lower bound.
+For the upper bound, compare to the critical function using
+$0\le G^\circ(x)-G_{\beta_c-t}(x)\lesssim t(1+T)$.
+The difference of squares summed in the box is at most
+$Ct(1+T)\sum_{\Lambda_{R_k}}G^\circ(x)\lesssim t(1+T)R_k^2=O(1)$.
+Use divergence of $B_0$.
+
+For the last assertion, let $N_k(u)=R_k(\exp(-T(u)/8))$.
+For fixed $k>0$ its logarithm is between $T(u)/32$ and
+$T(u)/16$ eventually. Sliding up to $F_+(u)$ as before gives
+$B(u)\lesssim B_u(N_k(u))$. Since $N_1(s)\le R_1(t)$ in this
+window, the first assertion suffices. No asymptotic slope was used.
+\end{proof}
+
+\begin{proposition}[Displacement for a physical step]\label{prop:displaced}
+Take $|a|,|b|\le R_{350}$ and $|a-b|\ge R_{350}$ in the
+maximum norm. Let $O$ be the exterior detector of
+\cref{lem:detect} with
+$(m,l,M,R)=(R_{320},R_{315},R_{310},R_{305})$.
+Let $P$ have the full Palm law $\mu_0$ at $\gamma$ and take
+$W=P_{<0}\setminus\Lambda_{R_{330}}$, or $W=\varnothing$.
+For the finite free graph $S$ write $Y_S^W(a,b)$ for the mass
+of $O^c$ on the graph with these holes. Then
+\begin{align}
+ \limsup_{S\uparrow\Z^4}
+ \left|\E_P Y_S^W(a,b)-\E_P J_s^W(a,b)\right|
+    &\lesssim B_0^{-1/2},\label{eq:displacedholes}\\
+ \left|q(s)/q(t)-J_s^\varnothing(a,b)\right|
+    &\lesssim B_0^{-1/2}.\label{eq:displacedq}
+\end{align}
+Here the limsup can be taken along any increasing exhaustion.
+These are sufficient-error versions for this window. They do
+not imply the sharper error in \eqref{eq:extshift}.
+\end{proposition}
+\begin{proof}
+First work in a fixed large free box and write $J_{s,S}^W$ for
+the corresponding global disconnection mass. We show how to
+charge the two possible signs. By \cref{lem:detect},
+$J_{s,S}^W-Y_S^W\le T^{-2}$ eventually. In the opposite
+direction impose disconnection within $\Lambda_R$.
+The restricted term is bounded above by $J_{s,S}^W+T^{-2}$
+by the second exceptional event in \eqref{eq:cutexc}. To pay
+for removing the restriction use the \emph{upper} bound in
+\eqref{eq:sandwich}, with $d=R$, $l=L+r$,
+$L=R_{300}$, $r=R_{350}$. Indeed, if $M_1,M_2$ are the two
+arm masses, then
+\[
+ M_1M_2-J^{R}_{s,S}
+ \le M_1M_2-\sum_K W^{a*}_{S-W}(K)
+                 G_{S-W-K_{L+r}}(b,h^*).
+\]
+Here $J^{R}_{s,S}$ also uses $S-W$. The right side is bounded
+by the mass of a hit in $\Lambda_{L+r}$ between independent
+supplemented components on that same graph. In particular
+neither $M_i$ was replaced by one in the subtraction.
+
+Mark every hit with weight equal to the reciprocal number of
+hits in the indicated region. Write
+$w_v=G_\gamma(v-a)G_\gamma(v-b)$. Before any reciprocal gain the
+mark costs at most $w_v$. Use $D=R_{301}$.
+The outer strip $L<|v|\le L+r$ costs
+$O(rL^3/D^4)$ since both distances exceed $D$.
+For each leg $z=a-v,b-v$ retain only
+\[
+ R_{360}<|z|\le F_+(s),\qquad
+ (1+|z|)^2 G_\gamma(z)\ge (4/T(s))^8.
+\]
+Here $F_+(s)=\lfloor s^{-1/2}T(s)^2\rfloor$. The discarded
+weight, including both legs, is at most a constant times
+\[
+ \frac{1+R_{360}^2}{R_{351}^2}
+ +\frac{\chi(\gamma)}{F_+(s)^2}
+ +T(s)^{-8}(1+\log F_+(s)+B(s)).
+\]
+For the first term the other pole is at least $R_{351}$ away,
+and for the second use the infrared bound on the far leg.
+For a weak leg bound it by the threshold times $(1+|z|)^{-2}$
+and use twice the product bounded by the sum of squares.
+All three costs are $O(B_0^{-1/2})$.
+
+For the remaining marks set $N_i=N_i(t)$ as in the preceding
+proof. Charge the full $w_v$ if the box of radius $N_1$ about
+$v$ meets $P\setminus\Lambda_{R_{330}}$. Otherwise all
+couplings there are untouched. Reverse the two arrivals at $v$,
+keeping their original two-point denominators. The joint
+annulus estimate for the two pins uses cuts $R_{375},R_{365}$
+and the displayed threshold. Indeed each pin is beyond
+$R_{360}$ and the logarithmic gap is of order $H$. Restore
+the remote deletions for observations up to $N_2$ using the
+clearance $N_1$. The tests are the local reciprocal, of
+magnitude at most one, with paths confined to the observation
+box. This box is inside $\Lambda_{L+r}$, so using its
+intersection count gives an upper bound. These two replacements
+cost $o(T^{-2})w_v$, even with both rows masked outside the
+clearance box. The comparison is an upper bound on a mass.
+It gives two unrestricted local Palm observations at $v$.
+Counting in the smaller box $N_3$ and charging excursions past
+$N_2$ gives a mean reciprocal at most $C/B_s(N_3)$ by the
+lower-tail argument of \cref{lem:invlocal}. The detour cost is
+$O(\log^2 N_2\sqrt{N_3/N_2})$.
+Sliding at $t$ and monotonicity give $B_s(N_3)\gtrsim B_0$.
+There is no appeal here to the sharp visit-bubble coefficient.
+By the two translated square sums the total retained weight is
+at most
+$B_s(R_{299})-B_s(R_{360})\le2\sqrt{B_0}$.
+
+It remains to average the cost of marks close to possible
+holes. More precisely, for \emph{every} finite $P$ and
+$W\subset P\setminus\Lambda_{R_{330}}$, the remaining term is
+\[
+ \sum_{v\in\Lambda_{L+r}} w_v
+ \ind_{\{(v+\Lambda_{N_1})\cap(P\setminus\Lambda_{R_{330}})
+                 \ne\varnothing\}}.
+\]
+Under the true Palm law it costs at most
+$C B(s)(2N_1+1)^4/R_{330}^2$ by the one-site visit bound,
+the union bound and Cauchy--Schwarz. This is exponentially
+small in $T$. The finite estimates are simultaneous in $P,W$
+after fixing $t,s$ because there are only finitely many marks
+and eligible pins. For each fixed $W$, $J_{s,S}^W$ converges
+to $J_s^W$ by the disconnection identity and summability.
+Use the bound one for dominated convergence. This proves
+\eqref{eq:displacedholes}.
+
+For \eqref{eq:displacedq} start at $0,e$ with $|e|_1=1$ on
+the full graph. Impose disconnection up to $R_{395}$ and
+failure of the same exterior detector. By detection, the
+difference from the global mass is bounded by the drop of the
+local disconnection between $R_{395}$ and $R_{305}$, plus
+$O(T^{-3})$. Each local mass at $s$ equals
+$q(t)+O(\eta q(t))$ by the narrow disconnection bound
+\eqref{eq:qnarrow} and \cref{lem:tempTV} at these two radii.
+Here the temperature comparison is made in the warmer
+window, and $T^{-3}\le\eta q(t)$ by the coarse lower bound.
+For the joint test use \cref{thm:gap} with radii
+$R_{340},R_{335}$. The inner observable is supported up to
+$R_{395}$, the outer one begins beyond $R_{320}$, the new
+roots lie inside $R_{350}$ and all terminals are weighted.
+The product error is $O(T^{-3})$. Thus the restricted mass
+is $q(t)Y_S^\varnothing(a,b)+O(\eta q(t))$ for all sufficiently
+large $S$. Divide now by $q(t)>0$, use
+\eqref{eq:displacedholes} and $\eta\le B_0^{-1/2}$.
+\end{proof}

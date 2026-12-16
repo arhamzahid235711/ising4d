@@ -701,3 +701,41 @@ The following modules eliminate other assumptions in the previous criterion.
 | MarkPrice | Defines the finite price at an arbitrary mark and proves the mark cannot be one of its own earlier holes. The order is the lexicographic order used by the finite endpoint decomposition. Comparison of this price with the actual charge requires a further theorem. |
 
 The preceding eleven files compiled with the same pinned versions and commands as above. The LatticeBubble and MarkPrice builds completed 2674/2674 and 2478/2478. Fresh probes on 73 declarations, including full types and transitive axioms, exited 0 with no axioms beyond propext, Classical.choice and Quot.sound. The definitions of the window conditions and comparison properties were inspected separately. Two further passes of the temporary TeX insertion with the bounded criterion and the axial proposition exited 0, 144 pages without unresolved references or overfull boxes.
+
+## Marked endpoint reduction on a common set of thermal windows
+
+[PinBubble.lean](../formal/PinBubble.lean) strengthens the preceding criterion. Its theorem `Narrow.pin_bubble` proves the same two positive limits with the same rates for each coordinate $i$, given the following two price bounds. They are still hypotheses of this theorem. Fix a different direction $j$. Put
+$$
+R_a = \lfloor\exp(T/2-aT^{1/100})\rfloor,\quad
+H=T^{-99/100},\quad
+N=\lfloor t^{-1/2}T^2\rfloor,\quad
+\xi=4^8/T^8,\quad
+c=-y=R_{350}e_j .
+$$
+Throughout this subsection $\beta=\beta_c-t$, $B=\sum G_\beta^2$, and sums and normalizations use the actual free lattice. The two hypotheses, for fixed $W,D\ge0$ and every sufficiently small $t>0$, are as follows.
+
+1. $w_\beta(R_{395},R_{385})\le W/B$.
+2. For every $u>0$, eventually over finite sets exhausting the lattice, for all retained marks $z$,
+$$
+p_z\int \left[J_{R_{395},R_{385}}(P)-J_\infty(P)\right]\,\mu^{c,*}_z(dP)
+\le (T^{-2}+u)p_z + \frac{D}{B^2}L_{R_{400}}(z).
+$$
+Here $p_z=G(z-c)G(z-y)$ and
+$$
+L_l(z)=\sum_{\|v\|_\infty>l}G(v)^2
+ [G(z-c)+G(z+v-c)] [G(z-y)+G(z+v-y)] .
+$$
+The first-pair law has one fixed endpoint $c$ with weight $1/G(c-z)$, one summed with weight $1/\chi$. The two integrated bond costs use the other pin $y$ and a star. The local one keeps holes earlier than $z$ inside $R_{385}$ and uses a detector of radius $R_{395}$. The global one keeps all earlier holes. These are the definitions in `PinIdentity`, `PinRadius`, `SignedMark` and `PinWindow`. The cutoff $R_{400}<R_{395}$ for $L$ matters. Extending from the local detector needs a smaller inner path window. Estimating only the contribution outside the hole cutoff $R_{385}>R_{395}$ misses the intermediate region. This changes the sufficient premise and neither strengthens the conclusion nor assumes a positive slope for $B$.
+
+The proof has the following use sites and error budgets.
+
+* Both pole legs must have norm strictly above $R_{360}$ and at most $N$, with $G(x)(1+\|x\|_\infty)^2\ge\xi$. Both terminal labels in the upper comparison use exactly the same retention test. The extra near-pole radius is $R_{351}$. The three products for the bounded criterion are supplied by `FreeEndpoint.eventually_windows` in the FreeEndpoint namespace. Its smallest radius exceeds or equals $R_{400}$ and the admissible root radius exceeds or equals $R_{350}$. `Narrow.narrow_cut` gives the required early survival ratio. The roots have equal $i$ coordinate. There is no reflection of a random ordered deletion.
+* `MarkTransfer`, `PinHeld`, `PinPath`, `PinIncident`, `PinRestore`, `PinCharge`, `PinDebit`, `PinUpper`, `PinBudget` and `PinScale` give the four-label **upper** comparison unconditionally in Lean. Inside $R_{375}$ and outside $R_{365}$, first truncate the two components at the inner window and price the excursion error in both laws. Change the first pair under a joint test of the whole truncated observation. For the incident cost change the neighbour arm first, leaving mass at most one at the marked root. The other change costs at most a fixed reciprocal local correlation. Dense earlier holes are allowed. The eight incident edges, two assignments and interval of length $\beta$ give a multiplier $16\beta$. Cost bounds from the power and path estimates yield relative error $T^{-3}$ before taking the volume limit, up to an arbitrarily small volume slack. Pinning uses full denominators and deleted terminal labels have zero mass.
+* `MarkMajorant`, `TerminalDiscard`, `PinPrice`, `PinAssembly`, `PinDiscard` and `PinTolerance` control all rejected legs using unrestricted masses. Rejected terminal mass per label is at most $C/T^2$ using $(1+N)^2\le32T^4\chi$, $R_{360}^2T^2\le8\chi$ and the sharp-length second moment bound. Write $\kappa=T^{-3}+2C/T^2$. Then $\kappa\le H/B$ and $2/T^2\le H/B$ eventually using only $B=O(T)$. Rejected pole mass is at most $H^2$ by the narrow far and weak leg bounds plus a near term $O((R_{360}/R_{351})^2)$. Both comparisons remain unnormalised until these costs are added.
+* `ThinLoss`, `MarkTotals`, `MarkAssembly`, `MarkComparison`, `PinTotals`, `PinWindow` and `PinBubble` now suffice. Write $E_a=B-B(R_a)\le s_a B H$ from `Narrow.shell_bound`. The displaced square sum over retained marks is at most $4 E_{400}(E_{400}+O((R_{400}/R_{360})^2))\le4s_{400}(s_{400}+1) B^2 H^2$. Splitting the two close balls at $R_{400}$ here is essential to this estimate. An $O(1)$ bound for the near term does not imply the required order if $B H\to0$. The first error budget is $(W/B+2\kappa)E_{360}+2H^2$. The joint loss budget is $(\kappa+2/T^2)E_{360}+H^2+4Ds_{400}(s_{400}+1)H^2$. With $K$ at least the early survival constant and
+$$
+\max\{1,4((W+2)s_{360}+2),2(2s_{360}+1+4Ds_{400}(s_{400}+1))\}
+$$
+these are at most $KH/4$ and $(KH)^2/2$. This uses the leading price in both bounds. The fixed-pin lower comparison comes from `PinRemainderAt.lower`, with the displayed second premise and the signed one-pin comparison at the same inner and outer radii. It does not follow from the four-label upper bound.
+
+All 23 additional modules listed in the four bullets, excluding the separately maintained imported results, passed the same pinned Lake build and fresh declaration audits. The PinBubble build after separating the radii completed 2965/2965. The 153 probes used full theorem and definition types and transitive axiom reports, with no dependency beyond propext, Classical.choice and Quot.sound. The fields of MarkRegion and PinRow and the definitions of MarkCosts, UniformLabels, UniformLower, PinRemainderAt and poleRemainder were also printed. These checks verify the implication, not the two remaining price inputs. The next issue is the extension term in the second premise when the displaced mark is close to the first component.

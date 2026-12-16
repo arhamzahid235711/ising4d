@@ -1,5 +1,5 @@
-% Optional replacement for the B/T step only. Independent of Fourier
-% inversion at individual critical sites. See formal/LatticeBubble.lean.
+% Alternative conditional proof of the subcritical bubble slope.
+% See formal/LatticeBubble.lean and formal/RatioCuts.lean.
 \subsection{The bubble from an early comparison and two moments}
 \label{sec:powerbubble}
 
@@ -44,7 +44,7 @@ temperature. All implicit constants are uniform. Then
 
 \paragraph{Scope of the comparison hypothesis.}
 A sufficient input for \eqref{eq:pbearly} uses only an early
-disconnection test. Choose integers $1\le n<N$ and $\delta\ge0$ at
+disconnection test. Choose integers $1\le n\le N$ and $\delta\ge0$ at
 the given temperature. Require
 \[
  q_n(e)\le(1+\eps/2)q\quad\text{for every unit }e,\qquad
@@ -101,6 +101,17 @@ used below are
  (8t)^{-1}\le\chi\le 8C_I T/t,\qquad B\le3C_I T,\qquad
  1\le16Bq,\qquad q^{-1}\le48C_I T .
 \]
+For the constants, split the bubble at radius $\sqrt\chi$.
+The dyadic shells below this radius cost at most $625I^2$
+each, and the outer tail at most $I$, since $G\le I/\chi$
+there. Thus $B\le C_I(1+\log\chi)$. Since $B/\chi\to0$,
+\eqref{eq:ag-bound} and $\tanh\beta\le1$ give $1\le16Bq$.
+Now differentiate $(2+\log\chi)F$ with respect to $t$ to
+obtain a lower bound $1/(2C_I)$. Integrate from zero and
+use $\log\chi\le2T$ from \eqref{eq:upper}. This gives the
+displayed bounds, with the lower bound on $\chi$ coming
+from $F'\le8$.
+
 Consequently $\log\chi=T+O(1+\log T)$. Formula \eqref{eq:dchi}
 applied to site indicators gives
 \begin{equation}\label{eq:pbderivative}

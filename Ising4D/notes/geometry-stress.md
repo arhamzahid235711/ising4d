@@ -2053,3 +2053,193 @@ tasks for the paper formulation are passage to all measurable
 tests of arbitrary reduced infinite laws and the one-step margin
 for incident bonds. These distinctions matter for an exterior
 deletion that has infinitely many bonds.
+
+## 12. Full measurable transmission theorem
+
+[GridPaper](../formal/GridPaper.lean) now assembles
+`IsingLattice.Grid.paper_gap`, the claim of
+[Theorem gap](../proofs/mixing.tex) for the original lattice at
+$\gamma=\beta_c-t$. Fix $d,\epsilon,c_0,c_2>0$ and $C_0\ge0$.
+There are $c>0$ and $C\ge1$ such that for every sufficiently small
+$t>0$, all real $2\le r<N\le\rho_2(t)$ with
+$\delta=\min\{\log(N/r),\tfrac12\log N\}\ge d(\log N)^\epsilon$,
+all centres $o$, roots $|a-o|\le r$ and
+$b=o$ or $\log(N/(1+|b-o|))\ge c_2\delta$, the following holds.
+Take any terminal rule of the paper centred at $o$, inner and outer
+strength profiles $J,L$ and deleted-site masks $X,Y$ as specified
+below. Write $D=\min(J,L)$ pointwise and use the sign convention
+$\Psi(y,u,v)$ for an arbitrary joint test of the actual terminal
+site, the inside of $u$ and the exterior of $v$. If $|\Psi|\le Z$,
+then
+$$
+\left|\int \Psi(y,n,n)\,d\mathcal W_{D,X\cup Y}^{a h}(y,n)
+-\int \Psi(y,u,v)\,d\big(
+\mathcal W_{J,X}^{a *}\otimes \mathcal W_{L,Y}^{b h}
+\big)((x,u),(y,v))\right|
+\le Z C e^{-c\delta^{1/4}} .
+$$
+The ignored variable $x$ is the first terminal on the product side.
+The measured quantity is an absolute mass difference. This is the
+TV convention of the manuscript at $Z=1$, including endpoints and
+vanishing source rows. No disconnection cost can be divided out of
+this bound without further work.
+
+### Infinite law and convergence
+
+[ModifiedMeasure](../formal/ModifiedMeasure.lean) turns the
+[inhomogeneous finite tests](../formal/FiniteModification.lean)
+into the unique projective limit `Cylinder.Modified.current` on
+the full count space. A count $n$ on a finite edge window $H$
+has density proportional to its actual factorial weight times
+the exterior free spin mass of $A+\partial n$, with the denominator
+computed using $A=0$. This works at zero strengths. The total
+mass is the free spin correlation, and constant profiles recover
+the existing lattice current measure by uniqueness.
+
+[WeightedCurrent](../formal/WeightedCurrent.lean) defines
+`Cylinder.Modified.terminal` on pairs (site, counts) as the sum
+over $y$ of that source mass times the fixed weight $h(y)$.
+The weight vanishes when either $a$ or $y$ belongs to the mask,
+including $a=y$. The dominating series at root $a$ is
+$\sum_y G_\gamma(y-a) h(y)$ times the absolute test bound.
+This remains valid for volume-dependent cylinder tests converging
+pointwise. [TerminalProduct](../formal/TerminalProduct.lean)
+therefore passes to the product by first taking the outer
+integral as the varying test in the inner one. It also transfers
+the source masks between the two finite graph representations,
+checking the zero contribution of sites outside the volume.
+
+[GridMeasure](../formal/GridMeasure.lean) passes the comparison
+through the finite restrictions. [TerminalTV](../formal/TerminalTV.lean)
+preserves the precise estimate on all signed measurable functions.
+For a continuous bounded test, fill the unseen counts by zero and
+take the directed limit in finite edge windows. This converges
+pointwise, hence in both integrals. For an arbitrary bounded
+measurable test, approximate in $L^1(\mu+\nu)$ by bounded continuous
+functions and clip at $[-Z,Z]$. Clipping decreases the pointwise
+error. This simultaneously controls both integrals, with no factor
+two in the conclusion. [GridJoint](../formal/GridJoint.lean)
+uses the common space (site, counts), carrying the first counts on
+the inner edges and the second counts on the outer edges, and
+zero elsewhere. Only the diagonal restriction of the joint test
+needs to be measurable, since the joint test is its composition
+with this measurable insertion.
+
+### Exact geometric and terminal hypotheses
+
+[GridIncident](../formal/GridIncident.lean) takes $0\le J,L\le\gamma$.
+The profile $J$ agrees with $\gamma$ on every edge with both ends
+outside the inner box, and $L$ on every edge with both ends inside
+the outer box. The masks are subsets of their respective regions.
+They may suppress further terminal labels. For an actual site deletion
+set the incident strengths to zero as well. Each edge changes the
+height by at most one, so the enlarged left-endpoint comparison
+at $\lfloor r\rfloor+1$ and $\lfloor N\rfloor-1$ covers all changes.
+Actual tests use the smaller disjoint sets with both endpoints
+on the prescribed side, including for coincident integer parts.
+
+[GridRules](../formal/GridRules.lean) uses the Euclidean norm of a
+four-vector $v$ and the additive map $z\mapsto\sum_i v_i z_i$.
+The summability and $\|v\|_2N\le C_0$ conditions are exactly
+those stated. The factor eight in the internal $C_0$ covers norm
+conversion and rounding of the radius. A fixed label $y$ is subject
+to the stated power and logarithm bound at $y-o$.
+[TerminalDraw](../formal/TerminalDraw.lean) and
+[GridDraw](../formal/GridDraw.lean) identify the unreduced
+probabilities with both the old starred current and the fixed-pair
+law. [GridInner](../formal/GridInner.lean) extracts the inner
+marginal at $a=o$ for use with the inverse-intersection estimates.
+At $a\ne o$ its raw statement retains the absolute row weights.
+
+[GridSmall](../formal/GridSmall.lean) controls the bounded range
+of $\log N$. In particular, for $|a-o|\le R$ the fixed-label ratio
+is at most $1/G_\gamma(a-o)$ by Griffiths, uniformly even as the
+label goes to infinity. The axial lower theorem bounds this by
+the reciprocal of the positive spin mass at $\beta_c/2$ and axial
+distance $\max(8,4R)$. [GridMargins](../formal/GridMargins.lean)
+and [GridReal](../formal/GridReal.lean) absorb all rounding losses
+and remove the large-log restriction. At large scales the logarithmic
+loss is at most $2\log 4$, leaving at least half the gap. The
+threshold depends on the fixed parameters alone. All named modules
+passed direct Lean and their pinned Lake builds. A separate local
+audit of the full type and transitive axioms of `Grid.paper_gap`
+reported only `propext`, `Classical.choice` and `Quot.sound`. This
+is a theorem about raw weighted current comparisons. Its applications
+to disconnection-conditioned products still require their own error
+budgets.
+
+## 13. Tested disconnection with two actual sets of holes
+
+### Choosing physical windows
+
+Write $R_a=\lfloor\exp(T(t)/2-aT(t)^{1/100})\rfloor$.
+[NarrowGrid](../formal/NarrowGrid.lean) proves that when $0<a<b$
+the grid fits between $R_b$ and $R_a$ with error $T(t)^{-P}$ for
+every fixed $P\in\mathbb N$. The cutoff at the original deficit $t$
+continues to hold for all $0<s\le t$, since that condition is linear
+in the deficit once the radii are fixed. The law and its terminal
+weights are evaluated at $\gamma=\beta_c-s$.
+
+[WindowGrid](../formal/WindowGrid.lean) applies this at $s=t$ to
+the three two-cut tests with the following offsets.
+The short inner observation is at 400, the first product separates
+340 from 330, the first detector uses $(320,310,300,290)$, the second
+product separates 290 from 280, the next detector uses
+$(270,260,250,240)$, and the third product separates 240 from 230.
+Detector entries are $(m,l,M,R)$ and their interior sections are
+$2l,\lfloor M/2\rfloor$. Consecutive detector radii have ratio at
+least $T(t)^{50}$. The final radius obeys $R_{230}^2T(t)^{40}\le
+\chi(\beta_c-t)$ by comparison with the cutoff at $R_{115}$. For
+every initial point in the $R_{340}$ box the exterior reference is
+at zero. The error per product is $T(t)^{-36}$.
+
+### Transferring the price before conditioning
+
+[PriceFactor](../formal/PriceFactor.lean) and
+[GestFactor](../formal/GestFactor.lean) compare the mass of the
+intersection of local disconnection with failure of the exterior
+detector. The test may use both colours. For one frozen colour it
+is a product of a local test and an exterior test on the other.
+The first error is multiplied by the total second row mass. The
+remaining error is multiplied by the product of the masses of the
+two independent replacement rows for the first colour. All three
+bounds are one, including after the deletions. The final product
+has the local disconnection mass intact. No division by a source
+correlation or by a previous survival probability has occurred.
+
+Concretely, $X$ is an arbitrary subset of the $R_{385}$ box and
+$W$ is any set outside the $R_{330}$ box. The four roots have
+radius at most $R_{350}$. In the full experiment the sites in
+$X\cup W$ are erased, in the inner one only $X$, and in the
+exterior one only $W$. The incident strength at zero is $u\in
+[0,\gamma]$ in the full and inner experiments and $\gamma$ in
+the exterior experiment. The common terminal denominator remains
+$\chi(\gamma)$. Masks suppress either endpoint in the erased set.
+The grid lies between $R_{340}$ and $R_{335}$ and the test scales
+satisfy $d\le R_{395}$ and $C.m\ge R_{320}$. The finite volume
+threshold for each $t,s$ works for every such choice, with
+error at most $2T(t)^{-P}$. [GestExterior](../formal/GestExterior.lean)
+defines the resulting exterior factor and proves it belongs to $[0,1]$.
+
+[GestDensity](../formal/GestDensity.lean) checks integrability of the
+actual two-colour indicator under the interpolation. The constant
+profile at strength $\gamma$ dominates the unnormalised pair series
+at every $u$. The positive vacuum partitions vary continuously.
+This argument applies without assuming the test is determined by
+the total counts. The two weights are equal, so the two assignments
+give twice the same integrand. Its magnitude after summing the at
+most eight incident edges is at most 16.
+[GestIntegral](../formal/GestIntegral.lean) proves the uniform bound
+$$
+ \left|\int_0^\gamma D_{\rm restricted}(u)\,du
+       - U_{\rm finite}(\gamma,X,d)\,
+          E_{\rm exterior}(\gamma,W,a',b',C)\right|
+ \le 32\gamma\, T(t)^{-P}.
+$$
+The isolated diagonal from differentiating the deletion price belongs
+to the separate identity for the full charge. The displayed bound
+controls the restricted detector term only. Returning to the original
+disconnection needs the two detector inequalities and the earlier
+annular loss. Replacing $W$ by another random set and taking the
+volume limit require separate arguments. All seven modules passed
+their pinned builds and local type and transitive axiom checks.

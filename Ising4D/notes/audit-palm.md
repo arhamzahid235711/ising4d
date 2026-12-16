@@ -299,6 +299,51 @@ These are the two full-count transfer conditions and a conversion factor. The pr
 * `reciprocal_lattice` gives $|2\overline B\,\mathbb E(1/X)-1|\le C_\varepsilon B^{-1/4+\varepsilon}$ for every fixed $0<\varepsilon<1/4$. `g_upper_rate` applies [the supplemented hit bound](../formal/ReciprocalUpper.lean) and `g_bubble_upper` gives $0\le g\le4/B$ eventually. This use of $g$ requires no converse comparison.
 * [The count measure](../formal/PalmLawMeasure.lean) is the countable sum of atoms at $X/(2\overline B)$ weighted by the product of the two rooted laws. [The target measure](../formal/PalmGammaLaw.lean) is Mathlib's Gamma distribution at shape two and rate one. Its density is $x e^{-x}\mathbf1_{x>0}$ and the transform is $(1+s)^{-2}$ by changing the rate. [Polynomial tests](../formal/PalmPolynomial.lean) and [the weak criterion](../formal/PalmWeak.lean) give a direct proof for every bounded continuous $f$. Replace $f(x)$ by $f(x)e^{-\lambda x}$ for fixed small $\lambda>0$. This is continuous as a function of $e^{-x}$ on $[0,1]$ after extension by zero. Approximate by polynomials and use convergence at nonnegative integer parameters. The damping error is bounded in expectation by $\|f\|_\infty(1-\mathbb E e^{-\lambda X/(2\overline B)})$, which can be made arbitrarily small using the limiting transform. [PalmGamma](../formal/PalmGamma.lean) proves `intersections z` in the topology of probability measures and separately proves the reciprocal limit, for every root $z$. The auxiliary total function `countProbability` takes the value $\delta_0$ outside the nonnegative summable parameter region. `countProbability_eq` identifies its actual count measure throughout the region used in the limit.
 
+### Uniform local inverse moments at an arbitrary root
+
+`Cylinder.invlocal` proves both inequalities in `eq:localinverse`
+for independent full-space probability laws. Write $M=\lfloor s\rfloor$,
+$U=\lfloor s^\delta \rfloor$ and assume $M\le \rho (t)$, $0<\delta <1$.
+The thresholds on $s$ and $t$ are independent. The root, all four
+terminals, and every integer $1\le R\le U$ can be chosen after the
+thresholds. `Cylinder.terminal_local_inverse` covers every inverse
+power $0\le p<2$, with `invlocal` giving $p=1+\kappa$.
+The clock here is the **ordinary** spin bubble. The visit clock is used
+upstream of `PalmEstimate.lower_tail`.
+
+The terminal measure `terminalQuad` pairs four `Modified.draw` laws
+in the supplied order. `Grid.Admissible` allows the constant weight
+$\chi ^{-1}$, a point $x$ at max-distance $D\ge M$ from the root $o$
+weighted by $G(x-o)^{-1}$ provided
+$G(x-o)(1+D)^2\log(2+D)^{C_0}\ge c_0>0$, or the exponential tilt
+normalised by its summable tilted row. Its additive form `l` obeys
+$M|l(z)|\le C_0|z|_\infty$. The Euclidean hypothesis of the paper suffices
+after doubling the fixed constant because $|z|_2\le 2|z|_\infty$ in four
+dimensions. The change of this constant does not worsen the endpoint
+lower test for sufficiently large $M$. Depletion and conditioning on
+other events require their own comparisons.
+
+Here is a common choice of detector for the entire range of $R$.
+Count the intersections of paths restricted to $o+\Lambda_U$ in the
+smaller $o+\Lambda_R$. Let $W=\lfloor \sqrt{U}\rfloor$ and $L=\min(R,W)$. Under ordinary
+weighted currents, this count is at least the global count in
+$o+\Lambda_L$ unless one of the two arms misses such a site through
+restriction. `localLow_star` uses the unconditional path bound and
+translation. It pays at most $2K\,\mathrm{pathProfile}(L,U)$, with
+no extra charge for a short terminal. Changing the four independent
+laws costs at most $4\,\mathrm{logPrice}(U,M)$, by a telescoping
+comparison of the entire bounded event, without splitting that event
+into independent factors. The two errors together are
+$O((\log U)^{-2})$ uniformly since $L\le \sqrt{U}$ and the outer log gap
+is at least $\sqrt{\log M}$. Sliding gives $B_M\le C_\delta B_W$ and hence
+$B_R\le C_\delta B_L$. For $R=U$ one may use $B_M$ directly. Both
+target bubbles are at most $C'_\delta \log U$. Thus for $u\ge 1$ the
+additive errors are absorbed into $C(u/B)^\sigma$ for $0\le \sigma <2$,
+using the chosen target bubble $B$. For $u<1$ the count includes
+the root and the event is empty. Finally choose $p<\sigma <2$ and apply
+`valueWeights_inverse`, a dyadic estimate on the integer-valued count.
+This gives the required local inverse moments uniformly.
+
 ### Earlier argument by paired differentiation
 
 The [inverse-only route](minimal-inverse.tex) needs the kernel of two marked sites and the root. There is a finite-graph proof for exactly three labelled visits $o,p,q$ that avoids the all-order coefficient induction. Write $\Phi_{D}[A]$ for the derivative of $\Phi_D$ at the list of labels $A$, at zero field. In the duplication identity for $\Phi_{D,xy}$ differentiate at $o,o,p,p,q,q$. For every even nonempty sublist in that differentiation the coefficient of $\Phi_D-\Phi_{D-K}$ is nonnegative by elementary formulas and Griffiths. Indeed a pair gives $G$. A sublist of size four has a repeated label, and the full list has three repeated labels. The identity $\Phi_{,aa}=1+\Phi_{,a}^2$ gives
@@ -839,6 +884,72 @@ as required.
 
 The [alternative proof](quadratic-loss.tex) controls the decrease of the interaction and the product of deficits directly under $\mu_0$. It transfers from $W^{0*}$ by a symmetric exchange of three disjoint components and uses partition separation for a switched pair on a depleted graph. No such partition separation or triple exchange is needed for (6). The price here is the two-point marked bound under $\mu_0$, the uncapped-to-capped transition of a whole reflected sum, and the connected-visit diagrams (11). The probability bounds (6) are stronger than the two response estimates used in the flow. Both arguments use only a first reciprocal on the full graph. Neither replaces a depleted probability law by a full-lattice probability or controls a signed simultaneous-deletion derivative. The conclusion concerns the two losses in the leading scale equations.
 
+### Formal route to the six ordinary squares
+
+[SquarePrice](../formal/SquarePrice.lean) uses only the full-graph
+ordinary-arm square in the disjoint-component argument. The passage
+to depleted arms can use [the component-mass inequality](connected-hit.tex)
+and [LatticeLoss](../formal/LatticeLoss.lean). This avoids assuming a
+quadratic bound for every triple hit under the Palm law.
+
+Here is the exact estimate used by `Thermal.Physical.second_price_all`.
+Set $T=\log(1/t)$, $R_j=\lfloor\exp(T/2-jT^{1/100})\rfloor$,
+$R=R_{360}$, $\beta=\beta_c-s$ and $B_t=B(t)$, the full ordinary spin
+bubble at deficit $t$. For all sufficiently small $t>0$, all
+$0<s\le t$ with $\log(1/s)\le 3T/2$, and $\|c-a\|_\infty\ge R_{350}$,
+\[
+ \sum_P W_\beta^c(P) f_a(P)^2
+ \le K\left[\left(\frac{B_s}{B_t}-1\right)^2+B_t^{-1/2}\right].
+\]
+Here $W^c$ has one weighted terminal with weight $1/\chi(\beta)$
+and one sourceless supplement. Three pairwise separated roots give
+all six ordered terms. No directional symmetry is used.
+
+The finite proof of [the retained hit](../formal/HitRetained.lean)
+takes the detector comparison directly on the two currents
+starting at the mark $v$. Write $p=G_\beta(c-v)$ and $q=G_\beta(a-v)$
+for their **infinite-volume** spin entries. The current from $v$ to
+$c$ uses terminal weight $p^{-1}$ and similarly for $a$. Each finite
+mass is at most one. Retain the event of hitting the independent
+component $K$, and mark a second hit. Switch both marked visits.
+In the second switched pair replace just the fixed arm by a star arm
+in the local inverse. In the first pair separate the inner counts from
+the exterior counts jointly, once on each of its two currents. This
+produces four independent local star arms and the original exterior
+mass. For the local inverse bounded in mean by $C$, the result is at
+most $q C$ times the original mass of the first hit, plus
+$pq(C\tau+3\varepsilon)$. Here $\tau$ bounds the false detections
+and $\varepsilon$ is the one-current comparison error. There is no
+division by a finite spin entry, the earlier hit probability, or any
+depleted terminal row.
+
+Use the integer parts of $\exp(T/512)$ and $\exp(T/256)$ for the
+local inverse count and paths. The comparison ends at
+$P_0=\lfloor\exp(T/128)\rfloor$. The hit detector starts at $d=2P_0$.
+Require $K$ to avoid the box of radius $D=\lfloor\exp(T/16)\rfloor$.
+A one-visit estimate gives an extra exceptional mass $pq\eta$ with
+$\eta=O(D^4/R^2)$. For false detections one may sum the sourceless
+two-point square over the $d$ and $D$ spheres, giving
+$\tau=O(d^4/D)$. Both costs and $\varepsilon$ decay faster than every
+power of $1/T$. The terminal lower threshold $(4/\log(1/s))^8$
+suffices at $P_0$ because $\log P_0\ge T/256$. The local mean bound
+$C\lesssim B_t^{-1}$ follows by sliding, the already established
+lower tail and the path estimate. For each pole sum one leaf is at
+most
+\[
+ L=C\left[B_s-B_R(\beta)+
+ \frac{I^2}{R^2}(1+40R(R+1))\right]
+\]
+for the infrared constant $I$. This holds even with the other pole
+at an arbitrary site. Sum the near box there by the infrared mass
+bound and use the bubble tail elsewhere. [The finite square
+estimate](../formal/HitBudget.lean) gives $2L^2$ plus twice the
+retained and discarded error budgets. At fixed temperatures the
+admissible marks form a finite set, so all comparisons apply
+simultaneously before taking the free limit. Finally
+$|B_R(\beta)-B_t|\le\sqrt{B_t}$ and the discarded pole sum is at
+most $B_t^{-1/2}$. These bounds give the displayed rate.
+
 ## 7. Audit of the quantitative Laplace route
 
 The revised [Laplace proof](../proofs/laplace.tex) and [lower-tail proof](../proofs/inverse.tex) use only two moments of the intersection count and a separated-edge comparison. This section checks their estimates and gives an optional improvement **after** the lower-tail iteration. In this section $a_R=4\overline B_R$, so the reference transform for $X_R/a_R$ is $(1+s/2)^{-2}$, not $(1+s)^{-2}$. The intersection includes the root and $a_0=1$. For an annulus with inner radius zero, subtracting that one site exactly gives $X_R-X_0$. Equal floors of the annulus radii give the identity with both sides one.
@@ -1051,6 +1162,20 @@ The inverse-only approach provides some $d_0>1$, possibly very close to one. The
 
 ## 8. Evidence and remaining dependencies
 
+- The 11 retained-hit and square modules from `HitProduct` to
+  `SquarePrice` built on Lean 4.19.0 and the pinned dependencies.
+  Three type, definition and transitive axiom audits covered 68
+  public theorems and 28 public definitions or structures. All runs
+  exited 0 with only the standard axioms. These modules treat the
+  ordinary full-lattice squares, with transfer to the actual six
+  terms in the flow through `Thermal.Physical.six_price`.
+- The nine local-path modules from `PalmMissShift` through
+  `PalmLocalInverse` built with Lean 4.19.0 and pinned mathlib. Two
+  dedicated audits of 55 public theorems and 19 definitions or
+  structures inspected types, definitions and transitive axioms.
+  Only the standard foundations occurred. `Cylinder.invlocal` uses
+  actual independent full-lattice terminal draws and ordinary spin
+  bubbles, with no analytically assumed rate or tail bound.
 * Pinned Lake builds of 11 modules from `PalmTransformRate` to `PalmGamma` exited 0. The local full-type and transitive-axiom checks covered 59 public theorems and 10 definitions, exit 0. All reported only `propext`, `Classical.choice`, `Quot.sound`. `lake build Mathlib.Probability.Distributions.Gamma Mathlib.MeasureTheory.Measure.ProbabilityMeasure Mathlib.Topology.ContinuousMap.Weierstrass` built missing objects from the pinned local dependencies, exit 0.
 * Pinned Lake builds through `PalmRate`, `PalmObserved` and `PalmDetections` exited 0. The local full-type and transitive-axiom audits for the 11 new modules exited 0. All 63 public theorems and 15 definitions reported only `propext`, `Classical.choice` and `Quot.sound`. These counts cover the cutoff, weighted limit and detector work described above.
 * Pinned Lake builds of the fourteen sliding and gradient modules through `Ising4D.formal.SlidingGradient` exited 0, as did four local full-type and transitive-axiom audits. All 93 public theorems and 17 definitions used only `propext`, `Classical.choice` and `Quot.sound` or subsets. Four definitions reported no axioms. A temporary integrated manuscript with `notes/sliding-rp.tex` after `lemmas.tex` compiled with `latexmk -pdf -interaction=nonstopmode -halt-on-error`, exit 0, 135 pages, with the previously missing external references resolved in context.

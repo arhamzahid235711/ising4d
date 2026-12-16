@@ -1,4 +1,5 @@
 import Ising4D.formal.MarkMajorant
+import Ising4D.formal.ThinLoss
 
 /-!
 # Summing the costs of retained and discarded marks
@@ -45,7 +46,7 @@ theorem retainedLoss_nonneg (hβ : 0 ≤ β) (r : ℕ) (z : Site) :
 def exteriorSq (β : ℝ) (R : ℕ) := infiniteBubble β - bubble (G β) R
 
 def markLossCost (β I : ℝ) (R r : ℕ) :=
-  4 * exteriorSq β r * (exteriorSq β R + nearBudget I R R)
+  4 * exteriorSq β r * (exteriorSq β (min R r) + nearBudget I (min R r) R)
 
 theorem mark_filter (S : Finset Site) (p : Site → Prop) [DecidablePred p]
     (f : Site → ℝ) :
@@ -72,7 +73,7 @@ theorem MarkRegion.sum_retained_loss (h : MarkRegion ξ c d R P N n) (hβ : 0 �
     (∑ z : S, retainedLoss β ξ c d R N r z.val) ≤ markLossCost β I R r := by
   unfold retainedLoss
   rw [mark_filter]
-  exact sum_loss hβ hs hir h.inner h.twice r _ fun _ hz => (mem_filter.mp hz).2.far
+  exact sum_loss_thin hβ hs hir h.inner (min_le_left R r) h.twice r _ fun _ hz => (mem_filter.mp hz).2.far
 
 end
 end IsingLattice.Charges
