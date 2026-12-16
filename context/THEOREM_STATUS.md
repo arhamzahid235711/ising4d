@@ -5,7 +5,7 @@
 The [live ledger](CORE_AUDIT.md) records the exact claims, proofs and remaining dependencies of the continuation. Source and statement indexes track the current TeX. Both preserved PDFs refer to the earlier checkpoint. A reconstruction by internal reviewers is not an independent validation of the project.
 
 * [Named results](STATEMENT_INDEX.md) gives every theorem, proposition, lemma and corollary in manuscript order with section, page, source line, TeX label and verbatim statement. [Label inventory](LABELS.md) also records intermediate equations and explicit references. Interpret the hypotheses in context.
-* [50 Lean theorem types](LEAN_DECLARATIONS.md) lists all declarations checked in the five active files with source links and axiom output. Definitions, local variables, structures and coercions in the original files govern their interpretation.
+* [Lean theorem types](LEAN_DECLARATIONS.md) gives source links and axiom output. See the [premise ledger](PAPER_TO_LEAN.md) and [reproduction record](verification/lean-resume.md) for the original 50 theorems and ten proof projections. Definitions, local variables, structures and coercions in the original files govern their interpretation.
 * [398 earlier result occurrences](ARCHIVED_STATEMENTS.md) locates archived versions. These are historical candidates or fragments, often duplicated. A matching TeX label is insufficient to identify unchanged hypotheses.
 
 ## External evidence

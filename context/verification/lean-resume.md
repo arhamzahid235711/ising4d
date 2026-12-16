@@ -1,0 +1,51 @@
+# Lean reproduction, 16 December 2026
+
+## Toolchain and sources
+
+Linux x86-64, Python 3.12.14, Git 2.56.1. The official Lean 4.19.0 Linux distribution (compiler prefix `6caaee842e94`) was unpacked under the local home directory. SHA-256 of `lean-4.19.0-linux.tar.zst` was `6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe`. The only Lean selection needed here was prepending its `bin` directory to PATH. The root `lean-toolchain` and `context/build/lean-toolchain` compare byte for byte. See [routine build instructions](../RECOVERY.md#lean).
+
+| Package | Verified Git revision |
+|---|---|
+| mathlib v4.19.0 | `c44e0c8ee63ca166450922a373c7409c5d26b00b` |
+| plausible | `77e08eddc486491d7b9e470926b3dbe50319451a` |
+| LeanSearchClient | `25078369972d295301f5a1e53c3e5850cf6d9d4c` |
+| importGraph | `e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b` |
+| proofwidgets | `c4919189477c3221e6a204008998b0d724f49904` |
+| aesop | `5d50b08dedd7d69b3d9b3176e0d58a23af228884` |
+| Qq | `fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02` |
+| batteries | `f5d04a9c4973d401c8c92500711518f7c656f034` |
+| Cli | `02dbd02bc00ec4916e99b04b2245b30200e200d0` |
+
+The eight inherited revisions equal the name-to-revision map of [the preserved dependency manifest](../build/lake-manifest.json). Each installed checkout was checked by Git against the root lockfile. No tracked dependency file was changed, including the ProofWidgets Lake configuration. Packages and build products are excluded from the research tree.
+
+## Baseline with the five original imports
+
+| Operation | Exit and observation |
+|---|---|
+| `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update` | 0. Generated the root lock from the exact mathlib commit. This was a setup step. |
+| `lake exe cache get` | 1. The Azure cache endpoint repeatedly returned HTTP 403. Stopped the failing transfer. A single-object retry also failed, and an alternative cache sample returned 404. |
+| `lake build` with the five-file umbrella | 0. Built the needed mathlib modules from source. Lake completed its 1,814-job plan. |
+| `python3 context/build/audit.py --baseline --write --trust-zero` | 0 after correcting the new driver. Rechecked the five SHA-256 hashes from the frozen manifest. Built those modules, requested the environment inventory and printed individual types and axiom results. `--write` in baseline mode writes `.build/baseline.md` only. |
+
+Two earlier development runs exited 1. The first inventory included ten generated proof projections in the public theorem count. The driver now separates them. The first signature script used the unsupported option `pp.width`, replaced by `format.width`. Both failures concerned inspection tooling.
+
+| Public theorem or proof projection | Count | Transitive axioms |
+|---|---:|---|
+| Theorem | 43 | `propext`, `Classical.choice`, `Quot.sound` |
+| Theorem | 5 | `propext`, `Quot.sound` |
+| Theorem | 2 | `propext` |
+| Proof field of `IsingResidual.Estimates` | 10 | `propext`, `Classical.choice`, `Quot.sound` |
+
+The joint traversal covered 131 safe project declarations including definitions and private helpers. All dependencies came from the three listed foundations. `--trust=0` was passed to Lean when importing for this traversal. This is a check using Lean's environment and axiom collection. It does not establish the analytical hypotheses enumerated in [the correspondence ledger](../PAPER_TO_LEAN.md).
+
+To verify the printed signatures in their original local namespaces, the preserved script was also run in an isolated copy of just the five files. The initial attempt with relative Lake paths exited 1 because the child process changed directory. With absolute paths the check and `cmp` both returned 0. The regenerated output is byte-identical to the inventory from `b8b55c95`. In the new joint inventory notation can render differently after importing other modules.
+
+```bash
+checkdir=$(mktemp -d)
+mkdir -p "$checkdir/Ising4D/formal" "$checkdir/context"
+cp Ising4D/formal/{Flow,Overlap,Residual,Switch,Transfer}.lean "$checkdir/Ising4D/formal/"
+git show b8b55c95:context/LEAN_DECLARATIONS.md > "$checkdir/reference.md"
+checker="$PWD/context/build/check_declarations.py"
+paths=$(lake env printenv LEAN_PATH | python3 -c 'import os,sys;print(os.pathsep.join(os.path.abspath(x) for x in sys.stdin.read().strip().split(os.pathsep)))')
+(cd "$checkdir" && LEAN_PATH="$paths" python3 "$checker" && cmp context/LEAN_DECLARATIONS.md reference.md)
+```

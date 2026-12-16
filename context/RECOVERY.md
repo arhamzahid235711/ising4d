@@ -6,15 +6,14 @@ The canonical remote is [arhamzahid235711/ising4d](https://github.com/arhamzahid
 
 ```sh
 gh api repos/arhamzahid235711/ising4d --jq '[.full_name,.private,.default_branch]'
-git clone --branch main https://github.com/arhamzahid235711/ising4d.git
+git clone --branch research/core-audit-20261216 https://github.com/arhamzahid235711/ising4d.git
 cd ising4d
 git rev-parse HEAD
-git ls-remote origin refs/heads/main
+git ls-remote origin HEAD refs/heads/main refs/heads/research/core-audit-20261216
 git fsck --full
-sha256sum -c --quiet context/SNAPSHOT.sha256
 ```
 
-The frozen base `c936ce9fed2c6242ed3a7f68c92214e64f7542cb` contains exactly 629 original research files. The context additions are later. The main research content was unchanged during the checkpoint. Once new work starts, verify the original manifest against an extraction of that commit rather than expecting a modified working tree to match. All paths below start at the checkout root.
+The frozen base `c936ce9fed2c6242ed3a7f68c92214e64f7542cb` contains exactly 629 original research files. The context additions are later. The main research content was unchanged during the checkpoint. Verify the original manifest on an extraction of that commit. The continuation edits the active tree. All paths below start at the checkout root.
 
 ```sh
 base=c936ce9fed2c6242ed3a7f68c92214e64f7542cb
@@ -48,25 +47,20 @@ The fresh build succeeded. The final log had no reported unresolved references. 
 
 ## Lean
 
-The verified combination was Lean **4.19.0** (compiler commit prefix `6caaee842e94`) and mathlib4 **v4.19.0**, running each file directly with `lean`. The original isolated `scratch/tools/lean-toolchain` says v4.37.0. It was an exploratory version record. The matching [toolchain file](build/lean-toolchain) and [actual mathlib dependency manifest](build/lake-manifest.json) are preserved separately. The original [pinned manifest](../scratch/tools/pinned.json) has the same package revisions. The original [environment script](../scratch/tools/env.sh) points to the old workspace. It cannot recreate installed dependencies on a fresh machine.
+Use the [root toolchain](../lean-toolchain) and [root Lake project](../lakefile.toml). The [root lockfile](../lake-manifest.json) pins mathlib itself and every dependency. The old [manifest](build/lake-manifest.json) supplies only the dependencies of mathlib. The [preservation log](verification/lean.txt), [pinned record](../scratch/tools/pinned.json), [old direct checker](build/check_declarations.py) and [old environment](../scratch/tools/env.sh) are historical. The v4.37.0 record in `scratch/tools/` is exploratory.
 
-A fresh environment needs the matching Lean release and a built mathlib4 v4.19.0 tree, with the package revisions in the manifest. A standard checkout can use `git clone --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git` in a separate working directory, followed by `lake exe cache get` from that directory with the pinned compiler. The checkpoint used existing build artifacts. A full clean download was not tested during preservation. The original source-fetch helper [leandeps.py](../scratch/tools/leandeps.py) reads a trusted mathlib `lake-manifest.json` in its current directory and fetches package sources. The workspace's ProofWidgets lakefile had `preferReleaseBuild` set to false and both `extraDepTargets` lists emptied for the local build. No third-party package source or cache is vendored.
-
-With the matching `lean` on PATH and `MATHLIB` the absolute path to that built mathlib tree, the equivalent check from this repository is
+With the official Lean 4.19.0 distribution selected through elan or on PATH and Python 3.10 or later, run from the root of a fresh case-sensitive checkout.
 
 ```sh
-export LEAN_PATH="$MATHLIB/.lake/build/lib/lean"
-export LEAN_SRC_PATH="$MATHLIB"
-for pkg in "$MATHLIB"/.lake/packages/*; do
-  LEAN_PATH="$LEAN_PATH:$pkg/.lake/build/lib/lean"
-  LEAN_SRC_PATH="$LEAN_SRC_PATH:$pkg"
-done
-export LEAN_PATH LEAN_SRC_PATH
 lean --version
-for f in Ising4D/formal/*.lean; do lean "$f" || exit 1; done
+lake build
+python3 context/build/audit.py --baseline --trust-zero
+python3 context/build/audit.py --trust-zero
 ```
 
-[Raw results](verification/lean.txt) record all five exit statuses. `python3 context/build/check_declarations.py` appends type and axiom queries only to temporary copies, checks them, then refreshes [the declarations inventory](LEAN_DECLARATIONS.md). This was run successfully on the frozen code. Older Lean trials and drafts are not covered.
+The first build can fetch the pinned sources and build from source. If binary caches are available, `lake exe cache get` is optional before `lake build`. No separate `LEAN_PATH`, historical workspace or changes in a dependency are required. Avoid updating the lockfile to perform a routine build. Add each new file to [the umbrella](../Ising4D.lean), run `python3 context/build/audit.py --trust-zero --write`, inspect changed types and update the [paper mapping](PAPER_TO_LEAN.md).
+
+[Reproduction record](verification/lean-resume.md) documents the actual commands, dependency revisions and failures. The baseline mode checks the frozen hashes of the five original files, builds just those modules and queries them afresh. Full mode builds the umbrella and checks that the project module set agrees with all files in `Ising4D/formal/`, then compares its newly rendered declarations to the [inventory](LEAN_DECLARATIONS.md). The [driver](build/audit.py) invokes the [environment traversal](build/Inventory.lean) and generates individual `#check @name` and `#print axioms` commands for public theorems and proof fields. Its trust option applies to the import for the joint traversal. This uses the Lean toolchain and does not independently certify Lean or any mathematical interpretation of a parameter.
 
 ## Existing experiments
 
