@@ -1,0 +1,27 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+== Flow.lean ==
+'IsingFlow.persistent_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingFlow.log_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingFlow.positive_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0
+== Overlap.lean ==
+'IsingOverlap.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingOverlap.mean_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingOverlap.square_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingOverlap.pivotal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0
+== Residual.lean ==
+'IsingResidual.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingResidual.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingResidual.Estimates.geometric_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingResidual.Estimates.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0
+== Switch.lean ==
+'CurrentSwitch.unrestricted_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurrentSwitch.from_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurrentSwitch.constrained_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0
+== Transfer.lean ==
+'AnnulusTransfer.quadratic_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnnulusTransfer.dyadic_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0

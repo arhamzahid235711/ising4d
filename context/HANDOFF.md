@@ -1,0 +1,34 @@
+# Handoff to the next GPT-6.3 Astra Persistent Codex session
+
+**Authoritative project** [arhamzahid235711/ising4d](https://github.com/arhamzahid235711/ising4d), private, branch `main`. The frozen research base is `c936ce9fed2c6242ed3a7f68c92214e64f7542cb`. Check the latest branch SHA in Git and the GitHub API. Check [recovery](RECOVERY.md) for snapshot verification and the case-sensitive file names.
+
+**Scientific status** A complete candidate analytical proof is written for the original susceptibility equivalent, including a proposed positive limiting amplitude. It has not been independently validated. The new final appendices have received less scrutiny. No full Ising result is certified in Lean. Preserve any break in the argument as a finding. The writing of the abstract predates this status assessment.
+
+## Read in this order
+
+1. [Instructions](../AGENTS.md), [original mission](ORIGINAL_RESEARCH_PROMPT.md), [project history](PROJECT_HISTORY.md) and [the last research entries](../Ising4D/research_log.md#L152). The two later user requests interrupted research for a checkpoint. They remain archived as provenance. Resume research only under a fresh instruction.
+2. [Status](THEOREM_STATUS.md), [mathematical context](MATHEMATICAL_CONTEXT.md), [dependencies](PROOF_DEPENDENCIES.md) and [open problems](OPEN_PROBLEMS.md). Keep [failed approaches](FAILED_APPROACHES.md) open. Consult [the exact statements](STATEMENT_INDEX.md) and [label index](LABELS.md) while reading the [paper](verification/manuscript.pdf).
+3. Rebuild the order of implications from [the sources](../Ising4D/manuscript.tex), [inputs](../Ising4D/known_results.tex), [identities](../Ising4D/lemmas.tex) and [literature](../Ising4D/literature.md). Check [audit 1](../Ising4D/notes/audit1.md) and [audit 2](../Ising4D/notes/audit2.md) against current files. The first predates major simplifications. The [referee file](../Ising4D/referee_report.md) is an unfinished stub. A final independent adversarial audit, exposition work and end-to-end formalisation remain open.
+4. For formal work read [Lean declarations](LEAN_DECLARATIONS.md), including the premises of `IsingFlow.positive_amplitude`. All five active files were rechecked with Lean 4.19.0. Historical trial files have no such guarantee. Do not infer model estimates from an abstract implication.
+5. For the interruption point consult [the differential notebook](../Ising4D/notes/differential.md), [the last reports](PROGRESS_REPORTS.md#report-173) and appendices J–M. Where plans and finished prose differ, compare the whole derivation and log the discrepancy.
+
+## Where the work stopped
+
+The log ends on 16 December at 02:54–02:59 UTC. The last research messages described deriving cancellation for the centred deletion cost and checking its contribution to two differential equations. The draft already contains `thm:dotflow` and its proposed proof. The next job is to reconstruct and challenge it against the sources. No universal subleading susceptibility coefficient has been verified. No mathematics was revised during the checkpoint.
+
+**Priority one** remains the proof through `thm:main`, sections 1–17. Before accepting a later estimate that invokes it, independently check the switch under fixed uncoloured totals, the neutral crossing on unequal graphs, `lem:partgap` and `lem:tempTV`. These last changes postdate much of the audit. Follow the local inverse intersection estimate, the survival factor before division by $q$, and the second-order endpoint comparison. Then verify the two ordered half costs, summable discrete perturbations, exclusion of zero, interpolation between temperatures and the limiting amplitude. Inspect where the proof uses fixed, random, normalised and unnormalised terminals. Seek a real counterexample or exact missing bound at each uncertain step. Keep the failed inference and its dependencies if found.
+
+**The interruption point is a separate downstream investigation.** Once the core status is recorded, resume in this order.
+
+| Files under `Ising4D/higher/` | What the draft attempts and what needs verification |
+|---|---|
+| [contacts](../Ising4D/higher/contacts.tex), [extra](../Ising4D/higher/extra.tex), [contact_proof](../Ising4D/higher/contact_proof.tex) | Check the sequential component law and admissible list in `prop:product`. For `eq:extravisit` distinguish fixed individual edge counts at old tests from the sum at the new visit. Reconstruct the toggle from the uncoloured total, all-or-none constraints, complement restoration, enlarged local targets and the exceptional-event cost before counting visits. Locate exactly where inverse multiplicity earns another $1/B$. |
+| [mixed](../Ising4D/higher/mixed.tex) | Reconstruct `lem:mixbond` from finite graphs with repeated labels and zero coupling on the differentiated edge. Compare [disjoint.py](../Ising4D/checks/disjoint.py). The two-deletion term is signed. For `prop:twosums` check the eight positive contributions, the two factors $g/2$, absolute signed-term bounds, order of conditioning on the opposite component near the second bond and close-pair tails. The two sums use unnormalised disconnection mass. |
+| [survival](../Ising4D/higher/survival.tex) | Audit `prop:cancel`. The centred cost has mean zero before survival. Check the weighted concentration and the earlier surviving factor on changing cutoffs. Recheck the random endpoint using reversal, the two-endpoint error and all conditional normalisations. No automatic conditional centring is available. |
+| [derivative](../Ising4D/higher/derivative.tex) | Verify `eq:gfieldder` and the thermal derivative independently, the common spatial coefficient $2(G^3)(0,0)/\chi$, derivative control of the moment ratio, and the stated polylogarithmic remainders. The candidate bound on the relative error does not fix a second coefficient. |
+
+Do not require any of J–M, the field theory, sharper transmission, exponential mass, visit correction or block local limits to prove the leading susceptibility result. Keep conjectural upgrades separate from the auditing of existing arguments. Revisit the original literature questions before stating priority. Maintain [the status register](THEOREM_STATUS.md), logs and commit history after every meaningful change.
+
+## What memory survives
+
+The original turn and checkpoint requests were retrieved as text, along with 184 visible research updates. Earlier conversational context had been compacted. We recovered the accessible user-facing record from the conversation and the project files, not every intermediate edit. No separate cross-session memory writer was available. Use the repository itself. A standalone compressed backup contains the working tree, checksums and a Git bundle. Preserve its commit before making changes in any new environment.

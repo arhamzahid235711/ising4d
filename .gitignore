@@ -1,0 +1,15 @@
+# Rebuildable outputs only. Keep all proofs, notes, experiment logs and snapshots.
+__pycache__/
+*.pyc
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.olean
+*.ilean
+.lake/
+/.build/
+*.tex.tmp
+/Ising4D/output/pdf/*.out
+/Ising4D/output/pdf/*.log

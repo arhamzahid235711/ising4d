@@ -1,0 +1,136 @@
+# Proof dependencies and separation of claims
+
+This map records proposed implications. No verification of an upstream estimate is implied by the display of an arrow. See the [frozen graph](../Ising4D/dependency_graph.md) for the earlier node nomenclature. Below the diagram we retain its full node tables and cycle warnings with a separate update for J–M. [All explicit references](LABELS.md) provide a second way to trace the source. Citation graphs alone miss uses of previous arguments by analogy.
+
+## Minimal interfaces for this route
+
+At the last integration step the original model needs only $F(0+)=0$, the justified exact derivative $F'=8q$, the asymptotic $B/T\to b_*\in(0,\infty)$ and $qB^{1/3}\to Q\in(0,\infty)$. These last two are conclusions to be proved. Substituting the target derivative as an assumption would merely restate the hard part.
+
+For the current candidate the following are the essential **new estimates to check**, grouped by mathematical use. This is a sufficient set for the route, with no claim of formal logical minimality across all possible proofs.
+
+1. Two-sided, unnormalised annular transmission with the geometry and uniformity of `thm:gap`, including `lem:neutral` and `lem:partgap`. Together with `lem:tempTV` it must compare the same finite tests across temperatures. The faster Appendix A rate is unnecessary.
+2. An upper bound $g\lesssim1/B$ and the local higher inverse moment `lem:invlocal`. The candidate obtains them through the annular merger law and an inverse-tail argument. The downstream identification $\bar B/B\to1$ is unnecessary.
+3. The local disconnection and ordered response estimates through `prop:price` and `prop:narrow`, including retention of earlier survival. They must give the common critical coefficient and relative thermal comparison before spatial matching.
+4. The second-order endpoint variation, uniform moment comparison and inversion giving $D_*>0$, `eq:Gcrit` and `eq:asB`. The candidate uses these to control actual increments and the temperature scale.
+5. The equal first-order outer and earlier-site losses, higher-order joint error and two finite scale changes (`eq:thermalstep` and `eq:quarticstep`). A wrong coefficient here changes the exponent.
+6. An exclusion of the zero marginal branch, supplied by `prop:pivlower`, and the model-specific transfer to summable discrete errors and back to all temperatures. The algebraic product limit alone cannot supply those errors.
+
+```mermaid
+flowchart TD
+  A[Physical spin inputs] --> B[Coarse spin and current bounds]
+  B --> C[Crossings, partition ratios and gap mixing]
+  B --> P[Bridge size and overlap lower bound]
+  C --> I[Palm intersections and inverse moments]
+  C --> T[Temperature comparison and local arms]
+  I --> K[Ordered contacts and cutoff prices]
+  T --> K
+  K --> W[Narrow matching]
+  W --> E[Endpoint variation and moments]
+  E --> S[Spatial amplitude and bubble]
+  S --> R[Ordered losses and scale changes]
+  K --> R
+  W --> R
+  R --> L[Discrete flow and interpolation]
+  P --> L
+  L --> Z[Leading susceptibility]
+  S --> Z
+  B --> Z
+  C --> F[Faster transmission]
+  Z --> M[Mass and auxiliary developments]
+  Z --> H[Field identities and estimates]
+  F --> J[Several contacts and extra visit]
+  M --> J
+  L --> J
+  J --> D[Two summed deletions]
+  B --> X[Finite mixed derivative]
+  X --> D
+  J --> Y[Conditional cancellation]
+  D --> U[Differential equations and finer rate]
+  Y --> U
+  H --> U
+  Z --> U
+```
+
+## Detailed node ledger from the manuscript workspace
+
+In the following preserved node ledger, “proves” describes the content of the candidate manuscript. The status register governs certification. The separate updated graph of higher-order dependencies follows the ledger.
+
+## Core proof
+
+| Node | Inputs | Source and output |
+|---|---|---|
+| 0 | External | Griffiths inequalities, subcritical sharpness and the free state, reflection inequalities, infrared and Duminil-Copin–Panis bounds inside and beyond the sharp length. There is no logarithmic equivalent here. |
+| 1 | 0 | known_results.tex derives the gradient, sliding bubble bound eq:slide, interior lower bound and lem:hardy. The latter gives divergence at least as fast as log log of the radius. |
+| 2a | 0, 1 | lemmas.tex derives labelled switching, two visits, deletion representation eq:exchangeI, the derivative F′ = 8q and the depleted three-current estimate prop:ag. Outputs include χ ≤ CT/t, q ≥ c/B, the coarse length window, and temperature continuity eq:temperatureG. |
+| 2b | 0, 2a | lemmas.tex derives the component deletion identity lem:clock, eq:hole, coefficient inequalities eq:cjnH, connected chain count eq:manyvisit and single-current exploration lem:peel. Deletion and coefficient comparisons are also used on graphs with reduced couplings. |
+| 3 | 1, 2 | crossings.tex proves lem:hitexit, lem:neutral and cor:detnear. These bound paths that leave and return, or reach across an annulus on components carrying no specified sources. |
+| 4 | 1–3 | mixing.tex proves thm:nearmix and thm:gap. The first separates one arm's inner and outer data and moves its remote terminal or its root. The second retains these estimates in unnormalised form with arbitrary reductions on both sides, using the partition function comparison lem:partgap. This follows from a component exchange on two graphs sharing the intervening annulus. |
+| 4b | 1–4 | supplements/transmission.tex proves thm:fastmix using one visit with a truncated reciprocal, bilinear comparison on the two half intervals, and a dyadic recursion. This improvement is not needed in the susceptibility argument. |
+| 5a | 2a, 4 | avoidance.tex constructs local critical arm limits and q° at finite radii. No control of the tail of q° is assumed. |
+| 5b | 2a | avoidance.tex proves prop:pivlower. Counting oriented support bridges followed by Cauchy–Schwarz over translations gives 4Bg ≥ (8βq)⁴. |
+| 6 | 1–4 | palm.tex proves thm:intersections, uniform integrability and lem:invlocal. A collision seen from one common site has a Gamma limit on the scale of the **actual visit sum**. This yields g ≤ C/B and a higher inverse moment for a local intersection count. |
+| 7 | 1–4 | gap.tex supplies temperature comparison lem:tempTV, local tests and bounds for two balls. |
+| 8 | 2–4, 6, 7 | charges.tex defines a positive ordered site contribution eq:chargeexact. Its estimates include the remote test eq:testremote, inverse bound eq:invpower, and local disconnection sandwich lem:sandwich. |
+| 9 | 1–4, 6–8 | comparison.tex proves prop:price. Bounds preserve the cost of an earlier, smaller disconnection. The interaction w at the earlier scale is still an unknown bounded quantity. |
+| 10 | 1–9 except 5b | narrow.tex matches w and q with critical local tests in eq:criticalw. At a temperature whose upper scales occupy O(H) logarithmic shells, prop:narrow gives w ≤ C/B and *relative* accuracy O(H/T) for q. |
+| 11 | 1–4, 6–10 | endpoint.tex proves lem:endpoint and lem:detect, then eq:TVwave for the endpoint difference. Normalised moments are bounded before variation is used with unbounded tests. Their second-order evolution gives a strictly positive finite limit D* in eq:Dlimit. |
+| 12 | 1, 2a, 11 | spatial.tex proves thm:spinlimit. It determines the critical two-point amplitude and B ∼ b* T with power errors. The independent variable in the Fourier estimate is χ, whose logarithmic exponent is still unknown. |
+| 13 | 2–4, 6–12 | rates.tex evaluates a connection of the two outgoing arms, two ordered arm losses and their simultaneous errors. The first-order costs coincide by eq:Prate and eq:meanhalf. Their sum gives eq:threeprice. |
+| 14 | 2–4, 6–13 | flow.tex derives eq:thermalstep and eq:quarticstep with respective linear costs p and 3p. These are estimates between a local critical test and actual subcritical observables. |
+| 15 | 2a, 5b, 10, 12, 14 | flow.tex uses two temperatures per step to derive eq:udisc and eq:vdisc. The drift excludes all limits except zero and 1/3, node 5b excludes zero. Summable log increments yield Q in (0,∞), with rates and interpolation. |
+| 16 | 2a, 11, 12, 15 | thermal.tex proves thm:main. It integrates F′ using F(0+) = 0. This is the first conclusion of an explicit susceptibility equivalent in t. Coordinate symmetry gives the specified second-moment length. |
+
+## Potential cycles and how to test for them
+
+1. **Mixing and disconnection.** Node 4 uses the deterministic-graph chain count and a capped product. Its marker estimate needs a lower bound on the *one-arm* propagator on some intermediate annuli. This comes from nodes 1–2. It uses neither an inverse intersection count nor a small disconnection probability.
+2. **Which bubble?** Node 6 uses one quarter of the square sum of the visit function m. The pointwise bounds G ≤ m ≤ 2G hold before the flows. Equivalence of the visit sum and B is a consequence in a supplement. No factor needed in node 13 comes from substituting the ordinary bubble into a Gamma normalisation.
+3. **Absolute versus relative errors.** In node 9 the survival factor is bounded by a test shifted back by 70H. A finite number of substitutions at the same temperature and the coarse upper and lower bounds from nodes 6 and 2a suffice in node 10. There is no division by w. The recursion for the quartic quantity has an additive error.
+4. **Positivity of the field strength.** The comparison used in node 11 needs the upper bound on the mass of an encounter *and* an estimate for the deficit of the mass. Only their combination gives the second-order error. The early bound B ≤ CT suffices. The estimate B ≥ cT comes later, through the resulting spatial amplitude.
+5. **One-sided estimates.** The two separate upper estimates for the earlier and later parts of a cluster in node 13 are used with a calculation of the total. Symmetry of the lexicographically ordered integrand is not an input. Joint losses require the higher inverse moment from node 6.
+6. **Positive limiting amplitude.** The bound below on q alone allows vanishing of the candidate amplitude. The convergent log series in node 15 needs the drift estimate and the exclusion of a zero limit. No derivative is inferred by differentiating an asymptotic equivalent.
+
+## Downstream results
+
+These use the indicated portions of the core and feed no conclusion back into it. File names other than mass.tex and energy.tex are relative to supplements/.
+
+| Branch | Inputs | Output |
+|---|---|---|
+| M | 1–4, 6–12, 15–16 | proofs/mass.tex, thm:mass. The exponential length requires uniform control of oppositely tilted arms and a separate divergence criterion. The two-point crossover also uses the spatial inversion argument. |
+| E | 1–10, 12, 15 | proofs/energy.tex, thm:energy. Two disconnection tests, one at either end of two fixed arms, give the connected energy amplitude. Tail summation gives the specific heat. |
+| R | 0 with separate reflection and length proof, then 1–16, M, E with the stated modifications | range.tex, thm:extension. Only the specified family and the indicated conclusions are covered. |
+| H1 | 1–16 | field.tex and field_transfer.tex. Field deletion transform, ordered pressure estimate, concentration, two-terminal transform and resolvent. Covers bounded scaled nonnegative fields. |
+| H2 | H1, 2, 4, 5a, 15 | field_boundary.tex, thm:field. The ghost bond estimate extends the homogeneous equation of state up to the critical point. |
+| H3 | H1, H2, 12 | field_covariance.tex, thm:fieldcov. The real-field covariance requires a further chord estimate near the boundary. |
+| H4 | H1, M, 12 | pde.tex, thm:pde and cor:moderate. The pressure for nonnegative profiles gives a one-observable deviation law by spin reversal and exponential tilting. |
+| Q1 | 1–16, M | quartic.tex, thm:four. Four separated sites use terminal estimates with fixed legs. |
+| P | 1–16, M, Q1 | palm_normalisation.tex, thm:visitcorrection, cor:palmB. Mean-square approximation of a neutral-component response, the relative ζ(3)/(3 log² d) visit correction, and the finite difference of the two bubbles. The discrete fractional integration bound proved there is elementary and independent of this theorem. |
+| Q2 | 1, 2, M, Q1, fractional integration as in P | blocks.tex, thm:blocks and cor:continuumfour. Quantitative analytic source estimates and a smeared fourth-cumulant limit. |
+| Q3 | Q2, H2, reflection positivity and subcritical estimates | lattice.tex, thm:lattice. A lattice local limit needs extra characteristic-function bounds at intermediate and high frequencies. |
+
+## Isolated formal checks and separate routes
+
+* The file formal/Transfer.lean checks the bilinear error estimate of node 4b for finite test partitions, and a dyadic induction with the polynomial cost of the reciprocal. The four tested mass comparisons and the choice of the initial scale are external to the formal lemmas.
+* The file formal/Switch.lean covers a labelled change of colours with protected edge tests. Existence of the required toggle in any particular random configuration must be proved geometrically.
+* The file formal/Residual.lean proves the capped product identity, endpoint variation and residual contraction assuming the one-visit estimates in node 4.
+* The file formal/Overlap.lean proves the infinite translation identities and the second-moment implication in node 5b. Inputs are the size lower bound, the hit mass upper bound and the two-visit bound. The calculation uses nonnegative extended real sums on an arbitrary commutative group.
+* The file formal/Flow.lean concerns the convergence part of node 15. The two recurrence estimates, the external lower inequality and summability assumptions must be supplied before it applies.
+* The scripts under checks/ test finite examples and bookkeeping. None of the arrows require a computed inequality.
+* **Conditional alternative**. A polymer renormalisation group proof via the weakly coupled continuous-spin theory would require entry in its specific norms, locality, control of the critical parameter and differentiated observable matching. No such implication from the block or finite-dimensional estimates is used. The recurrence in node 15 acts on current observables of the actual spin law.
+
+## Later work absent from the earlier ledger
+
+The latest `lem:partgap` has a geometric proof via `lem:neutral` and component exchange. The inspiration appeared during the mixed-derivative investigation. The lemma belongs to the leading proof and must stand without any conclusion of J–M. The earlier temperatures argument using a derivative on the exterior has been replaced. The new proof of `lem:tempTV` requires the unnormalised comparison and finite-box Hellinger control. Recheck old audit notes accordingly.
+
+| Node | Inputs needed in addition to standing hypotheses | Output and source |
+|---|---|---|
+| J0 | Earlier spatial, mass and leading estimates, node 4b, earlier local and hole controls | Separation, `eq:pointtail`, local laws and majorants in `higher/contacts.tex`. |
+| J1 | J0, single and double visits, supported switches, local inverse moments and reduction bounds | `eq:extravisit` in `higher/extra.tex`. Check the argument independently of the product proposition it supports. |
+| J2 | J0–J1, endpoint projections, ordered contact costs and mixing | `prop:product` in `higher/contacts.tex` with proof in `higher/contact_proof.tex`. |
+| K0 | Finite switches, exposure, normalisation, fixed bond differentiation | `lem:mixbond` in `higher/mixed.tex`. The finite identity can be examined without the leading result. Infinite sums require separate domination. |
+| K1 | J0–J2, K0, lexical telescoping, geometric sums and absolute signed-term bounds | `eq:mixstar` and `eq:mixpair`, with unnormalised mass of total $q$. |
+| L | Earlier localisation and charge concentration, fast transmission, J estimates, endpoint reversal | `prop:cancel`, `eq:sizeunder` and `eq:costunder` in `higher/survival.tex`. The centring input is unconditional before multiplying by survival. |
+| M1 | Small-field identities from Appendix C, K0–K1, L and the physical temperature derivative | `eq:gfieldder`, `eq:derqexact`, `eq:prederg`, `eq:prederq` in `higher/derivative.tex`. The coefficient still contains $T_3/\chi$. |
+| M2 | Sharpened weighted endpoint control, earlier spatial matching and moments | `eq:dotbubble`, `eq:finespace` and `eq:T3`. Check the order of the refinements and the claimed errors independently of the desired improved rate. |
+| M3 | M1–M2 plus the leading constants and asymptotics | `thm:dotflow` and the proposed relative susceptibility error. These must never enter nodes 0–16. |
+
+A proof of a deleted-system response is not automatically transferable to the full law conditioned on disconnection. A field identity used in M1 may depend on the leading result. No part of the zero-field integration in node 16 may invoke M1. The finite-range branch must verify its own reflection and length inputs. A proof for a different interaction cannot substitute for them. The archived transport, inverse-covariance and polymer approaches have no outgoing edge to the current leading argument.

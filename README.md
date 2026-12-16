@@ -1,0 +1,18 @@
+# Exact Critical Behaviour of the Four-Dimensional Ising Model
+
+**Private research checkpoint.** The manuscript contains a complete candidate argument for the original zero-field unit nearest-neighbour model. The claim is under review. The five Lean files certify isolated implications. They do not formalise the Ising theorem.
+
+$$\chi(\beta_c-t)\sim A\,t^{-1}[\log(1/t)]^{1/3},\qquad 0<A<\infty.$$
+
+Start with the [handoff](context/HANDOFF.md) or the [continuation prompt](context/NEXT_SESSION_PROMPT.md). Use a case-sensitive checkout to retain both exploratory Lean files in `scratch/`.
+
+| Need | Where to look |
+|---|---|
+| Candidate paper | [TeX entry point](Ising4D/manuscript.tex) · [preserved 117-page PDF](Ising4D/output/pdf/manuscript.pdf) · [fresh build](context/verification/manuscript.pdf) |
+| Proof review | [Status](context/THEOREM_STATUS.md) · [all 44 statements](context/STATEMENT_INDEX.md) · [labels and cross-references](context/LABELS.md) · [dependency graph](context/PROOF_DEPENDENCIES.md) |
+| Notation and unresolved checks | [Mathematical context](context/MATHEMATICAL_CONTEXT.md) · [open problems](context/OPEN_PROBLEMS.md) · [failed approaches](context/FAILED_APPROACHES.md) |
+| Formal and numerical evidence | [Lean declarations](context/LEAN_DECLARATIONS.md) · [Lean sources](Ising4D/formal) · [experiments](Ising4D/checks) · [recovery and build](context/RECOVERY.md) |
+| Provenance | [History](context/PROJECT_HISTORY.md) · [log](Ising4D/research_log.md) · [reports](context/PROGRESS_REPORTS.md) · [literature register](Ising4D/literature.md) · [prior versions](scratch) |
+| User instructions | [Original mission](context/ORIGINAL_RESEARCH_PROMPT.md) · [checkpoint](context/CHECKPOINT_REQUEST.md) · [upload](context/UPLOAD_REQUEST.md) · [repository instructions](AGENTS.md) |
+
+The [initial commit](https://github.com/arhamzahid235711/ising4d/commit/c936ce9fed2c6242ed3a7f68c92214e64f7542cb) preserves the original research files. Later checkpoint material records the state of that work without revising the mathematics. The [manifest](context/SNAPSHOT.sha256) covers the initial 629 files.

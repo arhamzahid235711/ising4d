@@ -1,0 +1,1010 @@
+# Analytical statements in manuscript order
+
+All entries below have candidate status. Z is the zero-field argument through the susceptibility, S the separate developments and H the latest higher-order work. The source context supplies standing hypotheses, local notation and conventions. This extract is a locator for the complete statements and proofs. Numbering uses a fresh build of the frozen source. For proof obligations see [the register](THEOREM_STATUS.md). [All labels and call sites](LABELS.md) include estimates outside named theorem environments.
+
+| Track | Environment | Page | Statement | Source |
+|---|---|---|---|---|
+| Z | Lemma 2.1 | 7 | [`lem:hardy`](#lemhardy) | [known_results.tex L209](../Ising4D/known_results.tex#L209) |
+| Z | Proposition 3.1 | 10 | [`prop:ag`](#propag) | [lemmas.tex L183](../Ising4D/lemmas.tex#L183) |
+| Z | Lemma 4.1 | 12 | [`lem:clock`](#lemclock) | [lemmas.tex L316](../Ising4D/lemmas.tex#L316) |
+| Z | Lemma 4.2 | 14 | [`lem:peel`](#lempeel) | [lemmas.tex L508](../Ising4D/lemmas.tex#L508) |
+| Z | Lemma 5.1 | 15 | [`lem:hitexit`](#lemhitexit) | [crossings.tex L18](../Ising4D/proofs/crossings.tex#L18) |
+| Z | Lemma 5.2 | 16 | [`lem:neutral`](#lemneutral) | [crossings.tex L118](../Ising4D/proofs/crossings.tex#L118) |
+| Z | Corollary 5.3 | 17 | [`cor:detnear`](#cordetnear) | [crossings.tex L171](../Ising4D/proofs/crossings.tex#L171) |
+| Z | Lemma 6.1 | 19 | [`lem:partgap`](#lempartgap) | [mixing.tex L43](../Ising4D/proofs/mixing.tex#L43) |
+| Z | Theorem 6.2 | 20 | [`thm:gap`](#thmgap) | [mixing.tex L141](../Ising4D/proofs/mixing.tex#L141) |
+| Z | Corollary 6.3 | 20 | [`thm:nearmix`](#thmnearmix) | [mixing.tex L158](../Ising4D/proofs/mixing.tex#L158) |
+| Z | Proposition 7.1 | 24 | [`prop:pivlower`](#proppivlower) | [avoidance.tex L37](../Ising4D/proofs/avoidance.tex#L37) |
+| Z | Theorem 8.1 | 25 | [`thm:intersections`](#thmintersections) | [palm.tex L50](../Ising4D/proofs/palm.tex#L50) |
+| Z | Proposition 8.2 | 25 | [`prop:annular`](#propannular) | [palm.tex L79](../Ising4D/proofs/palm.tex#L79) |
+| Z | Corollary 8.3 | 29 | [`lem:invlocal`](#leminvlocal) | [palm.tex L402](../Ising4D/proofs/palm.tex#L402) |
+| Z | Lemma 9.1 | 31 | [`lem:tempTV`](#lemtempTV) | [gap.tex L88](../Ising4D/proofs/gap.tex#L88) |
+| Z | Lemma 10.1 | 36 | [`lem:sandwich`](#lemsandwich) | [charges.tex L268](../Ising4D/proofs/charges.tex#L268) |
+| Z | Proposition 11.1 | 37 | [`prop:price`](#propprice) | [comparison.tex L40](../Ising4D/proofs/comparison.tex#L40) |
+| Z | Proposition 12.1 | 42 | [`prop:narrow`](#propnarrow) | [narrow.tex L95](../Ising4D/proofs/narrow.tex#L95) |
+| Z | Lemma 13.1 | 42 | [`lem:endpoint`](#lemendpoint) | [endpoint.tex L26](../Ising4D/proofs/endpoint.tex#L26) |
+| Z | Lemma 13.2 | 44 | [`lem:detect`](#lemdetect) | [endpoint.tex L132](../Ising4D/proofs/endpoint.tex#L132) |
+| Z | Theorem 14.1 | 47 | [`thm:spinlimit`](#thmspinlimit) | [spatial.tex L4](../Ising4D/proofs/spatial.tex#L4) |
+| Z | Theorem 16.1 | 54 | [`thm:inbubble`](#thminbubble) | [flow.tex L143](../Ising4D/proofs/flow.tex#L143) |
+| Z | Theorem 17.1 | 55 | [`thm:main`](#thmmain) | [thermal.tex L3](../Ising4D/proofs/thermal.tex#L3) |
+| S | Theorem 18.1 | 56 | [`thm:mass`](#thmmass) | [mass.tex L25](../Ising4D/proofs/mass.tex#L25) |
+| S | Theorem 19.1 | 59 | [`thm:energy`](#thmenergy) | [energy.tex L14](../Ising4D/proofs/energy.tex#L14) |
+| S | Theorem A.1 | 61 | [`thm:fastmix`](#thmfastmix) | [transmission.tex L11](../Ising4D/supplements/transmission.tex#L11) |
+| S | Theorem B.1 | 64 | [`thm:extension`](#thmextension) | [range.tex L33](../Ising4D/supplements/range.tex#L33) |
+| S | Theorem C.1 | 68 | [`thm:field`](#thmfield) | [field.tex L14](../Ising4D/supplements/field.tex#L14) |
+| S | Theorem C.2 | 69 | [`thm:nonconstant`](#thmnonconstant) | [field.tex L56](../Ising4D/supplements/field.tex#L56) |
+| S | Lemma C.3 | 75 | [`lem:occupation`](#lemoccupation) | [field_boundary.tex L3](../Ising4D/supplements/field_boundary.tex#L3) |
+| S | Theorem D.1 | 78 | [`thm:fieldcov`](#thmfieldcov) | [field_covariance.tex L12](../Ising4D/supplements/field_covariance.tex#L12) |
+| S | Theorem E.1 | 80 | [`thm:pde`](#thmpde) | [pde.tex L32](../Ising4D/supplements/pde.tex#L32) |
+| S | Corollary E.2 | 82 | [`cor:moderate`](#cormoderate) | [pde.tex L241](../Ising4D/supplements/pde.tex#L241) |
+| S | Theorem F.1 | 83 | [`thm:four`](#thmfour) | [quartic.tex L14](../Ising4D/supplements/quartic.tex#L14) |
+| S | Theorem G.1 | 86 | [`thm:visitcorrection`](#thmvisitcorrection) | [palm_normalisation.tex L20](../Ising4D/supplements/palm_normalisation.tex#L20) |
+| S | Corollary G.2 | 86 | [`cor:palmB`](#corpalmB) | [palm_normalisation.tex L38](../Ising4D/supplements/palm_normalisation.tex#L38) |
+| S | Theorem H.1 | 92 | [`thm:blocks`](#thmblocks) | [blocks.tex L23](../Ising4D/supplements/blocks.tex#L23) |
+| S | Corollary H.2 | 93 | [`cor:continuumfour`](#corcontinuumfour) | [blocks.tex L148](../Ising4D/supplements/blocks.tex#L148) |
+| S | Theorem I.1 | 94 | [`thm:lattice`](#thmlattice) | [lattice.tex L25](../Ising4D/supplements/lattice.tex#L25) |
+| H | Proposition J.1 | 100 | [`prop:product`](#propproduct) | [contacts.tex L146](../Ising4D/higher/contacts.tex#L146) |
+| H | Lemma K.1 | 107 | [`lem:mixbond`](#lemmixbond) | [mixed.tex L32](../Ising4D/higher/mixed.tex#L32) |
+| H | Proposition K.2 | 108 | [`prop:twosums`](#proptwosums) | [mixed.tex L136](../Ising4D/higher/mixed.tex#L136) |
+| H | Proposition L.1 | 110 | [`prop:cancel`](#propcancel) | [survival.tex L24](../Ising4D/higher/survival.tex#L24) |
+| H | Theorem M.1 | 113 | [`thm:dotflow`](#thmdotflow) | [derivative.tex L7](../Ising4D/higher/derivative.tex#L7) |
+
+## lem:hardy
+
+Lemma 2.1 · p. 7 · [known_results.tex L209](../Ising4D/known_results.tex#L209) · Candidate Z
+
+```tex
+\begin{lemma}\label{lem:hardy}
+For $3\le R\le L_*/4$ in dimension four,
+\[
+ B_R\ge c\log\log R .
+\]
+\end{lemma}
+```
+
+## prop:ag
+
+Proposition 3.1 · p. 10 · [lemmas.tex L183](../Ising4D/lemmas.tex#L183) · Candidate Z
+
+```tex
+\begin{proposition}\label{prop:ag}
+For all $x,a,y,b$ one has
+\begin{align}
+ I(x,a;y,b)
+ &\le G(x,a) G(y,x) G(x,b) \notag\\
+ &\quad+\sum_{(u,v)}\tanh(J_{uv})\, G(v,a)G(x,u)
+    \E^{xu,\varnothing}\big[G_{K^c}(y,v)G_{K^c}(v,b)\big].
+ \label{eq:ag}
+\end{align}
+\end{proposition}
+```
+
+## lem:clock
+
+Lemma 4.1 · p. 12 · [lemmas.tex L316](../Ising4D/lemmas.tex#L316) · Candidate Z
+
+```tex
+\begin{lemma}\label{lem:clock}
+With the supplemented mass from \cref{sec:currents},
+\begin{align}
+ L_s^D(x,y)&=\sum_K W_D^{xy}(K)e^{-s|K|},\label{eq:clockL}\\
+ \partial_s L_s^D(x,y)&=-\E_D (G_{D_s}^2)(x,y),\label{eq:clockG}
+\end{align}
+where the square in \eqref{eq:clockG} is matrix multiplication.
+\end{lemma}
+```
+
+## lem:peel
+
+Lemma 4.2 · p. 14 · [lemmas.tex L508](../Ising4D/lemmas.tex#L508) · Candidate Z
+
+```tex
+\begin{lemma}[Removing sources on an explored set]\label{lem:peel}
+Fix a vertex set $S$ and an event $H$ determined by the components of
+a current meeting $S$, including all counts on their incident edges.
+For a current of sources $a x$,
+\[
+ \cW^{ax}\big[H,\ \cC(a)\cap S=\varnothing\big]
+ \le G(a,x)\PP^\varnothing[H].
+\]
+The inequality also holds for nonnegative tests and after fixing an
+independent current. When $S$ is specified by the test, the comparison
+can be summed over its possible deterministic values if the tests on
+the right are disjoint.
+\end{lemma}
+```
+
+## lem:hitexit
+
+Lemma 5.1 · p. 15 · [crossings.tex L18](../Ising4D/proofs/crossings.tex#L18) · Candidate Z
+
+```tex
+\begin{lemma}[Hitting and exiting]\label{lem:hitexit}
+Let $K$ have mass $W^{ay}$ on the indicated graph. Uniformly in
+large $m$ we have
+\begin{align}
+ \sum_{K:K\cap\Lambda_m\ne\varnothing} W^{ay}(K)
+ &\lesssim m^2 L(m)\langle a\rangle^{-2}\langle y\rangle^{-2}
+       &&(|a|,|y|\ge 4m),\label{eq:hitbox}\\
+ \sum_{K:K\not\subset \Lambda_m} W^{ay}(K)
+ &\lesssim m^{-2}L(m)
+       &&(|a|,|y|\le m/4).\label{eq:exitbox}
+\end{align}
+In \eqref{eq:hitbox}, summing over unrestricted $y$ with weight
+$1/\chi$ gives the same bound without $\langle y\rangle^{-2}$.
+The same estimates hold for the component of $a$ in the first
+current alone.
+\end{lemma}
+```
+
+## lem:neutral
+
+Lemma 5.2 · p. 16 · [crossings.tex L118](../Ising4D/proofs/crossings.tex#L118) · Candidate Z
+
+```tex
+\begin{lemma}[A crossing away from sources]\label{lem:neutral}
+Consider two independent currents, each sourceless or with two
+sources, on the same graph with the same couplings. For a
+nontrivial pair of sources designate their component in the
+corresponding \emph{single} current as its source component.
+The two graphs and their couplings may in fact differ off
+the annulus of the following test.
+Let $m,M$ be large, $M\ge 32m$. In the sum restricted to
+$\{m\le |x|\le M\}$ count components meeting both radii $2m$ and
+$\lfloor M/2\rfloor$ and missing both designated source components.
+The expectation of this count is at most
+\[
+ C L(m)L(M)\,m^2/M^2 .
+\]
+\end{lemma}
+```
+
+## cor:detnear
+
+Corollary 5.3 · p. 17 · [crossings.tex L171](../Ising4D/proofs/crossings.tex#L171) · Candidate Z
+
+```tex
+\begin{corollary}[Local paths to a root]\label{cor:detnear}
+Use a root $a\in\Lambda_n$, $2\le n<N$ and nonnegative weights
+$h_y$ supported outside $\Lambda_{4N}$ such that
+\[
+             \sup_{z\in\Lambda_{2N}}\sum_y G(z,y)h_y\le C_0 .
+\]
+For one current with mass $\sum_y h_y\cW_D^{ay}$, the
+mass that some vertex in $\Lambda_n$ is connected to $a$
+but not within $\Lambda_N$ is at most
+\begin{equation}\label{eq:localpath}
+           C L(N)^2(n/N)^{1/2}.
+\end{equation}
+The same estimate holds for the component in a sum with
+one more independent current, either sourceless or with the
+same root and another terminal satisfying the same hypothesis.
+The constant depends only on $C_0$ and the full model.
+\end{corollary}
+```
+
+## lem:partgap
+
+Lemma 6.1 · p. 19 · [mixing.tex L43](../Ising4D/proofs/mixing.tex#L43) · Candidate Z
+
+```tex
+\begin{lemma}[A partition function ratio across a gap]\label{lem:partgap}
+Let $E$ be a set of inner bonds in $\Lambda_m$ and $F$
+a set of exterior bonds outside $\Lambda_M$, where $M\ge 256m$.
+Write
+$\epsilon=C L(m)L(M)(m/M)^2$, and suppose $\epsilon\le 1/2$.
+Then for any graph with the allowed couplings
+\begin{equation}\label{eq:partgap}
+    1\le\frac{Z Z_{-E-F}}{Z_{-E} Z_{-F}}
+                        \le (1-\epsilon)^{-1}.
+\end{equation}
+In particular the cost in \eqref{eq:sgdom} is at most this
+upper bound, for tests on either set and arbitrary reductions
+on the other, irrespective of the numbers of bonds involved.
+The conclusions hold with translated balls. A fixed number
+of such separations may be used at cumulative logarithmic
+cost $O(\sum\epsilon)$.
+
+The joint law of the two restrictions of a single sourceless
+current differs from the product of the marginals by
+$O_{\rm TV}(\epsilon)$.
+\end{lemma}
+```
+
+## thm:gap
+
+Theorem 6.2 · p. 20 · [mixing.tex L141](../Ising4D/proofs/mixing.tex#L141) · Candidate Z
+
+```tex
+\begin{theorem}[Transmission across an annulus]\label{thm:gap}
+For $p\in\Lambda_n$, we have
+\begin{equation}\label{eq:gap}
+ \left.\cW_D^{p h^Y}\right|_{\mathcal I_n,\mathcal O_N}
+    =
+ \left.\cW_{D_-}^{p h^*}\right|_{\mathcal I_n}
+        \otimes
+ \left.\cW_{D_+}^{0 h^Y}\right|_{\mathcal O_N}
+                  + O_{\rm TV}(e^{-c K}).
+\end{equation}
+One may replace $0$ in the exterior factor by any $b$
+with $\log(N/(1+|b|))\ge c_2\delta$ for fixed $c_2>0$.
+Constants may depend on all the fixed parameters, uniformly
+also in $C_\lambda/\chi$. Neither factor is separately
+normalised.
+\end{theorem}
+```
+
+## thm:nearmix
+
+Corollary 6.3 · p. 20 · [mixing.tex L158](../Ising4D/proofs/mixing.tex#L158) · Candidate Z
+
+```tex
+\begin{corollary}\label{thm:nearmix}
+For the full model and any such $Y$, $p\in\Lambda_n$,
+\begin{align}
+ \left\|\nu_{pY}|_{\mathcal I_n}-\nu_{p*}|_{\mathcal I_n}\right\|
+       &\lesssim e^{-c K},\label{eq:betterend}\\
+ \left\|\nu_{pY}|_{\mathcal I_n,\mathcal O_N}-
+      \nu_{pY}|_{\mathcal I_n}\otimes\nu_{pY}|_{\mathcal O_N}\right\|
+       &\lesssim e^{-c K},\label{eq:bettercov}\\
+ \left\|\nu_{pY}|_{\mathcal O_N}-\nu_{0Y}|_{\mathcal O_N}\right\|
+       &\lesssim e^{-c K}.\label{eq:rootmove}
+\end{align}
+In particular all three errors are $O_A(J^{-A})$ for
+every fixed $A$. The results extend to a fixed number of
+independent currents by telescoping.
+\end{corollary}
+```
+
+## prop:pivlower
+
+Proposition 7.1 · p. 24 · [avoidance.tex L37](../Ising4D/proofs/avoidance.tex#L37) · Candidate Z
+
+```tex
+\begin{proposition}\label{prop:pivlower}
+For $0<\beta<\beta_c$ one has
+\begin{equation}\label{eq:pivlower}
+              4 B g\ \ge\ (\chi^{-1}+4\sinh(2\beta)q_\infty)^4
+                       \ \ge\ (8\beta q_\infty)^4 .
+\end{equation}
+\end{proposition}
+```
+
+## thm:intersections
+
+Theorem 8.1 · p. 25 · [palm.tex L50](../Ising4D/proofs/palm.tex#L50) · Candidate Z
+
+```tex
+\begin{theorem}\label{thm:intersections}
+Let $K,K'$ be independent with law $\mu_p$.
+For $X=|K\cap K'|$ the following limits hold as $t\downarrow0$,
+\begin{equation}\label{eq:gamma}
+   X/(2\overline B)\ \Longrightarrow\ \operatorname{Gamma}(2,1),
+       \qquad 2\overline B\,\E(1/X)\longrightarrow 1 .
+\end{equation}
+The limiting density is $x e^{-x}\ind_{\{x>0\}}$.
+In particular
+\begin{equation}\label{eq:gbound}
+    0\le g\le \frac{1+o(1)}{2\overline B}\lesssim 1/B.
+\end{equation}
+\end{theorem}
+```
+
+## prop:annular
+
+Proposition 8.2 · p. 25 · [palm.tex L79](../Ising4D/proofs/palm.tex#L79) · Candidate Z
+
+```tex
+\begin{proposition}\label{prop:annular}
+For $0\le r<R\le\rho$, put $A=\{x:r<|x-p|\le R\}$. For every fixed
+$s\ge0$,
+\begin{equation}\label{eq:annular}
+  \E\exp\left(-s\frac{|K\cap K'\cap A|}{2\overline B_R}\right)
+    =\left(\frac{1+s\overline B_r/\overline B_R}{1+s}\right)^2+o(1).
+\end{equation}
+\end{proposition}
+```
+
+## lem:invlocal
+
+Corollary 8.3 · p. 29 · [palm.tex L402](../Ising4D/proofs/palm.tex#L402) · Candidate Z
+
+```tex
+\begin{corollary}[Local inverse moment]\label{lem:invlocal}
+Let $s\to\infty$ with $s\le\rho$. Start four independent
+currents at $p$, each with weighted terminal or an admissible
+terminal of \cref{thm:nearmix} at distance at least $s$.
+Pair the four into two groups. In each sum take the component
+of $p$ using only edges of $p+\Lambda_{s^\delta}$ for fixed
+$0<\delta<1$. If $X_{\rm loc}$ is the cardinality of their
+intersection, there is a fixed $\kappa>0$ such that
+\begin{equation}\label{eq:localinverse}
+              \E X_{\rm loc}^{-1-\kappa}\lesssim_\delta B_s^{-1-\kappa}.
+\end{equation}
+The implicit constant also depends on the fixed terminal parameters.
+\end{corollary}
+```
+
+## lem:tempTV
+
+Lemma 9.1 · p. 31 · [gap.tex L88](../Ising4D/proofs/gap.tex#L88) · Candidate Z
+
+```tex
+\begin{lemma}\label{lem:tempTV}
+Use a test of absolute value at most one on the edges in $\Lambda_m$
+and a current with two fixed sources $a,b\in\Lambda_N$
+(or none), where
+\[
+       m\le N\ll_*t^{-1/2},\qquad
+       \log N\asymp j .
+\]
+For any fixed subgraph with couplings $\beta u_f$,
+$0\le u_f\le1$, the masses at $\beta_c-t$ and at $\beta_c$
+differ negligibly when divided by $G^\circ(a,b)$
+(or one, respectively). Here if $T$ is larger than any fixed
+power of $j$, the comparison remains valid, with the same
+bounds uniform in those $t$ as well.
+\end{lemma}
+```
+
+## lem:sandwich
+
+Lemma 10.1 · p. 36 · [charges.tex L268](../Ising4D/proofs/charges.tex#L268) · Candidate Z
+
+```tex
+\begin{lemma}\label{lem:sandwich}
+For $d\ll_* l\ll_* s$ with both terminals beyond $s$ by a gap,
+and $s\ll_*\rho_2$, we have up to negligible additive errors
+\begin{equation}\label{eq:sandwich}
+ J_D^s(h^X,h^Y;e)
+ \ \le\ \sum_K W_D^{0X}(K)\,G_{D-K_l}(e,h^Y)
+ \ \le\ J_D^d(h^X,h^Y;e).
+\end{equation}
+Here $D-K$ denotes $D\setminus K$. If a root is missing use
+zero masses. The estimates are uniform in the domain.
+\end{lemma}
+```
+
+## prop:price
+
+Proposition 11.1 · p. 37 · [comparison.tex L40](../Ising4D/proofs/comparison.tex#L40) · Candidate Z
+
+```tex
+\begin{proposition}\label{prop:price}
+The following bounds hold with negligible additive errors.
+\begin{enumerate}[label=(\roman*)]
+\item For \eqref{eq:extendcost} with $l_1\ge r_{-20}$ and
+$\mathcal V=\Lambda_{l_2}\setminus\Lambda_{l_1}$,
+\[
+ \E_P\int_{\rm bond} (J_D^{s_1}-J_D^{s_2})
+            \lesssim \frac{w'}B\sum_{v\in\mathcal V} k_X(v) k_Y(v).
+\]
+Here we require $s_1\gg_* l_1$ and the gap conditions of
+\eqref{eq:extendcost}, including that $l_2$ if finite is before
+the terminals and $\rho_2$ by gaps. With \emph{no} $P$ and the
+full graph, both terminals weighted, and no bond integration, we get
+\[
+ q_{s_1}-q_{s_2}
+   \lesssim \frac{q_{d}}{B}\sum_{v\in\mathcal V}G(v)^2,
+       \qquad d=r'\exp(-4(j')^\alpha).
+\]
+\item For additional holes $V=P_{<0}\cap\mathcal V$ in
+\eqref{eq:addcost}, where $\mathcal V$ is a bounded union of
+radial ranges outside $\Lambda_{r_{-20}}$ disjoint from $E$,
+\[
+ \E_P\int_{\rm bond}(J_D-J_{D-V})
+             \lesssim(w'/B)\mathcal B(\mathcal V).
+\]
+\item With no further restriction on $E$ than that it contain
+$\Lambda_r$,
+\[
+       \E_P\int_{\rm bond} J_D\le w_j(t)+\mathcal E .
+\]
+This last assertion holds also with a polynomially bounded
+nonnegative test of $P$ left in the expectation if on the
+right we keep $U_j(P)$ in the same expectation. For this
+version the test can involve the whole set $P$.
+\end{enumerate}
+\end{proposition}
+```
+
+## prop:narrow
+
+Proposition 12.1 · p. 42 · [narrow.tex L95](../Ising4D/proofs/narrow.tex#L95) · Candidate Z
+
+```tex
+\begin{proposition}\label{prop:narrow}
+In a narrow pair, writing $q=q_\infty(t)$,
+\begin{align}
+ w_j(t)&\lesssim 1/B,\qquad
+       |w_j(t)-g|\lesssim \eta/B,\label{eq:wnarrow}\\
+ q_{r_{-4}}(t)&=q(1+O(\eta)).\label{eq:qnarrow}
+\end{align}
+Consequently for every large $j$ and throughout \eqref{eq:window}
+\begin{equation}\label{eq:wupper}
+      w(j)\lesssim 1/b_j,\qquad w_j(t)\lesssim1/B,\qquad
+      q(j)\gtrsim 1/b_j .
+\end{equation}
+\end{proposition}
+```
+
+## lem:endpoint
+
+Lemma 13.1 · p. 42 · [endpoint.tex L26](../Ising4D/proofs/endpoint.tex#L26) · Candidate Z
+
+```tex
+\begin{lemma}\label{lem:endpoint}
+The following bounds hold uniformly, where a positive part of
+a signed measure is evaluated in total mass:
+\begin{align}
+ \big(\mathcal N_{ab}-h(a,b)\operatorname{Law}(Z-Z')\big)_+(\Z^4)
+          &=\mathcal E,\label{eq:plusend}\\
+ \big\|\mathcal N_{ab}-h(a,b)\operatorname{Law}(Z-Z')\big\|
+          &\lesssim\theta_j^2 .\label{eq:TVend}
+\end{align}
+\end{lemma}
+```
+
+## lem:detect
+
+Lemma 13.2 · p. 44 · [endpoint.tex L132](../Ising4D/proofs/endpoint.tex#L132) · Candidate Z
+
+```tex
+\begin{lemma}\label{lem:detect}
+For any fixed reductions of couplings and independent currents
+from the two specified roots, each with a weighted terminal
+and the usual full normaliser,
+\begin{equation}\label{eq:cutexc}
+  \cW(A_\infty\cap O)+
+        \cW((A_R\setminus A_\infty)\setminus O)
+                                    =\mathcal E .
+\end{equation}
+The same holds if the four cutoffs are changed, maintaining
+$m\ll_* l\ll_* M\ll_* R\ll_*\rho_2$ and the other conventions
+of \cref{sec:gap}.
+\end{lemma}
+```
+
+## thm:spinlimit
+
+Theorem 14.1 · p. 47 · [spatial.tex L4](../Ising4D/proofs/spatial.tex#L4) · Candidate Z
+
+```tex
+\begin{theorem}\label{thm:spinlimit}
+With $D_*$ from \eqref{eq:Dlimit} put $b_*=1/(4\pi^2D_*^2)$.
+For $\epsilon=1/100$ we have
+\begin{align}
+ G^\circ(x)&=\frac{1+O((\log\|x\|_2)^{-\epsilon})}
+                        {2\pi^2D_*\|x\|_2^2}
+                                      &&(\|x\|_2\longrightarrow\infty),
+                                                   \label{eq:Gcrit}\\
+ B&=b_* T(1+O(T^{-\epsilon})),&
+                b_j&=2 b_* j(1+O(j^{-\epsilon})).\label{eq:asB}
+\end{align}
+Furthermore, for each fixed $p\in\R^4$,
+\begin{equation}\label{eq:massfourier}
+ \frac{\widehat G(p/\sqrt\chi)}{\chi}\ \longrightarrow\
+                 \frac{1}{1+D_*\|p\|_2^2/2}.
+\end{equation}
+\end{theorem}
+```
+
+## thm:inbubble
+
+Theorem 16.1 · p. 54 · [flow.tex L143](../Ising4D/proofs/flow.tex#L143) · Candidate Z
+
+```tex
+\begin{theorem}\label{thm:inbubble}
+There exist $Q\in(0,\infty)$ and $\epsilon>0$ such that
+\begin{equation}\label{eq:inbubble}
+    Bg=\tfrac13+O(B^{-\epsilon}),\qquad
+    q_\infty=Q B^{-1/3}(1+O(B^{-\epsilon})).
+\end{equation}
+Also $q_n^\circ\sim Q(B_n^\circ)^{-1/3}$ as $n\to\infty$,
+and
+\begin{equation}\label{eq:chibubble}
+           t\chi(\beta_c-t)\sim (8Q)^{-1}B^{1/3}.
+\end{equation}
+\end{theorem}
+```
+
+## thm:main
+
+Theorem 17.1 · p. 55 · [thermal.tex L3](../Ising4D/proofs/thermal.tex#L3) · Candidate Z
+
+```tex
+\begin{theorem}\label{thm:main}
+Use the nearest-neighbour spin measure of \cref{sec:inputs} with
+unit coupling. With the constants of \eqref{eq:Dlimit},
+\cref{thm:spinlimit,thm:inbubble}, put
+\[
+       A=\frac{b_*^{1/3}}{8Q},\qquad
+       \xi_2^2=\frac1{8\chi}\sum_x\|x\|_2^2G(x).
+\]
+Then $0<A<\infty$ and, for some fixed $\epsilon>0$,
+\begin{align}
+ F'(t)&= A^{-1}T^{-1/3}(1+O(T^{-\epsilon})),\notag\\
+ \chi(\beta_c-t)&=A t^{-1}T^{1/3}(1+O(T^{-\epsilon})),\label{eq:susfinal}\\
+ \xi_2(\beta_c-t)&=\sqrt{D_*A/2}\ t^{-1/2}T^{1/6}
+                                 (1+O(T^{-\epsilon})).\notag
+\end{align}
+\end{theorem}
+```
+
+## thm:mass
+
+Theorem 18.1 · p. 56 · [mass.tex L25](../Ising4D/proofs/mass.tex#L25) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:mass}
+Uniformly for Euclidean unit vectors $v$,
+\begin{equation}\label{eq:mass}
+    \sqrt\chi\,m_\beta(v)
+           =\sqrt{2/D_*}+O(T^{-1/4}).
+\end{equation}
+Thus $\xi_{\rm exp}=1/m_\beta(e)$ and $\xi_2$ have ratio
+$1+O(T^{-1/4})$. In particular
+$\xi_{\rm exp}\sim\sqrt{D_*A/2}\,t^{-1/2}T^{1/6}$.
+
+For $R=\|x\|_2\to\infty$, uniformly when $0\le R^2/\chi\le C$
+for any fixed $C$, including the free critical limit, we have
+\begin{equation}\label{eq:crossover}
+    R^2 G(x)=
+      \int_0^\infty
+        \frac{\exp(-a R^2/\chi-1/(2D_*a))}{(2\pi D_*a)^2}\,\dd a
+       +O_C((\log R)^{-1/100}).
+\end{equation}
+\end{theorem}
+```
+
+## thm:energy
+
+Theorem 19.1 · p. 59 · [energy.tex L14](../Ising4D/proofs/energy.tex#L14) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:energy}
+For $r=|x|\to\infty$, $j=\log r$, $H=j^{1/100}$,
+uniformly when $T/2\ge j+300H$, and also at criticality,
+\begin{equation}\label{eq:energycov}
+ \Cov_\beta(E_e(0),E_f(x))
+     \sim 2 Q^2 (B_r^\circ)^{-2/3}\, G^\circ(x)^2 .
+\end{equation}
+In particular
+\begin{equation}\label{eq:specific}
+     c_V(\beta_c-t)\sim
+                 96\beta_c^2 Q^2 (b_* T)^{1/3}.
+\end{equation}
+\end{theorem}
+```
+
+## thm:fastmix
+
+Theorem A.1 · p. 61 · [transmission.tex L11](../Ising4D/supplements/transmission.tex#L11) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:fastmix}
+Use the setting of \cref{thm:gap}, writing
+$J=\log N$, $l=\log J$ and
+$\delta=\min\{\log(N/n),J/2\}$.
+For sufficiently large $J$, the condition $\delta\ge d J^\eta$
+can be relaxed to $\delta\ge C_2 l^4$, and the error in
+\eqref{eq:gap} can be replaced by
+\begin{equation}\label{eq:fastmix}
+               C\exp(-c\delta/l^3).
+\end{equation}
+The same improvement applies to the exterior root replacement
+and \cref{thm:nearmix}. The constants, including $C_2$, may
+depend on the fixed terminal, defect and root parameters.
+\end{theorem}
+```
+
+## thm:extension
+
+Theorem B.1 · p. 64 · [range.tex L33](../Ising4D/supplements/range.tex#L33) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:extension}
+For each such fixed interaction, with its own critical
+inverse temperature, \cref{thm:spinlimit,thm:inbubble,thm:main,thm:mass}
+hold with $8$ in the \emph{thermal} normalisation replaced by
+$J_\Sigma$. Specifically $q$ is the weighted average over
+bond directions described below, and
+$A=b_*^{1/3}/(J_\Sigma Q)$.
+The definition $\xi_2^2=(8\chi)^{-1}\sum_x\|x\|_2^2G(x)$
+is unchanged. For $E(x)=\tfrac12\sum_z J_z E_z(x)$,
+\[
+   \beta^2\partial_\beta\av{E(0)}_\beta
+       \sim \tfrac32 J_\Sigma^2 \beta_c^2 Q^2(b_*T)^{1/3}.
+\]
+All limiting constants may depend on the interaction.
+\end{theorem}
+```
+
+## thm:field
+
+Theorem C.1 · p. 68 · [field.tex L14](../Ising4D/supplements/field.tex#L14) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:field}
+Uniformly as $t\ge0$, $h>0$ tend to zero put
+$\ell=\log(1/(t+h^{2/3}))$. Then
+\begin{align}
+      h&\sim \frac{t}{A\ell^{1/3}}M(h)
+                            +\frac{1}{9 b_*\ell}M(h)^3,\label{eq:eos}\\
+      \frac1{\chi_h}&\sim\frac{t}{A\ell^{1/3}}
+                            +\frac{1}{3 b_*\ell}M(h)^2 .\label{eq:eosd}
+\end{align}
+In particular
+\begin{equation}\label{eq:magcritical}
+      M_{\beta_c}(h)\sim\big(6 b_* h\log(1/h)\big)^{1/3}.
+\end{equation}
+\end{theorem}
+```
+
+## thm:nonconstant
+
+Theorem C.2 · p. 69 · [field.tex L56](../Ising4D/supplements/field.tex#L56) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:nonconstant}
+Uniformly in \eqref{eq:fieldwindow} one has
+\begin{align}
+ \|\mathsf R+\mathsf P\operatorname{diag}(g\chi M^2)\mathsf R
+                                -\mathsf P\|_{\infty\to\infty}
+                  &\lesssim_{C_0}\eta, \label{eq:fieldoperator}\\
+       \|M-G(hf-g M^3/3)\|_\infty
+                  &\lesssim_{C_0} h\chi\eta .\label{eq:fieldcubic}
+\end{align}
+\end{theorem}
+```
+
+## lem:occupation
+
+Lemma C.3 · p. 75 · [field_boundary.tex L3](../Ising4D/supplements/field_boundary.tex#L3) · Candidate S
+
+```tex
+\begin{lemma}\label{lem:occupation}
+Under $\PP^{0*,\varnothing}$ write $C$ for the full cluster of $0$ in
+the sum. For $D=\{v:l\le |v|\le M\}$, $1\le l\le M$, put
+\[
+  N_D=\sum_{v\in D}G(v)\ind_{\{v\in C\}},\qquad
+  b_D=\sum_{v\in D}G(v)^2 .
+\]
+Then $\E N_D=b_D$ and $\Var N_D\le C_0 b_D$, uniformly in the annulus.
+\end{lemma}
+```
+
+## thm:fieldcov
+
+Theorem D.1 · p. 78 · [field_covariance.tex L12](../Ising4D/supplements/field_covariance.tex#L12) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:fieldcov}
+As $(t,h)\to(0,0)$ with $t,h\ge0$ and $t+h>0$,
+\begin{align}
+  \frac{\widehat\tau_h(p/\sqrt{\chi_h})}{\chi_h}
+       &\longrightarrow \frac{1}{1+D_*\|p\|_2^2/2}
+                       \qquad(p\in\R^4), \label{eq:fieldwave}\\
+  R^2\tau_h(x)&=K_{R^2/\chi_h}(e)+o(1),
+                \qquad R=\|x\|_2\to\infty,\quad R^2/\chi_h\le C .
+                                                    \label{eq:fieldcross}
+\end{align}
+The first convergence is uniform on compact sets of $p$.
+In particular, for any such sequence the densities obtained
+by putting the masses $\tau_h(x)/\chi_h$ uniformly in unit
+lattice cells and scaling positions by $1/\sqrt{\chi_h}$
+converge to $K_1$ in $L^1(\R^4)$.
+\end{theorem}
+```
+
+## thm:pde
+
+Theorem E.1 · p. 80 · [pde.tex L32](../Ising4D/supplements/pde.tex#L32) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:pde}
+The functions $u_L$ converge uniformly on $\R^4$ to the
+unique bounded continuous solution tending to zero at infinity
+of
+\begin{align}
+  u=K_s*(f-u^3/9),\qquad 0\le u\le K_s*f ,\label{eq:integralPDE}
+\end{align}
+with $K_s$ of \eqref{eq:kernel}. Thus in distributions
+\[
+    -\frac{D_*}{2}\Delta u+s u+\frac{u^3}9=f .
+\]
+Moreover
+\begin{equation}\label{eq:nonlinpressure}
+  \lim_{L\to\infty}\frac1{J_L}
+    \log\av{\exp\left(\sum_x h_L(x)\sigma_x\right)}_{\beta,0}
+   =\sup_{w\in C_c^\infty(\R^4;\R)}
+                   \left(\int f w-{\cal I}_s(w)\right).
+\end{equation}
+For $s>0$, if $\tau_L$ denotes the spin covariance at fields
+$h_L$ and $a$ is a bounded uniformly continuous real test,
+the functions
+\begin{equation}\label{eq:pdeCov}
+        v\longmapsto \frac1{L^2}\sum_y
+             \tau_L(\lfloor Lv\rfloor,y)a(y/L)
+\end{equation}
+converge uniformly to the unique bounded solution
+$w=K_s*(a-u^2w/3)$.
+\end{theorem}
+```
+
+## cor:moderate
+
+Corollary E.2 · p. 82 · [pde.tex L241](../Ising4D/supplements/pde.tex#L241) · Candidate S
+
+```tex
+\begin{corollary}\label{cor:moderate}
+Suppose $f$ is as above and nonzero. Set
+\[
+  Y_L=\frac{1}{L^3\sqrt{J_L}}\sum_x f(x/L)\sigma_x .
+\]
+Under the zero-field measures, $Y_L$ satisfies a large
+deviation principle on $\R$ with speed $J_L$ and good
+rate function
+\begin{equation}\label{eq:ratefn}
+          I_f(y)=\sup_{a\in\R}\big(ay-\mathcal J(|a|)\big).
+\end{equation}
+\end{corollary}
+```
+
+## thm:four
+
+Theorem F.1 · p. 83 · [quartic.tex L14](../Ising4D/supplements/quartic.tex#L14) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:four}
+For some $\epsilon>0$, uniformly over the four sites
+as $L\to\infty$, one has
+\begin{equation}\label{eq:fourupper}
+   I^\circ(\mathbf x)
+       \le \frac{1+C(\log L)^{-\epsilon}}{3 B_L^\circ}
+                         \mathcal T(\mathbf x).
+\end{equation}
+If $D\le L\exp((\log L)^{1/100})$ and $D\le C_0\sqrt\chi$, then
+\begin{equation}\label{eq:fourlower}
+   I_\beta(\mathbf x)
+       =\frac{1+O_{C_0}((\log L)^{-\epsilon})}{3 B_L^\circ}
+                         \mathcal T_\beta(\mathbf x)
+\end{equation}
+uniformly up to and including criticality. If
+$T/2\ge\log L+400(\log L)^{1/100}$ the tree sum on
+the right can also be evaluated at criticality.
+Here we use the same notation for $I_\beta$ as for $I^\circ$.
+\end{theorem}
+```
+
+## thm:visitcorrection
+
+Theorem G.1 · p. 86 · [palm_normalisation.tex L20](../Ising4D/supplements/palm_normalisation.tex#L20) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:visitcorrection}
+At criticality, and also for $d=|v|\to\infty$ with
+$d/\sqrt\chi\to0$, we have
+\begin{equation}\label{eq:visitcorr}
+   \frac{m(v)}{G(v)}
+       =2-\frac{\zeta(3)}{3(\log d)^2}(1+o(1)).
+\end{equation}
+Use circles on both functions at criticality. There is a
+constant $C_m\in(0,\infty)$ such that
+\begin{align}
+ B_R^\circ-\overline B_R^\circ
+      &= C_m-\frac{2b_*\zeta(3)}{3\log R}
+                                       +o((\log R)^{-1}),\label{eq:constpalm}\\
+ B-\overline B&= C_m-\frac{4b_*\zeta(3)}{3 T}+o(T^{-1}).
+                                          \label{eq:constpalm2}
+\end{align}
+\end{theorem}
+```
+
+## cor:palmB
+
+Corollary G.2 · p. 86 · [palm_normalisation.tex L38](../Ising4D/supplements/palm_normalisation.tex#L38) · Candidate S
+
+```tex
+\begin{corollary}\label{cor:palmB}
+In \cref{prop:annular,thm:intersections} all the barred
+bubbles may be replaced by ordinary bubbles. In particular
+for independent $K,K'$ of law $\mu_0$ we have
+\[
+   \frac{|K\cap K'|}{2B}\ \Longrightarrow\ \operatorname{Gamma}(2,1),
+   \qquad 2B\E\frac1{|K\cap K'|}\ \longrightarrow\ 1 .
+\]
+\end{corollary}
+```
+
+## thm:blocks
+
+Theorem H.1 · p. 92 · [blocks.tex L23](../Ising4D/supplements/blocks.tex#L23) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:blocks}
+With an absolute $C_0$ and $\eta=J^{-1/2}$, for $k\ge2$
+the cumulant tensor satisfies
+\begin{equation}\label{eq:blocks}
+ \frac{1}{(2k)!}\sum_{x_1,\ldots,x_{2k}}
+   |\kappa_{2k,D}(x_1,\ldots,x_{2k})|
+   \prod_{j=1}^{2k}|f_{x_j}|
+       \le \frac{1}{k}\big(C_0\eta\|f\|_{[L]}^2\big)^k .
+\end{equation}
+In particular $R_D$ extends analytically to
+$C_0\eta\|f\|_{[L]}^2<1$ in the complex completion. For
+$C_0\eta\|f\|_{[L]}^2\le1/2$,
+\[
+    |R_D(f)-\kappa_{4,D}[f^4]/4!|
+                          \le C J^{-3/2}\|f\|_{[L]}^6.
+\]
+This bound holds also for the sum of the absolute
+Taylor terms of the remainder, and for the sum of their
+absolute variations under coordinatewise monotone
+increases of couplings.
+
+For the full model up to and including criticality,
+and fields of support diameter at most $L e^{H/4}$
+and at most $C_1\sqrt\chi$,
+there is an $\epsilon>0$ such that
+\begin{equation}\label{eq:quartblock}
+ \frac{\kappa_{4,\beta}[f^4]}{4!}
+       =-\frac1{36 B_L^\circ}\sum_z ((G_\beta f)(z))^4
+                   +O_{C_1}(J^{-1-\epsilon})\|f\|_{[L]}^4 .
+\end{equation}
+The error bound applies to the corresponding absolute
+tensor difference. When $T/2\ge J+500H$ the same statement
+holds with $G^\circ$ on the right.
+\end{theorem}
+```
+
+## cor:continuumfour
+
+Corollary H.2 · p. 93 · [blocks.tex L148](../Ising4D/supplements/blocks.tex#L148) · Candidate S
+
+```tex
+\begin{corollary}\label{cor:continuumfour}
+For bounded continuous $f$ with compact support on $\R^4$
+let
+\[
+        X_L(f)=L^{-3}\sum_x f(x/L)\sigma_x .
+\]
+Suppose
+$L\to\infty$ and $L^2/\chi\to s\in[0,\infty)$, including
+the critical model. Then
+\begin{align}
+ \E X_L(f)^2 &\longrightarrow
+              \int_{\R^4}f(v)(K_s*f)(v)\,\dd v, \label{eq:continuumtwo}\\
+ (\log L)\kappa_4(X_L(f))&\longrightarrow
+           -\frac{1}{3 b_*}\int_{\R^4}(K_s*f)(v)^4\,\dd v .
+                                                   \label{eq:continuumfour}
+\end{align}
+The same limits hold multilinearly for distinct tests.
+In particular for any fixed family of real tests the
+joint law approaches the Gaussian with this covariance,
+and the limits describe its first fourth-cumulant correction.
+\end{corollary}
+```
+
+## thm:lattice
+
+Theorem I.1 · p. 94 · [lattice.tex L25](../Ising4D/supplements/lattice.tex#L25) · Candidate S
+
+```tex
+\begin{theorem}\label{thm:lattice}
+For all sufficiently large $L$, $1\le n\le j^{b/10}$, one has
+$c I_n\le\Sigma\le C\sqrt n I_n$. Uniformly for $y\in\mathcal Y$
+with $z=\Sigma^{-1/2}y$ and $\|z\|\le j^{b/4}$,
+\begin{equation}\label{eq:lattice}
+ \log\frac{p_L(y)}{\varphi_\Sigma(y)}
+    =\frac1{4!}\E_Z\mathcal K_4\big[(\Sigma^{-1/2}(z+iZ))^4\big]
+                         +O(j^{-5/4}),
+ \qquad Z\sim\mathcal N(0,I_n).
+\end{equation}
+The left side has a smooth interpolation on the indicated real ball
+in $z$, for which the error and its derivatives of every fixed order
+$k$ in unit directions are bounded by $C_k j^{-5/4}$.
+Also $\PP(\|\Sigma^{-1/2}X\|>j^{b/4})\le
+\exp(-c j^{2b/5})$. The constants are independent of the positions
+of the chosen blocks.
+\end{theorem}
+```
+
+## prop:product
+
+Proposition J.1 · p. 100 · [contacts.tex L146](../Ising4D/higher/contacts.tex#L146) · Candidate H
+
+```tex
+\begin{proposition}\label{prop:product}
+Let $\mathcal V$ denote the total mass of this prescription,
+including the indicated integrations. If $b$ is the number of
+ordinary bonds and $f$ the number of integrated bonds, then
+\begin{equation}\label{eq:network}
+       \mathcal V=q^b(g/2)^f
+            \left[\mathcal G+O(Hg)\mathcal P_0\right] .
+\end{equation}
+The constants can depend on the number of factors and on $A$.
+\end{proposition}
+```
+
+## lem:mixbond
+
+Lemma K.1 · p. 107 · [mixed.tex L32](../Ising4D/higher/mixed.tex#L32) · Candidate H
+
+```tex
+\begin{lemma}\label{lem:mixbond}
+For two distinct sites $c,d$ in a finite graph, including
+the case where $cd$ is a bond of strength zero,
+\begin{align}
+ \partial_{J_{cd}} J_D(ax,by)
+   &= \mathscr T_D(ac,dx,by)+\mathscr T_D(ad,cx,by)
+      \notag\\
+   &\quad+\mathscr T_D(bc,dy,ax)+\mathscr T_D(bd,cy,ax)
+      \notag\\
+   &\quad-2\sum_{K,L}\mathscr J_D^{ax,by}(K,L)
+                            D_D(K,L;c,d).\label{eq:mixbond}
+\end{align}
+We allow coincident labels between or within pairs.
+\end{lemma}
+```
+
+## prop:twosums
+
+Proposition K.2 · p. 108 · [mixed.tex L136](../Ising4D/higher/mixed.tex#L136) · Candidate H
+
+```tex
+\begin{proposition}\label{prop:twosums}
+With the error convention of \cref{sec:networks},
+\begin{align}
+ \sum_{K,L}\mathscr J^{0*,e*}(K,L)D(K,L;h^*,h^*)
+    &=2qg^2\left[T_3+O_{\log}(g\chi)\right],
+                                            \label{eq:mixstar}\\
+ \sum_{u,K,L}\mathscr J^{0*,e*}(K,L)D(K,L;u,u+f)
+    &=2q^2g^2\left[T_5+O_{\log}(g\chi)\right].
+                                            \label{eq:mixpair}
+\end{align}
+The difference with no subscript denotes the full graph.
+\end{proposition}
+```
+
+## prop:cancel
+
+Proposition L.1 · p. 110 · [survival.tex L24](../Ising4D/higher/survival.tex#L24) · Candidate H
+
+```tex
+\begin{proposition}\label{prop:cancel}
+For every two coordinate unit vectors $e,f$,
+\begin{align}
+ \left|\E_W Z(K) m_K(e)\right|&\le O_{\log}(qg^3),
+                                                \label{eq:centercharge}\\
+ \E_W m_K(e)m_K(X+f)&=q^2\left[1+O_{\log}(g^2)\right].
+                                                \label{eq:twoendcancel}
+\end{align}
+\end{proposition}
+```
+
+## thm:dotflow
+
+Theorem M.1 · p. 113 · [derivative.tex L7](../Ising4D/higher/derivative.tex#L7) · Candidate H
+
+```tex
+\begin{theorem}\label{thm:dotflow}
+For $N=\log\chi$, $q=q_\infty$ and $B=B_\infty$,
+\begin{align}
+     \dot g&=-3b_*g^2+O_{\log}(g^3),&
+     \dot q/q&=-b_*g+O_{\log}(g^2),\label{eq:dotflow}\\
+     \dot B&=b_*+O_{\log}(g),&
+     \dot D&=O_{\log}(g^2).\label{eq:dotspace}
+\end{align}
+Consequently as $t\downarrow0$,
+\begin{align}
+ D&=D_*+O_{\log}(1/N),&
+ B&=b_*N+O_{\log}(1),\notag\\
+ g&=\frac{1}{3 b_* N}+O_{\log}(N^{-2}),&
+ q&=Q(b_* N)^{-1/3}\left(1+O_{\log}(1/N)\right).
+                                                   \label{eq:secondrate}
+\end{align}
+In \cref{thm:main} the relative errors may be taken
+to be $O((\log T)^C/T)$ for some fixed finite $C$.
+\end{theorem}
+```
