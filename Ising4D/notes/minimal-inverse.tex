@@ -1,0 +1,272 @@
+% Alternative proof for an inverse-only version of Section 8.
+% Use instead of proofs/laplace and proofs/inverse after eq:roughXs.
+% This file shares labels with those proofs and must not be input alongside them.
+% It supplies g = O(1/B) and the local inverse moment with some kappa > 0.
+% If used alone, omit the Gamma and annular assertions and their corollaries.
+% The comparisons in notes/visit-comparison use only the local inverse
+% estimate here. Their corollaries about transforms require the omitted law.
+\subsection{An inverse moment from just two intersection moments}
+
+Here is a shorter route to the inverse bound used in the scale
+calculation. It bypasses the distributional limit and the counting
+of merger histories. One mark in a distant shell allows us to
+see the intersection from \emph{two} disjoint balls of large
+expected count. This forces enough variation in the count for
+a strict gain in Jensen's inequality. A second use of marking
+turns that gain into a probability of a hit in a thin annulus.
+
+\begin{proposition}\label{prop:palmminimal}
+For independent $K,K'$ of law $\mu_0$, write
+$X_R=|K\cap K'\cap\Lambda_R|$.
+There are constants $C<\infty$ and $1<d_0<2$ such that
+\begin{equation}\label{eq:palmminimaltail}
+     \PP(X_R\le u)\le C (u/B_R)^{d_0}
+             \qquad(1\le R\le\infty,\ u\ge1).
+\end{equation}
+For fixed $0<\delta<1$ take four independent full-lattice
+currents from $p$ with weighted terminals or admissible terminals
+of \cref{thm:nearmix}, centred at $p$, at scale $s\le\rho$.
+Point terminals have distance at least $s$ and tilts satisfy
+$\|\lambda\|_2 s\le C_0$ with fixed terminal parameters.
+Pair the currents into two sums. Let $Y$ count common sites
+of the two components of $p$ in $p+\Lambda_R$ using paths only
+inside $p+\Lambda_{s^\delta}$, $1\le R\le s^\delta$.
+The same bound holds for $Y$ with a constant also depending
+on $\delta$ and those parameters. In particular, for
+$0<\kappa<d_0-1$ and $R=s^\delta$,
+\begin{equation}\label{eq:localinverse}
+               \E Y^{-1-\kappa}\lesssim B_s^{-1-\kappa}.
+\end{equation}
+No normalized current law on a deleted domain occurs in these bounds.
+\end{proposition}
+
+\begin{proof}
+We give all arguments up to radius $\rho$, then remove the
+cutoff. Write $H=K\cap K'$ and
+\[
+ a_R=\E X_R=4\overline B_R,\qquad
+ X_L(p)=|H\cap(p+\Lambda_L)|.
+\]
+For finite $R$ this notation includes $X_R=X_R(0)$.
+By \eqref{eq:meanmeet},
+\[
+ B_R\le a_R\le4B_R,\qquad
+ B_R-B_L\le a_R-a_L\le4(B_R-B_L)
+                  \qquad (0\le L<R).
+\]
+Thus $a_{2R}-a_R=O(1)$, and the same bound applies to
+overshoots of prescribed levels. Also $a_R\to\infty$ as
+$R\to\infty$ in this range by \cref{lem:hardy} and
+\eqref{eq:bcompare}. If $a_L\le(1-c_1)a_r$ for fixed
+$c_1>0$, then $L\le r^{1-c_2}$ as $r\to\infty$ for some
+$c_2>0$, by \eqref{eq:slide}. Indeed $r\ge 2L$ eventually,
+and $c_1 a_r\lesssim B_L\log(r/L)/\log L$ for $L\ge2$.
+
+We only use \eqref{eq:pathmu} through the bound
+\begin{equation}\label{eq:palmsecondpath}
+ \PP(p,q\in H)\lesssim
+   G(p)^2G(q)^2+G(p)^2G(p-q)^2+G(q)^2G(p-q)^2 .
+\end{equation}
+This follows by squaring the three-point estimate, including
+repeated sites. Summing gives $\E X_R^2\le C a_R^2$.
+
+\paragraph{Separation of the observations.}
+Take $L\le r^{1-c_2}$, $1\le L<r<R\le\rho$ and let
+$A=\{p:r<|p|\le R\}$, $Z_A=|H\cap A|$. The joint law satisfies
+\begin{equation}\label{eq:separatedpalm}
+  \mathcal L(X_L,Z_A)=\mathcal L(X_L)\otimes\mathcal L(Z_A)
+                            +O_{\rm TV}((\log r)^{-2}).
+\end{equation}
+The error is uniform over bounded joint tests of norm at
+most one. It may depend on $c_2$. Indeed let $0<h<c_2/4$,
+$l=\lfloor r^{1-2h}\rfloor$, $m=\lfloor r^{1-h}\rfloor$.
+Localize the inner count to paths in $\Lambda_l$ by
+\cref{cor:detnear}, at cost
+$O(L(l)^2((2+L)/l)^{1/2}+l^2/\chi)=O(r^{-c})$
+in probability, discarding endpoints within $4l$.
+Here $L(\cdot)$ is the logarithmic factor of \cref{sec:crossings}.
+In each pair test exterior membership by a path to radius $m$
+at radii at least $m$. This counts all true memberships.
+Conditionally on the whole root component the complementary
+pair is sourceless on a common graph, since the two currents
+share their root. Any false membership requires a crossing
+from $m$ to $r$ there, at cost
+$O(L(m)L(r)(m/r)^2)=O(r^{-c})$ by \cref{lem:neutral}.
+Both errors concern any discrepancy in a whole count.
+For the two localized tests use \eqref{eq:bettercov}
+on the four independent currents with cutoffs $l,\lfloor m/2\rfloor$.
+Their log gap is at least $(h/2)\log r$ for large $r$ and
+$\lfloor m/2\rfloor\le\rho_2$. Restoring all marginals gives
+\eqref{eq:separatedpalm}.
+
+For an annulus of positive mean define expectation with a mark
+$p\in A$ by
+\[
+     \E_A F(H,p)=\frac{\E\sum_{p\in H\cap A}F(H,p)}{\E Z_A}.
+\]
+Translation invariance of the unrooted measure $\mu\otimes\mu$
+and $A=-A$ give the exact identity
+\[
+      \E_A F(H,p)=\E_A F(H-p,-p).
+\]
+Indeed the original mass requires the visits of both sets
+to zero and to $p$, interchanged after translation. This
+also proves the identity for tests of the full intersection
+since both rooted masses are finite. If $\E Z_A\ge c_3a_R$
+for fixed $c_3>0$, it follows that uniformly for $|f|\le1$,
+\begin{equation}\label{eq:palmseparatedmark}
+ \E_A f(X_L(p))=\E_A f(X_L)
+       =\frac{\E[Z_A f(X_L)]}{\E Z_A}
+       =\E f(X_L)+o(1) .
+\end{equation}
+To justify the last step, cap $Z_A/a_R$ at $M'$ before
+\eqref{eq:separatedpalm}. The error is at most
+$C_{c_3}(M'(\log r)^{-2}+1/M')$ by the second moment.
+First let $r$ tend to infinity, then $M'$.
+
+\paragraph{A strict Jensen bound.}
+Set $U_R=X_R/a_R$. We claim that for some fixed
+$0<\eta<1$ and $0<\nu<1/4$,
+\begin{equation}\label{eq:palmjensen}
+      \E\phi(U_R)\ge 1+\nu,\qquad
+          \phi(x)=(\eta+x)^{-1},
+\end{equation}
+for all sufficiently large $R\le\rho$.
+Choose $L,r$ at the first crossings of $3a_R/4,7a_R/8$
+respectively. Take the annulus $A=\{r<|p|\le R/2\}$.
+Then $\E Z_A=(1/8+o(1))a_R$, and $r/L\to\infty$ with a
+fixed power gap. In \eqref{eq:palmseparatedmark} the upper
+radius is $R/2$, with $a_{R/2}=a_R+O(1)$.
+For $p\in A$ the balls $\Lambda_L$ and $p+\Lambda_L$
+are disjoint and contained in $\Lambda_R$. Thus for fixed
+large $M$,
+\begin{align*}
+ \E_A\min(U_R,2M)
+    &\ge 2\E_A\min(X_L/a_R,M)\\
+    &= 2\E\min(X_L/a_R,M)+o(1)
+      \ \ge\ 3/2-C/M-o(1).
+\end{align*}
+The first step used the mark symmetry, and the last used
+$\E X_L^2\le C a_L^2$. Fix $M$ so the left side is at
+least $4/3$ for large $R$. For $F(x)=(\min(x,2M)-1)_+$,
+Cauchy--Schwarz now gives
+\[
+  1/3\le \E_A F(U_R)
+         \le \frac{(\E Z_A^2)^{1/2}}{\E Z_A}
+                       (\E F(U_R)^2)^{1/2}
+         \le C(\E F(U_R)^2)^{1/2}.
+\]
+Consequently $\E F(U_R)^2\ge c_4>0$ uniformly.
+For $0<\eta\le1$ the tangent remainder satisfies
+\[
+ \phi(x)-\phi(1)-\phi'(1)(x-1)
+       =\frac{(x-1)^2}{(\eta+x)(1+\eta)^2}
+       \ \ge\ \frac{F(x)^2}{4(2M+1)}
+                      \qquad(x\ge0),
+\]
+using monotonicity above $2M$. Since $\E U_R=1$, choosing
+$\eta$ small proves \eqref{eq:palmjensen}. A fixed positive
+gain matters here.
+
+\paragraph{A hit in an annulus.}
+Take $0<\theta<1/8$ small and fixed. Now
+$A=\{r<|p|\le R\}$ with $a_r=(1-\theta)a_R+O(1)$,
+and $L$ is the first crossing of $(1-2\theta)a_R$.
+The power gap required in \eqref{eq:palmseparatedmark}
+holds, with constants depending on $\theta$. Write
+\[
+     W_p=|\{q\in H\cap A:|q-p|>L\}|.
+\]
+Every pair counted in $\E Z_A\cdot \E_A W_p$ has all
+three distances between $0,p,q$ in $(L,2R]$.
+Summing \eqref{eq:palmsecondpath} by the two free increments
+of each product gives
+\[
+      \E Z_A\cdot \E_A W_p
+        \lesssim (B_{2R}-B_L)^2
+        \lesssim \theta^2 a_R^2
+\]
+with an absolute constant for sufficiently large $R$ at fixed
+$\theta$. Thus $\E_A W_p/a_R\lesssim\theta$.
+Since $Z_A\le X_L(p)+W_p$, the decreasing function $\phi$,
+of Lipschitz constant $\eta^{-2}$, satisfies
+\begin{align*}
+   \E_A\phi(Z_A/a_R)
+    &\ge \E_A\phi(X_L(p)/a_R)-C\theta/\eta^2\\
+    &\ge \E\phi(X_L/a_L)-C\theta/\eta^2-o(1)
+     \ \ge\ 1+\nu-C\theta/\eta^2-o(1).
+\end{align*}
+Here the second line uses \eqref{eq:palmseparatedmark} and
+$a_L\le a_R$. There is no inverse moment assumption.
+For $u\ge0$,
+\[
+ \PP(Z_A>u)
+      \ge \E\frac{Z_A}{\eta a_R+Z_A}-\frac{u}{\eta a_R}
+      =\frac{\E Z_A}{a_R}\,\E_A\phi(Z_A/a_R)-\frac{u}{\eta a_R}.
+\]
+First fix $\theta$ small enough that $C\theta/\eta^2\le\nu/8$.
+As $\E Z_A/a_R=\theta+O(1/a_R)$, for sufficiently large
+$R\le\rho$ we obtain
+\begin{equation}\label{eq:palmshellgain}
+ \PP(Z_A>u)\ge (1+\nu/2)\theta
+       \qquad (0\le u\le c_5 a_R),\qquad
+                 c_5=\eta\theta\nu/8.
+\end{equation}
+All applications of \eqref{eq:palmseparatedmark} have a
+denominator bounded below by a fixed multiple of $a_R$.
+
+\paragraph{Iteration without conditioning.}
+Let $D>1$ satisfy $D^{-1}=1-(1+\nu/8)\theta$.
+Use first crossings $R_i,r_i$ of $D^i,(1-\theta)D^i$
+respectively, up to an arbitrary cutoff $R\le\rho$.
+For large $i$ the difference of the levels for $r_i$ and
+$R_{i-1}$ is $\nu\theta D^i/8$. In particular
+$R_{i-1}\le r_i^{1-c}$ and $\log r_i\gtrsim D^i$ by
+\eqref{eq:mms}. If $X_{R_i}\le u$, then both
+$X_{R_{i-1}}\le u$ and $X_{R_i}-X_{r_i}\le u$.
+By \eqref{eq:separatedpalm} and \eqref{eq:palmshellgain},
+for $1\le u\le c_5 D^i$,
+\[
+  \PP(X_{R_i}\le u)
+        \le \big(1-(1+\nu/2)\theta\big)\,
+                    \PP(X_{R_{i-1}}\le u)+C D^{-2i}.
+\]
+The error is additive and has not been divided by the preceding
+probability. Choose $1<d_0<2$ so close to one that
+$D^{d_0}(1-(1+\nu/2)\theta)<1$. Multiply the last display
+by $D^{i d_0}$ and start at the larger of a fixed initial
+index and $\lceil\log_D(u/c_5)\rceil$, using the trivial
+bound there. The initial scaled bound is $O(u^{d_0})$
+and the scaled errors are summable. At the last level
+$R_J\le R$, $D^J\asymp a_R$. This proves
+\eqref{eq:palmminimaltail} since $X_R\ge X_{R_J}$.
+If the initial index exceeds $J$ or no large level occurs,
+enlarge the constant. For $R>\rho$ use $X_R\ge X_\rho$
+and $B_R\le B\lesssim B_\rho$ by \eqref{eq:bcompare}.
+
+\paragraph{Changing terminals and restricting paths.}
+Translate $p$ to zero. Compare the four edge restrictions
+in $\Lambda_{\lfloor s^\delta\rfloor}$ to the weighted arms
+by \eqref{eq:betterend} with cutoffs
+$\lfloor s^\delta\rfloor,\lfloor s\rfloor$.
+The log gap is a fixed fraction of $\log s$, so the cost
+is $O((\log s)^{-2})$. For weighted arms $Y$ is at least
+$X_{\lfloor\sqrt R\rfloor}$ except with probability
+$O(L(R)^2 R^{-1/4}+R^2/\chi)$ by \cref{cor:detnear}
+in $\Lambda_R$, including endpoints within $4R$.
+Here $R^2/\chi\lesssim s^{-2(1-\delta)}$.
+For large $R$, $B_{\lfloor\sqrt R\rfloor}\asymp B_R$
+by \eqref{eq:slide}, and $B_R\lesssim\log(2+R)$.
+Both errors are $O(B_R^{-d_0})$. This proves the tail for $Y$,
+including bounded radii by increasing $C$. Since $Y\ge1$,
+dyadic summation below $B_R$ gives
+$\E Y^{-1-\kappa}\lesssim B_R^{-1-\kappa}$
+whenever $1+\kappa<d_0$. At $R=s^\delta$ use
+$B_s\asymp_\delta B_R$ by \eqref{eq:slide}.
+\end{proof}
+
+In particular the one-sided mass bound
+$g\le \E(1/X_\infty)$ in \eqref{eq:pairedvisits}
+gives $g\lesssim 1/B$ already from \eqref{eq:palmminimaltail}.
+The sharper asymptotic prefactor still uses the limiting law. The tail bound concerns counts including the
+root. A count on an annulus alone can vanish.

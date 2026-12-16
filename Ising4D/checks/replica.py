@@ -121,6 +121,69 @@ def fixed_total(m):
         stats['strict squared inequalities'] += l*l < sum(x*x for x in r)
 
 
+def six_site_injection():
+    """A meeting of the source colours need not be a supplemented meeting.
+
+    Check the fixed-total injection using explicit labelled units.  This
+    check retains the colours, not only their support statistics.
+    """
+    units = (0, 1, 1, 2, 2, 3, 3, 4)
+    ends = [boundary((v, v+1)) for v in units]
+    goal = boundary((4, 5))
+    src = [0]
+    for pair in ends:
+        src += [x ^ pair for x in src]
+
+    @cache
+    def cluster(mask, root):
+        c = 1 << root
+        while True:
+            old = c
+            for i, bond in enumerate(ends):
+                if (mask >> i) & 1 and c & bond:
+                    c |= bond
+            if old == c:
+                return c
+
+    @cache
+    def toggle(mask, occupied):
+        allowed = sum(1 << i for i, e in enumerate(ends)
+                      if mask & (1 << i) and not (occupied & e))
+        # A subset with the right boundary suffices.
+        return next(t for t, b in enumerate(src) if b == goal and not (t & ~allowed))
+
+    image = set()
+    disconnected = set()
+    counterexample = False
+    for colours in product(V, repeat=len(units)):
+        masks = [0]*4
+        for j, colour in enumerate(colours):
+            masks[colour] |= 1 << j
+        if [src[m] for m in masks] != [boundary((0, 1)), 0, goal, 0]:
+            continue
+        red, green, blue, yellow = masks
+        k = cluster(red | green, 0)
+        if cluster(red | blue, 0) & (1 << 4):
+            if not k & cluster(blue | yellow, 4):
+                counterexample = True
+                stats['path meetings without supplemented meeting'] += 1
+        else:
+            disconnected.add(tuple(masks))
+        if k & cluster(blue, 4):
+            continue
+        t = toggle(green | blue, k)
+        out = red, blue ^ t, green ^ t, yellow
+        k2 = cluster(out[0] | out[2], 0)
+        assert k == k2 and not (k2 & (1 << 4))
+        t2 = toggle(out[1] | out[2], k2)
+        assert [out[0], out[2] ^ t2, out[1] ^ t2, out[3]] == masks
+        assert out not in image
+        image.add(out)
+    assert counterexample and image and image <= disconnected
+    stats['path injection image'] = len(image)
+    stats['path disconnected allocations'] = len(disconnected)
+
+
 def positive_surd(a, b):
     """Exact test for a + b sqrt(3) >= 0, for rational a,b."""
     if b >= 0:
@@ -200,6 +263,7 @@ if __name__ == '__main__':
     for total in product(range(3), repeat=len(EDGES)):
         if sum(total) <= 6:
             fixed_total(total)
+    six_site_injection()
     for ratio in ((1, 1), (11, 10), (5, 4), (3, 2), (3, 1)):
         cycle(*ratio)
     assert stats['with unequal intersection sizes'] > 0

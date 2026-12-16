@@ -20,38 +20,41 @@ This index lists candidate statements and individually audited results. See the 
 | Z | Proposition 8.1 | 27 | [`prop:visitbounds`](#propvisitbounds) | [replica.tex L28](../Ising4D/proofs/replica.tex#L28) |
 | Z | Lemma 8.2 | 28 | [`lem:colourcount`](#lemcolourcount) | [replica.tex L41](../Ising4D/proofs/replica.tex#L41) |
 | Z | Theorem 8.3 | 30 | [`thm:intersections`](#thmintersections) | [palm.tex L53](../Ising4D/proofs/palm.tex#L53) |
-| Z | Proposition 8.4 | 30 | [`prop:annular`](#propannular) | [palm.tex L82](../Ising4D/proofs/palm.tex#L82) |
-| Z | Corollary 8.5 | 34 | [`lem:invlocal`](#leminvlocal) | [palm.tex L405](../Ising4D/proofs/palm.tex#L405) |
-| Z | Lemma 9.1 | 36 | [`lem:tempTV`](#lemtempTV) | [gap.tex L88](../Ising4D/proofs/gap.tex#L88) |
-| Z | Lemma 10.1 | 41 | [`lem:sandwich`](#lemsandwich) | [charges.tex L271](../Ising4D/proofs/charges.tex#L271) |
-| Z | Proposition 11.1 | 42 | [`prop:price`](#propprice) | [comparison.tex L40](../Ising4D/proofs/comparison.tex#L40) |
-| Z | Proposition 12.1 | 47 | [`prop:narrow`](#propnarrow) | [narrow.tex L95](../Ising4D/proofs/narrow.tex#L95) |
-| Z | Lemma 13.1 | 48 | [`lem:endpoint`](#lemendpoint) | [endpoint.tex L26](../Ising4D/proofs/endpoint.tex#L26) |
-| Z | Lemma 13.2 | 49 | [`lem:detect`](#lemdetect) | [endpoint.tex L132](../Ising4D/proofs/endpoint.tex#L132) |
-| Z | Theorem 14.1 | 52 | [`thm:spinlimit`](#thmspinlimit) | [spatial.tex L4](../Ising4D/proofs/spatial.tex#L4) |
-| Z | Theorem 16.1 | 59 | [`thm:inbubble`](#thminbubble) | [flow.tex L143](../Ising4D/proofs/flow.tex#L143) |
-| Z | Theorem 17.1 | 61 | [`thm:main`](#thmmain) | [thermal.tex L3](../Ising4D/proofs/thermal.tex#L3) |
-| S | Theorem 18.1 | 61 | [`thm:mass`](#thmmass) | [mass.tex L25](../Ising4D/proofs/mass.tex#L25) |
-| S | Theorem 19.1 | 64 | [`thm:energy`](#thmenergy) | [energy.tex L14](../Ising4D/proofs/energy.tex#L14) |
-| S | Theorem A.1 | 66 | [`thm:fastmix`](#thmfastmix) | [transmission.tex L11](../Ising4D/supplements/transmission.tex#L11) |
-| S | Theorem B.1 | 69 | [`thm:extension`](#thmextension) | [range.tex L33](../Ising4D/supplements/range.tex#L33) |
-| S | Theorem C.1 | 73 | [`thm:field`](#thmfield) | [field.tex L14](../Ising4D/supplements/field.tex#L14) |
-| S | Theorem C.2 | 74 | [`thm:nonconstant`](#thmnonconstant) | [field.tex L56](../Ising4D/supplements/field.tex#L56) |
-| S | Lemma C.3 | 81 | [`lem:occupation`](#lemoccupation) | [field_boundary.tex L3](../Ising4D/supplements/field_boundary.tex#L3) |
-| S | Theorem D.1 | 83 | [`thm:fieldcov`](#thmfieldcov) | [field_covariance.tex L12](../Ising4D/supplements/field_covariance.tex#L12) |
-| S | Theorem E.1 | 85 | [`thm:pde`](#thmpde) | [pde.tex L32](../Ising4D/supplements/pde.tex#L32) |
-| S | Corollary E.2 | 88 | [`cor:moderate`](#cormoderate) | [pde.tex L241](../Ising4D/supplements/pde.tex#L241) |
-| S | Theorem F.1 | 88 | [`thm:four`](#thmfour) | [quartic.tex L14](../Ising4D/supplements/quartic.tex#L14) |
-| S | Theorem G.1 | 91 | [`thm:visitcorrection`](#thmvisitcorrection) | [palm_normalisation.tex L20](../Ising4D/supplements/palm_normalisation.tex#L20) |
-| S | Corollary G.2 | 91 | [`cor:palmB`](#corpalmB) | [palm_normalisation.tex L38](../Ising4D/supplements/palm_normalisation.tex#L38) |
-| S | Theorem H.1 | 97 | [`thm:blocks`](#thmblocks) | [blocks.tex L23](../Ising4D/supplements/blocks.tex#L23) |
-| S | Corollary H.2 | 98 | [`cor:continuumfour`](#corcontinuumfour) | [blocks.tex L148](../Ising4D/supplements/blocks.tex#L148) |
-| S | Theorem I.1 | 99 | [`thm:lattice`](#thmlattice) | [lattice.tex L25](../Ising4D/supplements/lattice.tex#L25) |
-| H | Proposition J.1 | 105 | [`prop:product`](#propproduct) | [contacts.tex L146](../Ising4D/higher/contacts.tex#L146) |
-| H | Lemma K.1 | 112 | [`lem:mixbond`](#lemmixbond) | [mixed.tex L32](../Ising4D/higher/mixed.tex#L32) |
-| H | Proposition K.2 | 113 | [`prop:twosums`](#proptwosums) | [mixed.tex L136](../Ising4D/higher/mixed.tex#L136) |
-| H | Proposition L.1 | 115 | [`prop:cancel`](#propcancel) | [survival.tex L24](../Ising4D/higher/survival.tex#L24) |
-| H | Theorem M.1 | 118 | [`thm:dotflow`](#thmdotflow) | [derivative.tex L7](../Ising4D/higher/derivative.tex#L7) |
+| Z | Proposition 8.4 | 30 | [`prop:annular`](#propannular) | [palm.tex L83](../Ising4D/proofs/palm.tex#L83) |
+| Z | Proposition 8.5 | 31 | [`prop:laplace`](#proplaplace) | [laplace.tex L14](../Ising4D/proofs/laplace.tex#L14) |
+| Z | Proposition 8.6 | 34 | [`prop:palmminimal`](#proppalmminimal) | [inverse.tex L8](../Ising4D/proofs/inverse.tex#L8) |
+| Z | Corollary 8.7 | 35 | [`lem:invlocal`](#leminvlocal) | [inverse.tex L89](../Ising4D/proofs/inverse.tex#L89) |
+| Z | Corollary 8.8 | 36 | [`cor:palmrange`](#corpalmrange) | [moments.tex L1](../Ising4D/proofs/moments.tex#L1) |
+| Z | Lemma 9.1 | 38 | [`lem:tempTV`](#lemtempTV) | [gap.tex L88](../Ising4D/proofs/gap.tex#L88) |
+| Z | Lemma 10.1 | 43 | [`lem:sandwich`](#lemsandwich) | [charges.tex L271](../Ising4D/proofs/charges.tex#L271) |
+| Z | Proposition 11.1 | 44 | [`prop:price`](#propprice) | [comparison.tex L40](../Ising4D/proofs/comparison.tex#L40) |
+| Z | Proposition 12.1 | 49 | [`prop:narrow`](#propnarrow) | [narrow.tex L95](../Ising4D/proofs/narrow.tex#L95) |
+| Z | Lemma 13.1 | 50 | [`lem:endpoint`](#lemendpoint) | [endpoint.tex L26](../Ising4D/proofs/endpoint.tex#L26) |
+| Z | Lemma 13.2 | 51 | [`lem:detect`](#lemdetect) | [endpoint.tex L132](../Ising4D/proofs/endpoint.tex#L132) |
+| Z | Theorem 14.1 | 54 | [`thm:spinlimit`](#thmspinlimit) | [spatial.tex L4](../Ising4D/proofs/spatial.tex#L4) |
+| Z | Theorem 16.1 | 61 | [`thm:inbubble`](#thminbubble) | [flow.tex L143](../Ising4D/proofs/flow.tex#L143) |
+| Z | Theorem 17.1 | 63 | [`thm:main`](#thmmain) | [thermal.tex L3](../Ising4D/proofs/thermal.tex#L3) |
+| S | Theorem 18.1 | 63 | [`thm:mass`](#thmmass) | [mass.tex L25](../Ising4D/proofs/mass.tex#L25) |
+| S | Theorem 19.1 | 66 | [`thm:energy`](#thmenergy) | [energy.tex L14](../Ising4D/proofs/energy.tex#L14) |
+| S | Theorem A.1 | 68 | [`thm:fastmix`](#thmfastmix) | [transmission.tex L11](../Ising4D/supplements/transmission.tex#L11) |
+| S | Theorem B.1 | 71 | [`thm:extension`](#thmextension) | [range.tex L33](../Ising4D/supplements/range.tex#L33) |
+| S | Theorem C.1 | 75 | [`thm:field`](#thmfield) | [field.tex L14](../Ising4D/supplements/field.tex#L14) |
+| S | Theorem C.2 | 76 | [`thm:nonconstant`](#thmnonconstant) | [field.tex L56](../Ising4D/supplements/field.tex#L56) |
+| S | Lemma C.3 | 83 | [`lem:occupation`](#lemoccupation) | [field_boundary.tex L3](../Ising4D/supplements/field_boundary.tex#L3) |
+| S | Theorem D.1 | 85 | [`thm:fieldcov`](#thmfieldcov) | [field_covariance.tex L12](../Ising4D/supplements/field_covariance.tex#L12) |
+| S | Theorem E.1 | 87 | [`thm:pde`](#thmpde) | [pde.tex L32](../Ising4D/supplements/pde.tex#L32) |
+| S | Corollary E.2 | 90 | [`cor:moderate`](#cormoderate) | [pde.tex L241](../Ising4D/supplements/pde.tex#L241) |
+| S | Theorem F.1 | 90 | [`thm:four`](#thmfour) | [quartic.tex L14](../Ising4D/supplements/quartic.tex#L14) |
+| S | Theorem G.1 | 93 | [`thm:visitcorrection`](#thmvisitcorrection) | [palm_normalisation.tex L20](../Ising4D/supplements/palm_normalisation.tex#L20) |
+| S | Corollary G.2 | 93 | [`cor:palmB`](#corpalmB) | [palm_normalisation.tex L38](../Ising4D/supplements/palm_normalisation.tex#L38) |
+| S | Theorem H.1 | 99 | [`thm:blocks`](#thmblocks) | [blocks.tex L23](../Ising4D/supplements/blocks.tex#L23) |
+| S | Corollary H.2 | 100 | [`cor:continuumfour`](#corcontinuumfour) | [blocks.tex L148](../Ising4D/supplements/blocks.tex#L148) |
+| S | Theorem I.1 | 101 | [`thm:lattice`](#thmlattice) | [lattice.tex L25](../Ising4D/supplements/lattice.tex#L25) |
+| H | Proposition J.1 | 107 | [`prop:product`](#propproduct) | [contacts.tex L146](../Ising4D/higher/contacts.tex#L146) |
+| H | Lemma K.1 | 114 | [`lem:mixbond`](#lemmixbond) | [mixed.tex L32](../Ising4D/higher/mixed.tex#L32) |
+| H | Proposition K.2 | 115 | [`prop:twosums`](#proptwosums) | [mixed.tex L136](../Ising4D/higher/mixed.tex#L136) |
+| H | Proposition L.1 | 117 | [`prop:cancel`](#propcancel) | [survival.tex L24](../Ising4D/higher/survival.tex#L24) |
+| H | Theorem M.1 | 120 | [`thm:dotflow`](#thmdotflow) | [derivative.tex L7](../Ising4D/higher/derivative.tex#L7) |
 
 ## lem:hardy
 
@@ -392,7 +395,7 @@ In particular
 
 ## prop:annular
 
-Proposition 8.4 · p. 30 · [palm.tex L82](../Ising4D/proofs/palm.tex#L82) · Track Z
+Proposition 8.4 · p. 30 · [palm.tex L83](../Ising4D/proofs/palm.tex#L83) · Track Z
 
 ```tex
 \begin{proposition}\label{prop:annular}
@@ -405,29 +408,101 @@ $s\ge0$,
 \end{proposition}
 ```
 
-## lem:invlocal
+## prop:laplace
 
-Corollary 8.5 · p. 34 · [palm.tex L405](../Ising4D/proofs/palm.tex#L405) · Track Z
+Proposition 8.5 · p. 31 · [laplace.tex L14](../Ising4D/proofs/laplace.tex#L14) · Track Z
 
 ```tex
-\begin{corollary}[Local inverse moment]\label{lem:invlocal}
-Let $s\to\infty$ with $s\le\rho$. Start four independent
-currents at $p$, each with weighted terminal or an admissible
-terminal of \cref{thm:nearmix} at distance at least $s$.
-Pair the four into two groups. In each sum take the component
-of $p$ using only edges of $p+\Lambda_{s^\delta}$ for fixed
-$0<\delta<1$. If $X_{\rm loc}$ is the cardinality of their
-intersection, there is a fixed $\kappa>0$ such that
-\begin{equation}\label{eq:localinverse}
-              \E X_{\rm loc}^{-1-\kappa}\lesssim_\delta B_s^{-1-\kappa}.
+\begin{proposition}[Quantitative Palm transforms]\label{prop:laplace}
+For every fixed $0<\epsilon<1$, uniformly for $1\le R\le\rho$
+and $s\ge0$,
+\begin{equation}\label{eq:palmlaplace}
+ \left|\E e^{-sX_R/a_R}-(1+s/2)^{-2}\right|
+            \le C_\epsilon (1+s)^2 a_R^{-1+\epsilon}.
 \end{equation}
-The implicit constant also depends on the fixed terminal parameters.
+For $0\le r<R$ and $0\le s\le s_0$ the error in
+\eqref{eq:annular} is $O_{\epsilon,s_0}(a_R^{-1+\epsilon})$.
+The same estimates hold at $R=\infty$ for the full intersection,
+and for every finite inner radius in the annular estimate.
+\end{proposition}
+```
+
+## prop:palmminimal
+
+Proposition 8.6 · p. 34 · [inverse.tex L8](../Ising4D/proofs/inverse.tex#L8) · Track Z
+
+```tex
+\begin{proposition}[Lower tail at every observation radius]\label{prop:palmminimal}
+For every fixed $1<d_0<2$ there is $C_{d_0}<\infty$ such that
+\begin{equation}\label{eq:inverseUI}
+ \PP(X_R\le u)\le C_{d_0}(u/B_R)^{d_0}
+         \qquad(1\le R\le\infty,\ u\ge1).
+\end{equation}
+This holds uniformly for all sufficiently small $t$.
+\end{proposition}
+```
+
+## lem:invlocal
+
+Corollary 8.7 · p. 35 · [inverse.tex L89](../Ising4D/proofs/inverse.tex#L89) · Track Z
+
+```tex
+\begin{corollary}[Local inverse moments]\label{lem:invlocal}
+Fix $0<\delta<1$, $0<\kappa<1$, and let $s\to\infty$, $s\le\rho$.
+Start four independent full-lattice currents at $p$ with terminals
+centred at $p$. Each terminal may be weighted, a deterministic
+admissible endpoint at distance at least $s$, or an admissible
+tilt with $\|\lambda\|_2s\le C_0$ as in \cref{thm:nearmix}.
+Form two sums in any fixed pairing and use only edges in
+$p+\Lambda_{s^\delta}$ to form their root components.
+Let $Y_R$ be the number of sites common to these two components
+in $p+\Lambda_R$, $1\le R\le s^\delta$. Then
+\begin{equation}\label{eq:localinverse}
+ \E Y_R^{-1-\kappa}\lesssim B_R^{-1-\kappa},\qquad
+ \E X_{\rm loc}^{-1-\kappa}\lesssim B_s^{-1-\kappa}
+      \quad (X_{\rm loc}=Y_{s^\delta}).
+\end{equation}
+Constants may depend on $\delta,\kappa$ and the fixed terminal
+parameters. The statement makes no assertion for an arbitrarily
+depleted domain with its own probability normalisation.
+\end{corollary}
+```
+
+## cor:palmrange
+
+Corollary 8.8 · p. 36 · [moments.tex L1](../Ising4D/proofs/moments.tex#L1) · Track Z
+
+```tex
+\begin{corollary}[Moment range at a common root]\label{cor:palmrange}
+Use either of the following counts $Y$ and scales $b$ on the full lattice.
+\begin{enumerate}[label=(\roman*)]
+\item Take $Y=X$ and $b=\overline B$ as in \cref{thm:intersections}.
+\item Fix $0<\delta<1$. Take four independent single currents rooted at $p$.
+Each terminal, centred at $p$, may be weighted, deterministic admissible
+at distance at least $s$, or an admissible real tilt with
+$\|\lambda\|_2s\le C_0$ as in \cref{thm:nearmix}, with parameters fixed.
+Pair the four into two groups. Use only edges in $p+\Lambda_M$,
+$M=\lfloor s^\delta\rfloor$, to form their two root components.
+Let $Y$ count their common sites in $p+\Lambda_R$, and set
+$b=\overline B_R$, where $R\to\infty$, $R\le M$, $s\le\rho$.
+\end{enumerate}
+Then $Y/(2b)$ converges in law to $\operatorname{Gamma}(2,1)$ and
+\begin{equation}\label{eq:palmrange}
+  \lim \E\big[(Y/(2b))^a\big]=
+  \begin{cases}
+      \Gamma(2+a), & a>-2,\\
+      +\infty, & a\le-2 .
+  \end{cases}
+\end{equation}
+In (ii) the analogue of \eqref{eq:annular} holds for the local
+count on $r<|x-p|\le R$, uniformly in $0\le r<R$.
+The inverse moment assertion concerns counts including $p$.
 \end{corollary}
 ```
 
 ## lem:tempTV
 
-Lemma 9.1 · p. 36 · [gap.tex L88](../Ising4D/proofs/gap.tex#L88) · Track Z
+Lemma 9.1 · p. 38 · [gap.tex L88](../Ising4D/proofs/gap.tex#L88) · Track Z
 
 ```tex
 \begin{lemma}\label{lem:tempTV}
@@ -449,7 +524,7 @@ bounds uniform in those $t$ as well.
 
 ## lem:sandwich
 
-Lemma 10.1 · p. 41 · [charges.tex L271](../Ising4D/proofs/charges.tex#L271) · Track Z
+Lemma 10.1 · p. 43 · [charges.tex L271](../Ising4D/proofs/charges.tex#L271) · Track Z
 
 ```tex
 \begin{lemma}\label{lem:sandwich}
@@ -469,7 +544,7 @@ zero error for all $l\ge d$, without any gaps or endpoint restrictions.
 
 ## prop:price
 
-Proposition 11.1 · p. 42 · [comparison.tex L40](../Ising4D/proofs/comparison.tex#L40) · Track Z
+Proposition 11.1 · p. 44 · [comparison.tex L40](../Ising4D/proofs/comparison.tex#L40) · Track Z
 
 ```tex
 \begin{proposition}\label{prop:price}
@@ -512,7 +587,7 @@ version the test can involve the whole set $P$.
 
 ## prop:narrow
 
-Proposition 12.1 · p. 47 · [narrow.tex L95](../Ising4D/proofs/narrow.tex#L95) · Track Z
+Proposition 12.1 · p. 49 · [narrow.tex L95](../Ising4D/proofs/narrow.tex#L95) · Track Z
 
 ```tex
 \begin{proposition}\label{prop:narrow}
@@ -532,7 +607,7 @@ Consequently for every large $j$ and throughout \eqref{eq:window}
 
 ## lem:endpoint
 
-Lemma 13.1 · p. 48 · [endpoint.tex L26](../Ising4D/proofs/endpoint.tex#L26) · Track Z
+Lemma 13.1 · p. 50 · [endpoint.tex L26](../Ising4D/proofs/endpoint.tex#L26) · Track Z
 
 ```tex
 \begin{lemma}\label{lem:endpoint}
@@ -549,7 +624,7 @@ a signed measure is evaluated in total mass:
 
 ## lem:detect
 
-Lemma 13.2 · p. 49 · [endpoint.tex L132](../Ising4D/proofs/endpoint.tex#L132) · Track Z
+Lemma 13.2 · p. 51 · [endpoint.tex L132](../Ising4D/proofs/endpoint.tex#L132) · Track Z
 
 ```tex
 \begin{lemma}\label{lem:detect}
@@ -569,7 +644,7 @@ of \cref{sec:gap}.
 
 ## thm:spinlimit
 
-Theorem 14.1 · p. 52 · [spatial.tex L4](../Ising4D/proofs/spatial.tex#L4) · Track Z
+Theorem 14.1 · p. 54 · [spatial.tex L4](../Ising4D/proofs/spatial.tex#L4) · Track Z
 
 ```tex
 \begin{theorem}\label{thm:spinlimit}
@@ -593,7 +668,7 @@ Furthermore, for each fixed $p\in\R^4$,
 
 ## thm:inbubble
 
-Theorem 16.1 · p. 59 · [flow.tex L143](../Ising4D/proofs/flow.tex#L143) · Track Z
+Theorem 16.1 · p. 61 · [flow.tex L143](../Ising4D/proofs/flow.tex#L143) · Track Z
 
 ```tex
 \begin{theorem}\label{thm:inbubble}
@@ -612,7 +687,7 @@ and
 
 ## thm:main
 
-Theorem 17.1 · p. 61 · [thermal.tex L3](../Ising4D/proofs/thermal.tex#L3) · Track Z
+Theorem 17.1 · p. 63 · [thermal.tex L3](../Ising4D/proofs/thermal.tex#L3) · Track Z
 
 ```tex
 \begin{theorem}\label{thm:main}
@@ -635,7 +710,7 @@ Then $0<A<\infty$ and, for some fixed $\epsilon>0$,
 
 ## thm:mass
 
-Theorem 18.1 · p. 61 · [mass.tex L25](../Ising4D/proofs/mass.tex#L25) · Track S
+Theorem 18.1 · p. 63 · [mass.tex L25](../Ising4D/proofs/mass.tex#L25) · Track S
 
 ```tex
 \begin{theorem}\label{thm:mass}
@@ -661,7 +736,7 @@ for any fixed $C$, including the free critical limit, we have
 
 ## thm:energy
 
-Theorem 19.1 · p. 64 · [energy.tex L14](../Ising4D/proofs/energy.tex#L14) · Track S
+Theorem 19.1 · p. 66 · [energy.tex L14](../Ising4D/proofs/energy.tex#L14) · Track S
 
 ```tex
 \begin{theorem}\label{thm:energy}
@@ -681,7 +756,7 @@ In particular
 
 ## thm:fastmix
 
-Theorem A.1 · p. 66 · [transmission.tex L11](../Ising4D/supplements/transmission.tex#L11) · Track S
+Theorem A.1 · p. 68 · [transmission.tex L11](../Ising4D/supplements/transmission.tex#L11) · Track S
 
 ```tex
 \begin{theorem}\label{thm:fastmix}
@@ -702,7 +777,7 @@ depend on the fixed terminal, defect and root parameters.
 
 ## thm:extension
 
-Theorem B.1 · p. 69 · [range.tex L33](../Ising4D/supplements/range.tex#L33) · Track S
+Theorem B.1 · p. 71 · [range.tex L33](../Ising4D/supplements/range.tex#L33) · Track S
 
 ```tex
 \begin{theorem}\label{thm:extension}
@@ -724,7 +799,7 @@ All limiting constants may depend on the interaction.
 
 ## thm:field
 
-Theorem C.1 · p. 73 · [field.tex L14](../Ising4D/supplements/field.tex#L14) · Track S
+Theorem C.1 · p. 75 · [field.tex L14](../Ising4D/supplements/field.tex#L14) · Track S
 
 ```tex
 \begin{theorem}\label{thm:field}
@@ -745,7 +820,7 @@ In particular
 
 ## thm:nonconstant
 
-Theorem C.2 · p. 74 · [field.tex L56](../Ising4D/supplements/field.tex#L56) · Track S
+Theorem C.2 · p. 76 · [field.tex L56](../Ising4D/supplements/field.tex#L56) · Track S
 
 ```tex
 \begin{theorem}\label{thm:nonconstant}
@@ -762,7 +837,7 @@ Uniformly in \eqref{eq:fieldwindow} one has
 
 ## lem:occupation
 
-Lemma C.3 · p. 81 · [field_boundary.tex L3](../Ising4D/supplements/field_boundary.tex#L3) · Track S
+Lemma C.3 · p. 83 · [field_boundary.tex L3](../Ising4D/supplements/field_boundary.tex#L3) · Track S
 
 ```tex
 \begin{lemma}\label{lem:occupation}
@@ -778,7 +853,7 @@ Then $\E N_D=b_D$ and $\Var N_D\le C_0 b_D$, uniformly in the annulus.
 
 ## thm:fieldcov
 
-Theorem D.1 · p. 83 · [field_covariance.tex L12](../Ising4D/supplements/field_covariance.tex#L12) · Track S
+Theorem D.1 · p. 85 · [field_covariance.tex L12](../Ising4D/supplements/field_covariance.tex#L12) · Track S
 
 ```tex
 \begin{theorem}\label{thm:fieldcov}
@@ -801,7 +876,7 @@ converge to $K_1$ in $L^1(\R^4)$.
 
 ## thm:pde
 
-Theorem E.1 · p. 85 · [pde.tex L32](../Ising4D/supplements/pde.tex#L32) · Track S
+Theorem E.1 · p. 87 · [pde.tex L32](../Ising4D/supplements/pde.tex#L32) · Track S
 
 ```tex
 \begin{theorem}\label{thm:pde}
@@ -836,7 +911,7 @@ $w=K_s*(a-u^2w/3)$.
 
 ## cor:moderate
 
-Corollary E.2 · p. 88 · [pde.tex L241](../Ising4D/supplements/pde.tex#L241) · Track S
+Corollary E.2 · p. 90 · [pde.tex L241](../Ising4D/supplements/pde.tex#L241) · Track S
 
 ```tex
 \begin{corollary}\label{cor:moderate}
@@ -855,7 +930,7 @@ rate function
 
 ## thm:four
 
-Theorem F.1 · p. 88 · [quartic.tex L14](../Ising4D/supplements/quartic.tex#L14) · Track S
+Theorem F.1 · p. 90 · [quartic.tex L14](../Ising4D/supplements/quartic.tex#L14) · Track S
 
 ```tex
 \begin{theorem}\label{thm:four}
@@ -881,7 +956,7 @@ Here we use the same notation for $I_\beta$ as for $I^\circ$.
 
 ## thm:visitcorrection
 
-Theorem G.1 · p. 91 · [palm_normalisation.tex L20](../Ising4D/supplements/palm_normalisation.tex#L20) · Track S
+Theorem G.1 · p. 93 · [palm_normalisation.tex L20](../Ising4D/supplements/palm_normalisation.tex#L20) · Track S
 
 ```tex
 \begin{theorem}\label{thm:visitcorrection}
@@ -905,7 +980,7 @@ constant $C_m\in(0,\infty)$ such that
 
 ## cor:palmB
 
-Corollary G.2 · p. 91 · [palm_normalisation.tex L38](../Ising4D/supplements/palm_normalisation.tex#L38) · Track S
+Corollary G.2 · p. 93 · [palm_normalisation.tex L38](../Ising4D/supplements/palm_normalisation.tex#L38) · Track S
 
 ```tex
 \begin{corollary}\label{cor:palmB}
@@ -921,7 +996,7 @@ for independent $K,K'$ of law $\mu_0$ we have
 
 ## thm:blocks
 
-Theorem H.1 · p. 97 · [blocks.tex L23](../Ising4D/supplements/blocks.tex#L23) · Track S
+Theorem H.1 · p. 99 · [blocks.tex L23](../Ising4D/supplements/blocks.tex#L23) · Track S
 
 ```tex
 \begin{theorem}\label{thm:blocks}
@@ -962,7 +1037,7 @@ holds with $G^\circ$ on the right.
 
 ## cor:continuumfour
 
-Corollary H.2 · p. 98 · [blocks.tex L148](../Ising4D/supplements/blocks.tex#L148) · Track S
+Corollary H.2 · p. 100 · [blocks.tex L148](../Ising4D/supplements/blocks.tex#L148) · Track S
 
 ```tex
 \begin{corollary}\label{cor:continuumfour}
@@ -990,7 +1065,7 @@ and the limits describe its first fourth-cumulant correction.
 
 ## thm:lattice
 
-Theorem I.1 · p. 99 · [lattice.tex L25](../Ising4D/supplements/lattice.tex#L25) · Track S
+Theorem I.1 · p. 101 · [lattice.tex L25](../Ising4D/supplements/lattice.tex#L25) · Track S
 
 ```tex
 \begin{theorem}\label{thm:lattice}
@@ -1014,7 +1089,7 @@ of the chosen blocks.
 
 ## prop:product
 
-Proposition J.1 · p. 105 · [contacts.tex L146](../Ising4D/higher/contacts.tex#L146) · Track H
+Proposition J.1 · p. 107 · [contacts.tex L146](../Ising4D/higher/contacts.tex#L146) · Track H
 
 ```tex
 \begin{proposition}\label{prop:product}
@@ -1031,7 +1106,7 @@ The constants can depend on the number of factors and on $A$.
 
 ## lem:mixbond
 
-Lemma K.1 · p. 112 · [mixed.tex L32](../Ising4D/higher/mixed.tex#L32) · Track H
+Lemma K.1 · p. 114 · [mixed.tex L32](../Ising4D/higher/mixed.tex#L32) · Track H
 
 ```tex
 \begin{lemma}\label{lem:mixbond}
@@ -1052,7 +1127,7 @@ We allow coincident labels between or within pairs.
 
 ## prop:twosums
 
-Proposition K.2 · p. 113 · [mixed.tex L136](../Ising4D/higher/mixed.tex#L136) · Track H
+Proposition K.2 · p. 115 · [mixed.tex L136](../Ising4D/higher/mixed.tex#L136) · Track H
 
 ```tex
 \begin{proposition}\label{prop:twosums}
@@ -1071,7 +1146,7 @@ The difference with no subscript denotes the full graph.
 
 ## prop:cancel
 
-Proposition L.1 · p. 115 · [survival.tex L24](../Ising4D/higher/survival.tex#L24) · Track H
+Proposition L.1 · p. 117 · [survival.tex L24](../Ising4D/higher/survival.tex#L24) · Track H
 
 ```tex
 \begin{proposition}\label{prop:cancel}
@@ -1087,7 +1162,7 @@ For every two coordinate unit vectors $e,f$,
 
 ## thm:dotflow
 
-Theorem M.1 · p. 118 · [derivative.tex L7](../Ising4D/higher/derivative.tex#L7) · Track H
+Theorem M.1 · p. 120 · [derivative.tex L7](../Ising4D/higher/derivative.tex#L7) · Track H
 
 ```tex
 \begin{theorem}\label{thm:dotflow}

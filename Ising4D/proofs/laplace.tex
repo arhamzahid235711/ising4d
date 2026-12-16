@@ -1,0 +1,239 @@
+\subsection{A differential equation from one marked visit}
+\label{sec:palmlaplace}
+
+Let $H=K\cap K'$ with the two independent sets rooted at zero.
+Put $X_R=|H\cap\Lambda_R|$, $X_L(p)=|H\cap(p+\Lambda_L)|$ and
+\[
+       a_R=\E X_R=4\overline B_R .
+\]
+The proof below uses only the second moment bound and the
+three-site case of \eqref{eq:pathmu}, in addition to the geometric
+and spin estimates. In particular it requires no limiting formula
+for high moments.
+
+\begin{proposition}[Quantitative Palm transforms]\label{prop:laplace}
+For every fixed $0<\epsilon<1$, uniformly for $1\le R\le\rho$
+and $s\ge0$,
+\begin{equation}\label{eq:palmlaplace}
+ \left|\E e^{-sX_R/a_R}-(1+s/2)^{-2}\right|
+            \le C_\epsilon (1+s)^2 a_R^{-1+\epsilon}.
+\end{equation}
+For $0\le r<R$ and $0\le s\le s_0$ the error in
+\eqref{eq:annular} is $O_{\epsilon,s_0}(a_R^{-1+\epsilon})$.
+The same estimates hold at $R=\infty$ for the full intersection,
+and for every finite inner radius in the annular estimate.
+\end{proposition}
+
+\paragraph{Idea of the proof.}
+Use the mean number of common sites as the clock. A radial interval
+with a small fraction of the mean may have a large count on a rare
+event. To estimate its Laplace transform, mark one of its common
+sites and look at the other sites from that mark. Most of them
+are nearby on the scale of the mark's distance to the origin.
+After translation their count has approximately the old law at
+the inner scale. This gives the following evolution for the
+transform $P(v,s)$ up to mean fraction $v$:
+\[
+    \partial_v P(v,s)=-P(v,s)\int_0^s P(v,u)\,\dd u,\qquad P(0,s)=1.
+\]
+Its solution is $(1+vs/2)^{-2}$. We prove the approximation by
+discrete estimates, including at the two ends of the interval.
+
+\begin{proof}
+The bounds \eqref{eq:meanmeet} give
+\begin{equation}\label{eq:visitincrements}
+ B_R\le a_R\le4B_R,\qquad
+ B_R-B_l\le a_R-a_l\le4(B_R-B_l) \quad(0\le l\le R).
+\end{equation}
+By \eqref{eq:mms}, $a_{2l}-a_l=O(1)$ for $l\ge1$.
+Squaring the three-site bound in \eqref{eq:pathmu} gives
+\begin{equation}\label{eq:palmsecondpath}
+ \PP(p,q\in H)\lesssim
+     G(p)^2G(q)^2+G(p)^2G(p-q)^2+G(q)^2G(p-q)^2 .
+\end{equation}
+It follows that $\E X_l^2\lesssim a_l^2$, allowing ties and
+using $B_{2l}\le B_l+C$. More particularly, for any $L<R$,
+\begin{equation}\label{eq:farcommon}
+ \E\!\!\sum_{\substack{p,q\in H\cap\Lambda_R\\
+              |p|,|q|,|p-q|>L}}1
+       \lesssim (B_{2R}-B_L)^2 .
+\end{equation}
+Indeed each product in \eqref{eq:palmsecondpath} has two free
+increments, both of length in $(L,2R]$.
+
+\paragraph{Choice of intervals and the available separation.}
+Fix $R\le\rho$ and write $a=a_R$, $N=\lfloor a^{1-\epsilon}\rfloor$,
+$d=a/N$. We can assume $a$ sufficiently large. Let $r_j$ be the
+first integer with $a_{r_j}\ge jd$ for $1\le j<N$, and put
+$r_0=0$, $r_N=R$. Write
+$v_j=a_{r_j}/a$ for $0\le j\le N$ and
+$\Delta_j=v_j-v_{j-1}$ for $j\ge1$.
+The overshoot is bounded, so $a_{r_j}=jd+O(1)$ and, for large $a$,
+$1/(2N)\le\Delta_j\le 2/N$. Using the \emph{actual} $\Delta_j$
+avoids accumulating rounding errors.
+
+For any successive positive radii $L=r_{j-1},r=r_j$,
+\begin{equation}\label{eq:laplacegap}
+ D=\min\{\log(r/L),\tfrac12\log r\}
+     \gtrsim\max\{d,(\log r)/N\}\gtrsim(\log r)^\epsilon.
+\end{equation}
+Indeed $a_r-a_L\ge d-O(1)$ gives the first lower bound by the
+bounded dyadic increments. If $\log L\ge(\log r)/2$,
+\eqref{eq:slide} and \eqref{eq:visitincrements} also give
+$d\lesssim B_L \log(r/L)/\log L$ and $B_L\le a$.
+Otherwise the second bound is immediate. For the last comparison
+distinguish $\log r\le a$ and $\log r>a$. In particular $D\gtrsim
+a^\epsilon$. In this proof $\mathcal R$ denotes a quantity bounded
+by $C_{\epsilon,k} a^{-k}$ for every fixed $k$.
+
+For any $r<U\le R$, let $Z=|H\cap(\Lambda_U\setminus\Lambda_r)|$.
+We have
+\begin{equation}\label{eq:laplaceTV}
+  \mathcal L(X_L,Z)=\mathcal L(X_L)\otimes\mathcal L(Z)
+                       +O_{\rm TV}(\mathcal R).
+\end{equation}
+Here is the use of the geometric inputs. Take
+$l=r e^{-3D/4}$ and $m=r e^{-D/2}$, with integer parts.
+Determine the inner count by paths inside $\Lambda_l$.
+By \cref{cor:detnear} for the two sums of arms the error in
+probability is at most
+$C L(l)^2(L/l)^{1/2}+C l^2/\chi$ after discarding weighted
+terminals inside $\Lambda_{4l}$. Here $L(\cdot)$ denotes the
+logarithmic factor of \cref{sec:crossings}. The estimate is
+$\mathcal R$ by \eqref{eq:laplacegap}, $r\le\rho$ and
+$\chi\ge1/(8t)$. Detect exterior membership in each root
+component by a path to radius $m$ staying at radii at least $m$.
+All true members pass the test. Conditionally on the root
+component the complement carries a sourceless pair, since
+both arms start at zero. A false positive requires a crossing
+in this complement from $m$ to $r$, with probability at most
+$C L(m)L(r)(m/r)^2$ by \cref{lem:neutral}. These are costs
+for \emph{any} error in a count. The two localised tests use
+$\mathcal I_l$ and $\mathcal O_{\lfloor m/2\rfloor}$. Apply
+\eqref{eq:bettercov} to the four weighted arms. The log gap is
+at least $D/5$ for large $a$, the outer cutoff is below $\rho_2$,
+and \eqref{eq:laplacegap} gives the required fixed-power condition.
+Restoring the two marginals gives \eqref{eq:laplaceTV}.
+
+\paragraph{A single increment.}
+For $3\le j\le N$ use $L=r_{j-2}$, $r=r_{j-1}$, $U=r_j$,
+$A=\Lambda_U\setminus\Lambda_r$, and $Z=|H\cap A|$ as above.
+Then $\E Z=a\Delta_j$ and $B_{2U}-B_L\lesssim d$.
+The expected number of common sites of $A$ within distance $2L$
+of either boundary is $O(L/r+L/U)=\mathcal R$ by
+\eqref{eq:mms} and $m(p)^2\le4G(p)^2$. The same bound holds
+with an extra unit of width. All subsequent uses of a boundary
+strip charge it by its \emph{first} moment.
+
+Put $P_j(s)=\E e^{-s X_{r_j}/a}$. For $0\le s\le N/4$,
+\begin{equation}\label{eq:laplacedifference}
+ P_{j-1}(s)-P_j(s)=P_{j-1}(s)\,\E(1-e^{-sZ/a})
+                       +O(s^2/N^2)+\mathcal R .
+\end{equation}
+In fact the left side is the expectation of the product with
+$e^{-sX_r/a}$. Drop the strip from $Z$ at cost $\mathcal R$.
+Replacing $X_r$ by $X_L$ now costs at most
+\[
+ \frac{s^2}{a^2}\E\!\sum_{\substack{p\in H\cap A,\ |p|>r+2L\\
+                                   q\in H,\ L<|q|\le r}}1
+ \ \lesssim\ \frac{s^2d^2}{a^2}
+\]
+by \eqref{eq:farcommon} with upper radius $U$. Restore the
+strip and use \eqref{eq:laplaceTV}. Replacing $P_{j-2}$ by
+$P_{j-1}$ in the resulting product costs $O(s^2/N^2)$ because
+both their difference and the other factor are bounded by $2s/N$.
+
+We next calculate the factor $\E(1-e^{-sZ/a})$. For $0\le u\le s$,
+\begin{align}
+ \frac1a\E[Z e^{-uZ/a}]
+ &=\frac1a\E\sum_{p\in H\cap A} e^{-u X_L(p)/a}
+                          +O(u/N^2)+\mathcal R \notag\\
+ &=\frac1a\E[Z e^{-u X_L/a}]+O(u/N^2)+\mathcal R\notag\\
+ &=\Delta_j P_{j-1}(u)+O(u/N^2)+\mathcal R .
+                                      \label{eq:laplacemarker}
+\end{align}
+For the first line, sites in the strip contribute at most
+$\mathcal R$ since both tests are bounded by one. At any other
+marked $p$, the ball $p+\Lambda_L$ is inside $A$. Each site
+of $H\cap A$ outside that ball costs $u/a$ and the expected
+number of such ordered pairs is $O(d^2)$ by \eqref{eq:farcommon}.
+For the second line, translate the summand by $-p$ in
+$\mu\otimes\mu$. This measure is translation invariant, and
+the requirements that both sets contain zero and $p$ become
+visits to $-p$ and zero. Since $-A=A$ the equality of the
+two sums is exact. For the last line first cap $Z/a$ at $a^k$
+for arbitrarily large fixed $k$. Its second moment is bounded
+by that of $X_R/a$, so the cost is $O(a^{-k})$.
+Use \eqref{eq:laplaceTV} on the capped test, remove the cap,
+and use $|P_{j-2}(u)-P_{j-1}(u)|\le 2u/N$.
+This reasoning never assumes pointwise independence under a
+rare prescribed visit.
+
+\paragraph{Stable evolution.}
+Set $Q_j(s)=\int_0^s P_j(u)\,\dd u$. Integrate
+\eqref{eq:laplacemarker} and then use \eqref{eq:laplacedifference}.
+A further integration, using $Q_j'=P_j$, gives
+\begin{align}
+ P_j(s)&=P_{j-1}(s)(1-\Delta_j Q_{j-1}(s))
+                         +O((1+s)^2/N^2),\label{eq:palmP}\\
+ Q_j(s)&=Q_{j-1}(s)-\tfrac12\Delta_j Q_{j-1}(s)^2
+                         +O((1+s)^3/N^2).\label{eq:palmQ}
+\end{align}
+Compare with $p(v,s)=(1+vs/2)^{-2}$, $q(v,s)=s/(1+vs/2)$.
+The derivatives in $v$ are $-p q,-q^2/2$ respectively, and
+the second derivatives are bounded by $2s^2,s^3$. Thus the
+same recursions with the same error bounds hold at $v_j$.
+At $j=2$, comparison to $1-v_2s$ using $\E X_{r_2}^2\lesssim d^2$
+gives $|P_2(s)-p(v_2,s)|\lesssim s^2/N^2$, and integration gives
+the initial bound for $Q_2$.
+
+On $[0,s]$ the update $x\mapsto x-\Delta_j x^2/2$ has derivative
+in $[0,1]$ since $s\le N/4$. Consequently
+$|Q_j(s)-q(v_j,s)|\lesssim(1+s)^3/N$ at every step. In
+\eqref{eq:palmP} the multiplier of the previous $P$ error also
+lies in $[0,1]$. The accumulated cost from the $Q$ errors is
+bounded by
+\[
+ \frac{C(1+s)^3}{N}\sum_{i=3}^j\Delta_i p(v_{i-1},s)
+       \ \lesssim\ \frac{(1+s)^2}{N}.
+\]
+Indeed the left Riemann sum is at most
+$\int_0^1 p(v,s)\,\dd v+2/N=(1+s/2)^{-1}+2/N$ by monotonicity.
+Thus
+\[
+       |P_j(s)-p(v_j,s)|\lesssim (1+s)^2/N
+                             \qquad(2\le j\le N).
+\]
+For $s>N/4$ a larger constant suffices by boundedness.
+This proves \eqref{eq:palmlaplace}.
+
+\paragraph{Arbitrary inner cutoff and infinite volume.}
+If the integer parts of $r$ and $R$ coincide, the annulus is
+empty and $a_r=a_R$, so the formula holds exactly.
+For $r_j\le r<r_{j+1}$, replacing $X_r$ by $X_{r_j}$ in
+an exponent of bounded parameter costs $O_{s_0}(1/N)$ by
+the first moment. For $j\ge2$ replace $X_{r_j}$ by
+$X_{r_{j-1}}$ in the \emph{inner} factor of
+$e^{-s X_{r_j}/a}e^{-s(X_R-X_{r_j})/a}$ and use
+\eqref{eq:laplaceTV} with $L=r_{j-1}$ and exterior radii
+$r_j,R$. Restoring that one interval gives
+\[
+ P_N(s)=P_j(s)\E e^{-s(X_R-X_{r_j})/a}+O_{s_0}(1/N).
+\]
+The cases $j=0,1$ cost $O_{s_0}(1/N)$ directly.
+By Jensen $P_j(s)\ge e^{-s}$, so division on a compact interval
+is harmless. Substituting $2s$ for $s$ gives \eqref{eq:annular}
+with the stated error, since $|v_j-a_r/a|\le 2/N$.
+
+Finally apply \eqref{eq:slide} from $\rho$ to $t^{-1/2}T^2$.
+The remaining spin bubble is $O(T^{-3})$ by \eqref{eq:upper}
+and the tail estimate just before it. Thus
+$(a_\infty-a_\rho)/a_\infty\lesssim(\log T)/T$.
+Changing the cutoff and the normalisation costs at most
+$2s(a_\infty-a_\rho)/a_\infty$ by the first moment.
+As $a_\infty\lesssim T$, this proves the infinite-radius
+assertions when $r\le\rho$, also accounting for the change of
+$a_r/a$. For $r\ge\rho$ both sides of \eqref{eq:annular} at
+$R=\infty$ differ from one by $O_{s_0}((\log T)/T)$ by that
+same tail bound.
+\end{proof}

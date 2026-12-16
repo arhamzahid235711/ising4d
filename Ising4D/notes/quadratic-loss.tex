@@ -1,0 +1,303 @@
+% Optional insertion after notes/pre-spatial.tex.
+% Independent replacement for the simultaneous-loss part of the scale argument.
+\subsection{A quadratic bound for the two losses in the flow}
+\label{sec:quadraticloss}
+
+Two arms may both be affected by a deleted component. A second
+possible loss occurs if the deletion suppresses the interaction
+of those arms. The scale comparison only needs the product of the
+two deficits and the decrease of the interaction. We estimate these
+quantities directly for the Palm law, using an exact exchange with
+three disjoint components. The probability estimates in the proof
+will involve only ordinary supplemented arms.
+
+Use the window and notation of \cref{prop:prespatial}. In particular
+$\theta=(B-B_r)/B+H/T$, $\eta=H/T$ and $L_0=B\theta$.
+Throughout use the full weights $h^*=1/\chi$, including on a
+depleted graph. Write $W^x=W^{x h^*}$ for the probability law of
+the component at $x$ with a sourceless supplement, and $W_D^x$
+for its unnormalised counterpart on $D$. For a set $P$ define
+\[
+ d_P(x)=1-G_{P^c}(x,h^*),\qquad
+ f_x(P)=\sum_K W^x(K)\ind_{\{K\cap P\ne\varnothing\}} .
+\]
+We have $0\le d_P(x)\le f_x(P)$ by \eqref{eq:hole}. With terminal
+weights understood write $I_{ab}=I(a,h^*;b,h^*)$, and use
+$I^D_{ab}$ and $J^D_{ab}$ for the interaction and disconnection
+masses in $D$.
+
+\begin{proposition}[The simultaneous deficits]\label{prop:quadraticloss}
+Let $c,a,b$ be three points with mutual distances between
+$r_{30}$ and $r_{80}$. Use \eqref{eq:prespatialleaf} and the
+summation estimates of \cref{sec:charges}. Assume the full-lattice
+mixing \cref{thm:nearmix}, the localisation of exterior membership
+in \cref{sec:gap}(iii), \cref{lem:partgap} and
+\[
+ \E Z_v\lesssim 1/B
+\]
+for the local intersection of four independent full weighted arms
+at $v$, with test box $v+\Lambda_{r^{1/100}}$ as in
+\eqref{eq:invpower}. For $P\sim W^c$ or $P\sim\mu_c$ and any
+possibly random $V\subset P$,
+\begin{equation}\label{eq:quadraticloss}
+ 0\le \E[d_V(a)d_V(b)]+\E[I_{ab}-I_{ab}^{V^c}]
+                   \lesssim\theta^2 .
+\end{equation}
+Each term is nonnegative. In addition,
+\begin{equation}\label{eq:quadraticsquare}
+        \E_{P\sim W^c} f_a(P)^2\lesssim\theta^2 .
+\end{equation}
+The latter bound needs only the assumed distance of $a,c$.
+\end{proposition}
+
+\begin{proof}
+We first estimate two simultaneous hits with one shared
+supplemented arm. We then exchange the order of three disjoint
+components to pass to $\mu_c$.
+
+\paragraph{A mark with a second hit retained.}
+Take independent $P\sim W^c$ and $K\sim W^a$. Write
+$F(K,P)=\ind_{\{K\cap P\ne\varnothing\}}$. Allow $b=a$ as
+well as the three separated points in the proposition.
+Let $D(K)$ be either the full graph or $K^c$. We claim
+\begin{align}
+ &\E_{P,K}\left[F(K,P)
+             \sum_L W_{D(K)}^b(L) F(L,P)\right] \notag\\
+ &\hspace{12mm}\le
+ \frac{C}{B}\E_{P}\left[f_a(P)Y_b(P)\right]+\mathcal E ,
+       \qquad
+ Y_b(P)=\sum_{v\in P\cap\mathcal R}G(b,v),
+ \label{eq:retainedhit}
+\end{align}
+where $\mathcal R$ requires distance at least $r$ to all the
+specified roots and distance at most $t^{-1/2}T^{100}$ from $c$.
+
+Mark $v\in L\cap P$ and divide by the number of sites of this
+whole intersection. Before the division the mass at a fixed $v$
+is bounded by $G(c,v)G(b,v)$, using \eqref{eq:one} and Griffiths
+on $D(K)$ for fixed $K$. Discard $v$ outside $\mathcal R$ with
+negligible total cost. In the balls about $c,b$ use
+$S_r\lesssim r^2$ and the distance $r_{30}$ to the other pole.
+In the ball about a distinct $a$ both poles are far. The tail
+uses \eqref{eq:sharpdecay}. Discard small legs from $c,b$ below
+$j^{-M}$ times the inverse-square kernel as in
+\cref{sec:charges}, choosing $M$ for each desired accuracy.
+For retained $v$ put
+\[
+    m=r^{1/100},\qquad N=r^{1/10},\qquad
+                    N'=r^{1/8},\qquad R_0=r^{1/4}.
+\]
+Require $K$ to miss $v+\Lambda_{R_0}$. Its probability of failure
+is at most $C R_0^4/r^2$ by the one-visit formula. For each
+$K$ the preceding crude mark bound is uniform. Consequently
+all these failures cost at most $C B R_0^4/r^2$ in the sum.
+
+At a remaining mark lift both $P,L$ to their generating currents
+and bound the reciprocal by the local $Z_v$ computed from the two
+sums on $v+\Lambda_m$. Switch the visit in each pair to two arms
+from $v$, with terminals $c,*$ for $P$ and $b,*$ for $L$.
+The sums and both components are unchanged. The first pair has
+mass $G(c,v)$ and its normalised law is the full pair from $v$.
+In the second pair only the local test remains. For fixed $K$
+the two measures on $D(K)$ on that box are dominated by the full
+ones at cost $1+\mathcal E$ by \eqref{eq:sgdom} and
+\cref{lem:partgap} between $m$ and $R_0/2$. If $b\in K$ in the
+depleted case the original term was zero. This pays at most
+$G(b,v)(1+\mathcal E)$ times the full normalised pair.
+In particular we have not divided by a reduced correlation.
+
+For the switched first pair let $P_v$ be the sum component of $v$.
+Read $F(K,P_v)$ on the edges exterior to $v+\Lambda_N$ by
+testing paths from $K$ to radius $N'$ that stay at radii at least
+$N'$. This gives the correct answer except with probability
+$\mathcal E$ by \cref{sec:gap}(iii), since $K$ avoids the ball
+of radius $R_0$. Every true hit is detected. A spurious hit
+requires a crossing from $N'$ to $R_0$ off the component of $v$.
+The error is for the full exterior membership test and is uniform
+in the fixed $K$. Now apply \eqref{eq:bettercov} at $m,N$ to
+the first pair. The second pair is independent and its test is
+local. Restoring the true hit in the exterior mean gives
+\[
+ \E[Z_v F(K,P_v)]\le
+       (C/B)\,\PP(F(K,P_v)=1)+\mathcal E
+\]
+under the four full switched arms. Indeed the local expectation
+of $Z_v$ costs $C/B$, changing the deterministic terminals to
+weighted ones by \eqref{eq:betterend} at $m,r^{1/5}$. Both legs
+have length at least $r$ and meet the chosen lower threshold.
+All the mixing errors multiply at most $C G(c,v)G(b,v)$, whose
+sum costs $O(B)$. All comparison radii have logarithm comparable
+to $j$ and lie below $\rho_2$.
+
+Undo the first switch in the exterior mean, retaining
+\[
+ G(c,v)\PP(F(K,P_v)=1)=\E_{P}[\ind_{\{v\in P\}} F(K,P)] .
+\]
+Enlarge the resulting nonnegative sum to every $K$ and
+$v\in\mathcal R$. Averaging over $K$ proves
+\eqref{eq:retainedhit}.
+
+By \eqref{eq:two} and the leaf bound \eqref{eq:prespatialleaf}
+twice, $\E_P Y_b(P)^2\lesssim L_0^2$. For example one of the
+two sums is bounded by
+\[
+ \sum_{v\in\mathcal R}G(c,v)G(b,v)
+    \sum_{w\in\mathcal R}G(v,w)G(b,w)\lesssim L_0^2 .
+\]
+Thus the right side of \eqref{eq:retainedhit} is at most
+$C\theta(\E_P f_a(P)^2)^{1/2}+\mathcal E$. Take $b=a$ and
+the full graph. The left side is then exactly $\E_P f_a(P)^2$.
+Absorbing half this square on the right proves
+\eqref{eq:quadraticsquare}, since $\theta\ge\eta$.
+Returning to \eqref{eq:retainedhit}, we obtain $O(\theta^2)$
+also for $D(K)=K^c$ and three separated roots.
+
+\paragraph{A connected pair hitting a supplemented arm.}
+Write $J^{ab}(K,L)=W^a(K)W_{K^c}^b(L)$ for the disconnection
+mass with specified components. It is symmetric upon exchanging
+the two arms. For fixed $P$ let $U$ be the union of the two
+root components in the sum of single weighted currents from
+$a,b$. We have
+\[
+              \PP(U\cap P\ne\varnothing)\le f_a(P)+f_b(P).
+\]
+Indeed expose the union $C$ of the double sourceless components
+meeting $P$. The complementary probability is
+$\E[(1-d_C(a))(1-d_C(b))]$ and $\E d_C(x)=f_x(P)$.
+On disconnection the indicator of the union hit is
+$F(K,P)+F(L,P)-F(K,P)F(L,P)$. Subtract its mass. Since the
+$K$ marginal of $J^{ab}$ is $W^a(K)(1-d_K(b))$, we obtain
+\begin{align}
+ \PP(a\link b,\ U\cap P\ne\varnothing)
+ &\le \sum_K W^a(K) F(K,P) d_K(b)
+    +\sum_L W^b(L)F(L,P)d_L(a) \notag\\
+ &\quad+\sum_{K,L}J^{ab}(K,L)F(K,P)F(L,P).
+ \label{eq:connectedhit}
+\end{align}
+Average over $P\sim W^c$. The first term costs at most
+$\E_{W^a} f_c(K) f_b(K)\lesssim\theta^2$ by Cauchy--Schwarz
+and \eqref{eq:quadraticsquare}. The second has the same bound.
+The last is \eqref{eq:retainedhit} with $D(K)=K^c$.
+For the interaction we have pointwise
+\[
+   0\le I_{ab}-I_{ab}^{P^c}
+              \le\PP(a\link b,\ U\cap P\ne\varnothing).
+\]
+The lower bound uses the coefficient comparison following
+\eqref{eq:cjnH}. For the upper bound, keep connected components
+avoiding $P$. Their internal counts are unchanged and the squared
+ratio of complementary to total sourceless partition functions
+can only increase on deleting $P$ by Griffiths. Since the product
+of deficits is at most $f_a(P)f_b(P)$, this proves
+\eqref{eq:quadraticloss} for $W^c$, first with $V=P$.
+
+\paragraph{Exact change to the Palm law.}
+For fixed $P$ abbreviate
+\[
+ R(P)=d_P(a)d_P(b)+I_{ab}-I_{ab}^{P^c}.
+\]
+Then
+\[
+ J_{ab}^{P^c}=1-I_{ab}-d_P(a)-d_P(b)+R(P).
+\]
+Introduce the three nonnegative second moments
+\[
+ S_a=\sum_K W^a(K)d_K(c)^2,\quad
+ S_b=\sum_L W^b(L)d_L(c)^2,\quad
+ S_{ab}=\sum_{K,L}J^{ab}(K,L)d_{K\cup L}(c)^2.
+\]
+We claim the identity
+\begin{equation}\label{eq:palmtriple}
+              \E_{\mu_c}R(P)+S_a+S_b
+                         =2\E_{W^c}R(P)+S_{ab}.
+\end{equation}
+To see it, a product of three successive component masses on the
+remaining graphs is invariant under permutation of the three
+arms together with their components. In finite volume the three
+internal weights multiply and the ratios of squared sourceless
+partition functions telescope. The identity holds term by term
+for disjoint components, with all other terms zero.
+Consequently
+\[
+ D_{abc}:=\E_{W^c}J_{ab}^{P^c}
+      =\sum_{K,L}J^{ab}(K,L)(1-d_{K\cup L}(c))
+      =1-I_{ab}-I_{ac}-I_{bc}+\E_{W^c}R(P).
+\]
+Here $\E_{W^c} d_P(x)=I_{cx}$ by \eqref{eq:exchangeI}.
+For the marked component in $\mu_c$ its total mass on the
+complement of any set $T$ is $(1-d_T(c))^2$ by
+\eqref{eq:one}, with zero if the mark is missing.
+Hence the same exchange, with the marked component last,
+gives
+\[
+ \begin{split}
+ \E_{\mu_c} J_{ab}^{P^c}
+    &=\sum_{K,L} J^{ab}(K,L)(1-d_{K\cup L}(c))^2
+      =2D_{abc}-(1-I_{ab})+S_{ab},\\
+ \E_{\mu_c}(1-d_P(a))
+    &=\sum_K W^a(K)(1-d_K(c))^2=1-2I_{ac}+S_a .
+ \end{split}
+\]
+The formula for $b$ is identical. Substituting these expressions
+in the expansion of $J_{ab}^{P^c}$ proves \eqref{eq:palmtriple}.
+All finite exchanges also hold with fixed root-specific terminal
+weights yielding mass one on the original graph. With arbitrary
+nonnegative weights $h,k,l$ at $c,a,b$ respectively, put
+$u=G(c,h)$, $d_T(c)=u-G_{T^c}(c,h)$ and use $h$ on both legs
+of the marked measure $\mu_c^h$. The same exchange of masses gives
+\[
+ \int J_{ab}^{P^c}(k,l)\,\dd\mu_c^h(P)
+     = 2u D_{abc}-u^2 J_{ab}(k,l)+S_{ab},
+\]
+where the last row in $D_{abc}$ is $G_{(K\cup L)^c}(c,h)$
+and $J^{ab}$ in both $D_{abc}$ and $S_{ab}$ uses $k,l$.
+In the lattice
+limit at fixed subcritical temperature truncate the terminal sums
+and component radii first, as for \eqref{eq:one}. Equivalently
+use the finite exposures with full original row normalisers and
+take free box limits. All normalisers in the depleted terms are
+inherited from the original graph.
+
+By \eqref{eq:hole},
+$d_{K\cup L}(c)\le f_c(K)+f_c(L)$.
+The marginals of $J^{ab}$ are bounded by $W^a,W^b$ respectively.
+Thus $S_{ab}\lesssim\theta^2$ by \eqref{eq:quadraticsquare}.
+Now \eqref{eq:palmtriple} and the bound on $\E_{W^c}R$ give
+$\E_{\mu_c}R\lesssim\theta^2$. Each of the two summands of
+$R$ is nonnegative and increasing under enlargement of the
+deleted set, by Griffiths and the same coefficient comparison.
+Therefore $0\le R(V)\le R(P)$ whenever $V\subset P$. This
+proves the proposition without a hit-probability comparison
+for arbitrary tests of a marked Palm component.
+\end{proof}
+
+\paragraph{Consequence for the coefficient three.}
+In \cref{prop:prespatial} take $c=0$ and the same $a,b$ used
+for \eqref{eq:prespatialhalf}. The exact exchange above gives
+$\E_{\mu_0}d_P(a)=2I_{0a}-S_a$ with $S_a=O(\theta^2)$.
+By \eqref{eq:prespatialencounter} and
+\eqref{eq:prespatialhalves} the earlier ordered part therefore
+has mean $p_j+O(\theta^2+\eta)$, by subtracting the upper bound
+for the other part and the negligible origin term. Restoring
+the earlier sites within $r_{70}$ costs $O(\eta)$ as in
+\eqref{eq:prespatialhalf}, using just the first local inverse
+moment. Thus for $W=P_{<0}\setminus\Lambda_{r_{70}}$,
+\[
+        \E_{\mu_0}d_W(a)=p_j+O(\theta^2+\eta)
+\]
+and the same holds for $b$. Apply \eqref{eq:quadraticloss}
+with $V=W$ to get
+\[
+ \E_{\mu_0} J_{ab}^{W^c}
+       =1-3p_j+O(\theta^2+\eta).
+\]
+Here the other linear loss is $I_{ab}$ by
+\eqref{eq:prespatialencounter}. Consequently
+\eqref{eq:prespatialthermal} and \eqref{eq:prespatialquartic}
+hold with $\gamma=1$. This implication uses the estimates for
+a single encounter, both ordered upper bounds and the retained
+survival costs in those arguments. It requires no higher
+inverse moment beyond the stated first moment. It gives the
+two deficit estimates needed for this flow and does not assert
+a quadratic bound on the probability of every simultaneous hit
+under $\mu_0$.

@@ -1,0 +1,74 @@
+\begin{corollary}[Moment range at a common root]\label{cor:palmrange}
+Use either of the following counts $Y$ and scales $b$ on the full lattice.
+\begin{enumerate}[label=(\roman*)]
+\item Take $Y=X$ and $b=\overline B$ as in \cref{thm:intersections}.
+\item Fix $0<\delta<1$. Take four independent single currents rooted at $p$.
+Each terminal, centred at $p$, may be weighted, deterministic admissible
+at distance at least $s$, or an admissible real tilt with
+$\|\lambda\|_2s\le C_0$ as in \cref{thm:nearmix}, with parameters fixed.
+Pair the four into two groups. Use only edges in $p+\Lambda_M$,
+$M=\lfloor s^\delta\rfloor$, to form their two root components.
+Let $Y$ count their common sites in $p+\Lambda_R$, and set
+$b=\overline B_R$, where $R\to\infty$, $R\le M$, $s\le\rho$.
+\end{enumerate}
+Then $Y/(2b)$ converges in law to $\operatorname{Gamma}(2,1)$ and
+\begin{equation}\label{eq:palmrange}
+  \lim \E\big[(Y/(2b))^a\big]=
+  \begin{cases}
+      \Gamma(2+a), & a>-2,\\
+      +\infty, & a\le-2 .
+  \end{cases}
+\end{equation}
+In (ii) the analogue of \eqref{eq:annular} holds for the local
+count on $r<|x-p|\le R$, uniformly in $0\le r<R$.
+The inverse moment assertion concerns counts including $p$.
+\end{corollary}
+\begin{proof}
+For each fixed $1<d<2$, use \eqref{eq:inverseUI} for the
+global weighted components at every radius including infinity.
+In (ii) the proof of \eqref{eq:localinverse} gives the same
+lower-tail bound with $B_R$ for the local count. Since
+$\overline B_R\asymp B_R$, in both cases we have
+\[
+         \PP(Y\le u)\lesssim_d (u/b)^d,\qquad u\ge1 .
+\]
+
+To check the local distributional limit translate $p$ to zero.
+By \eqref{eq:betterend} with cutoffs $M,\lfloor s\rfloor$,
+changing all terminals to weighted ones costs
+$O_A((\log s)^{-A})$ in total variation for every fixed $A$.
+For the weighted arms use \cref{cor:detnear} with inner radius
+$l=\lfloor R\exp(-\sqrt{\log R})\rfloor$ and outer radius $R$.
+The probability of any discrepancy in $\Lambda_l$ is $o(1)$.
+The expected number of common sites of the global pair in
+$\Lambda_R\setminus\Lambda_l$ equals
+$4(\overline B_R-\overline B_l)\le 4(B_R-B_l)=o(b)$
+by \eqref{eq:slide}. Local paths give only true memberships.
+Consequently the difference divided by $2b$ is $o(1)$ in
+probability, uniformly also after omitting any inner ball.
+Apply \cref{prop:annular}, adding the root for the full ball.
+This proves the local claims on distributions. The global
+limit is \cref{thm:intersections}.
+
+All positive integer moments of $Y/(2b)$ are uniformly bounded.
+For (i) use the proof of \eqref{eq:roughXs} with unrestricted
+increments, of total squared weight $B$. For (ii) first enlarge
+the local components to the global ones with the original
+terminals. In each pair switch at the root to a supplemented
+pair marked there and apply \eqref{eq:manyvisit} including
+this mark. Summing each terminal against its own weight
+costs at most a constant at the adjacent mark $z\in\Lambda_R$.
+Indeed $G(z,h^*)=1$, $G(z,h^\lambda)=e^{\lambda\cdot z}$,
+and $G(z,y)/G(y)=1+o(1)$ by \eqref{eq:grad} and admissibility
+since $R\le s^\delta$. This gives \eqref{eq:pathmu} as an
+upper bound for each of the two visit probabilities, even if
+their terminal choices differ. Multiply, then apply the same
+path sum as in \eqref{eq:roughXs}.
+
+These bounds give uniform integrability for every positive power.
+For $-2<a<0$ choose $d>\max(1,-a)$ in the lower-tail estimate
+and sum dyadic intervals, using $Y\ge1$. The limiting integral is
+$\int_0^\infty x^{1+a}e^{-x}\,\dd x$. For $a\le-2$ truncate
+$x^a$ from above, apply weak convergence, and remove the truncation.
+This proves \eqref{eq:palmrange}.
+\end{proof}

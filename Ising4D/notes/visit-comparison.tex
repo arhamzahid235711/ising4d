@@ -1,0 +1,318 @@
+% Insert after proofs/inverse, or after the alternative notes/minimal-inverse.
+\subsection{Comparison with the spin bubble before spatial asymptotics}
+
+Twice the spin correlation exceeds the visit probability by
+a mean squared deletion cost, by \eqref{eq:palmpair}.
+To control it we mark a hit in each of two different estimates.
+At the first mark a joint comparison separates a local reciprocal
+from the exterior contribution to the deletion cost. At the
+second, an independent hit supplies another inverse bubble.
+Both uses of \eqref{eq:localinverse} are on the full lattice.
+
+\begin{proposition}\label{prop:visitcompare}
+For $d=|v|$ large, $n=\log d$ and $d\le t^{-1/2}T^2$,
+\begin{equation}\label{eq:visitfirst}
+  0\le 2G(v)-m(v)\lesssim d^{-2}n^{-2}.
+\end{equation}
+In particular $m(v)/G(v)=2+O(n^{-1})$ for
+$16d\le L_*$ in this range. There is a constant
+$C_{\rm vis}\in[3/4,\infty)$ such that uniformly for
+$1\le R\le\infty$, with the first error zero at infinity,
+\begin{equation}\label{eq:visitbounded}
+ B_R-\overline B_R=C_{\rm vis}
+        +O\big((\log(2+R))^{-1}+T^{-1}\big).
+\end{equation}
+Consequently, given \eqref{eq:annular} and \eqref{eq:gamma},
+one may replace all their barred bubbles by ordinary bubbles,
+and \eqref{eq:gbound} yields $g\le(1+o(1))/(2B)$.
+\end{proposition}
+
+\begin{proof}
+We begin with a mark on the original double sourceless component.
+
+Let $C=C_v$ be the component of $v$ in a double sourceless
+current, and let $D=A_C(0,h^*)$, where $h^*=1/\chi$.
+Thus $0\le D\le1$ and $2G(v)-m(v)=\E D^2$.
+Independently take a supplemented $0*$ pair with component $K$.
+For each $p$ denote by $\mathcal M_p$ their joint law restricted
+to $p\in C\cap K$, without division by its probability.
+By \eqref{eq:one},
+\begin{equation}\label{eq:visitmark}
+  \mathcal M_p(1)=G(v,p)^2G(p),\qquad
+  \mathcal M_p(D)=G(p)\E[\ind_{\{p\in C\}}D].
+\end{equation}
+Write $Z_p$ for the reciprocal of the number of common sites
+reached from $p$ in the two sums by paths in
+$p+\Lambda_{d^{1/4}}$. On the marked event this count is at
+least one and at most $|C\cap K|$. By \eqref{eq:hole} before
+its union bound, $D\le\PP(K\cap C\ne\varnothing\mid C)$.
+Distributing the hit uniformly over all its sites gives
+\begin{equation}\label{eq:visitmarkupper}
+ \E D^2\le\sum_p\mathcal M_p\big(D/|C\cap K|\big)
+          \le\sum_p\mathcal M_p(D Z_p).
+\end{equation}
+All path tests here refer to the actual current sums.
+
+Put $\mathfrak h(z)=(1+|z|)^{-2}$, $L=n^4$, and call a displacement
+$z$ regular if
+\[
+       d/L\le |z|\le Ld,\qquad G(z)\ge n^{-8}\mathfrak h(z).
+\]
+Call $p$ good if $p,p-v$ are regular. On $\mathcal M_p$,
+switch at $p$ in each pair separately. Conditional on the mark,
+the two sums then have the law of four independent currents
+from $p$ with terminals $v,v,0,*$, paired in that order.
+Indeed the switches leave the two sums unchanged and the
+new sources force the visits. For good $p$ the deterministic
+terminals are admissible for \eqref{eq:localinverse} with
+$s=d^{1/2}$ and $\delta=1/2$, since the logarithms of
+their distances are comparable with $n$,
+$s\le t^{-1/4}T\le\rho$ and $B_s\asymp B_d$ by \eqref{eq:slide}.
+Consequently
+\begin{equation}\label{eq:visitmarkinverse}
+   \mathcal M_p(Z_p)\lesssim B_d^{-1}\mathcal M_p(1)
+                  \qquad(p\text{ good}).
+\end{equation}
+
+\paragraph{A joint test at the first mark.}
+For good $p$ define $l=\lfloor d^{1/3}\rfloor$ and
+$b=\lfloor d^{2/5}\rfloor$, with distances measured from $p$.
+Let $\widehat C$ consist of the sites beyond $b$ joined in
+the first sum to radius $l$ by paths at radii at least $l$.
+Set $\widehat D=A_{\widehat C}(0,h^*)$. The set is finite
+almost surely at every $t>0$ by the subcritical connection
+bounds applied to the finite shell at $l$.
+Under the marked law the first pair has common root $p$
+and common terminal $v$. Thus $\widehat C$ contains the
+whole part of $C$ beyond $b$. A false visit requires a
+crossing off $C$ from $l$ to $b$. Given $C$ the remaining
+currents are sourceless on a common graph, so the probability
+of any such visit is $O(d^{-c})$ by \cref{lem:neutral}.
+If there is no false visit, restoring the deleted sites of $C$
+within radius $b$ changes $D$ by at most
+\[
+       \sum_{|z-p|\le b}G(z)
+           \lesssim b^4 L^2 d^{-2}
+           =O(d^{-c})
+\]
+by \eqref{eq:hole} on the complement of $\widehat C$,
+$Gh^*=1$ and $|p|\ge d/L$. If $0\in\widehat C$ both
+responses equal one, and in any case the sum for a row on
+the complement omits the deleted endpoints. The bound uses the full-lattice
+row normalisation even on that complement. As both responses
+are in $[0,1]$, the mean absolute difference under the
+marked law is $O(d^{-c})$.
+
+Now $\widehat D$ reads only exterior edges of the first
+pair beyond $\lfloor l/2\rfloor$, while $Z_p$ reads only
+edges of the four arms inside $\lfloor d^{1/4}\rfloor$.
+After translation to $p$ the two cutoffs have log gap
+$n/12+O(1)$, with outer cutoff at most $\rho_2$.
+Apply \eqref{eq:bettercov} to the two independent first
+currents, retaining the second pair independently.
+The joint test $\widehat D Z_p$ is bounded by one.
+Thus, replacing $\widehat D$ by $D$ on each side and using
+\eqref{eq:visitmarkinverse}, we obtain
+\begin{equation}\label{eq:visitmarkjoint}
+   \mathcal M_p(D Z_p)
+      \lesssim B_d^{-1}\mathcal M_p(D)
+                       + n^{-3}\mathcal M_p(1)
+                 \qquad(p\text{ good}).
+\end{equation}
+The probability estimate was applied to the independent
+arms after the switch. The error carries the mass of the mark.
+
+\paragraph{A separate estimate of the mean response.}
+Equations \eqref{eq:visitmark}
+and \eqref{eq:loopresponse} give
+\begin{align}
+ \mathcal M_p(D)
+    &\le 2G(p)G(v,p)\,I(0,h^*;v,p) \notag\\
+    &\le 2\sum_y G(p)G(v,p)G(y)G(v,y)G(p,y)\,\omega(p,y).
+                                      \label{eq:visitdiagram}
+\end{align}
+In the second line use \eqref{eq:exchangeI} and
+\eqref{eq:hole} to bound the interaction by the hit of
+two independent supplemented pairs $0*$ and $vp$.
+Distribute that hit over its common sites $y$. The factor
+$\omega(p,y)\le1$ is the mean reciprocal of their total
+intersection size under the visit at $y$. The other factors
+in the sum come from \eqref{eq:one}. When all five displacements
+are regular, the switch at $y$ now gives independent arms to
+$0,*,v,p$. The reciprocal is bounded by its local version as
+before. Thus $\omega(p,y)\lesssim 1/B_d$ by
+\eqref{eq:localinverse}. No other event from the first mark
+is imposed on these four arms.
+
+\paragraph{Summing the five factors.}
+Write $P(x)=\mathfrak h(x)\mathfrak h(x-v)$.
+Then
+\begin{equation}\label{eq:twoportions}
+ \sum_{p,y} P(p)P(y)\mathfrak h(p-y)\lesssim d^{-2}.
+\end{equation}
+Restricting the sum to terms with any of the five distances
+outside $[d/L,Ld]$ gives at most $C d^{-2}(1+\log L)/L^2$.
+To see both bounds, group $x$ by the dyadic size $a\ge1$
+of $\min(1+|x|,1+|x-v|)$. Such a group has at most $Ca^4$
+points and $P(x)\le C a^{-4}w_a$, with
+$w_a=\min(1,a^2/d^2)$. The sum of $\mathfrak h(x-y)$ over the group
+is at most $Ca^2$ uniformly in $y$, by splitting at distance
+$a$. Hence groups $a,b$ cost at most
+$C w_a w_b/\max(a,b)^2$. For $a\le b\le d$ the sum over
+$a$ is at most $C b^2/d^4$. For $b\ge d$ it is at most
+$C(1+\log(b/d))/b^2$. These dyadic sums give
+\eqref{eq:twoportions} and the stated tail for
+$\max(a,b)\gtrsim Ld$. For $\min(a,b)\lesssim d/L$ sum
+first over $b\ge a$, giving $C a^2(1+\log(d/a))/d^4$
+when $a\le d$. These estimates treat the four distances
+to the two poles. With those in range the squared sum of
+$P$ is at most $C d^{-4}(1+\log L)$ by the same groups.
+For $|p-y|<d/L$ use Cauchy--Schwarz on each shifted product,
+then sum $\mathfrak h$ up to radius $d/L$ to obtain the required bound.
+For $|p-y|>Ld$ at least one of $|p|,|y|$ exceeds $Ld/2$,
+covered by the tail estimate.
+
+By \eqref{eq:mms}, if the lower bound on any correlation
+fails, its factor in \eqref{eq:visitdiagram} saves $n^{-8}$
+against \eqref{eq:twoportions}. The total unweighted
+contribution from terms where any displacement is irregular
+is therefore $O(d^{-2}n^{-7})$, including all bad $p$.
+On regular displacements we have
+\[
+       G(z)\lesssim u\,\mathfrak h(z),\qquad
+                    u=(B_d/n)^{1/2}.
+\]
+Indeed for $b=|z|$ use $G(z)\lesssim b^{-4}S_b$
+by \eqref{eq:mms}, and $S_b/b^2\lesssim(B_b/\log b)^{1/2}$
+by the dyadic square sum and monotonicity after
+\eqref{eq:slidU}. Now $\log b\asymp n$ and
+$B_b\lesssim B_d$ by \eqref{eq:slide}. Inserting the
+five bounds and the estimate for $\omega$ proves
+\[
+ \sum_{p\ {\rm good}}\mathcal M_p(D)
+       \lesssim d^{-2}\big(u^5/B_d+n^{-7}\big).
+\]
+Also
+\[
+ \sum_{p\ {\rm good}}\mathcal M_p(1)
+       \lesssim d^{-2}(1+\log L)
+\]
+by \eqref{eq:visitmark}. Indeed within distance $d/2$ of $v$,
+$\mathfrak h(p)\lesssim d^{-2}$ and the squared kernel
+$\mathfrak h(p-v)^2$ costs a constant per dyadic shell from
+$d/L$ to $d/2$. Near zero use
+$\mathfrak h(p-v)^2\lesssim d^{-4}$ and the sum of
+$\mathfrak h$. Away from the poles the remaining sum costs
+$O(d^{-2})$ by the inverse sixth power beyond $2d$.
+
+Use \eqref{eq:visitmarkjoint} on the good marks in
+\eqref{eq:visitmarkupper}. On the others use $Z_p\le1$
+and the discarded mass estimate for \eqref{eq:visitdiagram}.
+It follows that
+\[
+ \E D^2\lesssim d^{-2}\big[n^{-7}+u^5/B_d^2
+                                 +n^{-3}(1+\log n)\big].
+\]
+Since $B_d\lesssim n$,
+$u^5/B_d^2=B_d^{1/2}n^{-5/2}\lesssim n^{-2}$.
+This proves \eqref{eq:visitfirst}. The ratio assertion
+follows by \eqref{eq:coarselow}.
+
+\paragraph{The limiting difference.}
+We have
+\[
+     0\le G(v)^2-m(v)^2/4\le G(v)(2G(v)-m(v)).
+\]
+Up to radius $t^{-1/2}T^2$, the contributions of the dyadic
+shells $2^j\le|v|<2^{j+1}$ for $j$ large are bounded by
+$C j^{-2}$. The entire tail beyond this radius
+is $O(T^{-3})$ by \eqref{eq:mms} and \eqref{eq:upper}.
+Let $m^\circ(v)$ be the probability of a finite-path connection
+from zero to $v$ in the sum of two independent limiting currents
+from zero as in \cref{sec:avoidance}. For fixed $v$ this is the
+limit of $m(v)$. Indeed first test inside $\Lambda_N$, then
+let $t$ decrease to zero and finally $N$ increase to infinity.
+The discrepancy for subcritical arms is bounded by
+\eqref{eq:localpath} with inner radius $2+|v|$, plus
+$O(N^2/\chi)$ for near terminals. The limiting finite-box
+events increase to the finite-path event. Thus the critical
+shells satisfy the same summable bound and
+\[
+  C_{\rm vis}=\sum_v\big(G^\circ(v)^2-m^\circ(v)^2/4\big)
+\]
+is finite, with contribution $3/4$ at zero.
+
+\paragraph{Rate of convergence on the inner scales.}
+Set $r=t^{-1/12}$, $l=t^{-1/8}$, $N=t^{-1/7}$ and
+$y=\lfloor t^{-1/6}\rfloor e$. We claim that a weighted arm
+at $\beta$ and a limiting arm at $\beta_c$, rooted at zero
+and tested on all internal edges $E$ of $\Lambda_l$,
+differ in total variation by $O(T^{-4})$.
+First replace both remote terminals by $y$ using
+\eqref{eq:betterend} with cutoffs $l,N$. Here
+$\log(N/l)=T/56$, $N\le\rho_2$ and $y$ is admissible by
+\eqref{eq:coarselow}. The critical version follows by
+the two-endpoint comparison of \cref{sec:avoidance},
+taking its subcritical limit for fixed $l,N,y$ before
+sending the other endpoint to infinity.
+
+For the comparison at fixed $y$ take a finite box $\Lambda$
+containing $E$ and $y$, with the spin reference probability
+as in \cref{sec:nearmix}. Consider the probability of each
+specified vector of counts on $E$. On removing these edges
+the remaining source set is $0y$ toggled by the boundary of
+those counts. The factorial weights on $E$ and the remaining
+spin correlation both increase with $\beta$. Thus by Griffiths
+the subcritical probability is bounded by the critical probability
+times
+\[
+ \frac{G_\Lambda^\circ(y)}{G_{\Lambda,\beta}(y)}\,
+       \frac{Z_{\beta,-E}/Z_\beta}
+            {Z_{\beta_c,-E}/Z_{\beta_c}} .
+\]
+For $\gamma<\beta_c$ the negative logarithmic derivative of
+$Z_{\gamma,-E}/Z_\gamma$ is at most $C|E| B(\gamma)$,
+with the full bubble at $\gamma$. Indeed edges of $E$ cost
+at most $|E|$. For the other edges sum the differences of
+their spin correlations as one restores the edges of $E$
+one at a time. Per restored bond, \eqref{eq:bondrule}
+and Griffiths give two full products whose sum over edges
+costs $C B(\gamma)$ by Cauchy--Schwarz.
+Integrate from $\beta$ to $\beta_c$ using \eqref{eq:upper},
+then pass to the free limit. By \eqref{eq:temperatureG}
+and \eqref{eq:coarselow} the entire factor is bounded by
+\[
+        1+O\big(t(1+T)(l^4+1/G^\circ(y))\big)
+                      =1+O(e^{-cT}).
+\]
+Both measures have mass one, so the positive-part bound
+implies the claimed variation estimate.
+
+For $1\le R'\le r$ consider the intersection count up to $R'$
+in each of the two four-arm laws. Its second moment is
+$O(T^2)$ by \eqref{eq:palmsecondpath}. At criticality first count
+sites reached within finite boxes, pass to the limit in
+temperature using local convergence, then enlarge the path
+boxes by monotone convergence. Here the moment bound before
+taking the limit uses $B_{2R'}\lesssim\log(2+R')$.
+Cap the count at $T^3$. The loss in mean is
+$O(T^2/T^3)=O(T^{-1})$. Localize all paths to
+$\Lambda_l$ at cost $O(e^{-cT})$ in probability by
+\eqref{eq:localpath} with inner radius $r$, including
+$O(l^2/\chi)$ for near terminals. The limiting-arm bound
+follows by first fixing the radii and passing to criticality
+as above. Comparing the four localized currents costs
+$O(T^3T^{-4})$ for the capped test. Since the uncapped
+mean is four times the corresponding visit bubble, this gives
+\[
+        |\overline B_{R'}-\overline B^\circ_{R'}|
+              \lesssim T^{-1},\qquad
+  \overline B^\circ_{R'}=\tfrac14\sum_{|v|\le R'}m^\circ(v)^2 .
+\]
+Also $B^\circ_{R'}-B_{R'}\lesssim t(1+T)r^2$
+by \eqref{eq:temperatureG}. Take $R'=\min(R,r)$. The shell
+bounds beyond $R'$ now prove \eqref{eq:visitbounded}.
+In particular $B_R-\overline B_R$ is uniformly bounded,
+so $\overline B_\ell/\overline B_R-B_\ell/B_R=O(1/B_R)$
+uniformly in $\ell\le R$. This proves the remaining claims.
+\end{proof}

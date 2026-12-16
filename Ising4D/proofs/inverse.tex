@@ -1,0 +1,124 @@
+\subsection{Small counts and reciprocal moments}\label{sec:inverse}
+
+The transform already gives the weak limit in
+\cref{thm:intersections}. It does not by itself control the part of
+the inverse moment coming from counts of order one. We prove a
+tail bound before integrating the transform.
+
+\begin{proposition}[Lower tail at every observation radius]\label{prop:palmminimal}
+For every fixed $1<d_0<2$ there is $C_{d_0}<\infty$ such that
+\begin{equation}\label{eq:inverseUI}
+ \PP(X_R\le u)\le C_{d_0}(u/B_R)^{d_0}
+         \qquad(1\le R\le\infty,\ u\ge1).
+\end{equation}
+This holds uniformly for all sufficiently small $t$.
+\end{proposition}
+\begin{proof}
+Choose $D>4$, large depending only on $d_0$ and the fixed
+model parameters. Up to any $R\le\rho$, take first crossings
+$R_i,r_i$ of the levels $D^i,2D^{i-1}$ by $a_l=4\overline B_l$.
+Take the last index $J$ with $R_J\le R$. Overshoots are bounded
+by an absolute constant. For all sufficiently large $i$,
+\[
+  \log r_i\gtrsim D^{i-1},\qquad
+  \log(r_i/R_{i-1})\gtrsim\log r_i ,
+\]
+by \eqref{eq:mms}, \eqref{eq:slide} and \eqref{eq:visitincrements}.
+The proof of \eqref{eq:laplaceTV} thus applies with $L=R_{i-1}$,
+$r=r_i$, $U=R_i$, now with a fixed fraction of the full log gap.
+The discrepancy in total variation is at most
+$C_D(\log r_i)^{-2}\le C'_D D^{-2i}$.
+Since $X_{R_i}\le u$ requires small counts in both separated
+sets, we obtain, with $Z_i=X_{R_i}-X_{r_i}$,
+\begin{equation}\label{eq:iterUI}
+ \PP(X_{R_i}\le u)
+   \le\PP(X_{R_{i-1}}\le u)\PP(Z_i\le u)+C'_D D^{-2i}.
+\end{equation}
+This is an additive error on the original probability.
+We have not conditioned on a small preceding count.
+
+For $u\le D^{i-1}$ use \eqref{eq:annular} with parameter $s=D/2$.
+The exponential Markov inequality gives
+\[
+ \PP(Z_i\le u)\le e
+  \left[\left(\frac{1+(D/2)a_{r_i}/a_{R_i}}{1+D/2}\right)^2
+     +o_D(1)\right]\le 60 D^{-2}
+\]
+for $i$ large at fixed $D$. Indeed $Du/a_{R_i}\le1$ and
+$a_{r_i}/a_{R_i}=2/D+O(D^{-i})$. The little-oh is uniform
+in temperature since $a_{R_i}\ge D^i$.
+Fix $D$ so that $60D^{d_0-2}<1/2$. Multiply \eqref{eq:iterUI}
+by $D^{i d_0}$ and iterate from the larger of a fixed initial
+index and $\lceil\log_D u\rceil$. At that index the scaled
+probability is $O_D(u^{d_0})$ by the bound one. The scaled
+errors sum to a constant. Thus the probability at $J$ is
+$O_D((u/D^J)^{d_0})$. Since $D^J\asymp_D a_R$ and $X_R\ge X_{R_J}$,
+this proves \eqref{eq:inverseUI}, increasing the constant when
+no large index is needed. For $R>\rho$, use $X_R\ge X_\rho$
+and $B_R\le B\lesssim B_\rho$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:intersections}]
+By \eqref{eq:palmlaplace} with $R=\infty$ and parameter $2s$,
+$X/(2\overline B)$ converges in distribution to the law with
+transform $(1+s)^{-2}$, whose density is $x e^{-x}$ on $x>0$.
+The lower tail \eqref{eq:inverseUI}, with $X\ge1$, gives uniform
+integrability of the reciprocal by summing on dyadic intervals.
+The limiting reciprocal moment is $\int_0^\infty e^{-x}\dd x=1$.
+
+In fact, for each fixed $0<\epsilon<1/4$,
+\begin{equation}\label{eq:inverserate}
+ \left|2\overline B\,\E(1/X)-1\right|
+                    \lesssim_\epsilon B^{-1/4+\epsilon}.
+\end{equation}
+Put $a=4\overline B$. For $s\ge1$, the bound
+$\PP(X/a\le v)\lesssim_{d_0}v^{d_0}$ for all $v>0$ gives
+\[
+ \E e^{-sX/a}=\int_0^\infty e^{-u}\PP(X/a\le u/s)\,\dd u
+                       \lesssim_{d_0}s^{-d_0}.
+\]
+Use Tonelli to integrate \eqref{eq:palmlaplace} up to $a^{1/4}$
+at cost $O_\epsilon(a^{-1/4+\epsilon})$. The two remaining
+tails of the transforms cost $O_{d_0}(a^{(1-d_0)/4})$.
+Choose $d_0>2-4\epsilon$. The comparison transform integrates
+to two and the first one to $a\,\E(1/X)$. This proves
+\eqref{eq:inverserate}. Finally, \eqref{eq:pairedvisits}
+gives \eqref{eq:gbound}.
+\end{proof}
+
+\begin{corollary}[Local inverse moments]\label{lem:invlocal}
+Fix $0<\delta<1$, $0<\kappa<1$, and let $s\to\infty$, $s\le\rho$.
+Start four independent full-lattice currents at $p$ with terminals
+centred at $p$. Each terminal may be weighted, a deterministic
+admissible endpoint at distance at least $s$, or an admissible
+tilt with $\|\lambda\|_2s\le C_0$ as in \cref{thm:nearmix}.
+Form two sums in any fixed pairing and use only edges in
+$p+\Lambda_{s^\delta}$ to form their root components.
+Let $Y_R$ be the number of sites common to these two components
+in $p+\Lambda_R$, $1\le R\le s^\delta$. Then
+\begin{equation}\label{eq:localinverse}
+ \E Y_R^{-1-\kappa}\lesssim B_R^{-1-\kappa},\qquad
+ \E X_{\rm loc}^{-1-\kappa}\lesssim B_s^{-1-\kappa}
+      \quad (X_{\rm loc}=Y_{s^\delta}).
+\end{equation}
+Constants may depend on $\delta,\kappa$ and the fixed terminal
+parameters. The statement makes no assertion for an arbitrarily
+depleted domain with its own probability normalisation.
+\end{corollary}
+\begin{proof}
+Translate $p$ to zero. For $1+\kappa<d_0<2$ we show
+$\PP(Y_R\le u)\lesssim(u/B_R)^{d_0}$ for $u\ge1$.
+Changing to weighted terminals costs $O((\log s)^{-2})$
+in variation by \eqref{eq:betterend} at $\lfloor s^\delta\rfloor,
+\lfloor s\rfloor$. Under the weighted arms, $Y_R\ge X_{\lfloor
+\sqrt R\rfloor}$ except with probability
+$O(L(R)^2 R^{-1/4}+R^2/\chi)$ by \cref{cor:detnear} inside
+$\Lambda_R$, including the cost of terminals within $4R$.
+Here $R^2/\chi\lesssim s^{-2(1-\delta)}$. Both errors are
+$O(B_R^{-d_0})$ since $B_R\lesssim\log(2+R)$.
+As $B_{\lfloor\sqrt R\rfloor}\asymp B_R$ by \eqref{eq:slide},
+the assertion follows from \eqref{eq:inverseUI}, treating bounded
+radii by enlarging the constant. Sum the lower tail on dyadic
+intervals using $Y_R\ge1$, and use
+$B_{s^\delta}\asymp_\delta B_s$ for the last estimate.
+\end{proof}

@@ -134,14 +134,31 @@ superadditive by the triangle inequality. Hence
  N\ge f(R)\ge f(H)\ge
  \sum_z\sum_{n\in\mathcal S_z}f\big((1/X_\pi(z))_\pi\big).
 \]
+There is also a fixed-total upper bound $N\le H_\pi$.
+We detail why the comparison is between \emph{counts}.
+Call colours $i,j,k,l$ red, green, blue and yellow respectively,
+so red and blue carry the pairs. Let $K$ be the marked component
+in red plus green. Consider any allocation where $K$ misses
+the marked component of \emph{blue alone}. This includes all
+$R_\pi-H_\pi$ allocations. Exchange green and blue everywhere,
+then switch $a_k a_l$ between them on their common labelled
+total off $K$. The original blue component supplies a path
+off $K$, or the empty path for coincident surviving labels.
+Choose a path by a fixed ordering using only the uncoloured
+two-colour total there and the prescribed sites. The new blue counts on all bonds incident to $K$ are
+the old green counts. Thus $K$ is recovered as the marked
+component in red plus new blue, and the second pair lies outside.
+The two-colour total used to choose the path is unchanged.
+Reversing the switch and then the exchange recovers the input.
+We have injected at least $R_\pi-H_\pi$ assignments into the
+$R_\pi-N$ disconnected ones. No inclusion of the two meeting
+events is needed.
+
 Multiply by $\prod_e(J_e^{M_e}/M_e!)/(Z^\varnothing)^4$ and sum
 over totals. The multinomial number of labelled allocations gives
-the four factorial weights. On the left the two unused colours
-integrate out. On the right use four currents with prescribed arms.
-For the reverse bound use \eqref{eq:exchangeI} and the first upper
-bound of \eqref{eq:hole}, giving $I\le\sum_M
-H_\pi(M)\prod_e(J_e^{M_e}/M_e!)/(Z^\varnothing)^4$ for the chosen
-pairing. Thus for any $\pi$,
+the four factorial weights. In $N$ the two unused colours integrate
+out, leaving $I$ by \eqref{eq:Idef}. In the rooted expressions
+use four currents with prescribed arms. Thus for any $\pi$,
 \begin{equation}\label{eq:fourarm}
  \sum_z \cW^{a_1z,a_2z,a_3z,a_4z}
    \big[f((1/X_\rho(z))_\rho)\big]

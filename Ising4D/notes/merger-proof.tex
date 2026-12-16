@@ -1,0 +1,201 @@
+% Alternative proof of prop:annular preserved from e18f029.
+% Insert after eq:pathmu in place of the moment bound and proofs/laplace.
+% It uses the same hypotheses but does not give the new quantitative rate.
+\subsection{A decomposition of the moments by successive mergers}
+
+\begin{proof}[Proof of \cref{prop:annular}]
+Set $p=0$ by translation, $b=\overline B_R$ and $x=\overline B_r/b$.
+Let $X_R=|K\cap K'\cap\Lambda_R|$ and $X_{r,R}=X_R-X_r$.
+For an integer $k\ge1$ define
+\[
+ T(z_0,\ldots,z_k)=
+         \mu\big(\{K:z_0,\ldots,z_k\in K\}\big)^2 .
+\]
+It is symmetric in all $k+1$ labels, translation invariant,
+and
+\begin{equation}\label{eq:msum}
+ \E X_{r,R}^k
+      =\sum_{\substack{z_0=0\\ r<|z_i|\le R,\ 1\le i\le k}}
+                                     T(z_0,\ldots,z_k).
+\end{equation}
+In particular the summation permits ties. By \eqref{eq:pathmu}
+and Cauchy--Schwarz, $T$ is bounded by $C_k$ times the sum
+over paths through all labels of the product of $G^2$ on
+the $k$ path increments. With any one site fixed, these
+increments are free coordinates, one vector per edge.
+Allowing each increment up to $2R$ gives
+\begin{equation}\label{eq:roughXs}
+                    \E X_R^k\le C_k b^k,
+\end{equation}
+since $B_{2R}\le4\overline B_{2R}\le 4 b+C$. This estimate applies at every order.
+
+\paragraph{Grouping the radii.}
+Fix a large integer $N$, which will go to infinity only
+after $R$. Set $R_0=0$, $R_N=R$ and let $R_i$ be the first
+integer with $\overline B_{R_i}\ge i b/N$ for $1\le i<N$.
+Then for $1\le i\le N$,
+\[
+         \overline B_{R_i}-\overline B_{R_{i-1}}=b/N+O(1),
+\]
+by the bounded overshoots. For $R'\ge2l\ge4$ we have
+\[
+   \overline B_{R'}-\overline B_l
+      \le B_{R'}-B_l
+      \lesssim \overline B_l\frac{\log(R'/l)}{\log l}
+\]
+by \eqref{eq:slide} and \eqref{eq:meanmeet}. The radii $R_i$, $i\ge1$, tend to
+infinity and $R_{i+1}\ge R_i^{1+c_N}$ for $1\le i<N$ by
+this bound. We round $R,r$ down throughout. If they
+round to the same integer the annular statement is immediate. Use the intervals numbered $i$ from $R_{i-1}$
+to $R_i$, open on the left. Let $i_*$ be the one containing
+$r$ (take $i_*=1$ for $r=0$). In particular
+$|i_*/N-x|\le 1/N+O(1/b)$.
+
+Start with $k+1$ singleton groups, the labels $0,\ldots,k$.
+A history consists of $k$ successive mergers of two unordered
+distinct groups, together with strictly increasing indices
+$i_1<\cdots<i_k$. Use only indices avoiding $1,N,i_*$,
+with successive differences at least two. At indices below
+$i_*$ neither merged group may contain label zero.
+Represent each group by its smallest label. For each merger
+at index $i$ impose the \emph{single} constraint on the two
+representatives $a,b'$ just before that merger
+\begin{equation}\label{eq:bin}
+       4R_{i-1}<|z_a-z_{b'}|\le R_i/4 .
+\end{equation}
+The constraints form a tree on the labels. Call the set
+they describe, with $z_0=0$, the sector of the history.
+
+The sectors are disjoint and lie in the sum \eqref{eq:msum}
+for $R$ large at fixed $k,N$. Indeed on any tree path its
+largest increment, in interval $i$, dominates the sum of
+the lengths of the others. The latter is at most
+$k R_{i-2}/4=o(R_{i-1})$ because indices differ by at least
+two. Thus each pairwise distance lies in the interval of
+the largest increment on its path. In particular two labels
+are in the same group after the mergers through $i$ exactly
+when their distance is at most $R_i$. This recovers the
+history. The restriction on label zero gives the annulus
+condition automatically.
+
+The omitted mass is at most
+\begin{equation}\label{eq:badsectors}
+                  (C_k/N+o_{k,N}(1)) b^k .
+\end{equation}
+To see this fix one of the bounding paths for $T$. If its
+increments lie in the tighter ranges
+$(8 R_{i-1}, R_i/8]$ with the same index exclusions and
+separations, the tuple in \eqref{eq:msum} is already counted.
+In fact process the path edges in increasing order of interval
+index, each joining two as yet disjoint groups. The chosen
+representatives need not be endpoints of the joining edge.
+Their distance differs from its length by at most
+$k R_{i-2}/8$, which puts the representatives in
+\eqref{eq:bin}. No merger involving label zero can occur
+below $i_*$, by the lower cutoff in \eqref{eq:msum} and the
+same dominance of the largest edge.
+Thus for this path at least one increment falls in the
+excluded ranges, or two interval indices are equal or adjacent.
+The $G^2$ sum up to radius $2R$ over the excluded ranges
+is at most $12b/N+O(N)$, using the bounded cost of each
+fixed-ratio boundary layer and including zero. Each interval
+has $G^2$ mass at most $4b/N+C$. Two increments whose indices are
+equal or adjacent therefore cost at most
+$3N(4b/N+C)^2$. Use free coordinates on this path and
+sum the bounds over the finitely many paths and choices
+of one or two increments. This proves \eqref{eq:badsectors}.
+
+\paragraph{Evaluation of one sector.}
+Each has mass
+\begin{equation}\label{eq:onesector}
+                     (4b/N)^k+o_{k,N}(b^k).
+\end{equation}
+For the first merger translate the origin to the surviving
+representative $z_a$. This is a bijection between rooted
+tuples, since shifting back to set $z_0=0$ recovers the
+original one. All conditions now involve only differences
+and $T$ is unchanged. In the remaining tree the discarded
+label $b'$ does not occur. Thus the sum of $T$ on the sector
+is exactly the expectation under $\mu_0\otimes\mu_0$ of
+$Y_1 Y_2$, where $Y_1$ counts sites of $K\cap K'$ in
+\eqref{eq:bin} about zero for index $i_1$, and $Y_2$ counts
+tuples of the other $k-1$ sites in $K\cap K'$ satisfying
+the remaining constraints, with $z_a=0$. In particular
+\[
+                \E Y_1=4b/N+o_{N}(b)
+\]
+by the definition of $\overline B_R$ and the bounded
+bubble costs of the margins. This already suffices for $k=1$.
+
+For $k\ge2$, every site counted in $Y_2$ has distance
+at least $R_{i_2-1}$ from zero and at most $R$.
+We show that $\E(Y_1Y_2)-\E Y_1\,\E Y_2=o_{k,N}(b^k)$.
+First cap $Y_1/b,Y_2/b^{k-1}$ at a fixed $C>0$.
+The cost in the normalised product and in its factors goes
+to zero uniformly as $C\to\infty$, by \eqref{eq:roughXs}.
+Between $R_{i_1}$ and $R_{i_2-1}$ choose radii $l<m$
+separated from one another and from the ends by fixed
+power gaps, possible by the bound on successive radii.
+For $Y_1$ use paths from zero within $\Lambda_l$.
+This changes the capped variable with probability $o(1)$,
+by \cref{cor:detnear} for both pairs of arms, discarding
+terminals in $\Lambda_{4l}$ at cost $O(l^2/\chi)$.
+For $Y_2$ test visits using paths to radius $m$ staying
+at radii at least $m$. True visits are counted. A spurious
+one requires a crossing from $m$ to $R_{i_2-1}$ off the
+component of zero. On its complement the two currents
+are sourceless on a common graph since both full arms
+are in the component of zero. By \cref{lem:neutral} the
+probability of any discrepancy is $o(1)$. Apply this to
+both pairs. For the resulting bounded tests use
+\eqref{eq:bettercov} with cutoffs $l,\lfloor m/2\rfloor$
+and telescope over the four independent currents. At fixed
+$C,k,N$ the error tends to zero. Removing the caps proves
+the factorisation.
+
+The expectation of $Y_2$ is the analogous rooted sum
+for the remaining tree. The same argument applies to it
+because all its constraints are still precisely the separate
+conditions \eqref{eq:bin}. This proves \eqref{eq:onesector}
+inductively. There are finitely many sectors at fixed $k,N$,
+even allowing all choices of the threshold $i_*$.
+
+\paragraph{Counting the histories.}
+For $k-m$ mergers below the threshold $i_*$ and $m$ above
+it, $1\le m\le k$, the number of ways to choose the indices
+is
+\[
+   N^k\frac{x^{k-m}(1-x)^m}{(k-m)!\,m!}
+                             + O_k(N^{k-1})+o_{k,N}(1).
+\]
+Indeed one can use binomial coefficients on the two sides
+of $i_*$, then discard $O_k(N^{k-1})$ choices for exclusions
+and adjacent indices, and replace $i_*/N$ by $x$ as above.
+The number of ordered choices of merging pairs is
+\[
+        \prod_{l=m+1}^k \binom l2
+              \prod_{l=2}^{m+1}\binom l2.
+\]
+In the first product only groups other than the one
+containing zero are available. In the second product
+all remaining groups are available. Equations
+\eqref{eq:badsectors} and \eqref{eq:onesector} now give,
+first taking $R$ large and then $N$ large,
+\begin{align}
+ \E\left(\frac{X_{r,R}}{2b}\right)^k
+   &= k!\sum_{m=1}^k \binom{k-1}{m-1}(m+1)x^{k-m}(1-x)^m+o(1)
+                 \notag\\
+   &= k!(1-x)\big(2+(k-1)(1-x)\big)+o(1).\label{eq:annmom}
+\end{align}
+Along any sequence with $x\to x_0$ these are the moments
+of the sum of two independent variables, each zero with
+probability $x_0$ and otherwise a mean-one exponential.
+Indeed the possibilities of one or two exponentials have
+probabilities $2x_0(1-x_0)$ and $(1-x_0)^2$, with moments
+$k!$ and $(k+1)!$ respectively. This law is determined by
+its moments, since it has a finite exponential moment.
+The method of moments gives weak convergence and hence
+convergence of the Laplace transforms. Compactness of
+$[0,1]$ and continuity of the resulting transform in $x_0$
+prove \eqref{eq:annular} uniformly.
+\end{proof}

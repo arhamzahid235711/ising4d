@@ -37,7 +37,8 @@ The [literature register](../Ising4D/literature.md) and [bibliography](../Ising4
 | 6, `lem:partgap`, `thm:gap`, `thm:nearmix` | proofs/mixing.tex | Candidate. Component exchange is a late change. Abstract toggles and capped residuals partly formalised. |
 | 7, local limiting arms, `prop:pivlower` | proofs/avoidance.tex | Candidate. Finite pivotal checks and an abstract overlap theorem cover parts. |
 | 8, `lem:colourcount`, `prop:visitbounds` | proofs/replica.tex | Reconstructed subcritical upper and lower bounds with the actual visit bubble. The distributional refinement alone uses `eq:gamma`. |
-| 8, `thm:intersections`, `prop:annular`, `lem:invlocal` | proofs/palm.tex | Candidate for the actual visit sum. Checked finite combinatorics. Distribution and negative moments require different arguments. |
+| 8, `prop:laplace`, `prop:annular`, `thm:intersections` | proofs/palm.tex, laplace.tex | Internal derivation from three visits, local paths, neutral crossings and full weighted mixing. A one-mark recursion replaces the original merger argument. The rate is in the visit normalisation. |
+| 8, `prop:palmminimal`, `lem:invlocal`, `cor:palmrange` | proofs/inverse.tex, moments.tex | Separate lower-tail iteration, local powers $-1-\kappa$ for $0<\kappa<1$ and a sharp $-2$ threshold under the stated inputs. Arbitrary normalised deletions are excluded. |
 | 9, `lem:tempTV` | proofs/gap.tex | Candidate. Recent finite-box proof needs a fresh audit. |
 | 10, `eq:adaptiveswitch`, `eq:adaptivesandwich` and 11, `eq:survfactor` | proofs/adaptive.tex, comparison.tex | Exact finite third-current switch on the complement of the tested component. Removes the crossing error in these upper bounds. |
 | 10–12, `lem:sandwich`, `prop:price`, `prop:narrow`, `eq:criticalw` | proofs/charges.tex, comparison.tex, narrow.tex | Candidate, previously examined in parts. Verify early survival and losses uniformly before normalising. |

@@ -1,0 +1,653 @@
+% Optional insertion after proofs/flow.tex. No spatial asymptotic is used.
+% This note is conditional on the comparison and current estimates listed below.
+\subsection{A conditional scale calculation before spatial matching}
+\label{sec:prespatial}
+
+The two flows have a consequence that can be separated from the question
+of the spatial amplitude. Think of a logarithmic shell as contributing
+an increment to the bubble. It is enough to bound the contribution of
+a shell by a constant times the \emph{average} contribution up to that
+scale. There is no need for a positive lower bound on the contribution
+of an individual shell. We give the details, since a loss of order one
+in the cost of a short range of shells would invalidate this argument.
+
+\begin{proposition}[Reduction in bubble time]\label{prop:prespatial}
+Consider the spin model in \cref{sec:problem}, in the free subcritical
+limit. Use the current, deletion and shell estimates of
+\cref{sec:inputs,sec:currents,sec:clocks}. Assume the following inputs
+with their stated uniformity in temperature, terminal and graph.
+\begin{enumerate}[label=(\roman*)]
+\item Use \cref{lem:neutral,cor:detnear,lem:partgap,thm:gap}, the
+localisations of \cref{sec:gap} and the exterior detection estimate
+\eqref{eq:cutexc} for two currents on the same reduced graph.
+\item Use either \eqref{eq:visitlower} or \cref{prop:pivlower}
+to exclude a zero limit. Use \eqref{eq:meanmeet}, \eqref{eq:pathmu}
+with $k=2$ and the local inverse moment \eqref{eq:invpower} for some fixed
+$\kappa>0$. The moment is needed only on the full lattice, after a
+mark has become the common root. We use the visit comparison
+\eqref{eq:testremote} and the contact identities in \cref{sec:charges}.
+\item Use \cref{lem:sandwich,prop:price}, \eqref{eq:criticalw},
+\eqref{eq:gw}, \eqref{eq:sharpshell}, \eqref{eq:sharpconv} and
+\cref{prop:narrow}. For \cref{prop:price} it suffices to use zero
+or one deterministic terminal per pair, distinct deterministic
+terminals separated as in that proposition, and otherwise weighted
+terminals.
+\end{enumerate}
+Then for some $0<Q<\infty$, and for every
+$0<\epsilon<\kappa/(8(1+\kappa))$, as $t\downarrow0$ we have
+\begin{align}
+ Bg&=\tfrac13+O(B^{-\epsilon}),&
+ q_\infty B^{1/3}&=Q+O(B^{-\epsilon}),\label{eq:prespatial}\\
+ t\chi(\beta_c-t)&=(8Q)^{-1} B^{1/3}(1+O(B^{-\epsilon})).
+ \label{eq:prespatialchi}
+\end{align}
+In particular
+$ (\log T)^{1/3}\lesssim t\chi\lesssim T^{1/3}$.
+Also $q_n^\circ(B_n^\circ)^{1/3}\to Q$.
+These conclusions do not use a comparison of the joint endpoints,
+the existence of $D_*$, a spatial limit, or an asymptotic equivalence
+of the visit and spin bubbles.
+\end{proposition}
+
+\begin{proof}
+Work in the part $j+300H\le T/2\le 7j/4$ of \eqref{eq:window}.
+This leaves room for the earlier scale $j'=j-70H$ inside the original
+window. Put $q=q_\infty(t)$, $H=j^{1/100}$,
+$\eta=H/T$, $\theta=\theta_j$ and
+\[
+  L_0=B\theta=B-B_r+B\eta,\qquad
+  \Delta=B-b_j,\qquad p_j=w(j)\Delta,\qquad
+  \gamma=\frac{\kappa}{2(1+\kappa)} .
+\]
+Here $r_i=\exp(j+iH)$, $r=r_0$, $b_j=B_r^\circ$.
+We have $B\asymp b_j$, $\log T\lesssim B\lesssim T$,
+$0<\eta\le\theta\lesssim1$ and $|p_j|\lesssim\theta$ by
+\eqref{eq:bcompare}, \eqref{eq:criticalw} and \eqref{eq:wupper}.
+The quantity $L_0$ may be smaller than one. It is at least $\eta$,
+so a negligible error in the sense of \cref{sec:gap} is harmless
+after multiplication by any fixed powers of $B$ and $1/L_0$.
+
+\paragraph{Summing the last shells.}
+Each dyadic shell of radius at least $r_{-100}$ contributes
+$O(B/T)$ to the bubble, by the argument following \eqref{eq:slidU}.
+Thus any range of logarithmic width $O(H)$ there costs $O(B\eta)$.
+For each fixed offset $i$ needed below,
+\begin{equation}\label{eq:prespatialleaf}
+  \sup_u\sum_{|v|\ge r_i}G(v)G(v-u)\lesssim L_0,\qquad
+  \sum_v G(v)G(v-u)\lesssim L_0 \quad (|u|\ge 2r_i).
+\end{equation}
+This is \eqref{eq:sharpconv}. In particular, when $|v-u|\le r_i$
+the cost in the first sum is bounded by
+$S_{r_i}\sup_{|v|\ge r_i}G(v)\lesssim B/T$.
+An estimate of order one at this step would be insufficient.
+For the remaining terms use Cauchy--Schwarz with
+$B-B_{r_i}+O(B/T)\lesssim L_0$. For the second estimate split
+according to which distance is at least $r_i$. These estimates hold
+also with fixed multiples of the radii, by slightly decreasing $i$.
+
+\paragraph{A scalar encounter estimate.}
+Let $r_{30}\le |a-b|\le r_{80}$ and $P(a,b)=I(a,h^*;b,h^*)$.
+We first prove
+\begin{equation}\label{eq:prespatialencounter}
+ P(a,b)=p_j+O(\theta^2+\eta).
+\end{equation}
+Only the total mass is needed here. In \eqref{eq:exchangeI} telescope
+the deletion of the supplemented component from $a$ in the stated
+lexicographic order. At a visit to $z$ switch to two arms from $z$,
+one to $a$ and one weighted. This gives the summand
+\[
+ G(a,z)G(b,z)\,
+  \E^{za,z*} C(P,z;h^{b,z},h^*),\qquad
+ h^{b,z}(x)=\ind_{\{x=b\}}/G(z,b),
+\]
+where $P$ is the component of $z$ in that sum. The normalised charge
+lies in $[0,1]$ by \eqref{eq:hole}. Put $R_f=t^{-1/2}T^{100}$.
+Retain $z$ at distances in $[r_{20},R_f]$ from both roots, with
+$G(z,c)\ge j^{-M}\langle z-c\rangle^{-2}$ for $c=a,b$.
+The omitted weight is negligible. In the small balls it costs
+$O((r_{20}/r_{30})^2)$, outside the large balls use
+\eqref{eq:sharpdecay}, \eqref{eq:bcompare} and Cauchy--Schwarz.
+A shortfall in a retained-distance lower bound costs
+$O(j^{-M}T)$ by Cauchy--Schwarz, since the square sum of an
+inverse-square kernel out to $2R_f$ is $O(T)$. For each desired
+power of accuracy choose $M$ first. The fixed terminal parameters in
+subsequent applications may depend on it.
+
+On the retained set the upper bound for the expected charge is
+$w(j)+\mathcal E$ by \cref{prop:price}(iii) and \eqref{eq:criticalw}.
+For the lower bound start with earlier holes up to $r$ about $z$
+and disconnection at $r_{-4}$. Its integrated mean is
+$w(j)+\mathcal E$. Indeed on the contact pair apply \cref{thm:gap}
+at $2r,r_6$, integrating the exterior of total mass one in the
+full graph. Localise $P$ inside $r$ to paths within $r_2$ and use
+\eqref{eq:betterend} at $r_2,r_6$ for its deterministic arm.
+All terminal normalisers here are on the full lattice at $z$.
+Use \cref{prop:price}(i) with $l_1=r_{-8}$ to extend disconnection
+to infinity, then (ii) to add the earlier holes beyond $r$.
+The deterministic terminals $a,b$ are separated and the finite
+mark cutoffs are below $r_{10}$. The isolated-site correction
+vanishes. We have $w_{j'}(t)\lesssim1/B$ by
+\eqref{eq:wupper}. Errors uniform in $z$ multiply
+a total weight at most $B$.
+
+On multiplying by $G(a,z)G(b,z)$, the two costs in
+\eqref{eq:costsum} are together bounded, up to negligible error,
+by a constant times
+\[
+ B^{-2}\sum_{|d|>r_{-8}}G(d)^2
+  \sum_{z\ \mathrm{retained}}
+   \big(G(a,z)+G(a,z+d)\big)
+   \big(G(b,z)+G(b,z+d)\big).
+\]
+Each deterministic terminal can occur only once per product. When
+both arguments change to $z+d$, use separation of $a,b$ in
+\eqref{eq:prespatialleaf}. Whenever an argument stays at $z$,
+its distance to the corresponding root is at least $r_{20}$.
+The first estimate in \eqref{eq:prespatialleaf} thus applies even
+when the shifted poles coincide. The inner sum is $O(L_0)$ and so
+is the outer squared sum. The cost is $O(\theta^2)$.
+
+Finally
+$\sum_z G(a,z)G(b,z)=\Delta+O(B\eta)$.
+Indeed translate $a$ to zero. Above $r_{90}$ the gradient estimate
+\eqref{eq:grad} allows replacement of $G(b,z)$ by $G(z)$ at total
+cost $O(r_{80}/r_{90})$. Below $r_{90}$ omit the two small balls as
+before and use Cauchy--Schwarz on distances between $r_{20}$
+and $2r_{90}$, paying $O(B\eta)$ by the shell rule. Between $r$
+and $r_{90}$ the ordinary bubble also costs $O(B\eta)$.
+Use \eqref{eq:criticalw} and $w(j)\lesssim 1/B$ to obtain
+\eqref{eq:prespatialencounter}.
+
+\paragraph{Two ordered upper bounds.}
+Let $P\sim\mu_0$ and $r_{30}\le |a|\le r_{80}$. For each sign
+$\diamond\in\{<,>\}$ we claim
+\begin{equation}\label{eq:prespatialhalves}
+ L_\diamond=\E\sum_{z\in P,\ z\diamond0} C(P,z;a,h^*)
+       \le p_j+O(\eta).
+\end{equation}
+Keep the original deletion order for both sums. Translation of the
+marked point to zero in $\mu(P)\ind_{\{0\in P\}}$ gives
+\[
+ L_\diamond=\sum_{z\diamond0}G(a,z)\,
+ \E_{\mu_0}\big[\ind_{\{-z\in P\}} C(P,0;h^{a-z},h^*)\big].
+\]
+Use $\mu_0(-z\in P)\le 2G(z)$ to discard the same exceptional
+distances and small legs as above, now with poles $0,a$.
+For the remaining $z$ the pointwise upper estimate in the proof of
+\cref{prop:price}(iii) replaces the normalised charge by
+$U_j(P)+\mathcal E$. Its error is still multiplied by the indicator.
+
+In the resulting expectation localise $U_j$ within $r_2$.
+The weighted visit sum can be read outside $r_{10}$ up to a
+negligible probability, by testing paths to radius $r_{10}$
+there as in \cref{sec:gap}(iii). For clarity, the original sum
+is bounded by $Y=\sum_{-z\in P}G(a,z)$. By \eqref{eq:pathmu},
+$\E Y^2\lesssim B^2$ by summing the leaves of a path with
+$\sup_u\sum_vG(v)G(v-u)\le B$. For a target accuracy $j^{-A}$
+cap at $j^{A+3}$ before changing the test. Use
+\eqref{eq:bettercov} on both weighted currents at $r_2,r_9$,
+with cost at most $Cj^{A+3}\mathcal E$, and change the test back
+before removing the cap. Each removal for the original sum
+costs at most $C B^2 j^{-A-3}\lesssim j^{-A-1}$. We obtain
+\[
+ L_\diamond\le
+     2w(j)\sum_{z\ \mathrm{retained},\ z\diamond 0} G(a,z)G(z)
+     +\mathcal E .
+\]
+Below $r_{90}$ the sum costs $O(B\eta)$. Above it replace $G(a,z)$
+by $G(z)$ as before, enlarge to the entire radial range, and use
+inversion to halve the sum of $G(z)^2$. This proves
+\eqref{eq:prespatialhalves}. The inversion was used only on a
+deterministic radial sum.
+
+\paragraph{Simultaneous losses.}
+Take $0,a,b$ pairwise separated by distances between $r_{30}$ and
+$r_{80}$, omitting $b$ when only $a$ is used. Now $P$ may also have
+the supplemented law $W^{0*}$. Independently take either
+$L\sim W^{a*}$, or the union $U$ of the two root components in the
+sum of two single currents with law $\PP^{a*,b*}$. Write
+$I_0=\{a\link b\}$ in the latter sum and
+$f_a(P)=\PP^{a*,\varnothing}(L\cap P\ne\varnothing)$.
+We need
+\begin{align}
+ \E f_a(P)&\lesssim\theta,&
+ \E f_a(P)^2&\lesssim\theta^{1+\gamma},\notag\\
+ \PP(I_0,\ U\cap P\ne\varnothing)&\lesssim\theta^{1+\gamma}.
+ \label{eq:prespatialloss}
+\end{align}
+
+Lift every component law to the currents that generate it, so
+that local paths can be read. For $D=L$ or $U$, give each
+$v\in P\cap D$ the weight of the underlying pair of configurations. In the resulting marked measure
+$\mathcal M_D$ retain $|v|\le R_f$ and distances at least $r$ from
+all specified roots. The discarded mass is negligible by
+\eqref{eq:one}, \eqref{eq:testremote} at constant test, the small-ball
+bound and the exponential tail. Let $m=r^{1/100}$. At a mark let $Z_v$
+be the reciprocal of the number of common sites reached from $v$
+in the two sums using only edges inside $v+\Lambda_m$.
+In particular $Z_v\le1$ and $Z_v\ge |P\cap D|^{-1}$.
+We claim
+\begin{equation}\label{eq:prespatialmarks}
+ \mathcal M_D(1)\lesssim L_0,\qquad
+ \mathcal M_D(Z_v^{1+\kappa})\lesssim L_0 B^{-1-\kappa}.
+\end{equation}
+The visit weights are bounded by $2G(v)$ and
+$G(a,v)+G(b,v)$ respectively, omitting the second term when
+$D=L$. Their product sums to $O(L_0)$ by \eqref{eq:prespatialleaf}.
+For a supplemented arm the local visit measure switches exactly to
+two independent arms at $v$, with the indicated visit prefactor.
+For a two-source-pair visit use \eqref{eq:testremote}, fixing the
+other configuration for the local test in $[0,1]$. Drop the term of
+negative sign. The product of the two variation errors is at most
+$C m^8\langle v-c\rangle^{-2}\langle v-c'\rangle^{-2}$ for its
+two roots $c,c'$, allowing $c=c'$. This follows by bounding the
+single-arm hit probabilities on the test box by the one-visit sums.
+One factor of distance gives $O(r^{-2})$, and the other sums against
+the independent visit weight at cost $O(T)$ by Cauchy--Schwarz.
+Apply this argument successively to both sides of the mark.
+At distances at least $r$ a leg below the $j^{-M}$ threshold can
+be discarded at polynomial cost times $j^{-M}$ by the same square
+summation, term by term. The remaining four arms meet the hypotheses
+of \eqref{eq:invpower}, with $s=r^{1/5}$ and $s^{1/20}=m$.
+This proves \eqref{eq:prespatialmarks}.
+
+Counting hits with the reciprocal of the \emph{whole} intersection
+size and using H\"older gives the first bound of
+\eqref{eq:prespatialloss}. For the second take another independent
+supplemented copy $L'$ from the same point $a$ and put
+$H'=\{L'\cap P\ne\varnothing\}$. With the additional independent
+law included in the marked integral,
+\[
+ \mathcal M_L(\ind_{H'})=
+ \E\left[\ind_{H'}\sum_{v\in P}^{\rm retained}G(a,v)\right]
+ \lesssim L_0\sqrt\theta .
+\]
+Indeed the second moment of the sum is $O(L_0^2)$ by
+\eqref{eq:pathmu} or \eqref{eq:two}, removing leaves by
+\eqref{eq:prespatialleaf} with $|v-a|\ge r$.
+Consequently
+\[
+ \mathcal M_L(Z_v\ind_{H'})
+ \lesssim (L_0 B^{-1-\kappa})^{1/(1+\kappa)}
+          (L_0\sqrt\theta)^{\kappa/(1+\kappa)}
+ =\theta^{1+\gamma}.
+\]
+This bounds the squared hit probability after averaging, with the
+discarded mass absorbed into the error.
+
+For the connected pair we first estimate
+$\mathcal M_U(\ind_{I_0})\lesssim L_0^2/B$.
+The visit mass at $v$ on $I_0$ is at most
+\begin{equation}\label{eq:prespatialvisit}
+ I(a,v;b,h^*)+G(a,v)I(v,h^*;b,h^*)+
+       I(b,v;a,h^*)+G(b,v)I(v,h^*;a,h^*).
+\end{equation}
+Indeed from the upper bound $G(a,v)+G(b,v)$ subtract the two
+disjoint visit masses on disconnection. Exposing the other component
+first, the term subtracted from $G(a,v)$ is
+\[
+ \sum_K W^{b*}(K)G_{K^c}(a,v)G_{K^c}(v,h^*).
+\]
+Expand both factors in terms of $A_K$ and drop the negative product
+of deficits. This gives the first two terms of \eqref{eq:prespatialvisit}
+by \eqref{eq:exchangeI}. Use the same argument for the other two.
+
+Multiply by $\PP(v\in P)\le 2G(v)$. To estimate each interaction
+use \eqref{eq:exchangeI} and \eqref{eq:hole} before the union bound.
+Mark a common site $y$ of the two independent supplemented clusters
+and divide by the total number of common sites. On switching at $y$
+the two products of weights to be summed over retained $v$ and all
+$y$ are, up to a constant and exchange of $a,b$,
+\[
+ G(v)G(a,y)G(v,y)G(b,y),\qquad
+ G(v)G(a,v)G(v,y)G(b,y).
+\]
+When all legs incident to $y$ have length at least $r^{1/4}$ and
+meet the lower threshold, \eqref{eq:invpower} gives a factor $C/B$.
+The terminal $v$ of a switched arm is now fixed. There is no
+conditioning on intersection after applying the switching identity.
+
+For completeness, each unrestricted sum of the displayed products
+is at most $B^2$ by Cauchy--Schwarz, summing first over $v$ in
+the first and over $y$ in the second. For $|y|>3R_f$ a leg to
+$a$ or $b$ contributes an exponentially small square norm on the
+tail. Up to $3R_f$ a small leg below the lower threshold costs
+$O(j^{-M}T^2)$ by the same argument with inverse-square kernels.
+If $|v-y|<r^{1/4}$ in the first product then
+$\sum_v G(v)G(v,y)$ on that range costs $O(r^{-2}r^{1/2})$
+since $|v|\ge r$. For $y$ within $r^{1/4}$ of $a$ or $b$ use
+their separation to bound the restricted sum of $G(a,y)G(b,y)$
+by the same order. In the second product apply the latter argument
+to $v,b$, separated by at least $r$. In every case the remaining
+sum costs at most $B$. Thus all exceptional contributions are
+negligible without a reciprocal gain. On the retained sums, use
+\eqref{eq:prespatialleaf} twice in the same summation orders,
+using $|v|\ge r$ and separation of $a,b$ in the first, and
+$|v-b|\ge r$ and $|v|\ge r$ in the second. Each product costs
+$O(L_0^2)$ before the $C/B$ gain. This gives the claimed bound on
+$\mathcal M_U(\ind_{I_0})$. H\"older with
+\eqref{eq:prespatialmarks} now gives $O(\theta^{1+2\gamma})$,
+which suffices for \eqref{eq:prespatialloss}.
+
+\paragraph{Identifying the two ordered costs.}
+Return to $P\sim\mu_0$. Use roots satisfying
+$r_{40}\le |a|,|b|,|a-b|\le r_{60}$ and
+$W=P_{<0}\setminus\Lambda_{r_{70}}$. At fixed terminal labels
+$x,y,a,z$ expose the two disconnected components in the mass
+$\cW^{xy,az}[x\nlink a,\ 0\in C_x]$. Exposing the $xy$ component
+first gives $\sum_{P\ni0} W^{xy}(P)G_{P^c}(a,z)$. Exposing the
+$az$ component first gives
+$\sum_L W^{az}(L)G_{L^c}(x,0)G_{L^c}(0,y)$ by \eqref{eq:one}.
+A deleted terminal has zero contribution even for repeated labels.
+
+Here is the precise finite identity, keeping all normalisations.
+In a finite domain $D$ use arbitrary nonnegative weights $h$ for
+$x,y$ and $k$ for $z$, unchanged after any deletion. Put
+\[
+  \mu_0^h(P)=\ind_{\{0\in P\}}\sum_{x,y}h_xh_y W_D^{xy}(P),
+  \qquad u=G_D(0,h),\qquad v=G_D(a,k).
+\]
+By \eqref{eq:one}, $\sum_P\mu_0^h(P)=u^2$, and
+$\sum_L W_D^{ak}(L)=v$. The two exposures thus give
+\[
+ \sum_P\mu_0^h(P)G_{D-P}(a,k)=
+              \sum_L W_D^{ak}(L)G_{D-L}(0,h)^2 .
+\]
+Subtract from $u^2v$, expand the square and use
+\eqref{eq:exchangeI} to obtain
+\begin{equation}\label{eq:finiteordered}
+ \sum_P\mu_0^h(P)A_P^D(a,k)=
+  2u I_D(a,k;0,h)-\sum_L W_D^{ak}(L)A_L^D(0,h)^2 .
+\end{equation}
+The left side is exactly the sum of the two ordered parts and the
+site zero, by telescoping in the same order throughout. In particular
+there is no need for a boundary row sum to equal the full susceptibility.
+
+Take $h=k=h^*$ in free boxes at fixed $t>0$, so $u,v\to1$.
+The row sums in all the complements are bounded by one.
+After fixing the endpoints, the source components have summable
+tails as in \cref{sec:currents}. To remove the endpoint cutoffs
+use the summable bounds $h_x h_y G(x,0)G(0,y)$ for the total
+marked weight and $k_zG(a,z)$ for the arm. This yields
+\begin{align*}
+ \E_{\mu_0} A_P(a,h^*)
+   &= 2P(0,a)-\sum_L W^{a*}(L)A_L(0,h^*)^2\\
+   &= 2p_j+O(\theta^{1+\gamma}+\eta).
+\end{align*}
+For the squared deficit use \eqref{eq:hole} and
+\eqref{eq:prespatialloss} with the supplemented law translated
+from zero to $a$. The ordered contribution at zero is at most
+$G(a)$, which is negligible. Subtracting either upper bound
+\eqref{eq:prespatialhalves} from the total determines the other
+part. More precisely, if the interaction is at least $p_j-e_I$,
+the square and central terms at most $e_S,e_0$, and the two
+parts at most $p_j+e_<,p_j+e_>$ respectively, then
+\[
+ L_<\ge p_j-(2e_I+e_S+e_0+e_>),\qquad
+ L_>\ge p_j-(2e_I+e_S+e_0+e_<).
+\]
+In particular the earlier part, exactly $A_{P_{<0}}(a,h^*)$
+before averaging, has mean $p_j+O(\theta^{1+\gamma}+\eta)$.
+
+Removing the earlier holes within $r_{70}$ from the deleted set
+changes this mean by $O(\eta)$. Indeed, for fixed $P$ the change
+is at most the hit mass of $P\cap\Lambda_{r_{70}}$ by a supplemented
+$a*$ arm in $W^c$ by \eqref{eq:hole}. Divide each marked hit by
+the number of hits on that whole set. The averaged marked weight
+without this division is bounded by $2G(v)G(a,v)$. Omit distances
+less than $r_{20}$ to either pole and a strip of width $r_{70}^{9/10}$
+at the outer boundary. The strip costs $O(r_{70}^{-1/10})$ by
+\eqref{eq:mms}, since $|a|\le r_{60}$. The remaining weights sum
+to $O(B\eta)$ by the shell rule. At such a mark the local intersection
+in $v+\Lambda_m$ is contained in the counted set. Switch the
+supplemented arm there. All deletions of $W$ lie beyond
+$r_{70}^{9/10}/2$ from $v$, so \eqref{eq:sgdom} and
+\cref{lem:partgap} dominate both switched local measures by their
+full counterparts at cost $1+\mathcal E$, keeping the full weight
+$G(a,v)$. The test uses only the edges in $v+\Lambda_m$, with $P$
+held fixed. Average over $P$ only after this comparison, using
+\eqref{eq:testremote} as in \eqref{eq:prespatialmarks}. The two
+remaining local pairs give $C/B$ by \eqref{eq:invpower}. This proves
+\begin{equation}\label{eq:prespatialhalf}
+ \E[1-G_{W^c}(a,h^*)]=p_j+O(\theta^{1+\gamma}+\eta).
+\end{equation}
+
+The expected product of the two deficits for $a,b$ is
+$O(\theta^{1+\gamma})$ by Cauchy--Schwarz and
+\eqref{eq:prespatialloss}, since $W\subset P$.
+Also $I_{W^c}(a,h^*;b,h^*)\le P(a,b)$ by the coefficient comparison
+following \eqref{eq:cjnH}. For the reverse bound count full connected
+source components avoiding $W$. The internal weights do not change
+on deleting $W$, and the squared ratio of the complementary to full
+sourceless partition functions can only increase by Griffiths.
+The mean difference between interactions is thus at most the
+probability in the last line of \eqref{eq:prespatialloss}.
+Subtracting the interaction from the product of row sums gives
+\begin{equation}\label{eq:prespatialthree}
+ \E J_{W^c}(a h^*,b h^*)=1-3p_j+O(\theta^{1+\gamma}+\eta).
+\end{equation}
+
+\paragraph{Transmitting the two observables.}
+We record the cutoff errors explicitly. Use
+$a=-b=\lfloor r_{50}\rfloor e_2$ and the test $O$ in
+\cref{lem:detect} with radii $r_{80},r_{85},r_{90},R=r_{95}$.
+Detection uses only \cref{lem:neutral,cor:detnear} and the cost
+$O(R^2/\chi)$ for near terminals. We first show that
+\begin{equation}\label{eq:prespatialext}
+ \E_P\cW_{W^c}^{a*,b*}(O^c)
+       = \E_P J_{W^c}(a h^*,b h^*)+O(\eta),
+\end{equation}
+also for $W=\varnothing$. By \eqref{eq:cutexc} it suffices to bound
+the connection mass inside $\Lambda_R$. Apply the right inequality
+of \eqref{eq:sandwich} with $d=R$, $l=r_{100}$, $s=r_{110}$.
+The new exact inequality \eqref{eq:adaptivesandwich} gives this
+bound without any gaps, since both roots lie inside $\Lambda_d$.
+Indeed take a supplemented pair from $a$ with component $K$
+in $W^c$, and let $S$ be its component reached inside $\Lambda_d$.
+The switch fixes the supplement on edges incident to $S$ and
+exchanges a path with an auxiliary current on $W^c-S$. Since
+$S\subset K\cap\Lambda_l$, Griffiths and \eqref{eq:adaptivesandwich}
+give
+\[
+ \sum_K W_{W^c}^{a*}(K)\,G_{W^c-(K\cap\Lambda_l)}(b,h^*)
+ \le \E_{\cW_{W^c}^{a*,\varnothing}} G_{W^c-S}(b,h^*)
+ \le \cW_{W^c}^{a*,b*}(A_d).
+\]
+Subtract this lower bound for
+disconnection from the product of the two original arm masses
+and use \eqref{eq:hole} before the union bound. This bounds the
+connection mass by the hit mass of two independent supplemented
+arms in $W^c$ within $\Lambda_{r_{100}}$.
+
+Mark these hits, dividing by their number in that box. The crude
+weights are bounded by $G(a,v)G(b,v)$. Omit the balls of radius
+$r_{20}$ about $a,b$ and the boundary strip of width $r_{100}^{9/10}$
+as above. The remaining weights sum to $O(B\eta)$. Only near $v$
+must we control the graph. If $|v|<r_{20}$ the holes are beyond
+$r_{70}/2$ from $v$. Otherwise the probability that $P$ meets
+$v+\Lambda_{m^2}$ is at most $Cm^8 r_{20}^{-2}$ by
+\eqref{eq:meanmeet}. On that exception keep the crude bound
+pointwise in $P$. On its complement use \eqref{eq:sgdom} and
+\cref{lem:partgap} with radii $m,m^2/2$ about $v$ for all four
+switched arms, at relative cost $1+\mathcal E$ for nonnegative
+local tests. Apply \eqref{eq:invpower} to the full local laws.
+The factor $C/B$ on $O(B\eta)$ proves \eqref{eq:prespatialext}.
+
+Write $s=r_{-4}$ and $d=\exp(j'-4(j')^{1/100})$. For the thermal
+comparison use \cref{prop:price}(i) in the full graph, with
+$l_1=r_{-8}$, $l_2=r_{100}$, $s_1=s$ and $s_2=R$. It gives
+\[
+ 0\le q_s-q_R\lesssim q_d\eta+\mathcal E,
+\]
+since the squared sum on the range costs $O(B\eta)$.
+In fact $q_d\lesssim q(j)$. At the common auxiliary temperature
+$\widetilde T/2=j+400H$, both $j$ and $j'$ are narrow.
+Use \eqref{eq:qnarrow} there and \eqref{eq:criticalw} for each
+local observable at both temperatures, with \eqref{eq:wupper}
+to absorb negligible errors. By \eqref{eq:cutexc}, replacing
+$A_\infty$ by $A_s\cap O^c$ thus costs $O(q(j)\eta)$.
+Apply \cref{thm:gap} at $n=r$, $N=r_{70}$ to separate these
+tests and move the exterior roots to $a,b$. The available logarithmic
+gap is $70H$, and the new roots are at least $19H$ in logarithmic
+radius below $N$. The tests use only the inner edges up to $s$
+and exterior edges from $r_{80}$, with absolute bound one.
+For two independent currents the error remains negligible by
+telescoping. Use \eqref{eq:prespatialext} with no holes and
+\eqref{eq:prespatialencounter}. We get
+\begin{equation}\label{eq:prespatialthermal}
+ q=q(j)\big[1-p_j+O(\theta^{1+\gamma}+\eta)\big].
+\end{equation}
+
+For the fourth-order quantity use \eqref{eq:gw} and
+\eqref{eq:chargeexact}. The diagonal correction $1/\chi^2$ is
+negligible. Let $D=D_u(P_{<0})$ and
+$D'=D_u((P_{<0}\cap\Lambda_r)\cup W)$.
+In the mean of the bond integral the replacement
+\[
+ J_D(h^*,h^*;e)\quad\longmapsto\quad
+        \cW_{D'}^{0*,e*}(A_s\cap O^c)
+\]
+costs $O(\eta/B)$. For the upper bound on $J_D$ use detection
+and restore the couplings for the intermediate holes by
+\eqref{eq:sgdom}. The test is separated from the restored region
+on both sides. Telescope the two partition costs as in
+\cref{lem:partgap}, using the gaps from $s$ to $r$ and from
+$r_{70}$ to $r_{80}$, with one-step margins. For the lower bound
+apply \cref{prop:price}(ii) to add the holes between $r$ and
+$r_{70}$ to $D'$, and part (i) in $D'$ with the four cutoffs
+used for $q_s-q_R$. Each cost after averaging is
+$O((w_{j'}(t)/B)B\eta)+\mathcal E=O(\eta/B)$.
+This gives the reverse comparison by detection.
+
+In $D'$ use \cref{thm:gap} at the same $n,N$ with the same
+displaced roots, for fixed $P,u,e$. Now the outer graph is
+$W^c$. Integrating and averaging gives
+\[
+  g=\E_P\big[ U_j(P)\,\cW_{W^c}^{a*,b*}(O^c)\big]+O(\eta/B).
+\]
+Localise the first factor within $r_2$ and test the second
+through membership of $P$ beyond $r_{70}$ using paths from
+radius $r_{60}$ in the exterior of $\Lambda_{r_{60}-1}$.
+The latter test is bounded by one even on a changed domain,
+since the terminal normalisers are the full $1/\chi$.
+By \cref{sec:gap}(iii) the probability of any incorrect
+membership is negligible. Use \eqref{eq:bettercov} at $r_2,r_{55}$
+on both independent arms generating $P$. Hence
+\eqref{eq:criticalw}, \eqref{eq:prespatialext} and
+\eqref{eq:prespatialthree} imply
+\begin{equation}\label{eq:prespatialquartic}
+ g=w(j)(1-3p_j)+O\big(B^{-1}(\theta^{1+\gamma}+\eta)\big).
+\end{equation}
+The absolute error here uses $w(j)\lesssim 1/B$. No lower bound
+on $w(j)$ has been assumed.
+
+\paragraph{A scale sequence that allows small shell contributions.}
+Start at $j_1$ equal to the logarithm of a sufficiently large integer.
+Given $j_i$, write $b'_i=b_{j_i}$, and let $\exp(j_{i+1})$
+be the minimum of two integers.
+\begin{itemize}
+ \item The first is the least radius at which $B^\circ$ has reached
+ $b'_i+(b'_i)^{3/4}$.
+ \item The second is $\lfloor\exp(3j_i/2)\rfloor$.
+\end{itemize}
+The first exists by \cref{lem:hardy} at criticality. The second
+keeps the temperatures in \eqref{eq:window}. The one-shell
+overshoot is bounded by \eqref{eq:mms}. Write
+$d_i=b'_{i+1}/b'_i-1$. Then
+\[
+  0\le d_i\lesssim (b'_i)^{-1/4},\qquad
+  j_{i+1}-j_i\gtrsim j_i^{3/4}.
+\]
+Indeed when the bubble threshold is reached, the required increase
+exceeds the cost of one dyadic shell, and \eqref{eq:slide} gives
+$j_{i+1}-j_i\gtrsim j_i(b'_i)^{-1/4}\gtrsim j_i^{3/4}$.
+For the other choice this is immediate. Thus $j_i\gtrsim i^4$,
+by taking fourth roots and using $j_{i+1}\le 3j_i/2$.
+Also $b'_i\to\infty$ and $\sum_i d_i=\infty$ by telescoping
+$\log b'_i$. With
+$e_i=d_i^{1+\gamma}+j_i^{-99/100}$, for
+$0<\epsilon<\gamma/4$ we have
+\begin{equation}\label{eq:prespatialsummable}
+  \sum_i (b'_i)^\epsilon e_i<\infty .
+\end{equation}
+For the first term compare to
+$\int_{b'_1}^\infty x^{\epsilon-\gamma/4}\,\dd\log x$
+using $d_i\asymp\log(1+d_i)$ for small steps.
+For the second, $b'_i\lesssim j_i$ and
+$4(99/100-\epsilon)>1$. In particular the squares of the steps
+are summable. The second term does not have to be controlled by
+a power of the individual step $d_i$.
+
+Put $T_i/2=j_i+400j_i^{1/100}$, $t_i=\exp(-T_i)$,
+$u_i=b'_iw(j_i)$, $v_i=q(j_i)$. We have $0\le u_i\lesssim1$
+and $v_i\gtrsim1/b'_i$. At $t_i$ the narrow estimates give, with
+$h_i=j_i^{-99/100}$,
+\begin{align*}
+ B(t_i)&=b'_i(1+O(h_i)), &
+ g(t_i)&=w(j_i)+O(h_i/b'_i), &
+ q(t_i)&=v_i(1+O(h_i)).
+\end{align*}
+Since $j_{i+1}\le 3j_i/2$, the whole temperature interval
+$[t_{i+1},t_i]$ satisfies $j_i+300H_i\le T/2\le 7j_i/4$
+for large $i$, with $H_i=j_i^{1/100}$. At $t_{i+1}$ use
+\eqref{eq:prespatialthermal} and
+\eqref{eq:prespatialquartic} with $j=j_i$. Here
+$\theta=O(d_i+h_i)$ and $p_{j_i}=u_i d_i+O(h_i)$.
+Applying the preceding narrow estimates at index $i+1$
+and expanding the bounded factors gives
+\begin{equation}\label{eq:prespatialsteps}
+ u_{i+1}=u_i+d_i u_i(1-3u_i)+O(e_i),\qquad
+ v_{i+1}=v_i(1-d_i u_i+O(e_i)).
+\end{equation}
+
+\paragraph{Positivity, rate and interpolation.}
+Write $X_i=|u_i-1/3|$. Since $3d_i u_i\le1$ eventually,
+\[
+ X_{i+1}\le (1-3d_i u_i)X_i+C e_i,\qquad
+ |u_{i+1}-u_i|\le3d_i u_i X_i+C e_i .
+\]
+Thus $\sum_i d_i u_i X_i<\infty$ and $u_i$ has a limit.
+By \eqref{eq:visitlower},
+$u_i=B(t_i)g(t_i)+O(h_i)\ge (3-\sqrt3)/8-O(h_i)$.
+Alternatively, if only \cref{prop:pivlower} is used and the limit
+were zero, then $B(t_i)g(t_i)\to0$ would imply $v_i\to0$. Yet
+$\sum_i d_i u_i<\infty$ in this case and
+$\log(v_{i+1}/v_i)=-d_i u_i+O(e_i)$ has an absolutely convergent
+sum. Either argument excludes zero. Now $\sum_i d_i=\infty$ forces the limit
+to be $1/3$. In particular $u_i\ge1/6$ eventually. Multiply the
+first inequality by $(b'_{i+1})^\epsilon$ and use
+$(1+d_i)^\epsilon(1-d_i/2)\le1$. By
+\eqref{eq:prespatialsummable} this gives
+$X_i=O((b'_i)^{-\epsilon})$, even across arbitrarily small steps.
+Finally
+\[
+ \log\big(v_{i+1}(b'_{i+1})^{1/3}\big)
+       -\log\big(v_i(b'_i)^{1/3}\big)
+   =d_i(1/3-u_i)+O(e_i).
+\]
+The series converges absolutely with tail $O((b'_i)^{-\epsilon})$
+by comparison with $\int_{b'_i}^\infty x^{-\epsilon}\dd\log x$
+and \eqref{eq:prespatialsummable}. Exponentiation gives a finite
+strictly positive limit $Q$ with the same rate.
+
+For $t_{i+1}\le t\le t_i$, monotonicity of $B$ gives
+$B(t)/b'_i=1+O(d_i+h_i)$. Apply \eqref{eq:prespatialthermal}
+and \eqref{eq:prespatialquartic} at $j_i$ throughout this interval.
+Both $\theta$ and $|p_{j_i}|$ are $O(d_i+h_i)=O((b'_i)^{-1/4})$.
+This proves \eqref{eq:prespatial}. For the local critical probabilities
+interpolate by monotonicity between radii $\exp(j_i-4j_i^{1/100})$.
+Their bubbles are asymptotic to $b'_i$ by \eqref{eq:slide} at
+criticality, and $b'_{i+1}/b'_i\to1$.
+
+For the integration choose $j$ so $T/2=j+400H$. For
+$e^{-H}\le u\le1$ the same $j$ is narrow at both $t$ and $ut$.
+By \eqref{eq:criticalw} and the narrow bound on $\theta_j$,
+$B(ut)/B(t)=1+O(H/T)$ uniformly on this range. For $0<u<e^{-H}$
+the inverse cube root of the ratio is at most one by Griffiths.
+Insert \eqref{eq:prespatial} in
+$F(t)=8t\int_0^1 q(ut)\,\dd u$, using $F(0+)=0$.
+The uniform relative error is $O(B(t)^{-\epsilon})$ since
+$H/T\lesssim B(t)^{-\epsilon}$. Inverting proves
+\eqref{eq:prespatialchi}. The two coarse bounds follow from
+\eqref{eq:bcompare}.
+\end{proof}
