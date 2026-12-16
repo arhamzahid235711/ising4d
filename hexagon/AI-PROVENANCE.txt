@@ -1,0 +1,16 @@
+AI PROVENANCE AND VERIFICATION RECORD
+
+Contributor: Arham Zahid
+Work: Random currents and logarithmic critical behaviour of the four-dimensional Ising model
+Research checkpoint: 941ef997bb44da28a2b82e72d164567cdac6fbe0
+
+The contributor initiated and directed the investigation using Codex in Persistent mode, described by the contributor as GPT-6.3 Astra. AI assistance was substantial: research strategy, mathematical exploration, proof drafting, computational checks, Lean formalisation, and manuscript preparation. The contributor should take responsibility for the submitted work and accurately describe the extent of their human review. No independent expert review or complete human understanding is asserted here.
+
+The main theorem is recorded in Ising4D/formal/Main.lean at the pinned research checkpoint. The recorded Lean replay used Lean 4.19.0 and mathlib v4.19.0 and reports only propext, Classical.choice and Quot.sound. These records document project-internal verification, not an independent re-execution by the submission packager. The relationship between the mathematical model as formalised and the intended model must be examined by reviewers.
+
+This submission version restricts the manuscript to the principal susceptibility and second-moment correlation-length route. Broader intermediate claims are marked as requiring additional verification; proposed extensions are excluded. The original research prompt, printed theorem types, replay output, internal verification report, and status register are reproduced in this archive as historical records of the research checkpoint, not as guarantees about every claim.
+
+Pinned formalisation: https://github.com/arhamzahid235711/ising4d/blob/941ef997bb44da28a2b82e72d164567cdac6fbe0/Ising4D/formal/Main.lean
+Verification: https://github.com/arhamzahid235711/ising4d/tree/941ef997bb44da28a2b82e72d164567cdac6fbe0/context/verification
+
+The repository remains private unless the owner explicitly changes its visibility or publishes a separately reviewed snapshot. This provenance statement is a draft for the contributor to review before public submission.
