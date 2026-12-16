@@ -9,7 +9,7 @@ Start with the [handoff](context/HANDOFF.md) and the [live proof ledger](context
 | Need | Where to look |
 |---|---|
 | Candidate paper | [TeX entry point](Ising4D/manuscript.tex) · [preserved 117-page PDF](Ising4D/output/pdf/manuscript.pdf) · [checkpoint rebuild](context/verification/manuscript.pdf) · [build current sources](context/RECOVERY.md#latex-and-indexes) |
-| Proof review | [Status](context/THEOREM_STATUS.md) · [statement index](context/STATEMENT_INDEX.md) · [labels and cross-references](context/LABELS.md) · [dependency graph](context/PROOF_DEPENDENCIES.md) |
+| Proof review | [Internal referee report](Ising4D/referee_report.md) · [Status](context/THEOREM_STATUS.md) · [statement index](context/STATEMENT_INDEX.md) · [labels and cross-references](context/LABELS.md) · [dependency graph](context/PROOF_DEPENDENCIES.md) |
 | Notation and unresolved checks | [Mathematical context](context/MATHEMATICAL_CONTEXT.md) · [open problems](context/OPEN_PROBLEMS.md) · [failed approaches](context/FAILED_APPROACHES.md) |
 | Formal and numerical evidence | [Paper to Lean](context/PAPER_TO_LEAN.md) · [Lean declarations](context/LEAN_DECLARATIONS.md) · [Lean sources](Ising4D/formal) · [experiments](Ising4D/checks) · [recovery and build](context/RECOVERY.md) |
 | Provenance | [History](context/PROJECT_HISTORY.md) · [log](Ising4D/research_log.md) · [reports](context/PROGRESS_REPORTS.md) · [literature register](Ising4D/literature.md) · [prior versions](scratch) |

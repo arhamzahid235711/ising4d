@@ -152,9 +152,12 @@ For $p\in\Lambda_n$, we have
 \end{equation}
 One may replace $0$ in the exterior factor by any $b$
 with $\log(N/(1+|b|))\ge c_2\delta$ for fixed $c_2>0$.
-Constants may depend on all the fixed parameters, uniformly
-also in $C_\lambda/\chi$. Neither factor is separately
-normalised.
+On both sides one may include the realised terminal site in
+the exterior observation. Keep its actual site, without translating
+it on changing the root. Constants may depend on all the fixed
+parameters, uniformly also in $C_\lambda/\chi$. Neither factor
+is separately normalised. The error is absolute in the indicated
+full-lattice weights, even when a reduced mass vanishes.
 \end{theorem}
 
 \begin{corollary}\label{thm:nearmix}
@@ -168,6 +171,8 @@ For the full model and any such $Y$, $p\in\Lambda_n$,
  \left\|\nu_{pY}|_{\mathcal O_N}-\nu_{0Y}|_{\mathcal O_N}\right\|
        &\lesssim e^{-c K}.\label{eq:rootmove}
 \end{align}
+The exterior observation in \eqref{eq:bettercov} and
+\eqref{eq:rootmove} may retain the realised site.
 In particular all three errors are $O_A(J^{-A})$ for
 every fixed $A$. The results extend to a fixed number of
 independent currents by telescoping.
@@ -237,6 +242,10 @@ at most $S_{4R_i}\le C s_i$ at each step. Use the total
 chain count \eqref{eq:chaincount}. Hence capping $V_i$
 at $K^2$ costs $\epsilon_K$ in mass, by applying the bound
 at $m=\lfloor c' K\rfloor$ for sufficiently small fixed $c'>0$.
+Indeed the tail of the first moment is at most
+$K^2(Cm/K)^{2m}$. All orders here refer to the same coupling
+profile and to one independent supplement. A bound on the
+second moment alone would only give $O(K^{-2})$ by this argument.
 
 Let $\widetilde V_i$ be the capped marker tested only in
 $a_i\le |x|\le b_i$. For this test count connections to
@@ -261,18 +270,30 @@ discrepancy, then use the cap.
 Let $F$ be any test of the first current up to radius $m$
 ending before the band by a gap, with $m\ge n$ and
 $|F|\le1$. In the applications $m=n$ or $b_{i-1}$.
-Let $O$ be any test on $\mathcal O_N$ with $|O|\le1$.
+Let $O$ be any test of the counts on $\mathcal O_N$ and
+of the realised site $y$, with $|O|\le1$.
 We have, after averaging over the supplement,
 \begin{equation}\label{eq:insfull}
   \cW_D^{p h^Y,\varnothing}[F O\widetilde V_i]
     =\sum_{z\in D_i}\frac1{s_i}
                \cW_D^{pz}[F]\ \cW_D^{z h^Y}[O]+\epsilon_K .
 \end{equation}
-This holds for a general joint test of these two
-restrictions with its integral against the product on
-the right. It also holds with earlier independent
-supplements included on the inner side. For a terminal in
-a later band we only use this formula with $O=1$.
+More precisely, write $n_I,n_O$ for the two count restrictions
+of the first current, and $\omega$ for any earlier supplements
+restricted to the inner side. For every measurable $|\Psi|\le1$
+the identity in integral form is
+\begin{align}
+ &\sum_y h^Y(y)\cW_D^{py,\varnothing}
+        [\widetilde V_i\,\Psi(n_I,\omega;n_O,y)] \notag\\
+ &\quad=\frac1{s_i}\sum_{z\in D_i}\sum_y h^Y(y)
+   \int\Psi(n_I,\omega;m_O,y)\,
+            \cW_D^{pz}(\dd n)\cW_D^{zy}(\dd m)
+                  +\epsilon_K . \label{eq:insjoint}
+\end{align}
+Both sides integrate $\omega$ against its independent law.
+For a terminal in a later band we need only the inner observation.
+In particular $\Psi$ need not be a product or a uniformly
+short sum of products.
 
 To prove it, by \eqref{eq:markercap} use the raw marker.
 At a visit to $z$ switch $z,y$ for the realised endpoint
@@ -288,7 +309,16 @@ are equal by ordinary switching, so estimate the exception
 on the new side. This is precisely \eqref{eq:togglebad} with
 $I=\mathcal I_m$, $O=\mathcal O_{b_i}$ and $\Delta=zy$.
 The desired exterior test restricts the counts further to
-$\mathcal O_N$ and its two inputs may occur jointly.
+$\mathcal O_N$. The label $y$ and the earlier supplements
+are fixed in this operation. For fixed $z$ the absolute error
+before the $1/s_i$ summation is at most
+\[
+  2\sum_y h^Y(y)\cW_D^{pz,zy}
+           [\mathcal T_{zy}^{\,c}] .
+\]
+If a designated terminal was removed, both summands with that
+terminal are zero by convention. No inverse of a reduced
+correlation occurs.
 
 Indeed suppose $y$ is outside $\Lambda_{b_i}$, the single
 $pz$ component stays inside, the single $zy$ component
@@ -297,18 +327,37 @@ colour meets both $\Lambda_m$ and the exterior of
 $\Lambda_{b_i}$. Taking all single components meeting the
 exterior in their respective colours verifies existence.
 This is not used as a colour-dependent choice of toggle.
-The short exit and the near endpoint were already
-estimated. The long hit costs
+More explicitly, no selected component can contain a unit
+of $\mathcal I_m$, since it would touch the inner box. Together
+the selected components contain all exterior units, and the
+only nonzero boundary they contribute is $zy$. The full
+$pz$ mass of the short exit is at most $C b_i^{-2}L(b_i)$,
+while $G(p,z)\gtrsim |z|^{-2}/J$ and $f_Y(z)\lesssim1$.
+Endpoints $|y|\le b_i$ contribute at most
+$C G(p,z)b_i^2/\chi$ and cannot occur for the point terminals. The long hit costs
 $C m^2 L(m)\langle z\rangle^{-2}=\epsilon_K$ by
 \eqref{eq:hitbox}, retaining the far factor
 $G(u,h^Y)\lesssim1$ for $|u|\le 2m$ in both parts of
 its proof, also after reduction. One may enlarge $m$ in
 the gap if necessary to ensure it is large.
-For nonroot components expose the single source component
-and add a sourceless copy on the remainder. Use
-\cref{lem:neutral} across the gap. All costs here are in
-full normalisations, with the factor $G(p,z)$ retained
-for the short arm. Since $\sum_{z\in D_i}G(p,z)/s_i$
+For a nonroot crossing in one colour expose its entire single
+source component. The remaining counts are sourceless on its
+complement. Add a sourceless copy there and apply
+\cref{lem:neutral} on an intervening annulus. This is uniform
+in the exposed set. All costs here are in full normalisations.
+In particular the total switch error for the raw marker is at
+most a constant times
+\begin{equation}\label{eq:inserror}
+ \frac1{s_i}\sum_{z\in D_i}G(p,z)
+ \left[
+ \frac{L(b_i)}{b_i^2G(p,z)}
+ +\frac{b_i^2}{\chi}+\frac{m^2L(m)}{|z|^2}
+ + L(m)L(b_i)\frac{m^2}{b_i^2}
+ \right].
+\end{equation}
+For bounded $m$ use the enlarged fixed radius as above. All
+four terms in brackets are $\epsilon_K$, by the band gaps,
+the polynomial size of the logarithms and $\chi\ge(8t)^{-1}$. Since $\sum_{z\in D_i}G(p,z)/s_i$
 is bounded, this proves \eqref{eq:insfull}.
 
 \subsection{The residual and the factorisation}
@@ -359,7 +408,10 @@ logarithmic cost per current is at most
 by \cref{lem:partgap} applied on each side of the annulus.
 When $n$ is bounded it can first be increased to a fixed
 large constant.
-The bound times $k+1$ is still $\epsilon_K$. As the
+Use an annulus enlarged by one step on both sides of the
+tested bands. On the two sides telescope the changes of couplings
+separately, applying the partition bound even on the intermediate
+graph. The bound times $k+1$ is still $\epsilon_K$. As the
 product is nonnegative and the full normaliser changes
 by $1+\epsilon_K$ on moving to $p$, we get
 \begin{equation}\label{eq:sgresidual}
@@ -391,7 +443,12 @@ by the positive part comparison after \eqref{eq:sgcost}.
 In the exterior factor drop the inner reductions by the
 same argument, with a hit of $\Lambda_{2n+2}$ by the long
 pair of mass $\epsilon_K$ as in the insertion. These
-bounds apply termwise to joint tests and are summable
+bounds apply to a joint test by fixing one argument at a time.
+For the exterior factor use the finite-measure comparison on
+\emph{counts and site together}. The one-sided inequality holds
+for each $y$ with the same multiplier and the total mass change
+is a sum of nonnegative differences. Thus the exterior estimate
+is uniform also in tests depending on $y$. The errors are summable
 in $z$ with the displayed weights. There are at most $k$
 supplements to compare, a polynomial cost.
 

@@ -7,7 +7,7 @@ Put $X_R=|H\cap\Lambda_R|$, $X_L(p)=|H\cap(p+\Lambda_L)|$ and
        a_R=\E X_R=4\overline B_R .
 \]
 The proof below uses only the second moment bound and the
-three-site case of \eqref{eq:pathmu}, in addition to the geometric
+three-site bound of \cref{lem:threevisit}, in addition to the geometric
 and spin estimates. In particular it requires no limiting formula
 for high moments.
 
@@ -46,10 +46,10 @@ The bounds \eqref{eq:meanmeet} give
  B_R-B_l\le a_R-a_l\le4(B_R-B_l) \quad(0\le l\le R).
 \end{equation}
 By \eqref{eq:mms}, $a_{2l}-a_l=O(1)$ for $l\ge1$.
-Squaring the three-site bound in \eqref{eq:pathmu} gives
+Squaring the last estimate of \cref{sec:threevisit} gives
 \begin{equation}\label{eq:palmsecondpath}
- \PP(p,q\in H)\lesssim
-     G(p)^2G(q)^2+G(p)^2G(p-q)^2+G(q)^2G(p-q)^2 .
+ \PP(p,q\in H)\le12\big(
+     G(p)^2G(q)^2+G(p)^2G(p-q)^2+G(q)^2G(p-q)^2\big) .
 \end{equation}
 It follows that $\E X_l^2\lesssim a_l^2$, allowing ties and
 using $B_{2l}\le B_l+C$. More particularly, for any $L<R$,

@@ -1,11 +1,20 @@
 \section{Current identities and preliminary estimates}\label{sec:currents}
 \subsection{Switching and normalisation}
+The expansion turns a correlation into a constraint on parities.
+Switching moves that constraint between two independent expansions.
+The key point for this paper is which observations survive the move.
+An observation of their sum always survives. A test identifying
+the individual currents at two separated sets will require the more
+restrictive switch in \cref{lem:testedtoggle}.
+
 On finite graphs use weights $w(n)=\prod_f J_f^{n(f)}/n(f)!$ on
 nonnegative integer edge counts with bond strengths $J_f\in[0,\beta]$.
 In the undepleted model $J_f=\beta$. Write $\partial n$ for the vertices
 with odd incident total. The current partition function with sources $A$
-is $Z^A$. Then $Z^A/Z^\varnothing=\av{\sigma_A}$ by expanding the
-exponential. Strings of vertices denote symmetric differences, so $xx$
+is $Z^A=\sum_{\partial n=A}w(n)$.
+Expanding each exponential and summing the spins gives
+$2^{|V|}Z^A$ for the spin numerator, since a spin sum vanishes
+unless its exponent is even. Thus $Z^A/Z^\varnothing=\av{\sigma_A}$. Strings of vertices denote symmetric differences, so $xx$
 is the empty source set. Write $\PP^{A,B}$ for independent currents with
 those sources, normalised separately, and $\cW^{A,B}$ for their mass
 divided by $(Z^\varnothing)^2$. Thus $\cW^{A,B}[1]=
@@ -16,8 +25,10 @@ count. All clusters include their starting vertex.
 The switching lemma follows by fixing the sum, labelling its parallel
 copies, and colouring them according to the two currents. Changing colours
 on a selected subgraph of boundary $D$ changes both source sets by $D$.
-The colours conditional on the total and source sets are uniform over
-admissible labellings. One may therefore restrict to totals admitting such
+For two currents of identical couplings, each labelling of a total $N$
+has weight $\prod_f J_f^{N_f}/N_f!$. The $\binom{N_f}{n_f}$ choices at
+$f$ restore the two factorials. Hence the colours conditional on the
+total and source sets are uniform over admissible labellings. One may therefore restrict to totals admitting such
 a subgraph and choose it deterministically from the uncoloured labelled
 total. In particular a pair can be toggled if its vertices are connected.
 This argument works on a common edge set of two graphs after fixing all
@@ -62,14 +73,28 @@ follows from \eqref{eq:one}.
 \input{proofs/toggle}
 
 \subsection{Limits, weighted endpoints and the temperature derivative}
-The infinite-volume currents here are free-box limits. For fixed finite
-source sets their local convergence follows, for instance, by testing
-finite products of generating functions of edge counts. With finitely
-many altered couplings these are ratios of spin expectations of local
-functions, which converge by Griffiths and the spin expansion. Counts
-are tight by the same argument with a fixed exponential tilt. Every admissible
-fixed normaliser (a finite set with a configuration of positive
-weight) has a positive limit by Griffiths.
+The infinite-volume currents here are free-box limits. To keep track of
+the normalisation fix a finite set $H$ of observed bonds in a box $D$
+and write $D\setminus H$ for deletion of just these bonds. For counts
+$k$ on $H$, independence of the weight factors gives
+\begin{equation}\label{eq:fixedcounts}
+ \cW_D^A[n|_H=k]=
+ \frac{w_H(k)\av{\sigma_{A\triangle\partial k}}_{D\setminus H}}
+ {\displaystyle\sum_\ell w_H(\ell)
+                     \av{\sigma_{\partial\ell}}_{D\setminus H}} .
+\end{equation}
+Indeed the denominator is $Z_D^\varnothing/Z_{D\setminus H}^\varnothing$
+and is at least one by the term $\ell=0$. Each exterior correlation
+increases with the box and is bounded by one. Since $\sum_k w_H(k)
+=\exp(\sum_{f\in H}J_f)$, the entire count law on this fixed window
+converges in total variation. The limits are consistent by projection,
+hence define a measure on all edge counts. Its mass is the limiting
+correlation. For an admissible fixed normaliser, a finite configuration
+of positive weight and Griffiths give a strictly positive limiting
+mass, so the probability limit exists as well. These statements apply
+to any fixed nonnegative assignment of couplings. They give no
+uniform estimate for a growing window.
+
 For a double current with sources $A,B$, the finite-box unnormalised
 mass of $z\link v$ is bounded by
 $\av{\sigma_{A\triangle zv}}\av{\sigma_{B\triangle zv}}$ by switching.
@@ -149,19 +174,50 @@ Indeed differentiate the two-point function and sum over its other endpoint
 and over unoriented edges. The two disconnection terms then
 amount to summing over all oriented bonds. Translating one edge endpoint to
 the origin gives $8\chi^2q_\infty$ for $\partial_\beta\chi$.
-At fixed subcritical parameters differentiation is justified by the
-finite-box identity and dominated convergence on compact temperature
-intervals. The covariance is nonnegative and bounded by the two
-products at the upper endpoint of the interval. Their sum is finite.
-Continuity of the limiting
-products and four-spin functions follows from uniqueness and
-compactness of Gibbs measures on this interval. The same argument
-applies with polynomial spatial weights by exponential decay.
+\paragraph{Justification of differentiation.}
+On a compact interval of nonnegative couplings with upper endpoint
+$\gamma<\beta_c$, a finite-box spin product supported on $P$ has
+slope between zero and $4|P|\chi(\gamma)$. Indeed, its covariance
+with a bond $ab$ is the mass with sources $A\triangle ab,\varnothing$
+in which $a\nlink b$, by switching $a,b$. By parity the component of
+$a$ then meets $P$. Switch $a,z$ for each possible $z\in P$ and
+drop the connection. The resulting bound is
+$\sum_{z\in P}G_\gamma(z-a)$, since the other correlation is at
+most one. Count four positive orientations out of $a$. This proves
+continuity of each limiting finite-string correlation throughout
+the interval, in particular of both four-spin polynomials in
+\eqref{eq:bondrule}.
 
-The divergence of $\chi$ at the threshold follows from \eqref{eq:dp}
-and \eqref{eq:mms} at $\beta_c$ and monotone convergence from below
-(the free state is the supremum over finite boxes for even products).
-Consequently $F(0+)=0$, $F(t)\le 8t$ and $\chi\ge(8t)^{-1}$.
+For $x=0$, $b=a+e_i$, the two nonnegative summands are bounded by
+\[
+ G_\gamma(-a)G_\gamma(y-b),\qquad
+ G_\gamma(y-a)G_\gamma(-b).
+\]
+Their sum over $a,i,y$ is $8\chi(\gamma)^2$. Integrate the finite
+derivative first, pass to the limit by domination and use continuity
+of the limiting sum to recover the derivative. Missing endpoints
+are omitted before forming source pairs. Polynomial weights in $y$
+are allowed by subcritical exponential decay. For the interpretation
+of the answer via $q_\infty$, one may first use an observation box
+containing $0,e$. At fixed terminals, any discrepancy between
+connection in that box and in the ambient graph requires a path
+to its boundary. The preceding exponential tail estimate is uniform
+in the larger graph. Finally the full terminal weight is dominated
+by $G(x)G(y-e)/\chi^2$. Coordinate permutations, reflections and
+translations make the contribution the same for all eight directions.
+
+For divergence at the threshold one can use the finite-set criterion
+of \cite[Section 2]{dct}. A finite free row sum at $\beta_c$ would
+make the exit sum $\sum_{u\in S,v\notin S:\,u\sim v}
+(\tanh\beta_c)G_{S,\beta_c}(0,u)$ strictly less than one for some
+large box $S$, by the smallness of the boundary tail. The strict
+inequality persists above $\beta_c$ by finite-volume continuity.
+Iterating the finite-set inequality gives a summable row there
+and vanishing plus magnetisation, a contradiction. Each fixed
+free two-point function is left continuous, being an increasing
+supremum of continuous functions of $\beta$. Thus $\chi$ diverges
+from below by monotone convergence. Consequently $F(0+)=0$,
+$F(t)\le 8t$ and $\chi\ge(8t)^{-1}$.
 
 \subsection{A bound with a deleted set}\label{sec:depletion}
 The Aizenman--Graham inequality \cite[Proposition 4.1]{ag}
@@ -193,56 +249,67 @@ For all $x,a,y,b$ one has
 \end{align}
 \end{proposition}
 \begin{proof}
-Work under $\cW^{xa,yb,\varnothing}$ and write $C$ for the
-$y$-component of the second and third currents. The mass of
-$x\in C$ is the contact term, by \eqref{eq:one}.
+First fix a set $C$ deterministically and put $H=D-C$.
+For $x\notin C$ take two currents $n,m$ on $D,H$ of sources
+$xa,\varnothing$, each with its own vacuum denominator.
+Switching $x,a$ on the common bonds of their sum gives
+\[
+ A_C^D(x,a)=\cW_{D,H}^{xa,\varnothing}
+              [x\nlink a\text{ off }C].
+\]
+Indeed the complementary mass switches to the whole mass with
+sources $\varnothing,xa$, since the second current then provides
+a path. If $a\in C$ this mass is zero.
 
-If $x\notin C$ and the first and third currents together
-connect $x$ to $a$ off $C$, switch $x,a$ between those two currents
-off $C$. The cluster $C$ in the last two currents is unchanged,
-since all switched edges have both endpoints outside $C$.
-The transformation is reversible by choosing a path on the
-uncoloured total off this fixed cluster. The resulting mass is at
-most $\cW^{xa,yb}[x\nlink y]$, after discarding constraints on
-the new sourceless first current. This includes the trivial path
-when $x=a$.
+On failure, the component of $x$ off $C$ contains $x$ but misses
+$a$. By parity of $n$ some bond leaving it has odd $n$-count.
+Its far endpoint belongs to $C$, since otherwise the bond would
+enlarge the component. Bound the failure indicator by the sum
+over all oriented bonds $(u,v)$ of
+\[
+    \ind_{\{n_{uv}\ {\rm odd}\}}
+    \ind_{\{v\in C,\ x\link u\ {\rm off}\ C\}} .
+\]
+This bound drops the failure test and any rule selecting a first
+bond. For each summand the second indicator ignores the marked
+bond, so we can sum all odd counts there and replace them by all
+even counts. This changes the first boundary by $uv$ and contributes
+$\sinh J_{uv}/\cosh J_{uv}=\tanh J_{uv}$. Drop the even restriction,
+switch $x,u$ between the two currents off $C$ using their uncoloured
+sum there, and discard the path constraint. The sources are now
+$va,xu$. Including also $x\in C$ gives
+\begin{equation}\label{eq:depletedexit}
+ A_C^D(x,a)\le\ind_{\{x\in C\}}G_D(x,a)+
+ \sum_{(u,v):v\in C}\tanh J_{uv}\,G_D(v,a)G_H(x,u).
+\end{equation}
 
-In the remaining case any path of the first current from
-$x$ to $a$ must hit $C$. In particular this holds for a
-path of edges carrying odd counts of that current, which
-exists by parity. Count all oriented bonds $(u,v)$ on which
-the first count is odd, with $v\in C$ and $u$ joined to $x$
-in the first current off $C$. There is at least one by first
-entrance. For each marked bond replace the odd counts
-there by all even counts. Since the two weight sums are
-$\sinh J_{uv}$ and $\cosh J_{uv}$ this contributes the
-factor $\tanh J_{uv}$, changing the first boundary by $uv$.
-The connection from $x$ to $u$ off $C$ is unaffected,
-as is $C$. Drop the constraint of evenness and retain
-this connection in the \emph{sum} of currents one and three
-off $C$, together with $x\notin C$ and $v\in C$. Switch $x,u$
-between the first and third currents off $C$ as above. The new
-sources are $va,yb,xu$. Retain only $v\in C$, $x\notin C$.
-The first current can now be integrated out at cost $G(v,a)$.
-In the last two currents condition on the $x$-component $K$,
-which contains $u$. The $yb$ pair is off $K$. Its contribution in
-the complement, including the visit to $v$, is exactly
-$G_{K^c}(y,v)G_{K^c}(v,b)$ by \eqref{eq:one}.
-What remains is the $xu,\varnothing$ cluster mass. Subtracting
-the disconnection term proves \eqref{eq:ag}. The same argument
-covers repeated terminal vertices, with clusters defined also for
-coincident endpoints.
+Average against $W_D^{yb}(C)$ and use \eqref{eq:exchangeI}.
+The first term gives the contact by \eqref{eq:one}. In each
+bond term use the marked exchange
+\begin{equation}\label{eq:markedexit}
+ \sum_{C\ni v} W_D^{yb}(C)G_{D-C}(x,u)=
+ \sum_K W_D^{xu}(K)G_{D-K}(y,v)G_{D-K}(v,b).
+\end{equation}
+These are the two orders of exposing the components in
+$\cW_D^{xu,yb}[x\nlink y,\,y\link v]$. On the right use
+\eqref{eq:one} on $D-K$. This proves \eqref{eq:ag} with repeated
+labels allowed, without dividing by a possibly zero source mass.
 \end{proof}
 
 
 One useful weaker form replaces $G_{K^c}(v,b)$ by $G(v,b)$.
 The remaining expectation times $G(x,u)$ equals
-$J(xu,yv)$ by \eqref{eq:Jdef}. For $a=b=0$ sum over $x,y$
-with weight $\chi^{-2}$. The left hand side is one by
-\eqref{eq:Idef}, and an oriented bond has total disconnection
-mass $q_\infty$ with these weights. We obtain
-
-
+$J(xu,yv)$ by \eqref{eq:Jdef}. Put $a=b=0$, and sum over $x,y$.
+In a finite box $D$ the left side is $\chi_D(0)^2$ since both
+components contain zero. The contact term is
+$\sum_{x\in D} G_D(0,x)^2\chi_D(x)$, bounded above by $B_\infty\chi$.
+For each fixed oriented bond $(u,v)$ the disconnection mass is
+dominated by $G(x-u)G(y-v)$ and converges by \eqref{eq:Idef}.
+The summed term, with both propagators, is bounded by
+$\chi^2G(v)^2$. Pass to the limit first in the terminal sum and
+then in the sum over $v$ for each direction. The terminal sum
+for one oriented bond tends to $\chi^2q_\infty$. Dividing by
+$\chi^2$ gives
 \begin{equation}\label{eq:ag-bound}
  1\le B_\infty/\chi+ 8(\tanh\beta) B_\infty q_\infty
               \le B_\infty/\chi+8\beta B_\infty q_\infty.
@@ -263,10 +330,6 @@ $\sim c t$ at $F=ct/T$, whence
  q_\infty\gtrsim B_\infty^{-1}.
 \end{equation}
 
-
-To justify the limits, dominate each bond term by $C G(v,a)G(v,b)G(x,u)G(y,v)$. This is summable
-over bonds and the two free endpoints at fixed subcritical
-temperature.
 
 We use the following radii and estimates at small $t$:
 \begin{align}
@@ -347,6 +410,8 @@ correlation after removing all clusters meeting $U$. The latter is
 the $W_D^{xy}$ mass on clusters missing $U$, as in the proof of
 \cref{lem:clock}. Use \eqref{eq:one} and a union bound. This proof
 is valid also with arbitrary nonnegative couplings.
+
+\input{proofs/three-visit}
 
 \subsection{A coefficient comparison on subgraphs}
 We give the argument of the Camia--Jiang--Newman erratum \cite{cjnerr}

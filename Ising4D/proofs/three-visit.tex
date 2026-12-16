@@ -1,0 +1,114 @@
+\subsection{A direct bound for three visits}
+\label{sec:threevisit}
+
+The Laplace argument below needs only three marked sites. Here is a
+proof at that order using the four-spin identity. It also gives a unit
+coefficient for each ordering of the marks.
+
+\begin{lemma}\label{lem:threevisit}
+On a finite graph $D$ with arbitrary nonnegative couplings, let
+$x,y$ be the terminals and $(z_1,z_2,z_3)$ three labelled marks.
+All five sites may repeat. Suppress $D$ on full-graph quantities.
+Then
+\begin{equation}\label{eq:threevisit}
+ \sum_{K\supseteq\{z_1,z_2,z_3\}} W^{xy}(K)
+ \le \sum_{\pi\in\mathfrak S_3}
+ G(x,z_{\pi(1)})G(z_{\pi(1)},z_{\pi(2)})
+ G(z_{\pi(2)},z_{\pi(3)})G(z_{\pi(3)},y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $(i,j,k)$ for any ordering of the three labels, using the
+same letters for their sites. Put
+\[
+ H_x=\av{\sigma_x\sigma_i\sigma_j\sigma_k},\qquad
+ a_i=G(x,i)G(j,k),\qquad p_i=G(y,i)G(j,k).
+\]
+Here and below a sum over $i$ runs over the three labels, with
+$j,k$ the two other labels. By \eqref{eq:Idef} and \eqref{eq:Jdef}
+the defects
+\[
+ d=\sum_i a_i-H_x=2 I(x,i;j,k),\qquad
+ e=\sum_i p_i-H_y=2 I(y,i;j,k)
+\]
+are independent of the distinguished label $i$, and
+$0\le d\le2a_i$, $0\le e\le2p_i$ for each $i$.
+
+\paragraph{Separate the three diagonal terms.}
+Let $T$ be the left side of \eqref{eq:threevisit} and set
+$R_K=G_{D-K}(j,k)$ for the chosen $i$. We claim
+\begin{equation}\label{eq:threeidentity}
+ H_xH_y=T+\sum_i D_i,\qquad
+ D_i=\sum_{K\ni i} W^{xy}(K)\,R_K^2 .
+\end{equation}
+Use currents with sources $xijk,yijk$, whose total has boundary
+$xy$. The component $K$ of $x$ contains $y$. The first colour
+has even boundary in $K$, so $K$ contains an odd number of the
+three labels, counting repetitions. If it contains all three,
+switch $y,i$ and then $j,k$ to get sources $xy,\varnothing$.
+Each path can be fixed from the uncoloured labelled total,
+so both switches preserve $K$ and are reversible. This gives $T$.
+
+If only $i$ is in $K$, switch just $y,i$, obtaining sources
+$xyjk,jk$. The counts across the boundary of $K$ are zero.
+The inside has the same weight as in the supplemented $xy$ mass,
+and each outside current has sources $jk$ instead of no sources.
+This gives the factor $R_K^2$. The convention that a deleted
+endpoint gives zero, including for $j=k$, allows the sum in
+$D_i$ to run over all $K\ni i$.
+
+\paragraph{Expose the other component first.}
+We need a lower bound for $D_i$. We first estimate the same
+sum with just one factor of $R_K$. Disconnection and one visit give
+\begin{equation}\label{eq:threeexchange}
+ \sum_{K\ni i} W^{xy}(K)R_K
+   = \sum_L W^{jk}(L)\,G_{D-L}(x,i)G_{D-L}(i,y).
+\end{equation}
+Indeed, in the mass with sources $xy,jk$ require $x\nlink j$
+and $i\in C_x$. Exposing $C_x=K$ gives the left side. Exposing
+$C_j=L$ gives the right side by \eqref{eq:one} on $D-L$,
+since the weight vanishes if any of $x,i,y$ is in $L$.
+
+Both losses $G(x,i)-G_{D-L}(x,i)$ and $G(y,i)-G_{D-L}(y,i)$
+are nonnegative. Expand the product on the right of
+\eqref{eq:threeexchange} and drop their product. The two single
+losses integrate to $d/2$ and $e/2$ by \eqref{eq:exchangeI}.
+Thus, putting $P=a_i p_i$, $b=d p_i+e a_i$ and
+$U=G(j,k)\sum_{K\ni i}W^{xy}(K)R_K$, we have
+\[
+             2U\ge 2P-b,\qquad U^2\le P D_i .
+\]
+The second inequality is Cauchy--Schwarz with
+$\sum_{K\ni i}W^{xy}(K)=G(x,i)G(i,y)$.
+
+\paragraph{Cancel the defects.}
+If $b<2P$, we have $P>0$ and
+\[
+ D_i-P+b\ge \frac{b^2}{4P}\ge de.
+\]
+If $b\ge 2P$, we have $D_i-P+b\ge b/2\ge de/2$ since
+$d\le 2a_i$ and $e\le 2p_i$. This case includes $P=0$.
+Inserting the resulting three lower bounds into
+\eqref{eq:threeidentity} yields
+\[
+ T\le \Big(\sum_i a_i-d\Big)\Big(\sum_i p_i-e\Big)
+       -\sum_i\big(a_i p_i-d p_i-e a_i+de/2\big)
+   =\sum_{i\ne j}a_i p_j-de/2 .
+\]
+Each off-diagonal product is one chain from $x$ to $y$, entering
+at label $i$ and leaving at label $j$.
+\end{proof}
+
+For prescribed nonnegative terminal weights $h$ with $G_Dh\le1$,
+sum \eqref{eq:threevisit} over $x,y$ with weight $h_xh_y$.
+For the marks $o,p,q$ the mass of a simultaneous visit is at most
+\[
+ 2\big(G(o,p)G(p,q)+G(o,p)G(o,q)+G(o,q)G(p,q)\big).
+\]
+The two orientations give the factor two. Squaring for two
+independent components and using Cauchy--Schwarz gives a factor
+$12$ in front of the sum of the three squared products.
+With $h_x=1/\chi$ the row bound holds by domination by the
+full-lattice correlation. Passing to subcritical free limits as
+in \cref{sec:currents} gives \eqref{eq:palmsecondpath}.

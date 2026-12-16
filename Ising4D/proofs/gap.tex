@@ -98,7 +98,10 @@ $0\le u_f\le1$, the masses at $\beta_c-t$ and at $\beta_c$
 differ negligibly when divided by $G^\circ(a,b)$
 (or one, respectively). Here if $T$ is larger than any fixed
 power of $j$, the comparison remains valid, with the same
-bounds uniform in those $t$ as well.
+bounds uniform in those $t$ as well. In this statement the
+condition on the last gap means only
+$\log(t^{-1/2}/N)\ge c H$. No upper bound on this logarithm is
+imposed.
 \end{lemma}
 \begin{proof}
 Take $R=N\exp(c' H)$ with $c'>0$ small enough that
@@ -140,9 +143,15 @@ bounded by these same two products. Thus
  \sum_n (\sqrt{\nu_0(n)}-\sqrt{\nu_1(n)})^2
  \le M_1-M_0+C t^2 R^4\log(2+R)=\mathcal E .
 \]
-Apply Cauchy--Schwarz to the difference times the sum
-of the two square roots. This proves the variation estimate
-without a restriction on $T$ beyond the given gap.
+In detail, the loss of affinity due to the partition functions
+is at most $C t^2 R^4\log(2+R)$ by the midpoint estimate for
+$\log Z$ and $1-e^{-x}\le x$. The squared norm of the sum of
+the two square roots is at most four, so Cauchy--Schwarz bounds
+the variation norm by twice the square root of the preceding
+display. For $c'<c$, $t R^2\le e^{-2(c-c')H}$ and
+$\log R=O(j)$. The comparison error on returning to the larger
+volume is bounded by a polynomial in $j$ times $(N/R)^2$.
+This proves the assertion without a further restriction on $T$.
 \end{proof}
 
 

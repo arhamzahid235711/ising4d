@@ -1,6 +1,6 @@
 # Audit of common-root intersections
 
-This note checks [proofs/palm.tex](../proofs/palm.tex) at `b8b55c9` and the local reciprocal used in Sections 10–15. Sections 3–4 of this note cover the original merger argument. Section 7 checks the new [Laplace proof](../proofs/laplace.tex) and [lower-tail proof](../proofs/inverse.tex), including a further rate estimate derived after the initial recursion. [The additional corollary](../proofs/moments.tex) gives the sharp range of rescaled moments. This is an internal analytical derivation. It has no Lean or independent specialist certification.
+This note checks [proofs/palm.tex](../proofs/palm.tex) at `b8b55c9` and the local reciprocal used in Sections 10–15. Sections 3–4 of this note cover the original merger argument. Section 7 checks the new [Laplace proof](../proofs/laplace.tex) and [lower-tail proof](../proofs/inverse.tex), including a further rate estimate derived after the initial recursion. [The additional corollary](../proofs/moments.tex) gives the sharp range of rescaled moments. Section 1 now has Lean checks for three visits, the thermodynamic limit of the rooted law and the joint second-moment bounds. The remaining analytical arguments are internal derivations without independent specialist certification.
 
 ## Scope and conclusions
 
@@ -54,7 +54,103 @@ For a fixed $k$, `eq:manyvisit` with the $k+1$ labelled points, followed by summ
 
 The exterior arc of an Euler tour from a departure to the next arrival at the vertex being split has no internal visit to that vertex. The two selected legs thus stay joined through that arc after the split, including the case of a loop. All other vertices stay connected to one of the two new vertices, which are connected to each other. Every surviving factor has even positive degree. Continuing produces one cycle, and removing the distinguished $xy$ link yields the required path. This proves the fixed-order bound used here, without sharp multiplicities or any estimate uniform in the order.
 
-### A direct bound for three visits
+### Three visits with coefficient one
+
+There is a direct finite proof of the exact bound `eq:threevisit` in [the accompanying proof](../proofs/three-visit.tex), with both terminals and the three marks allowed to coincide. It uses the fourth cumulant but no higher cumulant. [ThreeVisit.lean](../formal/ThreeVisit.lean) checks the following steps, under the sole coupling condition $J_e\ge0$ on each edge of the finite graph.
+
+* In `three_mark_decompose` use boundaries $xijk$ and $yijk$. In the component $K$ of $x$ the first colour forces either one or three labels among $i,j,k$. With all three present switch $y,i$ followed by $j,k$. With only $i$ present switch $y,i$ and expose both outside currents. Thus `three_visit_identity` gives $H_xH_y=T+\sum_i D_i$ where $H_x=\langle\sigma_x\sigma_i\sigma_j\sigma_k\rangle$, $T$ is the three-visit mass, and $D_i=\sum_{K\ni i}W^{xy}(K)G_{D-K}(j,k)^2$. This counts distinct labels, including for $j=k$.
+* Put $a_i=G(x,i)G(j,k)$ and $p_i=G(y,i)G(j,k)$. Then $d=\sum_i a_i-H_x=2I(x,i;j,k)$ and $e=\sum_i p_i-H_y=2I(y,i;j,k)$ are independent of the distinguished label. In `marked_survival_lower` expose the $jk$ component before the marked visit. The product of losses relative to $G(x,i)G(y,i)$ is nonnegative in each resulting domain. Thus for $P=a_i p_i$, $b=d p_i+e a_i$, $U=G(j,k)\sum_{K\ni i}W^{xy}(K)G_{D-K}(j,k)$ one has $2U\ge2P-b$.
+* The Cauchy–Schwarz step $U^2\le P D_i$ gives $D_i-P+b\ge b^2/(4P)\ge de$ when $b<2P$. If $b\ge2P$, then $D_i-P+b\ge b/2\ge de/2$ by $d\le2a_i$, $e\le2p_i$. This covers $P=0$. Summing `three_diagonal_lower` over all three labels yields $T\le\sum_{i\ne j}a_i p_j-de/2$. Discarding the last correction gives `three_visit_upper` and the exact event form `three_visit` with six chains of coefficient one.
+* In [Palm.lean](../formal/Palm.lean), `marked_pair_sq` gives `eq:palmsecondpath` with coefficient $12$ on each squared product when $G_Dh\le1$. The product law corresponds to two independent components with the original terminal weights. In `embedded_moments` an injective embedding of the sites, a summable nonnegative majorant $g$ of the spin correlation on differences, $\chi=\sum g>0$ and the presence of the tested box suffice for both finite second-moment bounds with constant $36$. In `eq:farcommon` all three differences avoid the smaller box. Dropping any of the three constraints before the change of coordinates need not give the squared bubble increment.
+
+### From finite volumes to a law of finite subsets of the actual lattice
+
+[The finite first-moment calculation](../formal/PalmLattice.lean) uses the two row masses $r_D(a)=\sum_x G_D(a,x)/\chi$. For $P$ sampled with the finite marked mass at $o$, write $d_C=r_D(o)-r_{D-C}(o)$ where $C$ is the double-sourceless component of $v$. Every row uses the full $\chi$. Then `visit_identity` and `visit_bounds` give
+\[
+ m_D(o,v)=2r_D(o)G_D(o,v)r_D(v)-\mathbb E d_C^2,\qquad
+ r_D(o)G_D(o,v)r_D(v)\le m_D(o,v)\le 2r_D(o)G_D(o,v)r_D(v).
+\]
+For this identity use $\mathbb E d_C=G_D(o,v)r_D(v)$ and $0\le d_C\le r_D(o)$. The inequality passes to the limit without any convergence assertion about the entire pair of currents. The row limit follows by dominated convergence with $G_D(o,v)\le G(v-o)$ and $\sum G=\chi<\infty$. These are the actual free nearest-neighbour spin correlations defined by [FreeGraph](../formal/FreeGraph.lean) and [FreeLimit](../formal/FreeLimit.lean).
+
+For the stronger convergence statement use the countable state space of finite subsets. The finite mass of a prescribed $K$ is
+\[
+ w_D(K)=\mathbf 1_{\{o\in K\subset D\}}\chi^{-2}
+           \sum_{x,y\in K} W_D^{xy}(K).
+\]
+At a fixed $K$ this is decreasing for $D$ containing $K$. Indeed, by [ClusterExchange](../formal/ClusterExchange.lean) the raw contribution inside $K$ depends only on its internal bonds. The remaining factor is $(Z_{D-K}^{\varnothing}/Z_D^{\varnothing})^2$. This ratio decreases with each increase of the couplings. First increase only the deleted couplings, keeping the numerator fixed. Then increase the others and use `partition_ratio_le_one`. [ClusterInclusion](../formal/ClusterInclusion.lean) gives the comparison after common zero extension, including preservation of the precise component under embedding. [PalmVolume](../formal/PalmVolume.lean) gives the change of coordinates and $\mu_o(K)=\inf_{D\supset K}w_D(K)$ as the directed pointwise limit. No monotonicity of a visit event is inferred from the comparison for a prescribed set.
+
+In [PalmLimit](../formal/PalmLimit.lean), `finitePalm_escape` uses for $S\subset D$
+\[
+ \sum_{K\not\subset S} w_D(K)
+       \le \sum_{v\in D\setminus S}m_D(o,v)
+       \le 2\sum_{v\in D\setminus S}G(v-o).
+\]
+Let $D$ increase to the lattice at fixed $S$. Since $\sum_K w_D(K)=r_D(o)^2\to1$ and the terms for $K\subset S$ are finite in number, this proves
+\[
+ 1-\sum_{K\subset S}\mu_o(K)\le 2\left(\chi-\sum_{v\in S}G(v-o)\right).
+\]
+All finite sums of $\mu_o$ are at most one by the prescribed-component comparison. Let $S$ increase to obtain unit mass. The smaller of $w_S(K)$ and $\mu_o(K)$ is exactly $\mu_o(K)\mathbf 1_{\{K\subset S\}}$, so
+\[
+ \sum_K|w_S(K)-\mu_o(K)|\le
+        4\left(\chi-\sum_{v\in S}G(v-o)\right).
+\]
+This is the unhalved variation norm of `finitePalm_tv`. In particular the limit exists for **every** bounded function of the entire finite component. The argument requires only $0\le\beta$ and summability of the actual two-point function. Summability at a particular temperature has to be supplied separately.
+
+[Translation and mark transport](../formal/PalmTransport.lean) give a probability on ordered pairs of independent components. In `common_transport`, for any summable tested mass the two integrals
+\[
+ \mathbb E_{\mu_0\otimes\mu_0}\!\left[
+ \mathbf 1_{\{p\in H\}}f(K-p,K'-p)\right],\qquad
+ \mathbb E_{\mu_0\otimes\mu_0}\!\left[
+ \mathbf 1_{\{-p\in H\}}f(K,K')\right]
+\]
+agree. Translation of the whole volume, including each terminal, and $\mu_p(K)=\mu_0(K)$ for $0,p\in K$ suffice. The finite symmetric sum is `common_annulus_transport`. Theorems `common_box_mean`, `common_second_moment`, `common_far_moment` now use the full lattice probability and give the exact clock $4\overline B_R$ and the bounds $36 B_{2R}^2$, $36(B_{2R}-B_L)^2$.
+
+### Exact current representation and the cost of localisation
+
+The connection to observed counts now has a separate proof. For a finite set $K$ and any finite volume $D$ containing $K$ and its nearest neighbours, the equality $C_o=K$ is determined by the bonds with both ends in $D$. Indeed a component equal to $K$ after restriction is closed for the full counts too, as all bonds incident to $K$ were retained. Conversely if the component is $K$ before restriction, the restricted component is a subset of $K$ and is therefore closed under every edge of the original counts. [PalmCylinder](../formal/PalmCylinder.lean) applies this fact in arbitrary finite ambient volumes and switches $xy,\varnothing$ to $ox,oy$. The latter event vanishes unless both terminals lie in $K$. Its free limit is exactly
+\[
+  \mu_o(K)=\frac{1}{\chi^2}\sum_{x,y\in K}
+       \mathcal W^{ox,oy}\{C_o^{D}=K\}.
+\]
+Here the superscript $D$ restricts the **observation**, leaving the infinite-volume free current weights in force.
+
+[The starred law](../formal/StarLaw.lean) on all lattice edges draws a terminal with mass $G(x-o)/\chi$ and the corresponding current. [PalmGlobal](../formal/PalmGlobal.lean) proves that two independent draws give exactly $\mu_o(K)$ for the probability of the prescribed component. Since $\sum_K\mu_o(K)=1$, the component is finite almost surely. `star_common_family` gives the arbitrary joint event on two such components under four independent starred currents, with mass $\sum_{(K,K')\in U}\mu_o(K)\mu_o(K')$. This identification needs neither a crossing bound nor a separately postulated infinite-current cluster law.
+
+[The window construction](../formal/PalmArms.lean) keeps the terminal label, even when outside the observation window. One arm on the bonds of $D$ has point mass $\chi^{-1}\mathcal W^{ox}\{n|_{E(D)}=q\}$ at $(x,q)$. For two independent arms the probability of each fixed component already equals its limiting value when $D$ contains its collar. [PalmWeights](../formal/PalmWeights.lean) proves convergence against any bounded signed test from this eventual equality and the unit mass of the limiting distribution. For a lower bound use finite subsums against $1+f$ and for the upper bound against $1-f$. The same reasoning applies to two independent copies.
+
+For the one-step argument let $A=\Lambda_L$, $B=\Lambda_l$, $C=\Lambda_m$, $R=\Lambda_U\setminus\Lambda_r$. Use one-arm joint variation $\delta$ for the counts in $E(B)$ and those outside $E(C)$, with the terminal integrated out. The observation window $D$ is otherwise arbitrary. For one pair of arms use error budgets
+\[
+\begin{aligned}
+ \epsilon &\ge \Pr\{\exists z\in A:
+       0\leftrightarrow_D z,\ 0\not\leftrightarrow_B z\},\\
+ \eta &\ge \Pr\{\exists z\in R:\
+      0\not\leftrightarrow_D z,\ z\leftrightarrow_D C\}.
+\end{aligned}
+\]
+These are required for all sufficiently large $D$ at each fixed $\beta$ and choice of radii. The outer detector tests contact with $C$ using only edges outside $E(C)$. Edges wholly inside $C$ cannot affect contact with $C$. In particular the detector has no false negatives, and every false positive has a path in the complement of the root component. The inner detector can only miss vertices. [PalmDetector](../formal/PalmDetector.lean) proves the path statements by closure under positive bonds.
+
+[The joint test comparison](../formal/PalmSplit.lean) tensors the one-arm bounds for two independent arms. When freezing a colour the test of the other colour is still a joint test of its inside and outside. The two-arm detector variation is at most $2\delta$. Replacing a detector by the actual set costs $2(\epsilon+\eta)$ in the joint expectation and again in the product expectation. This gives the estimate for the pair of entire subsets $K\cap A, K\cap R$ of a single component after the volume limit. Tensor two independent components and take the cardinalities of the intersections. Thus `countTV_detectors` gives unhalved joint variation at most $4\delta+8(\epsilon+\eta)$ for the two counts. The result still needs quantitative one-arm mixing and the upper bounds on the two detector probabilities. Separate marginal estimates cannot enter as substitutes.
+
+[PalmErrors](../formal/PalmErrors.lean) extends the comparison to the actual infinite product in `countTV_global`. For every one-arm or two-arm cylinder the probabilities in the infinite product equal those used in `ArmTV` or in the detector error. For the inner error the observed event is contained in the global one as soon as $D\supset B$. For the outer error this implication alone would be false. A vertex joined to zero outside $D$ can appear in a separate component of the observed graph. Choose finitely many possible root components of total probability at least $1-\kappa$ and take $D$ containing all their collars. On these events the entire observed root component equals the actual one. Hence the observed outer error is at most its global analogue plus $\kappa$. Take the volume limit at fixed parameters, then let $\kappa$ decrease to zero. The resulting $4\delta+8(\epsilon+\eta)$ is unchanged. This proof only requires an eventual estimate on the one-arm variation for growing windows, and no uniformity of the tightness argument in $\beta$.
+
+### One step of the Laplace recursion
+
+The formal result here uses actual lattice components with $0\le\beta$ and $\sum G<\infty$. Assume integers $0\le L\le r\le U$. Put $A=\Lambda_U\setminus\Lambda_r$, $Z=|H\cap A|$, $D=\{p\in A:p+\Lambda_L\not\subset A\}$ and $w(S)=\sum_{p\in S}m(p)^2$. For $s\ge0$ let $P_r(s)=\mathbb E e^{-sX_r}$. In [PalmStrip](../formal/PalmStrip.lean) removal of marks in $D$ costs their count. For each remaining mark $p$, replacing $Z$ by $X_L(p)$ inside the exponential costs at most $s$ times the number of other marks $q$ with $|p-q|>L$. Every resulting ordered pair is counted in `eq:farcommon`. For the adjacent product $(e^{-sX_L}-e^{-sX_r})(1-e^{-sZ})$ remove $D$ in the second factor at cost $s|H\cap D|$. The rest costs at most $s^2$ times the same number of ordered far pairs, since the second mark lies in $\Lambda_r\setminus\Lambda_L$ and a retained first mark is more than $L$ away. These are deterministic inequalities, without conditioning on any mark. In [PalmEstimate](../formal/PalmEstimate.lean), averaging and transport give the corresponding errors $w(D)+36s(B_{2U}-B_L)^2$ and $s w(D)+36s^2(B_{2U}-B_L)^2$. The first compares $\mathbb E[Ze^{-sZ}]$ with $\mathbb E[Ze^{-sX_L}]$. If $r>0$, $r+L\le U$ and $G(p)\le C/n^2$ for all $n>0$, $p\notin\Lambda_n$, the two boundary strips give $w(D)\le8000 C^2 L/r$.
+
+[Palms and separated tests](../formal/PalmStep.lean) uses `CountTV`, the unhalved norm in `eq:laplaceTV`. For each real $F$ bounded by one on the nonnegative quadrant the difference between its expectations at $(X_L,Z)$ and at independent copies of the two counts is at most $\delta$. For the marked expectation one caps $Z/a$ at $M>0$ before applying this estimate. Each cap error is at most $\mathbb E Z^2/(a^2 M)$.
+
+More precisely `normalized_step` assumes $w(\Lambda_U)\le a$, $a>0$, $w(\Lambda_{2U}\setminus\Lambda_U)\le d\le a$ and the two successive mean increments between $L,r,U$ at most $2d$ each. Thus $B_{2U}\le 2a$ and $B_{2U}-B_L\le5d$. With any $u\ge0$, $s=u/a$, the Lean conclusions are
+\[
+\begin{aligned}
+ |P_r(s)-P_U(s)-P_r(s)(1-\mathbb E e^{-sZ})|
+   &\le s w(D)+\delta+904u^2(d/a)^2,\\
+ |a^{-1}\mathbb E[Z e^{-sZ}]-(w(A)/a)P_r(s)|
+   &\le w(D)/a+M\delta+288/M+904u(d/a)^2 .
+\end{aligned}
+\]
+The $904$ includes $36\cdot5^2$ from the far pairs and $2^2$ from replacing $P_L$ by $P_r$ in the independent product. Choosing a polynomial cap and paying a superpolynomial mixing error would make the last two cap terms negligible. Verification of the actual mixing and mesh hypotheses remains separate from the one-step calculation.
+
+### Earlier argument by paired differentiation
 
 The [inverse-only route](minimal-inverse.tex) needs the kernel of two marked sites and the root. There is a finite-graph proof for exactly three labelled visits $o,p,q$ that avoids the all-order coefficient induction. Write $\Phi_{D}[A]$ for the derivative of $\Phi_D$ at the list of labels $A$, at zero field. In the duplication identity for $\Phi_{D,xy}$ differentiate at $o,o,p,p,q,q$. For every even nonempty sublist in that differentiation the coefficient of $\Phi_D-\Phi_{D-K}$ is nonnegative by elementary formulas and Griffiths. Indeed a pair gives $G$. A sublist of size four has a repeated label, and the full list has three repeated labels. The identity $\Phi_{,aa}=1+\Phi_{,a}^2$ gives
 \[
@@ -794,8 +890,23 @@ and the error beyond it is $O(a_R^{b-\sigma})$. The result is
 \]
 In particular $2\overline B_R\,\mathbb E[1/Y]=1+O_\lambda(B_R^{-\lambda})$ for every $0<\lambda<1$. With the independent visit comparison in Section 4 of this note one may replace $\overline B_R$ by $B_R$. For a local count this is the bubble at the **observation** radius. Comparability with $B_S$ at $R=S^\delta$ alone would not authorize replacing it by the bubble at the terminal scale in a sharp equivalent. The quantitative refinement has no effect on the need to establish all other analytic inputs of the main theorem.
 
+### Which distributional precision enters the main flow?
+
+Here is a set of compatible numerical exponents, conditional on the other geometric and spatial estimates of Sections 5–16. It uses a strictly greater than first inverse moment. The sharp Gamma inverse constant and its rate have no role in these particular losses.
+
+1. Take the small-count exponent $d_0=51/40$ and $\kappa=1/4$. Thus $1+\kappa<d_0<13/10$. In the local estimate for $1\le R\le s^\delta$, the comparison cost $O((\log s)^{-13/10})$ is bounded by $O(B_R^{-d_0})$ since $B_R\lesssim\log(2+R)$. The other error from edge restriction can be paid in the same way. For the dyadic sum over $Y_R\in(2^{-i-1}B_R,2^{-i}B_R]$ the bound after multiplying by $B_R^{1+\kappa}$ is $C2^{-i(d_0-1-\kappa)}=C2^{-i/40}$. This transfers to `eq:invpower` since $s=r^{1/5}$, $\delta=1/20$ and $B_s\asymp B$ throughout the window. The terminal and support checks in Section 5 remain necessary.
+2. For `eq:invM`, the full unnormalised marked measure has mass $O(\Omega)$, and the $5/4$ moment of the local reciprocal is $O(\Omega B^{-5/4})$. In `eq:twoloss` the second tested mass is $O(\Omega\sqrt\tau)$, $\tau=\Omega/B$. Hence Hölder gives $O(\Omega^{4/5}B^{-1}(\Omega\sqrt\tau)^{1/5})=O(\tau^{1+1/10})$. The connected case has $O(\Omega\tau)$ in place of $O(\Omega\sqrt\tau)$ and gives $O(\tau^{1+1/5})$. A common $\gamma=1/10$ works. These estimates still require the independent two-leg summations and the stated joint tested comparisons. The quadratic refinement in Section 6 would allow weaker input here.
+3. For the original mesh $d_i\asymp(b_i')^{-1/4}$, the residual size in both recursions is $O(d_i^{1+1/10})$ with $H/B=O((b_i')^{-99/100})$ absorbed. After contraction, any power below $\gamma/4=1/40$ is admissible. Choosing $1/100$ leaves room for interpolation at relative scale $O(d_i)$ and matches the original `eq:Gcrit` rate. The lower bound on $g$ that excludes a zero amplitude in `eq:udisc` is supplied by the unrefined replica inequality. The upper estimate entering `prop:narrow` only requires $g\lesssim1/B$, from the ordinary supplemented hit inequality and the first inverse moment. No differentiation of a distributional equivalent occurs.
+
+The inverse-only approach provides some $d_0>1$, possibly very close to one. The explicit choice $51/40$ above uses the annular limit and a comparison of order $(\log s)^{-13/10}$ or better. With only the inverse-only result take any $0<\kappa<d_0-1$, set $\gamma=\kappa/(2(1+\kappa))$ and retain any rate $0<\epsilon<\min(1/100,\gamma/4)$. The local rate losses do not affect the leading coefficient three if the rest of the proof is supplied.
+
 ## 8. Evidence and remaining dependencies
 
+* `lake build Ising4D.formal.PalmErrors` exited 0. A separate audit for its 10 public theorems and 4 definitions exited 0. All reported only `propext`, `Classical.choice`, `Quot.sound`.
+* `lake build Ising4D.formal.PalmDetector` and `lake build Ising4D.formal.PalmGlobal` exited 0. A local declaration audit of [PalmCylinder](../formal/PalmCylinder.lean), [PalmWeights](../formal/PalmWeights.lean), [PalmSplit](../formal/PalmSplit.lean), [PalmArms](../formal/PalmArms.lean), [PalmDetector](../formal/PalmDetector.lean) and [PalmGlobal](../formal/PalmGlobal.lean) covered 68 public theorems and 29 definitions, structures and abbreviations. The two Lean audit runs exited 0. There were 93 declarations with exactly `propext`, `Classical.choice`, `Quot.sound`, two with proper nonempty subsets and two with no axioms.
+* `lake build Ising4D.formal.PalmStep` passed on the same toolchain, including [PalmStrip](../formal/PalmStrip.lean) and [PalmEstimate](../formal/PalmEstimate.lean). A local audit of 60 public theorems and 12 public definitions and abbreviations exited 0. All 72 reported exactly `propext`, `Classical.choice`, `Quot.sound`. The explicit `CountTV` and mesh premises of the last result are mathematical hypotheses.
+* `lake build Ising4D.formal.PalmTransport` passed on the pinned toolchain, including [ThreeVisit](../formal/ThreeVisit.lean), [Palm](../formal/Palm.lean), [PalmLattice](../formal/PalmLattice.lean), [ClusterInclusion](../formal/ClusterInclusion.lean), [PalmVolume](../formal/PalmVolume.lean) and [PalmLimit](../formal/PalmLimit.lean). A separate local Lean run printing theorem types, definitions and transitive axioms covered 124 public theorems and 32 public definitions and abbreviations. It exited 0. Of these declarations 148 reported only `propext`, `Classical.choice`, `Quot.sound` and the rest used proper subsets. The repository-wide audit is the durable reproduction command.
+* On Lean 4.19.0, `lake build Ising4D.formal.ThreeVisit Ising4D.formal.Palm` exited 0. Running the local `lean .build/palm/verify.lean` at the initial module versions checked the types and transitive axioms of all 51 public definitions and theorems, exit 0. Forty-seven used only `propext`, `Classical.choice`, `Quot.sound`, and four used proper subsets. The public theorems transitively cover private lemmas. A temporary manuscript including [the direct proof](../proofs/three-visit.tex) immediately after `lemmas.tex` compiled with `latexmk -pdf -interaction=nonstopmode -halt-on-error`, exit 0, 126 pages. These are kernel and typesetting checks on the indicated statements.
 * The algebra was checked again with `python3 -B Ising4D/checks/mergers.py`, Python 3.12.14, exit 0. The program uses rational coefficients through $k=64$ and explicit merges through $k=6$. The all-order identity and the geometric estimate on omitted mass are separate analytical steps above.
 * I checked the accessible text of [Aizenman–Duminil-Copin v4](https://arxiv.org/abs/1912.07973v4) at (3.13)–(3.14), Lemma 6.3, Theorem 6.4 and Proposition A.3. The independent-supplement intersection upper bound, the visit identity and two-visit upper bound match the stated uses. Theorem 6.4 supplies unspecified positive exponents and a prescribed power separation, and it concerns events and changes of endpoints. It does not by itself supply the inverse-square log error used in (2) or the joint tested comparison across arbitrary power gaps. Section 2 of this note derives the required estimate for $\log(N/n)\ge c_0\log N$. The manuscript derives its sliding estimate on its own range, so there is no implicit identification of $L_*$ with that paper's $\xi$.
 * A temporary manuscript with [the additional corollary](../proofs/moments.tex) appended immediately after `proofs/palm` compiled with `latexmk -pdf -halt-on-error -interaction=nonstopmode`, exit 0, 118 pages at the initial revision. A temporary build with [the second-moment proof](minimal-inverse.tex), [the additional corollary](../proofs/moments.tex) and [the two-mark proof](visit-comparison.tex) compiled with the same flags, exit 0, 130 pages with concurrent source changes. After the Laplace and inverse proofs were added, a separate temporary build with the inverse-tail and visit-comparison notes appended after them compiled with the same flags, exit 0, 127 pages. At this stage the alternative minimal-inverse proof intentionally shares labels with the new main proof and must be kept separate. These tests verify typesetting only. The prescribed TeX check at the final research revision governs the integrated manuscript.

@@ -184,9 +184,11 @@ would have boundary functional at most $1/2$ at criticality
 by continuity of the finite-graph correlations. This
 functional would be below one even a little above
 criticality, contradicting the Simon--Lieb criterion.
-For the latter, iteration of the finite-set inequality
-in \cref{lem:hitexit} gives exponential decay of free
-two-point functions when the functional is below one.
+For the latter, take $C=S^c$ with $x\in S$, $a\notin S$
+in \eqref{eq:depletedexit}. The left side is $G_D(x,a)$ and
+$\tanh(\beta J_{u-v})\le\beta J_{u-v}$. Iterating the resulting
+finite-set inequality gives exponential decay of free two-point
+functions when the functional is below one.
 Equivalently for the plus state one can apply the same
 exit-bond proof with the second source the fixed boundary
 vertex wired to plus in a finite box, and iterate until
@@ -296,10 +298,9 @@ on the fixed interaction. The clocks, coefficient comparison,
 exposure and trail arguments are on general graphs.
 
 The geometric bounds on crossings use step size at most
-one in maximum norm and bounded degree. In
-\eqref{eq:shortprefix} replace $8$ as a degree bound by
-the number of allowed displacements. The primed comparisons
-thin the current couplings in a window by the same factor
+one in maximum norm. In \eqref{eq:shortprefix} each distinct
+departure is charged at most once. The primed comparisons
+reduce the couplings in a window by the same factor
 for all directions, so \eqref{eq:weakcollar} holds with
 the sharp length just obtained. This proves the inputs
 for the proof of \cref{thm:nearmix}, in which no further
