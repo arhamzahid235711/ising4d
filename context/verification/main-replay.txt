@@ -1,0 +1,14 @@
+Ising4D.formal.Main imports 707 project modules with 12127 safe declarations
+Replaying 56114 constants from the empty kernel. Axioms #[propext, Classical.choice, Quot.sound]
+Checked 5035 constants
+Checked 10121 constants
+Checked 15027 constants
+Checked 20093 constants
+Checked 25040 constants
+Checked 30005 constants
+Checked 35062 constants
+Checked 40011 constants
+Checked 45059 constants
+Checked 50002 constants
+Checked 55007 constants
+All 12127 project declarations replayed with their original types

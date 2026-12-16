@@ -1,0 +1,178 @@
+\subsection{Matching the two losses on a common temperature interval}
+\label{sec:matched}
+
+We explain how the marked estimates give the precise errors used
+in \cref{prop:physicalflow}. Here all radii, including those used
+at the colder temperature $s$, are the $R_k(t)$ of
+\cref{sec:displaced}. The spin functions in the marked sums are
+at $\gamma=\beta_c-s$. Use $a=-b=R_{350}e_2$ and write
+\[
+  I_s=1-J_s^\varnothing(a,b),\qquad
+  H_s=\E_P J_s^{P_{<0}\setminus\Lambda_{R_{330}}}(a,b),\qquad
+  w=w_s(R_{395},R_{385}),\qquad p'=w(B(s)-B_0).
+\]
+Thus $I_s$ is the interaction on the full lattice and $H_s$ the
+mass of disconnection with the earlier exterior sites removed.
+In particular $0\le H_s\le1$. We distinguish $H_s$ from the
+logarithmic margin $H=T^{1/100}$.
+
+\begin{proposition}[Subcritical price comparison]\label{prop:matched}
+Uniformly in the range of \cref{prop:physicalflow}, we have
+\begin{align}
+ w&\lesssim B_0^{-1},&
+ |w-g(t)|&\lesssim\eta/B_0,\label{eq:matchedw}\\
+ |I_s-p'|+|H_s-(1-3p')|&\lesssim E,&
+ |g(s)-w H_s|&\lesssim B_0^{-3/2}.\label{eq:matchedprice}
+\end{align}
+Consequently \eqref{eq:physicalsteps} holds for the spin observables.
+\end{proposition}
+
+\begin{proof}
+We spell out which versions of the marked comparisons are needed.
+All quantities entering a finite-volume comparison use full-lattice
+terminal weights. All errors below precede division by any small
+mass unless such a division is explicitly indicated.
+
+\paragraph{Price at the inner scale.}
+First work at $s=t$. For fixed $0<i<j$ put $w_{j,i}=w_t(R_j,R_i)$.
+The narrow comparison of \cref{sec:narrow} uses the strip
+cost $O(\eta B_0)$ and reciprocal gain $O(1/B_0)$. Keep the earlier
+test with offsets $j+60,j+50$. The two ordered side costs and
+the cost of extending the disconnection then give
+\[
+ w_{j,i}-g(t)\le C\eta w_{j+60,j+50}+C\eta/B_0.
+\]
+Here the same incident strength is used in both prices until
+integration over $[0,\beta_c-t]$. The other direction has error
+at most $1/\chi^2$ plus the detour error. Three iterations
+suffice since $g(t)\le4/B_0$, the last price is bounded,
+and $\eta^2 B_0=o(1)$. To change the temperature keep both
+cutoffs fixed. Apply \cref{lem:tempTV} to the inner restrictions,
+after removing the remote terminals by \cref{thm:gap}. The
+clearances have logarithms of order $H$. Vary an incident
+strength as a fixed fraction of the bulk strength, including the
+Jacobian in the integration. The errors, including the change
+of the Jacobian, are smaller than any fixed inverse power of $T$.
+This proves \eqref{eq:matchedw}, and gives the same upper bound
+for the prices at $455,445$ and $430,425$.
+
+\paragraph{Both signs of the marked comparison.}
+For each of the three differences $c-y=a,b,a-b$ use poles
+$c,y$ with one pole at zero. Write $G=G_\gamma$,
+$P_z=G(z-c)G(z-y)$ and
+\[
+ L_z=\sum_{|u|>R_{400}}G(u)^2
+ [G(z-c)+G(z+u-c)][G(z-y)+G(z+u-y)] .
+\]
+Retain marks whose two displacements pass the tests in the proof
+of \cref{prop:displaced}. The one-sided estimate needed for
+the \emph{lower} bound on the total is as follows. The difference
+of the local and global integrated charges at $z$, with the
+two arrivals reversed into pins and the factor $P_z$ restored,
+is at most
+\begin{equation}\label{eq:matcheddeficit}
+ (T^{-2}+\xi)P_z+C B_0^{-2}L_z
+\end{equation}
+for every $\xi>0$ in all sufficiently large free volumes.
+The threshold can depend on the temperatures, the poles and $\xi$.
+The exterior in $L_z$ starts \emph{inside} the detector.
+Using just the complement of the earlier holes would miss
+part of the price of extending the detector.
+
+Here are the two costs in \eqref{eq:matcheddeficit}. Translate
+the mark to zero. Write $x=c-z$, $y'=y-z$ and
+$h_x(v)=G(v)(2+G(v-x)/G(x))$. Before restoring $P_z$, extending
+the detector at $R_{395}$ with the holes through $R_{385}$ costs
+at most
+\[
+ C B_0^{-2}\sum_{|v|>R_{400}}G(v)h_{y'}(v)+T^{-4}.
+\]
+Use the local reciprocal at the visit and retain the earlier
+charge at $430,425$. Each costs $O(B_0^{-1})$. For the additional
+holes the corresponding bound uses $h_x(v)h_{y'}(v)$ in the
+sum. In this second estimate the local set for a reciprocal is
+the intersection of the sampled component with the box about
+$v$ of radius $\lfloor e^{T/20}\rfloor$. Keep it fixed until the
+other arm has been compared. Retain only $|v|>R_{385}+\lfloor
+e^{T/10}\rfloor$ for this comparison. The lost strip and weak
+legs are charged with their own displaced spin weights.
+To separate the earlier charge from the exterior sum, the two
+cuts are $R_{420},R_{410}$. Clip the sum at $T^{100}$.
+The one-pin second moment is at most $T^{40}$ by the two-visit
+chain bound with the additional pinned visit, so the clip costs
+at most $16\gamma T^{-60}$. The unit test error $T^{-150}$
+becomes $T^{-50}$. This leaves the mean earlier charge and
+the reciprocal gain. Multiplying back by $P_z$ gives
+\eqref{eq:matcheddeficit} since
+$P_z h_x(v)h_{y'}(v)$ is at most four times the corresponding
+summand of $L_z$. This use of a mixed pin requires the original
+two-point denominators on both sides of the switch.
+
+For clarity, put $y_0=B_0^{-1/2}$. The exterior square sums
+divided by $B_0$ cost at most $d+y_0$ by
+\cref{lem:innerwindow}. In summing the four terms of $L_z$
+use the two translated poles, separating the near-pole ball
+of radius $R_{360}$ from distances at least $R_{351}$.
+The inner omission and discarded marks cost $O(y_0)$ after
+multiplication by the price. In the lower estimate the remaining
+normalised sums are bounded, up to fixed constants, by
+\[
+ (d+y_0)y_0+4(d+y_0)(d+2y_0)\le16(d^2+y_0).
+\]
+Here one may first send $\xi$ to zero after the free limit since
+the eligible set is finite. For the two ordered upper estimates
+of \eqref{eq:halfpriceupper} use the same three pairs, clipping
+the remote score at $T^6$. The discarded expectation costs
+$6B(s)^2/T^6$ and the gap error is multiplied by $T^6$.
+Both are $O(y_0)$. The half-space factor cancels the factor two
+in the ordered cost. Hence each directed estimate has upper
+bound $p'+O(E)$ and the matching total has lower bound
+$p'-O(E)$. Neither estimate reverses the order of the holes.
+
+To see how these bounds enter, let $A,Y,O$ be the independent
+supplemented laws from $a,b,0$. For two such laws put
+$S(A,Y)=\E_A[\mathbb P_Y(\text{hit the sampled set})^2]$.
+Use \eqref{eq:twoloss} for the six ordered pairs. The
+retained two-hit sums cost $O((d+y_0)^2)$ and the omitted
+parts $O(y_0)$. In the ordinary interaction the extra upper
+cost is at most $(G(a-b)+S(A,Y))/2$. For the depleted mass
+the extra upper costs are bounded by
+\[
+ G(a)+G(b)+\sum_{\text{six orders}}S
+             +3S(A,O)+3S(Y,O).
+\]
+The lower estimate costs at most the ordinary extra upper
+cost in addition to the three first errors. This is the
+inclusion and exclusion calculation of \cref{sec:rates}.
+In particular the three leading losses count the two
+deficits of the individual arms and their mutual interaction.
+This proves the first part of \eqref{eq:matchedprice}.
+
+\paragraph{Exterior comparison for the fourth response.}
+Use the two-cut argument of \eqref{eq:gest} at $R_{395}$
+with the exterior detector of \cref{prop:displaced}.
+For the two side costs remove the additional earlier sites
+between $R_{385}$ and $R_{330}$. To extend disconnection
+use the inner collar $R_{405},R_{400}$ and outer radius
+$R_{300}$. Each estimate at fixed incident strength is at
+most $C\eta$ times the mean earlier mass at $455,445$ plus
+$O(T^{-3})$. Apply the joint comparison before integrating
+over the incident strength and before dropping the earlier
+disconnection. Thus the error after integration is
+$O(\eta/B_0)$, including the diagonal. The product has
+the form $w\,\E_P Y_S^W(a,b)$ with the actual exterior
+holes. Now \eqref{eq:displacedholes} costs $O(w y_0)$.
+This proves the second part of \eqref{eq:matchedprice}.
+
+\paragraph{Matching.}
+By \cref{lem:innerwindow}, $B(s)\lesssim B_0$ and hence
+$|p-p'|\lesssim\eta\lesssim y_0$. Use \eqref{eq:displacedq}
+to obtain the first estimate of \eqref{eq:physicalsteps}.
+For the second write exactly
+\[
+ g(s)-g(t)(1-3p)
+  = [g(s)-wH_s]+[w-g(t)]H_s+g(t)[H_s-1+3p].
+\]
+Use $H_s\le1$ and $g(t)\le4/B_0$. The result is $O(E/B_0)$,
+as required. In particular there is no division by $w$.
+\end{proof}

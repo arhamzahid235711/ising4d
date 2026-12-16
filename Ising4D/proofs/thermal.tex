@@ -2,13 +2,15 @@
 \label{sec:thermal}
 \begin{theorem}\label{thm:main}
 Use the nearest-neighbour spin measure of \cref{sec:inputs} with
-unit coupling. With the constants of \eqref{eq:Dlimit},
-\cref{thm:spinlimit,thm:inbubble}, put
+unit coupling. Let $D_*$ be the limit of the coordinate
+second moment divided by $\chi^2$ as in \eqref{eq:Dlimit},
+$b_*=1/(4\pi^2D_*^2)$ and $Q$ the limit in
+\cref{prop:physicalflow}. Put
 \[
        A=\frac{b_*^{1/3}}{8Q},\qquad
        \xi_2^2=\frac1{8\chi}\sum_x\|x\|_2^2G(x).
 \]
-Then $0<A<\infty$ and, for some fixed $\epsilon>0$,
+Then $0<A<\infty$ and, with $\epsilon=1/80$,
 \begin{align}
  F'(t)&= A^{-1}T^{-1/3}(1+O(T^{-\epsilon})),\notag\\
  \chi(\beta_c-t)&=A t^{-1}T^{1/3}(1+O(T^{-\epsilon})),\label{eq:susfinal}\\
@@ -17,14 +19,26 @@ Then $0<A<\infty$ and, for some fixed $\epsilon>0$,
 \end{align}
 \end{theorem}
 \begin{proof}
-Substitute \eqref{eq:asB} in \eqref{eq:inbubble} and then
-use \eqref{eq:Fprime}. The derivative estimate is uniform for
+Use the bounded comparisons of \cref{sec:boundedcuts} and
+\cref{prop:powerbubble} to obtain
+\[
+ D=D_*+O(T^{-1/2}),\qquad B/T=b_*+O(T^{-1/80}).
+\]
+For this route use the physical radii
+$R_{400},R_{340},R_{330},R_{280},R_{230}$ and the two detector
+windows with offsets $320,310,300,290$ and $270,260,250,240$.
+The marked lower comparison uses \eqref{eq:matcheddeficit} at
+$s=t$ with opposite poles on the second axis and tests the
+first coordinate. No pointwise asymptotic for the critical
+two-point function is needed here.
+By \cref{prop:matched,prop:physicalflow},
+$q B^{1/3}=Q+O(B^{-1/4})$ with $0<Q<\infty$.
+Now use \eqref{eq:Fprime}. The derivative estimate is uniform for
 all sufficiently small positive $t$. Since $F(0+)=0$, integrating
 over $(0,t)$ gives
-$F(t)=A^{-1}t T^{-1/3}(1+O(T^{-\epsilon}))$, decreasing
-$\epsilon$ to at most $1$ if necessary. Indeed
+$F(t)=A^{-1}t T^{-1/3}(1+O(T^{-\epsilon}))$. Indeed
 $|(1+x)^{-1/3}-1|\le x/3$ for $x\ge0$ and
 $\int_0^1\log(1/a)\dd a=1$. Invert this formula. Finally
 $\xi_2^2=D\chi/2$ by coordinate symmetry, so use
-\eqref{eq:Dlimit}, decreasing $\epsilon$ once more if needed.
+the moment estimate above.
 \end{proof}

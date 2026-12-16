@@ -15,13 +15,105 @@ $F(t)=1/\chi(\beta_c-t)$. The target is to prove that
 \begin{equation}\label{eq:target}
  \lim_{t\downarrow0} t T^{-1/3}\chi(\beta_c-t)=A\in(0,\infty).
 \end{equation}
-In decreasing strength, the other susceptibility targets are two positive
-finite bounds for the expression on the left, the limit
-$\log(t\chi)/\log T\to1/3$, and any improvement on the one-sided bounds for
-this specific lattice model. Intermediate goals are quantitative control of
-a renormalisation step starting with the spin law and estimates on the
-intersection of currents from nearby vertices. A calculation for an
-effective weak coupling must justify its relation to the spin law, including
-the thermal coordinate and the observable. The derivative equivalent
-$F'(t)\sim c T^{-1/3}$ would suffice for \eqref{eq:target} with $A=1/c$.
-The converse requires extra regularity.
+
+We use the plus boundary condition to specify the threshold. We take
+all spins outside each finite volume to be fixed to $+1$. Each
+bond from the volume to its exterior then contributes one copy
+of $\beta\sigma_x$ at its internal vertex $x$. The threshold
+is the infimum of $\beta\ge0$ for which the limiting mean at
+zero is positive. The two-point function in \eqref{eq:target}
+always uses free boundaries. We give the amplitudes and relative
+errors in \cref{thm:main}.
+
+\subsection{Where the logarithm enters}
+
+The susceptibility measures how much magnetisation is induced
+by a small constant field. The issue in four dimensions is how
+often two long fluctuations encounter one another. As a guide,
+suppose a fluctuation spreads as in the massless Gaussian
+model, with two-point function of order $r^{2-d}$ at distance
+$r$ in dimension $d$. The sum of its square over a dyadic shell
+then has order $r^d r^{4-2d}=r^{4-d}$. At $d=4$ each factor
+of two in distance matters equally. A change in the overall
+scale can thus accumulate a logarithm. This is motivation only.
+We have to prove the actual growth of the square sum and
+identify its coefficient for the spin model.
+
+The current representation expands each bond exponential.
+An edge count records how many copies of that bond occur.
+The spin sum forces even degree away from the specified
+sources. In a two-point function the two odd vertices must
+be connected. With two independent expansions one can move
+a parity constraint from one to the other by recolouring
+copies along a path. This converts a difference of spin
+expectations into a test of connection. Deleting one
+exposed component leaves an equally concrete question.
+How much of the second correlation survives in the remaining
+graph? The susceptibility used to weight the terminals is
+kept fixed throughout that deletion.
+
+\subsection{How to read the main proof}
+
+Three quantities organise the argument. The first is the
+ordinary spin bubble $B=\sum_xG(x)^2$. The other two are the
+disconnection probability $q$ for adjacent roots, with each
+terminal summed with weight $1/\chi$, and the fourth response
+$g=-\sum_{x,y,z}U_4(0,x,y,z)/(2\chi^4)$, where $U_4$ is
+the fourth cumulant. Both $q$ and $g$ are positive. The
+normalisation gives $F'(t)=8q$, one term for each oriented
+neighbour. We estimate $q$ before integrating. A susceptibility
+equivalent alone would not justify its differentiated version.
+
+\paragraph{Heuristic for the exponent.}
+If the cost of one new encounter in a bubble increment
+$\Delta B$ is $g\Delta B$, a relative loss of one such cost
+for $q$ and three for $g$ suggests
+\[
+ \frac{\dd\log q}{\dd B}\simeq -g,\qquad
+ \frac{\dd g}{\dd B}\simeq -3g^2 .
+\]
+Thus $Bg$ should approach $1/3$ and $qB^{1/3}$ should approach
+a positive constant. Even convergence of $Bg$ would leave a
+problem. A slowly varying extra factor in $q$ could change the
+susceptibility amplitude. We need summable errors on a sequence
+of scales and estimates between the scales.
+
+\paragraph{The subcritical route.}
+The following dependencies specify the version used for the main
+result. In the body we also retain several stronger estimates
+for the original scale parametrisation. These distinctions matter
+when using those estimates elsewhere.
+\begin{enumerate}
+\item Use the spin bounds, the labelled switch and the joint
+annulus comparison to move the two ends of a measured current.
+The test can depend jointly on both regions. Event probabilities
+on a depleted graph are kept as masses until division is justified.
+\item Expose the component through a marked visit. A mark chosen
+from a sum over intersections counts a configuration as many
+times as there are intersections, so undo this bias by its
+reciprocal. The lower tail of the count needs a separate estimate.
+The visit square sum can be compared with $B$ using constants here.
+\item Delete sites in a fixed order and measure the change by
+varying the incident bonds. Control the local charge with the
+earlier disconnection still present. Both orders of the marked
+comparison will be needed.
+\item For the conversion to temperature use the bounded tests
+in \cref{sec:boundedcuts} and the cubic Fourier integral of
+\cref{sec:powerbubble}. At a specified encounter both terminals
+undergo the same translation. Their difference is unchanged,
+which saves a second small factor. This route determines
+$B/\log(1/t)$ without needing the pointwise critical asymptotic.
+\item Compare two actual subcritical temperatures as in
+\cref{sec:physicalflow,sec:displaced}. The two directed losses
+to earlier sites and the mutual encounter supply the three
+terms of the fourth response. The error on the thermal mass
+is relative. The error on the fourth response is additive.
+Take the sample values $B=i^4$, sum the logarithmic increments
+and integrate the inverse derivative.
+\end{enumerate}
+The appendices are independent of this last deduction. In the
+formal development the end statements are
+\texttt{IsingLattice.main} and
+\texttt{IsingLattice.susceptibility\_asymptotic}. A separate
+ledger records the exact finite-volume and limiting versions
+used by these declarations.

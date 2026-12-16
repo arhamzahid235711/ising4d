@@ -288,3 +288,85 @@ $\chi(\gamma)^{-2}\le64\tau$, $\tau\le\alpha/B(t)$ and
 $\alpha\sqrt{B(t)}\le1$ follow from the elementary thermal lower bound
 and coarse upper bound on the bubble. The two inputs remain explicit
 in the types of the lemmas ending in 'of_prices'.
+
+## Closing the two averaged comparisons
+
+[PriceWindowActual.lean](../formal/PriceWindowActual.lean) proves
+`Narrow.gest_prices` in that window. The earlier bound is
+`Thermal.Physical.window_w455` from [WindowW.lean](../formal/WindowW.lean).
+Applying both lemmas in [GestGExterior.lean](../formal/GestGExterior.lean)
+gives `Gest.g_precise` and `Gest.g_exterior` with no remaining price
+hypothesis. The volume threshold may depend on $t,s$. It works for
+every pair of roots in $S\cap\Lambda_{R_{350}}$. The latter bound has
+the form `QuarticExterior` of [ExteriorLimit.lean](../formal/ExteriorLimit.lean).
+
+For the earlier **narrow** comparison the set of additional holes is
+all earlier sites outside $\Lambda_r$. [FullAt.lean](../formal/FullAt.lean)
+records an inequality for the Palm average at each incident bond and
+each $0\le u\le\gamma$. The earlier price keeps this same value of
+$u$. It is only after summing over the two assignments at each bond
+and integrating in $u$ that one recognises the product of the scalar
+multiplier $\theta$ and an ordinary $w$. If the additive error at a
+single assignment is $\eta$, [FullStep.lean](../formal/FullStep.lean)
+proves
+$$
+ w(\gamma,d,r)-g(\gamma)\le \theta w(\gamma,D,R)+16\gamma\eta .
+$$
+The left side before relaxation is larger by $\chi(\gamma)^{-2}$.
+The proof first projects the mark to the finite lattice, so every
+weighted sum and integral can be interchanged by finite linearity.
+It takes the free limit for each fixed temperature and both pairs of
+fixed cutoffs. This avoids any claim of uniform convergence in $u$
+of the unintegrated local prices.
+
+## Separating a pinned visit from a remote score
+
+Take $z=0$ and let $a$ be an eligible fixed terminal at radii
+$R_{360}$ through `farRadius s`, with the threshold of
+[NarrowCosts.lean](../formal/NarrowCosts.lean). Write $\mu_a$ for the
+finite-volume mixed visit mass `pinVisit`. Its two independent arms
+have respective weights $1/G_\gamma(a)$ at $a$ and $1/\chi(\gamma)$
+at every terminal. These are the infinite-volume denominators, even
+when the graph is finite. Let $f$ be `localMark` at $d=R_{430}$ and
+$r=R_{425}$. The scalar $\bar f$ is `markPrice`, computed on the
+**two-star** row. For $0\le F\le1$ reading the component only outside
+$\Lambda_{R_{390}}$, [PinCovariance.lean](../formal/PinCovariance.lean)
+proves, at each fixed integer $n\ge0$,
+$$
+ \int fF\,d\mu_a\le \bar f\int F\,d\mu_a+T^{-n}.
+$$
+This comparison holds for all sufficiently small $t$, all $s$ in
+the window, then all sufficiently large volumes uniformly in the
+pin and the test. It is one-sided. No averaging of a conditional
+mean over a rare event occurs.
+
+Here is why this test has the required support. Replace the inner
+component by reachability up to $m=R_{420}$. The path error applies
+to both the mixed and two-star rows. For the exterior, select every
+vertex reaching the sphere $c=R_{400}$ without going below it. A
+root path from an outside vertex has such a segment up to its first
+hit of that sphere. The only possible mistake is a vertex beyond
+$e=R_{390}$ that reaches the sphere and is disconnected from the root.
+This error is charged twice in [PinExterior.lean](../formal/PinExterior.lean).
+The exterior detector reads only edges outside $M=R_{410}$, so the
+annulus comparisons on $m,M$ apply to each arm. Their tensor product
+is proved in [PinProduct.lean](../formal/PinProduct.lean) and
+[PinProductRows.lean](../formal/PinProductRows.lean). The inner row
+after comparison has both stars, while the outer row retains its pin.
+With $\varepsilon$ the error per arm, $D$ the pinned row cap,
+$K$ the path constant and $\Delta$ the surplus bound, the cost is at most
+$$
+ 16\gamma\big(2\varepsilon+(D^2+1)K\,\mathrm{pathProfile}(r,m)+2\Delta\big).
+$$
+[PinCovarianceAt.lean](../formal/PinCovarianceAt.lean) first proves
+the result with $f/(16\gamma)$, whose values lie in $[0,1]$.
+The power bound absorbs the full cap and all four costs.
+
+The nearby fringe of the displacement estimate has a different
+bound. [PinFringe.lean](../formal/PinFringe.lean) uses the uniform
+terminal comparison to get $G_\gamma(v-a)/G_\gamma(a)\le2$ throughout
+the collar. The two other factors cost at most $(JI/l^2)^2$ by the
+root and infrared estimates. A band of thickness $N\le l$ has at most
+$1000Nl^3$ sites. The contribution is at most $2000(JI)^2N/l$,
+which is at most $T^{-11}$ for $l=R_{400}$ and the rounded radius
+at logarithmic scale $T/10$. This bound works before the volume limit.

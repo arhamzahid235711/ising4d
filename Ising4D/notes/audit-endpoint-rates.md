@@ -4,7 +4,7 @@ Internal mathematical audit against [the reviewed TeX](https://github.com/arhamz
 
 ## Findings and hypotheses
 
-**Conditional status.** I can reconstruct the second-order estimate and the coefficient three using the earlier comparisons as stated, with the root qualifications below. The geometry of the exposed currents, the joint total variation estimate on reduced domains, the negative moment of a local intersection and the unnormalised cost of changing the graph are substantive inputs. This audit does not by itself establish those inputs for the spin model. No specialist endorsement or Lean proof is implied.
+**Scope.** Sections 1–7 reconstruct the second-order estimate and the coefficient three using the earlier comparisons as stated, with the root qualifications below. The geometry of the exposed currents, the joint total variation estimate on reduced domains, the negative moment of a local intersection and the unnormalised cost of changing the graph are substantive inputs. Sections 8–18 give a separate Lean route. Its final statements include the actual two-temperature lower comparison and the coefficient three for a specified observation window. They do not assert the original blanket endpoint total-variation estimate for arbitrary roots. See section 18 for the exact scope and [price-grid-interface.md](price-grid-interface.md) for the cutoffs.
 
 Use the original zero-field, unit nearest-neighbour law in four dimensions, at fixed $\beta=\beta_c-t\in[\beta_c/2,\beta_c)$, in the free infinite-volume limit. Write $T=\log(1/t)$, $|x|=\|x\|_\infty$, $\langle x\rangle=1+|x|$, $G(x)=G_\beta(x)$, $\chi=\sum_x G(x)$, $B_r=\sum_{|x|\le r}G(x)^2$, $B=B_\infty$. All sites and radii have the manuscript's lattice conventions. A star weights the realised terminal by $1/\chi$, even on a reduced graph. A designated deleted endpoint has mass zero, including a repeated one. Use finite boxes first for the exact identities. Positive endpoint sums can be truncated and then exhausted. In particular the mass containing a fixed marked visit with two otherwise free endpoints is summable by the one-visit identity. All subsequent integrals of differences below are dominated by explicitly finite positive integrals.
 
@@ -602,7 +602,7 @@ $$
 $$
 `PriceGrid.terminal` applies the remote gradient comparison at the actual displacement, however far beyond $M$. `PriceGrid.profiles` instantiates both series, and `PriceGrid.retained` proves all of `Retained` with deletion cutoff $W+r$ and the error $d_*$. The inner observation of the Palm cluster is $\Lambda_r$, the exterior observation $\Lambda_N\setminus\Lambda_R$. No price, mixing or deletion comparison for currents is a field of `PriceGrid`.
 
-[OrderedGrid.lean](../formal/OrderedGrid.lean) proves `PriceGrid.upper_ordered` with the error in `11 specialized to $w'=w(\beta,d,r)+\tau$, the price bound $16\beta+\tau$ and $d=d_*$. The extra premises are the spin summability and infrared estimates, numerical cutoff inequalities, cap $C>0$, and the **joint** Palm product estimate `Split` with error $\Delta$ on the two observation sets. The three figures are the two ordered upper estimates and the omission upper estimate, with no assumption about symmetry of the depleted laws.
+[OrderedGrid.lean](../formal/OrderedGrid.lean) proves `PriceGrid.upper_ordered` with the error in §11 specialized to $w'=w(\beta,d,r)+\tau$, the price bound $16\beta+\tau$ and $d=d_*$. The extra premises are the spin summability and infrared estimates, numerical cutoff inequalities, cap $C>0$, and the **joint** Palm product estimate `Split` with error $\Delta$ on the two observation sets. The three figures are the two ordered upper estimates and the omission upper estimate, with no assumption about symmetry of the depleted laws.
 
 ### Matching now needs three lower estimates only
 
@@ -620,7 +620,7 @@ Indeed apply the exact ordered total at $a-b$ to obtain $P(a,b)\le p+\epsilon+(G
 
 ## 14. Summing shifted lower costs, and using the same grid twice
 
-[PoleWeight.lean](../formal/PoleWeight.lean) fixes two roots $c,d$ and puts $F_c(z)=G(z-c)$, $p_z=F_c(z)F_d(z)$. Both $c-z$ and $d-z$ must satisfy the `eligible` test of `13. The sum of $p_z$ over any finite set of excluded marks is at most
+[PoleWeight.lean](../formal/PoleWeight.lean) fixes two roots $c,d$ and puts $F_c(z)=G(z-c)$, $p_z=F_c(z)F_d(z)$. Both $c-z$ and $d-z$ must satisfy the `eligible` test of §13. The sum of $p_z$ over any finite set of excluded marks is at most
 $$
   D=2\left[\frac{I^2(1+40R(R+1))}{P^2}+\frac{I\chi}{N^2}
     +\frac{\xi}2(81+625n+B)\right],
@@ -656,11 +656,11 @@ $$
 $$
 The thermodynamic limit precedes $u\downarrow0$. There is no upper marked price hypothesis in this deduction.
 
-[ThreeGrid.lean](../formal/ThreeGrid.lean) combines these bounds. The `PriceGrid` in `13 also supplies the single-arm comparison for the Palm component, using the constant terminal on both sides. Take detectors with `PathScales` at $(r,m)$ and `GapScale` at $(l,R)$ with $M<l$. These require the actual earlier crossing and partition budgets. The joint Palm price comparison costs
+[ThreeGrid.lean](../formal/ThreeGrid.lean) combines these bounds. The `PriceGrid` in §13 also supplies the single-arm comparison for the Palm component, using the constant terminal on both sides. Take detectors with `PathScales` at $(r,m)$ and `GapScale` at $(l,R)$ with $M<l$. These require the actual earlier crossing and partition budgets. The joint Palm price comparison costs
 $$
   \Delta=242 Z^4\rho+4[K\,\text{pathProfile}(r,m)+\text{gapError}(l,R)].
 $$
-The excess from a further observation cutoff disappears at fixed temperature. `PriceGrid.three` then proves the signed conclusion in `13 with the stated $\delta$ and `gridError`, for a common grid, three pairs satisfying `UniformLower` and the listed scalar cutoffs. Establishing `UniformLower` from contacts, extending disconnection and adding the earlier holes is still separate.
+The excess from a further observation cutoff disappears at fixed temperature. `PriceGrid.three` then proves the signed conclusion in §13 with the stated $\delta$ and `gridError`, for a common grid, three pairs satisfying `UniformLower` and the listed scalar cutoffs. Establishing `UniformLower` from contacts, extending disconnection and adding the earlier holes is the additional step in §§16–18.
 
 ## 15. Temperature, finite marks and global coupling
 
@@ -703,10 +703,64 @@ The physical radii, equations and current assembly status are recorded in [price
 
 ## 17. The two physical comparisons at the same price
 
-[RateResponse.lean](../formal/RateResponse.lean) now checks the implication in [price-grid-interface.md](price-grid-interface.md) under two remaining inputs on the actual current laws. [RateTime.lean](../formal/RateTime.lean) pays the dyadic count in the shift estimate. [RateScore.lean](../formal/RateScore.lean) clips the exterior score at $T^6$. The mixed error is multiplied by $T^6$ and its complement costs $6B(s)^2/T^6$. Since $B(s)\le T^2$ in this window, both terms are at most constants times $1/\sqrt{B(t)}$. [RateUpper.lean](../formal/RateUpper.lean) then closes the two separate ordered upper errors. [PinRadius.lean](../formal/PinRadius.lean) separates the cutoff for the shifted loss from the cutoff on the earlier holes. This is needed because extending the local disconnection test detects intersections in a slightly larger set than the remote earlier holes.
+[RateResponse.lean](../formal/RateResponse.lean) now checks the implication in [price-grid-interface.md](price-grid-interface.md) under two inputs on the actual current laws. Section 18 supplies both. [RateTime.lean](../formal/RateTime.lean) pays the dyadic count in the shift estimate. [RateScore.lean](../formal/RateScore.lean) clips the exterior score at $T^6$. The mixed error is multiplied by $T^6$ and its complement costs $6B(s)^2/T^6$. Since $B(s)\le T^2$ in this window, both terms are at most constants times $1/\sqrt{B(t)}$. [RateUpper.lean](../formal/RateUpper.lean) then closes the two separate ordered upper errors. [PinRadius.lean](../formal/PinRadius.lean) separates the cutoff for the shifted loss from the cutoff on the earlier holes. This is needed because extending the local disconnection test detects intersections in a slightly larger set than the remote earlier holes.
 
 [RateLower.lean](../formal/RateLower.lean) writes $x=B(s)/B(t)-1$ and $y=1/\sqrt{B(t)}$. Each exterior bubble divided by $B(t)$ costs at most $x+y$ by the physical cutoff theorem. The normalised near-pole cost is at most $y$. Thus the two terms left by the retained estimate, after bounding their coefficients by a fixed constant, cost at most
 $$
  (x+y)y + 4(x+y)(x+2y)\le16(x^2+y).
 $$
-[RateMark.lean](../formal/RateMark.lean) proves the retained estimate from the stated deficit. [RateRaw.lean](../formal/RateRaw.lean) pairs each sign of the ordered comparison with the matching interaction lower estimate. [SquarePrice.lean](../formal/SquarePrice.lean) supplies all six ordinary squares at this scale. [RateResponse.lean](../formal/RateResponse.lean) combines them. No positive slope for the ordinary bubble is assumed. Pinned Lake builds and transitive axiom checks passed for these declarations. The mixed pinned disconnection and remote-hole deficit in `WindowRemainder` still needs its model-specific proof.
+[RateMark.lean](../formal/RateMark.lean) proves the retained estimate from the stated deficit. [RateRaw.lean](../formal/RateRaw.lean) pairs each sign of the ordered comparison with the matching interaction lower estimate. [SquarePrice.lean](../formal/SquarePrice.lean) supplies all six ordinary squares at this scale. [RateResponse.lean](../formal/RateResponse.lean) combines them. No positive slope for the ordinary bubble is assumed. Pinned Lake builds and transitive axiom checks passed for these declarations. The mixed pinned disconnection and remote-hole deficit in `WindowRemainder` is proved next.
+
+## 18. Paying both shifted losses on the lattice
+
+[WindowRemainder.lean](../formal/WindowRemainder.lean), `actual_remainder`, now supplies the signed deficit in section 17. Put $R_i=\lfloor e^{T/2-iT^{1/100}}\rfloor$, $T=\log(1/t)$, $\beta=\beta_c-s$, $0<s\le t$ and $\log(1/s)\le 3T/2$. All spin factors in this section are at $\beta$. Write $B=B(t)$ for the ordinary spin bubble at $\beta_c-t$. There is one finite $K\ge0$, for all sufficiently small positive $t$, all such $s$, and all pairs of lattice sites $c,d$ with $|c-d|\ge R_{350}$. At every eligible mark $z$ for the cutoffs in [the interface](price-grid-interface.md), its signed deficit is at most
+$$
+ (T^{-2}+u)G(c-z)G(d-z)+K B^{-2}\,\text{lossWeight}(\beta,c,d,R_{400},z).
+$$
+Here for each $u>0$ the estimate holds on **all** sufficiently large finite free volumes, simultaneously at those marks, after fixing the temperatures and roots. [PinRadius.lean](../formal/PinRadius.lean) transfers this to `actual_lower`. The bound is one-sided. It is the missing sign for the total mass, after which two upper estimates for a test and its complement suffice.
+
+### A mixed pin and a second moment
+
+Translate to $z=0$, write $x=c-z$, $y=d-z$, and let $\nu_x$ be the finite two-current measure with terminals $x$ weighted by $1/G(x)$ and a free terminal weighted by $1/\chi$. Its total mass is at most one. Let $P$ be the whole sum component of zero. Set
+$$
+ H_y(v) = G(v)\left(2+\frac{G(v-y)}{G(y)}\right),\qquad
+ Y_y(P)=\sum_{v\in P} H_y(v).
+$$
+[PinThree.lean](../formal/PinThree.lean) multiplies the mass for $v,w\in P$ by $G(x)$ and switches at zero. This gives three visits $0,v,w$ under a supplemented current from $x$ to a weighted endpoint. Summing that endpoint leaves six chains. In [PinChainBound.lean](../formal/PinChainBound.lean) the eligibility of $x$ gives $1/G(x)\le T^8(1+|x|)^2$. For a chain from $x$ to $0$ via the two marks, bound the squared distance by eight times the sum of the three squared leg lengths, with one added to each length before squaring. Infrared control absorbs the selected leg. The shorter chains reaching $0$ earlier require only the two-leg version. With $D_x(v)=G(v)+G(v-x)$, the resulting bound on $\nu_x(v,w\in P)$ is
+$$
+ 6T^{10}[D_x(v)D_x(w)+D_x(v)G(w-v)+D_x(w)G(v-w)].
+$$
+This argument allows coincident visits. By [ObstacleKernel.lean](../formal/ObstacleKernel.lean), each leaf sum $\sum_v H_y(v)G(v-q)$ costs at most $T^{14}$ uniformly in $q$ and in the finite volume. Thus [PinTrioMoment.lean](../formal/PinTrioMoment.lean) gives $\int Y_y^2\,d\nu_x\le T^{40}$.
+
+Write $U(P)$ for `localMark` at cutoffs $R_{430},R_{425}$ with the actual earlier holes. For a nonnegative exterior test $F\le Y_y$ depending on $P$ only outside $R_{390}$, [PinTrim.lean](../formal/PinTrim.lean) proves
+$$
+ \int U(P)F(P)\,d\nu_x\le
+    \text{markPrice}\int F(P)\,d\nu_x+T^{-48}.
+$$
+Indeed [PinCovariance.lean](../formal/PinCovariance.lean) applies to $\min(F,T^{100})/T^{100}$ with error $T^{-150}$. The omitted contribution is at most $16\beta T^{40-100}$, paid before any division. The finite mark price tends to $w(\beta,R_{430},R_{425})$. [NarrowW.lean](../formal/NarrowW.lean) and [WindowMatching.lean](../formal/WindowMatching.lean) bound it in the limit by $C/B$.
+
+### Two different mechanisms
+
+1. Extend the disconnection detector at $R_{395}$ to the full graph, keeping the earlier holes inside $R_{385}$. [PinAveraged.lean](../formal/PinAveraged.lean) bounds this loss in $\nu_x$ mean by
+   $C B^{-2}\sum_{|v|>R_{400}}G(v)H_y(v)+T^{-4}$.
+   The first factor $1/B$ comes from a paired local reciprocal. The second comes from the mean of the earlier charge. [ObstaclePrice.lean](../formal/ObstaclePrice.lean) pays any nearby earlier hole by a convolution of the two shifted majorants, one additional infrared factor and the volume of the obstacle box.
+2. Restore the earlier holes outside $R_{385}$. Before taking absolute bounds enlarge the omitted set only in the two positive side costs. Conditional on $P$, the set in those costs is $P\setminus\Lambda_{R_{385}}$. For $m=\lfloor e^{T/20}\rfloor$, $N=\lfloor e^{T/10}\rfloor$, keep only $|v|>R_{385}+N$ with the thresholds of [UniversalKeep.lean](../formal/UniversalKeep.lean). Then $Q_v=P\cap(v+\Lambda_m)$ is contained in the exterior set and the $N$-box at $v$ misses every earlier near hole. The reciprocal is tested against this *actual* $Q_v$ before averaging. [RemovalRow.lean](../formal/RemovalRow.lean) compares the opposite arm after its random near deletion and preserves the missing-endpoint mask. [RemovalSite.lean](../formal/RemovalSite.lean) bounds each retained term by
+   $J H_y(v)[\text{earlyPinPrice}\,\text{singleInverse}(Q_v)+E]$
+   with $J=\text{rootCost}(\beta_c/2)$ and $E=\text{firstError}(t)$ decreasing faster than every inverse power of $T$. The earlier graph uses $R_{425}$, the old detector $R_{430}$, the inner comparison $R_{428},R_{426}$ and the two pin windows $R_{420},R_{410}$. [RemovalFrame.lean](../formal/RemovalFrame.lean) supplies all these inputs before the sample is drawn. [RemovalPrice.lean](../formal/RemovalPrice.lean) bounds the raw discarded mass by $T^{-7}$ after summing both orientations and every possible incident root. A displaced weak leg is discarded with its corresponding shifted weight.
+
+[RemovalSum.lean](../formal/RemovalSum.lean) and [RemovalBond.lean](../formal/RemovalBond.lean) sum the second estimate over the actual visits and integrate over the incident coupling. Let $F$ be the retained sum with weights $H_y(v)$ and reciprocal factors, as in [LeadingScore.lean](../formal/LeadingScore.lean). The integrated upper bound is
+$$
+  2J\,U(P)F(P)+32\beta[J E\,Y_y(P)+2\,\text{raw}(P)].
+$$
+[LeadingPrice.lean](../formal/LeadingPrice.lean) applies the trimmed covariance and the separate inverse estimate [RetainedPrice.lean](../formal/RetainedPrice.lean). [RemovalAverage.lean](../formal/RemovalAverage.lean) then gives an upper bound of
+$C B^{-2}\sum_{|v|>R_{400}}H_x(v)H_y(v)+T^{-4}$
+for the second loss in mean. The first loss fits this same envelope. [PinRemoval.lean](../formal/PinRemoval.lean) restores the factor $G(x)G(y)$, cancelling the shifted denominators before summation. The resulting product is bounded by four times the four-term loss weight. [PinRemainderWindow.lean](../formal/PinRemainderWindow.lean) transfers back to the arbitrary mark.
+
+### Consequence independent of the recurrence
+
+[PhysicalResponse.lean](../formal/PhysicalResponse.lean), `actual_response`, discharges both inputs in section 17. For all the above $t,s$, and all $a,b$ with $|a|,|b|,|a-b|\in[R_{350},2R_{350}]$, let $I$ be the ordinary normalised interaction and $J_W$ the normalised disconnection on the graph depleted by the earlier points of the rooted Palm component **outside** $R_{330}$. Then `actual_triple_defect` gives
+$$
+ \left|1-\mathbb E J_W-3I\right|\le
+    C\left[(B(s)/B(t)-1)^2+B(t)^{-1/2}\right].
+$$
+This estimate keeps the same full star normalisation in every row. It uses neither an exchange of earlier and later deletion order nor a spatial limiting amplitude. These statements concern the specified physical windows. The small error in the proof of the temperature recurrence still requires choosing a mesh. The direct Lean checks, Lake builds and printed theorem types passed for `actual_lower`, `actual_remainder`, `actual_response` and `actual_triple_defect`. Their transitive axiom lists contained `propext`, `Classical.choice` and `Quot.sound`.

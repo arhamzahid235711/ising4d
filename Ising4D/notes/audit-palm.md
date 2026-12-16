@@ -716,6 +716,110 @@ Finally, if $\mathcal M(Z^{1+\kappa})\lesssim\Omega B^{-1-\kappa}$ and $\mathcal
 \]
 This is the inverse moment used in `eq:twoloss`. For `eq:lossconn` the event estimate $O(\Omega^2/B)$ gives the stronger power $1+\kappa/(1+\kappa)$, allowing the same common exponent since $\tau=O(1)$. These implications neither prove independence under the event nor use it.
 
+### A displaced terminal and the earlier local cost
+
+The finite comparison for `eq:remoterow` needs two estimates. First
+one pays a reciprocal while retaining the probability of the visit.
+Then one controls its product with an earlier contact cost in the same
+component. These are different statements, even if all the currents
+used for the reference reciprocal are independent of that component.
+
+Here are the cutoffs used by `PinVisitLocal`, `RetainedPrice` and
+`LeadingPrice`. Take $t$ sufficiently small and $0<s\le t$ with
+$T(s)\le3T(t)/2$, where $T=-\log t$ at argument $t$. Use
+$\beta=\beta_c-s$, $G=G_\beta$, $B_t=B(\beta_c-t)$ the ordinary
+full bubble, and
+$R_j=\lfloor\exp(T(t)/2-jT(t)^{1/100})\rfloor$.
+Put $N=\mathtt{farRadius}(s)$, $\xi=4^8/T(s)^8$,
+$\eta=T(t)^{-80}$, $m=\lfloor\exp(T(t)/20)\rfloor$.
+An eligible displacement for $(u,r,n)$ means
+$r<|x|\le n$ and $G(x)(1+|x|)^2\ge u$, with the maximum norm.
+
+In a finite free volume containing $0,x$, take the component $P$ at
+zero of the sum of one current pinned at $x$ and one star current.
+The finite pin row is weighted by $1/G(x)$ and the star row by
+$1/\chi(\beta)$ throughout. Write $E_x$ for this integral, of total
+mass at most one. The crude estimate
+$E_x 1_{v\in P}\le G(v)(1+G(v-x)/G(x))$
+is `pinVisit_point`, even for coincident labels. For the following
+stronger estimate take $x$ eligible for $(\xi,R_{360},N)$. Take
+$|v|>R_{385}$ with $v$ eligible for $(\eta,R_{405},N^2)$ and
+$|v-x|>R_{405}$. Write $r_x(v)=G(v-x)/G(x)$.
+Use $U=v+\Lambda_m$, and let $H$ be an independent double star at
+$v$ reached only by paths inside $U$, with the original full terminal
+weights. The score $J_v(P)$ is zero when $v\notin P$. Otherwise it
+is the integral over $H$ of $1/|H\cap P\cap U|$. The mark itself
+belongs to both sets. Uniformly in the indicated parameters, eventually
+in the finite volume after fixing the temperatures,
+
+$$
+ E_x J_v(P) \le G(v)\left(
+ \frac K{B_t}+ r_x(v)
+ \begin{cases}
+ K/B_t & v-x\text{ eligible for }(\eta,R_{405},N^2),\\
+ 1 & \text{otherwise}.
+ \end{cases}\right)
+$$
+
+For this upper bound shrink $P\cap U$ to the part reached locally
+from $v$. This only increases the reciprocal. In
+`IsingCurrent.Price.mixed_inverse`, the tested remote switch is
+applied with two distinct terminal weights before normalising by any
+visit probability. The two possible terminal assignments contribute
+separately. Reversal to a pin from $v$ to zero and a star costs
+$G(v)(I+\varepsilon)$, where $I$ is the reciprocal for two independent
+local double stars. Reversal involving the other fixed endpoint costs
+$G(v)r_x(v)(I+2\varepsilon)$ when its displacement is eligible, and
+$G(v)r_x(v)$ otherwise. Only this second term loses the gain.
+The needed comparison is at $R_{420},R_{410}$ with the actual local
+test supported inside $m$. The mesh error
+$\varepsilon=\mathtt{logPrice}(R_{420},R_{410})$ decays faster
+than any fixed power of $1/T(t)$, and `pin_inverse` gives $I\le C/B_t$.
+The remaining two-hit cost from the switch is twice the product of
+the two single-hit integrals. By `PinVisitNoise` it is bounded by
+
+$$
+ C G(v)\left(\frac{m^2}{R_{405}}\right)^2
+ \frac{\mathtt{crossingLog}(m)^2}{\xi\eta}.
+$$
+
+In particular the small endpoint weights are paid explicitly, and
+$2\log m\le T(t)/10$ while $\log R_{405}\ge T(t)/4$ eventually.
+
+For a second endpoint $y$ eligible like $x$, assume
+$|x-y|\ge R_{350}$. Put $k_x(v)=G(v)(2+r_x(v))$ and
+$D=\sum_{|v|>R_{400}} k_x(v)k_y(v)$. The sum converges at fixed
+subcritical temperature by `summable_dualTail`. For any finite set
+$V$ of the above marks, let $F(P)=\sum_{v\in V}k_y(v)J_v(P)$.
+The two rejection estimates `shifted_single` and `shifted_double`
+control the loss from the failed $v-x$ leg after expanding $k_y$.
+The total error is at most $3/T(t)^{11}$. Thus `retained_price`
+gives $E_x F\le KD/B_t+T(t)^{-9}$. No eligibility of $v-y$
+is assumed in this step.
+
+For the product with $L(P)=\mathtt{localMark}(R_{430},R_{425},P)$,
+suppose the earlier local price $w\le W/B_t$, with $W\ge0$ fixed,
+and assume `Shifted.BoundCovariance`. Its precise hypothesis is the
+upper comparison for $E_x(Lf)$ with
+$\mathtt{markPrice}\,E_x f+T(t)^{-150}$ for every test $0\le f\le1$
+depending only on membership outside $R_{390}$. This applies to the
+capped score since $R_{390}+m\le R_{385}$. The uncapped score is
+dominated by $\sum_{v\in P} k_y(v)$, using the mass bound on $H$.
+The pinned second moment in `pin_trim` pays removal of the cap
+$T(t)^{100}$ with total comparison error at most $T(t)^{-48}$.
+The finite `markPrice` is within $1/B_t$ of $w$ eventually. Hence
+`leading_price` gives
+
+$$
+ E_x(LF)\le (W+1)K D/B_t^2+T(t)^{-8}.
+$$
+
+This is the version for full component membership with an independent
+local reciprocal reference. It leaves the tested covariance and
+the transfer from the actual deleted-domain prices as separate
+obligations. The small factor $w$ can only be used after that tested
+comparison, never from a marginal bound on $F$ alone.
+
 ## 6. Quadratic simultaneous hit bounds on the full graph
 
 This section gives a stronger estimate for the two probabilities in [rates](../proofs/rates.tex). It uses no comparison of a current sampled on a depleted graph. The [other quadratic-loss proof](quadratic-loss.tex) yields the same two consequences for the scale equations by a different argument. The two derivations use the same absorption for a square with one supplemented arm. They differ in the transfer to a Palm component and in the connected-visit estimate.
@@ -1162,6 +1266,13 @@ The inverse-only approach provides some $d_0>1$, possibly very close to one. The
 
 ## 8. Evidence and remaining dependencies
 
+- The 14 pinned-law and shifted-score modules from `PinVisitPoint`
+  through `LeadingPrice` built on Lean 4.19.0 and the pinned
+  dependencies. Separate checks of the 45 public theorems and 17
+  definitions or structures printed their types or definitions and
+  transitive axiom dependencies. All used only the standard foundations.
+  `WindowMatching` passed the same checks for its four theorems. Its
+  input is the single-temperature price estimate.
 - The 11 retained-hit and square modules from `HitProduct` to
   `SquarePrice` built on Lean 4.19.0 and the pinned dependencies.
   Three type, definition and transitive axiom audits covered 68

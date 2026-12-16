@@ -97,4 +97,21 @@ Here I and J use full star normalisation. The six ordinary square
 bounds have been discharged via `SquarePrice.six_price`.
 The coefficient three and the conversion of every preceding error
 use no assumption on a limit for $B(t)/T(t)$. The two hypotheses
-above concern actual current laws and are substantive remaining work.
+are discharged for these cutoffs in [PhysicalResponse.lean](../formal/PhysicalResponse.lean).
+
+## Unconditional exports for this window
+
+* `Thermal.Physical.actual_remainder` in [WindowRemainder.lean](../formal/WindowRemainder.lean)
+  provides the second hypothesis at all pairs separated by at least R(350).
+  The statement keeps the quantifiers over positive slack and eventual
+  free volumes in `PinRemainderAt`. `actual_lower` then gives `WindowLower`.
+* `Thermal.Physical.window_w395` in [WindowW.lean](../formal/WindowW.lean)
+  provides the first hypothesis. Both estimates permit a common larger
+  constant. The supporting mixed-pin proof and all displaced-leg costs
+  are described in [the audit, section 18](audit-endpoint-rates.md).
+* `Thermal.Physical.actual_response` now gives both estimates above
+  for every separated pair with one constant and no price assumptions.
+  `actual_triple_defect` cancels p to give
+  $|1-\mathbb E J_{ab}^{W(P)^c}-3I_{ab}|\le C\,\mathrm{budget}(t,s)$.
+  This comparison concerns the average over the earlier holes. No
+  pointwise estimate in those holes is asserted.

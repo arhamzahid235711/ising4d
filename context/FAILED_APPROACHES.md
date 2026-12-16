@@ -51,3 +51,8 @@ A failed proof method need not disprove the result it was meant to establish. We
 ### A detector inside the cutoff for holes
 
 A signed lower approach originally charged all lost terms only outside the ball containing the retained earlier holes. This fails as a justification when the detector radius $d=R_{395}$ is smaller than the retained-hole radius $r=R_{385}$. An extending path can meet an arm outside $d$ but inside $r$. Use $l=R_{400}<d$ for the price of the extension and keep $r$ in the choice of hole set. The corrected [pin condition](../Ising4D/formal/PinRadius.lean) and [summation](../Ising4D/formal/ThinLoss.lean) address the mismatch. This finding concerns the range of the proof. It is not a counterexample to the physical scaling prediction.
+
+## Two distinctions needed at the last step
+
+* A hole radius is not a sufficient lower cutoff for the loss from extending a detector. With radii increasing in the order $R_{400}<R_{395}<R_{385}$ the new connection can first be visible above $R_{395}$ while still well inside $R_{385}$. [The repair](../Ising4D/formal/PinRadius.lean) uses a separate $R_{400}$ in the four-term sum. [The proof](../Ising4D/formal/WindowRemainder.lean) handles both mechanisms. This is a gap in a shortcut, not a counterexample to the final comparison.
+* An additive estimate $g=wH+O(B^{-3/2})$ would not justify a relative estimate after division by an uncontrolled $w$. Work with $g-g_{\rm warm}H$ and bound $H$ by one. This also prevents a circular appeal to the limit of $Bg$.

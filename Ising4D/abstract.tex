@@ -1,21 +1,26 @@
 \begin{abstract}
-For the unit nearest-neighbour Ising model on $\mathbb Z^4$ in
-zero field, we investigate the prediction
-$\chi(\beta_c-t)\sim A t^{-1}(\log(1/t))^{1/3}$ with
-$0<A<\infty$. This is a candidate argument under review.
-The susceptibility equivalent and the rates stated below
-remain unverified.
+For the zero-field, unit nearest-neighbour ferromagnetic Ising
+model on $\mathbb Z^4$, we study the divergence of the free
+susceptibility at the magnetisation threshold. The main result is
+\[
+ \chi(\beta_c-t)=A t^{-1}(\log(1/t))^{1/3}
+       \left(1+O((\log(1/t))^{-1/80})\right),\qquad 0<A<\infty .
+\]
+We use the sum of squared two-point functions as a scale variable.
+The derivative of the inverse susceptibility measures disconnection
+of two currents. A normalised fourth cumulant measures the cost of
+deleting a visited component. When the scale increases, the first
+observable pays for one encounter and the second pays for three.
+The proof keeps the mass surviving earlier deletions in the error
+estimates. A separate argument with endpoint differences determines
+the conversion from the scale variable to temperature.
 
-We use the sum of squared spin correlations as a scale variable.
-Two random-current observables measure the response to a temperature
-change and the departure from Gaussian behaviour. The proposal is
-to compare both by deleting a current component one site at a time.
-One encounter should then contribute once to the first response
-and three times to the second. Making this count quantitative
-requires control of small intersection counts, transmission of joint
-tests across an annulus, and errors on the mass that survives earlier
-deletions. A separate comparison of endpoint differences is used to
-convert the scale variable to temperature. We distinguish these
-analytical obligations from finite identities and conditional
-implications. The later extensions depend on additional estimates.
+\emph{Verification status.} The accompanying Lean development
+derives the main equivalent and relative error, including the
+inverse derivative and second-moment length, for the spin laws
+defined there. The subcritical proof is specified below. This
+private manuscript and the correspondence with the formal
+statements are under review. Several stronger intermediate
+claims in the original argument and the extensions have separate
+proof obligations.
 \end{abstract}

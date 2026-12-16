@@ -1,0 +1,63 @@
+main : ∃ D Q,
+  let b := 1 / (4 * Real.pi ^ 2 * D ^ 2);
+  let A := b ^ (1 / 3) / (8 * Q);
+  0 < D ∧
+    0 < Q ∧
+      0 < A ∧
+        Thermal.Rate (fun t => spatialD 0 (betaC - t)) D (1 / 2) ∧
+          Thermal.Rate Thermal.bubbleRatio b (1 / 80) ∧
+            Thermal.BubbleRate Q (1 / 4) ∧
+              (∃ L, 0 < L ∧ ∀ᶠ (t : ℝ) in 𝓝[>] 0, |Thermal.B t * g (betaC - t) - 1 / 3| ≤ L * Thermal.B t ^ (-1 / 4)) ∧
+                MainLaw ∧
+                  (∀ᶠ (t : ℝ) in 𝓝[>] 0, HasDerivAt (fun x => (chi (betaC - x))⁻¹) (8 * q (betaC - t)) t) ∧
+                    Thermal.RelativeRate (deriv fun t => (chi (betaC - t))⁻¹)
+                        (fun t => A⁻¹ * Real.log (1 / t) ^ (-1 / 3)) (1 / 80) ∧
+                      Thermal.RelativeRate (fun t => chi (betaC - t)) (fun t => A * t⁻¹ * Real.log (1 / t) ^ (1 / 3))
+                          (1 / 80) ∧
+                        Thermal.RelativeRate (fun t => secondMomentLength (betaC - t))
+                          (fun t => √(D * A / 2) * t ^ (-1 / 2) * Real.log (1 / t) ^ (1 / 6)) (1 / 80)
+susceptibility_asymptotic : ∃ A,
+  0 < A ∧ Asymptotics.IsEquivalent (𝓝[>] 0) (fun t => chi (betaC - t)) fun t => A * t⁻¹ * Real.log (1 / t) ^ (1 / 3)
+theorem IsingLattice.susceptibility_asymptotic : ∃ A,
+  0 < A ∧ Asymptotics.IsEquivalent (𝓝[>] 0) (fun t => chi (betaC - t)) fun t => A * t⁻¹ * Real.log (1 / t) ^ (1 / 3) :=
+susceptibility_of_prices Thermal.Physical.warm_price signed_price Thermal.Physical.outer_price
+def IsingLattice.MainLaw : Prop :=
+ordered.Nonempty ∧
+  0 < betaC ∧
+    (∀ (β : ℝ), 0 ≤ β → β < betaC → Summable (G β)) ∧
+      ∃ A, 0 < A ∧ Tendsto (fun t => t * Real.log (1 / t) ^ (-1 / 3) * chi (betaC - t)) (𝓝[>] 0) (𝓝 A)
+structure IsingLattice.Thermal.RelativeRate (f v : ℝ → ℝ) (ε : ℝ) : Prop
+number of parameters: 3
+fields:
+  IsingLattice.Thermal.RelativeRate.positive : ∀ᶠ (t : ℝ) in 𝓝[>] 0, 0 < v t
+  IsingLattice.Thermal.RelativeRate.equivalent : Asymptotics.IsEquivalent (𝓝[>] 0) f v
+  IsingLattice.Thermal.RelativeRate.bound : ∃ C,
+      0 ≤ C ∧ ∀ᶠ (t : ℝ) in 𝓝[>] 0, |f t / v t - 1| ≤ C * Real.log (1 / t) ^ (-ε)
+constructor:
+  IsingLattice.Thermal.RelativeRate.mk {f v : ℝ → ℝ} {ε : ℝ} (positive : ∀ᶠ (t : ℝ) in 𝓝[>] 0, 0 < v t)
+    (equivalent : Asymptotics.IsEquivalent (𝓝[>] 0) f v)
+    (bound : ∃ C, 0 ≤ C ∧ ∀ᶠ (t : ℝ) in 𝓝[>] 0, |f t / v t - 1| ≤ C * Real.log (1 / t) ^ (-ε)) :
+    Thermal.RelativeRate f v ε
+def IsingLattice.Thermal.Physical.WarmPrice : Prop :=
+∃ W,
+  0 ≤ W ∧
+    ∀ᶠ (t : ℝ) in 𝓝[>] 0,
+      Thermal.Physical.windowPrice t t ≤ W / Thermal.B t ∧
+        |Thermal.Physical.windowPrice t t - g (betaC - t)| ≤ W * Narrow.relative t / Thermal.B t
+def IsingLattice.Thermal.Physical.SignedPrice : Prop :=
+∃ K,
+  0 ≤ K ∧
+    ∀ᶠ (t : ℝ) in 𝓝[>] 0,
+      ∀ (s : ℝ),
+        Thermal.Physical.Window t s →
+          ∀ (c y : Site), Narrow.radius 350 t ≤ maxRadius (c - y) → Thermal.Physical.WindowRemainder K t s c y
+def IsingLattice.Thermal.Physical.OuterPrice : Prop :=
+∃ K, 0 ≤ K ∧ ∀ᶠ (t : ℝ) in 𝓝[>] 0, ∀ (s : ℝ), Thermal.Physical.Window t s → Thermal.Physical.QuarticExterior K t s
+'IsingLattice.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingLattice.susceptibility_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingLattice.main_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingLattice.Thermal.Physical.warm_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingLattice.signed_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingLattice.Thermal.Physical.outer_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingLattice.physical_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingLattice.physical_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]

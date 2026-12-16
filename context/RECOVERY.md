@@ -79,3 +79,15 @@ g++ -std=c++17 -O2 Ising4D/checks/allcolours.cpp -o .build/allcolours
 ```
 
 Inspect the scripts and [failure register](FAILED_APPROACHES.md) before interpreting an output. Exploration scripts can be stochastic, resource intensive or designed to exit on a counterexample. Archived logs came from successive versions. A trial output is evidence about that particular run.
+
+## Replaying the physical conclusion
+
+After `lake build` run the following at the repository root.
+
+```sh
+lake env lean -s65536 --trust=0 context/build/CheckMain.lean
+lake env lean -s65536 --run context/build/Replay.lean Ising4D.formal.Main
+python3 -B context/build/rebuild.py --direct-audit
+```
+
+[CheckMain](build/CheckMain.lean) prints theorem types and proves a ratio limit after expanding the susceptibility. [Replay](build/Replay.lean) reconstructs the kernel declarations needed by every safe project declaration in the import, including library dependencies. Use `Ising4D` for the entire umbrella instead. [The isolated rebuild](build/rebuild.py) requires a Python with `tarfile` data filtering (tested with 3.12), a local Git checkout and the pinned packages already present. It uses `HEAD`, or with `--indexed` the Git index. It extracts only the Lean project and checking files into a fresh directory under `.build/`, verifies library revisions and tracked cleanliness, shares the pinned packages, clears inherited Lean paths and starts with no local project objects. It builds every module, runs the theorem inspection and replay of `Main`, then with `--direct-audit` recomputes every public theorem and proof field's axiom dependencies by the individual Lean command. Logs are in the fresh directory. This does not overwrite an existing checkout. See the [record](verification/lean-resume.md) for the scope of each run.
