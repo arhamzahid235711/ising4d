@@ -2,6 +2,7 @@
 
 Run at the repository root. No third-party Python packages are needed.
 --baseline checks only the five frozen modules against the original manifest.
+--indexed checks the exact Git index during development, excluding untracked drafts.
 --write updates the current declaration inventory, or a temporary baseline copy.
 """
 import argparse
@@ -36,11 +37,16 @@ def query(tmp, text, trust=False):
     source = tmp / "Audit.lean"
     source.write_text(text)
     flag = ["--trust=0"] if trust else []
-    return run("lake", "env", "lean", *flag, source)
+    return run("lake", "env", "lean", "-s65536", *flag, source)
 
 
-def sources(baseline):
+def sources(baseline, indexed=False):
     paths = {p for p in FORMAL.rglob("*.lean")}
+    if indexed:
+        run("git", "diff", "--exit-code", "--", "Ising4D.lean", FORMAL)
+        tracked = run("git", "ls-files", "-z", "--", FORMAL).split("\0")
+        paths = {Path(x) for x in tracked if x.endswith(".lean")}
+        print(f"Checking {len(paths)} indexed sources and the indexed umbrella", flush=True)
     if baseline:
         paths = {FORMAL / f"{name}.lean" for name in BASE}
         manifest = Path("context/SNAPSHOT.sha256").read_text().splitlines()
@@ -79,25 +85,34 @@ def collect(tmp, files, baseline, trust):
 
 
 def signatures(tmp, imports, info):
-    commands = [imports, 'set_option pp.fullNames true',
-                'set_option pp.proofs false', 'set_option format.width 110']
-    for _, _, name, _ in info:
-        commands += [f'#eval IO.println "AUDIT-BEGIN {name}"',
-                     f"#check @{name}", f"#print axioms {name}"]
-    parts = query(tmp, "\n".join(commands) + "\n").split("AUDIT-BEGIN ")[1:]
-    require(len(parts) == len(info), "missing individual checks")
+    header = [imports, 'set_option pp.fullNames true',
+              'set_option pp.proofs false', 'set_option format.width 110']
     counts, blocks = Counter(), {}
-    for (_, _, name, kind), part in zip(info, parts):
-        tag, body = part.strip().split("\n", 1)
-        require(tag == name and name in body.splitlines()[0], f"bad type for {name}")
-        tail = re.search("'" + re.escape(name) +
-                         r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\Z",
-                         body, re.S)
-        require(tail, f"missing axiom record for {name}\n{body[-300:]}")
-        axioms = tuple((tail[1] or "").replace(",", " ").split())
-        require(set(axioms) <= ALLOWED, f"unexpected axioms {name} {axioms}")
-        counts[kind, axioms] += 1
-        blocks[name] = body
+    # Each axiom line ends a record. This avoids compiling a fresh #eval
+    # command per label, and bounds the interpreter's stack and memory use.
+    marker = re.compile(r"^'(\S+)' (?:depends on axioms: \[([^\]]*)\]|"
+                        r"does not depend on any axioms)$", re.M)
+    size = 256
+    for offset in range(0, len(info), size):
+        batch = info[offset:offset + size]
+        commands = list(header)
+        for _, _, name, _ in batch:
+            commands += [f"#check @{name}", f"#print axioms {name}"]
+        output = query(tmp, "\n".join(commands) + "\n")
+        tails = list(marker.finditer(output))
+        require(len(tails) == len(batch), f"missing individual checks at {offset}")
+        start = 0
+        for (_, _, name, kind), tail in zip(batch, tails):
+            body = output[start:tail.end()].strip()
+            start = tail.end()
+            require(tail[1] == name and name in body.splitlines()[0],
+                    f"bad type or axiom record for {name}\n{body[-300:]}")
+            axioms = tuple((tail[2] or "").replace(",", " ").split())
+            require(set(axioms) <= ALLOWED, f"unexpected axioms {name} {axioms}")
+            counts[kind, axioms] += 1
+            blocks[name] = body
+        require(not output[start:].strip(), f"unexpected trailing output at {offset}")
+        print(f"  Checked {len(blocks)} of {len(info)} types and axiom lists", flush=True)
     for (kind, axioms), count in sorted(counts.items()):
         print(f"  {count} {kind} declarations with {', '.join(axioms) or 'no axioms'}")
     return blocks
@@ -127,11 +142,13 @@ def render(files, info, union, blocks):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--baseline", action="store_true")
+    ap.add_argument("--indexed", action="store_true",
+                    help="check the indexed formal sources and umbrella during development")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--trust-zero", action="store_true",
                     help="also request Lean --trust=0 when importing for the joint audit")
     args = ap.parse_args()
-    files = sources(args.baseline)
+    files = sources(args.baseline, args.indexed)
     targets = sorted(files) if args.baseline else ["Ising4D"]
     print(run("lake", "env", "lean", "--version").strip(), flush=True)
     build = run("lake", "build", *targets)

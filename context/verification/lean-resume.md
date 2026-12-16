@@ -82,3 +82,14 @@ For the 118 modules in the umbrella the command `python3 context/build/audit.py 
 | 35 proof projections | 15 | 0 | 0 | 20 |
 
 The proof of existence of order and sharpness is internal. [The critical theorem](../../Ising4D/formal/CriticalIsing.lean) uses no external witness of an ordered phase. Its final implication explicitly assumes two asymptotic limits. Read the [ledger](../PAPER_TO_LEAN.md#critical-point-and-fixed-direction) for their status. A proof using `SharpEnvelope` or `CountTV` still needs an estimate on the physical model even though the corresponding declaration has no new axioms.
+
+## Annular estimates, infinite currents and endpoint criteria
+
+The command `python3 -B context/build/audit.py --indexed --trust-zero --write` ran from 06:11:58 to 06:37 UTC and returned 0. The 210 indexed modules and umbrella compiled jointly, the joint traversal covered 4,960 safe declarations, and the driver obtained all 2,672 individual type and axiom records. Untracked work on later modules was excluded. No tracked Lean source changed during this run.
+
+| Declarations | None | `propext` | `propext` and `Quot.sound` | All three |
+|---|---:|---:|---:|---:|
+| 2,568 public theorems | 43 | 10 | 51 | 2,464 |
+| 104 proof projections | 21 | 0 | 0 | 83 |
+
+The first combined import during development failed with status 1 because two modules had a declaration named `IsingLattice.Cylinder.componentTest`. The names are now distinct. The next build and joint traversal succeeded, but the individual inspection script exhausted the Lean interpreter stack after 1,784 records. Lake returned 134 and Python returned 1. The driver now uses the standard axiom line to delimit records, removes the repeated `#eval` commands, bounds the batch size and sets `-s65536`. With those changes `python3 -B context/build/audit.py --baseline --trust-zero --write` returned 0. A `cmp` against the previously regenerated baseline also returned 0. The table is from a fresh run of all batches.

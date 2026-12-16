@@ -8,6 +8,8 @@ The [live ledger](CORE_AUDIT.md) records the exact claims, proofs and remaining 
 * [Lean theorem types](LEAN_DECLARATIONS.md) gives source links and axiom output. See the [premise ledger](PAPER_TO_LEAN.md) and [reproduction record](verification/lean-resume.md) for the original 50 theorems and ten proof projections. Definitions, local variables, structures and coercions in the original files govern their interpretation.
 * [398 earlier result occurrences](ARCHIVED_STATEMENTS.md) locates archived versions. These are historical candidates or fragments, often duplicated. A matching TeX label is insufficient to identify unchanged hypotheses.
 
+**Current formal boundary.** The [spin and insertion ledger](PAPER_TO_LEAN.md#from-the-spin-inputs-to-an-unnormalised-insertion) now records explicit critical infrared, MMS and DP hypotheses, replacing a separate quantitative sharp-length assumption. The infinite-volume current construction and the distinction between oriented support and single bridges are formalised at fixed summable temperature. Bounds for the marked meshes, cut comparisons and ordered losses are conditional. A [two-site counterexample](FAILED_APPROACHES.md) rules out two shortcuts in an alternative proof of the price.
+
 ## External evidence
 
 The [literature register](../Ising4D/literature.md) and [bibliography](../Ising4D/references.tex) give the actual references. The following are the roles recorded in this project. The dated continuation note in the register records the additional source checks.

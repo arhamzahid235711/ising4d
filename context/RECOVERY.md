@@ -62,6 +62,8 @@ The first build can fetch the pinned sources and build from source. If binary ca
 
 [Reproduction record](verification/lean-resume.md) documents the actual commands, dependency revisions and failures. The baseline mode checks the frozen hashes of the five original files, builds just those modules and queries them afresh. Full mode builds the umbrella and checks that the project module set agrees with all files in `Ising4D/formal/`, then compares its newly rendered declarations to the [inventory](LEAN_DECLARATIONS.md). The [driver](build/audit.py) invokes the [environment traversal](build/Inventory.lean) and generates individual `#check @name` and `#print axioms` commands for public theorems and proof fields. Its trust option applies to the import for the joint traversal. This uses the Lean toolchain and does not independently certify Lean or any mathematical interpretation of a parameter.
 
+During concurrent work `--indexed` checks that tracked Lean sources and the umbrella agree with the Git index, uses the indexed module list, and rejects imports outside that list. This allows other drafts to stay untracked during an audit. Omit this flag for the ordinary whole-checkout test. For reproducibility perform the same check after a fresh checkout of the commit. The driver batches the individual queries in groups of 256 and requests a 64 MiB Lean stack for the inspection commands.
+
 ## Existing experiments
 
 The environment had Python 3.12.14, NumPy 2.3.5, lxml 6.1.1 for extraction utilities, and GNU g++ 14.2.0. The finite tests use local imports. Typical invocations below are for a later research session. No new mathematical experiments were run for the checkpoint.

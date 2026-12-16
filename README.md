@@ -1,6 +1,6 @@
 # Exact Critical Behaviour of the Four-Dimensional Ising Model
 
-**Private research in progress.** The manuscript contains a complete candidate argument for the original zero-field unit nearest-neighbour model. The claim is under review. Lean verifies the free spin limit, [sharpness at the physical critical point](Ising4D/notes/sharpness.md), the fixed-direction thermal derivative and the lattice Aizenman–Graham bound, among other steps. See [the two remaining asymptotic inputs](Ising4D/formal/CriticalIsing.lean) to the conditional leading law. The full asymptotic remains unformalised.
+**Private research in progress.** The manuscript contains a complete candidate argument for the original zero-field unit nearest-neighbour model. The claim is under review. Lean verifies the free spin limit, [sharpness at the physical critical point](Ising4D/notes/sharpness.md), the fixed-direction thermal derivative, the lattice Aizenman–Graham bound and the oriented support-bridge formula. The [conditional crossing and insertion bounds](context/PAPER_TO_LEAN.md#from-the-spin-inputs-to-an-unnormalised-insertion) identify the outstanding spin estimates. See [the two remaining asymptotic inputs](Ising4D/formal/CriticalIsing.lean) to the conditional leading law. The full asymptotic remains unformalised.
 
 $$\chi(\beta_c-t)\sim A\,t^{-1}[\log(1/t)]^{1/3},\qquad 0<A<\infty.$$
 
