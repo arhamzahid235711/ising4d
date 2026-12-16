@@ -1,5 +1,5 @@
 % Optional replacement for the B/T step only. Independent of Fourier
-% inversion at individual critical sites. See formal/PowerBubble.lean.
+% inversion at individual critical sites. See formal/LatticeBubble.lean.
 \subsection{The bubble from an early comparison and two moments}
 \label{sec:powerbubble}
 
@@ -87,11 +87,10 @@ law, even when each interior and exterior marginal is known.
 
 The separate input \eqref{eq:pbmom} follows from \eqref{eq:Dlimit}
 and $m_{16}\lesssim m_2^8$, by $M_4\le\chi^3+M_{16}/\chi^6$.
-In the formal reduction the second cut and a marked comparison
-are used for a clipped coordinate square. The first cut also needs
-one-sided comparisons for terminals weighted by powers. The
-proposition isolates what remains once the moment estimates have
-been obtained.
+The bounded-test argument below uses a second cut and a marked
+comparison for a clipped coordinate square. It obtains the high
+moment from a more accurate first cut, with the same ordinary
+terminal law throughout.
 
 \begin{proof}
 Write $C_I=81+I+625I^2(1+1/\log2)$. We use only the rough
@@ -315,3 +314,248 @@ $O(x^{79/80})$. Division by $T$ proves the other estimate.
 The conclusion is about the subcritical spin bubble. It leaves
 the critical pointwise asymptotic, the visit bubble and the
 positive limiting amplitude of $qB^{1/3}$ as separate questions.
+
+\subsection{A sufficient set of bounded endpoint tests}
+\label{sec:boundedcuts}
+
+The following gives a separate route to the hypotheses of
+\cref{prop:powerbubble}. It specifies the accuracy lost when
+removing the truncations. In particular the marked comparison
+is only needed for a function of one coordinate, so the
+translation of the separated roots is exactly invisible.
+
+Fix one coordinate $i$. In addition to the real-space inputs of
+\cref{prop:powerbubble}, use the sharp-length bounds in
+\cref{sec:inputs} and the neutral crossing and single-current
+localisation estimates used in \cref{lem:detect}. The latter
+estimates will be used with upper bounds
+\[
+ C\log^8(m+2)\log^8(l+2)(m/l)^2,\qquad
+ C\log^{16}(R+2)\sqrt{M/R}
+\]
+for the neutral error at $m,l$ and the failure of localisation
+from $M$ to $R$, respectively. Here and below the neutral
+error retains the source masses when these are present.
+For localisation the root has radius at most $M$ and the
+terminal weights are $1/\chi$. These bounds, including
+uniformity for the ordinary finite-volume laws, are also the
+ones obtained by the formal reductions using the axial inequality
+of \cite[(1.13)]{dp} in the form proved in \cref{prop:dplattice}.
+
+\paragraph{Hypotheses at the windows.}
+For every sufficiently small $t>0$ suppose that there are two
+integer detector windows $(m,l,M,R)$ and $(m',l',M',R')$,
+radii $s,n,N_1,N_2,N_3$ and roots $a,b\in\Lambda_n$ with
+$a_i=b_i$. Require $n\ge1$ and
+\begin{gather*}
+ s\le n\le N_1<m,\qquad R\le N_2<m',\qquad R'\le N_3,
+ \qquad N_3^2 T^{40}\le\chi,\\
+ T\le m,\qquad \log(R'+2)\le T .
+\end{gather*}
+Each successive ratio within either detector window is at
+least $T^{50}$, and its two internal cross sections are
+$2l,\lfloor M/2\rfloor$ or their primed versions. With
+$T^{-1}\le\eps\le K T^{-99/100}$ for fixed $K$, require the
+following three estimates.
+\begin{enumerate}
+\item For every root $x\in\Lambda_n$ use \eqref{eq:pbonemix}
+with root $x$ and reference $0$, error $\delta=T^{-36}$ and
+the three pairs of radii $(n,N_1),(R,N_2),(R',N_3)$ in place
+of $(n,N)$. These hold in all sufficiently large finite free
+domains at the given temperature.
+\item For every signed unit $e$ require
+$q_s(e)\le(1+\eps/2)q$.
+\item Write $h=m_2+1/4$, $L_2=hT^{3/8}$ and
+$f(v)=\min(v_i^2,L_2)/L_2$. Let $\mathcal A_z(g)$ be the
+finite-volume connection mass of the pair $a,b$ assigned
+to site $z$ by \eqref{eq:commonshift}, summed against
+$g(X-Y)$ with the full normalisation $\chi^{-2}$. Equivalently
+use the unnormalised deletion charge in the summand, which
+also defines it when a leg vanishes. Write $J_z=\mathcal A_z(1)$
+and $\mathcal Rg=\E[g(Z-Z')]$ with independent $Z,Z'$ of law $G/\chi$.
+For every $\xi>0$ in all sufficiently large finite domains
+require numbers $p_z,u_z,d_z$ with
+\begin{align*}
+ \mathcal A_z(g)&\le p_z \mathcal Rg+u_z\quad(g=f,1-f),
+ & p_z-J_z&\le d_z,\\
+ \sum_zp_z+2\sum_z u_z&\le\eps/4+\xi,
+ & \sum_z d_z&\ge0,\qquad
+ \sum_z (u_z+d_z)\le\eps^2/2+\xi .
+\end{align*}
+\end{enumerate}
+These are comparison hypotheses. The calculation below does
+not infer them from the choice of scales. For the radii in
+\cref{sec:wave}, where $j+400H=T/2$, one can take
+$s=r_{-4}$, $n=r_{55}$, $N_1=r_{70}$, $N_2=r_{100}$,
+$N_3=r_{150}$ and $a=-b=\lfloor r_{50}\rfloor e_2$ for $i=1$.
+The windows have offsets $80,85,90,95$ and $110,115,120,125$.
+Every indicated positive separation in the logarithms is a
+fixed multiple of $H=j^{1/100}$ up to rounding. This dominates
+$50\log T$, and $N_3^2/\chi\le8\exp(-500H)$ by the rough lower
+bound on $\chi$. In particular the more accurate early
+comparison imposes no change to the second detector.
+
+\begin{proposition}\label{prop:boundedcuts}
+The preceding hypotheses imply \eqref{eq:pbearly} and
+\eqref{eq:pbmom} for some $0<D_*<\infty$.
+\end{proposition}
+\begin{proof}
+\emph{Error budgets and the signed square.}
+Each unread row costs at most
+$481 I N_3^2/\chi\le\delta$ eventually. Every neutral
+bound displayed above is $O(T^{-84})$. Each single-current
+path bound is $O(T^{-9})$, so the sum of the two path
+bounds for any one root is eventually at most $T^{-8}$.
+Put $U=48 C_I$, so that $1\le UTq$. Eventually
+\[
+ 64\delta\le64 T^{-8}\le(q/2)\eps^2,\qquad
+ 10T^{-8}\le\eps/2,\qquad
+ 8\delta/q\le T^{-34}.
+\]
+Since $q_n(e)\le q_s(e)$, the early comparison proves
+\eqref{eq:pbearly} and also gives
+\begin{equation}\label{eq:pbaccurate}
+ \mu g\le(10/9)\rho g+T^{-34}\qquad(0\le g\le1).
+\end{equation}
+
+For the far roots let $J=\sum J_z$. The two marked upper
+tests give $J\le\eps/4+\xi$ and
+\[
+ \left|\sum_z\mathcal A_z(f)-J \mathcal Rf\right|
+       \le\sum_z(u_z+d_z)\le\eps^2/2+\xi.
+\]
+Indeed use the first test for the upper side and $1-f$ for
+the lower side, with $0\le \mathcal Rf\le1$ and $\sum d_z\ge0$.
+The infinite-volume unrestricted expectation for roots $a,b$
+is exactly $\mathcal Rf$, since $f(v+b-a)=f(v)$. Thus after taking
+the volume limit and sending $\xi$ down to zero the far
+connection probability is at most $\eps/4$ and the absolute
+covariance with disconnection at most $\eps^2/2$.
+
+For clarity we give the error accounting for \eqref{eq:covtrans}
+at these windows. Finite measures $P$ have total mass at most
+one. Use $P(1)P(g\ind_A)-P(g)P(A)$ as the covariance until
+the volume limit. At fixed temperature take the volume so
+large that all needed single rows have mass at least $1-\delta$,
+the mass missing from the far disconnection test is at most
+$\eps/2$, and the far absolute covariance at most $\eps^2$.
+Take $p$ to be the mass of $A_s$ for adjacent roots and one
+for the far pair. In the first case $p\ge q/2$ and the loss
+to full disconnection is at most $p\eps$ by convergence and
+the assumed ratio. The same two bounds hold for the far pair.
+
+Applying the product estimate one colour at a time costs at
+most $6\delta$ for a pair of tests (one inner, one outer).
+Indeed the error per colour is bounded by two product errors
+and one row deficit, by first setting its inner test to one.
+Moving both roots through the reference site in an exterior
+test costs at most $8\delta$. This includes the test of the
+second exterior event $O''$ in \cref{sec:wave}, whose mass is
+therefore at most $\eps$ by the far bound and the two neutral
+errors for off-source arms. The bad paths in the two-cut
+indicator comparison cost at most $6T^{-8}\le p\eps^2$,
+from two off-source errors, two middle crossings and the
+path costs for both colours. The joint occurrence of the
+intermediate loss and $O''$ costs at most
+$p\eps\cdot\eps+6\delta\le2p\eps^2$ by the middle comparison.
+Thus the error in the centred identity is bounded by
+$2(p\eps^2+2p\eps^2)$ plus two covariance errors. Each of
+these costs at most $2(6\delta+2\delta)\le p\eps^2$ by the
+first and last product estimates and parity outside the cut.
+This gives $8p\eps^2$ in \eqref{eq:covtrans}. Moving the
+entire exterior covariance, including the centring terms,
+costs at most $4\cdot8\delta+2(2\delta+2\delta)\le\eps^2$.
+Consequently the absolute covariance for adjacent roots is at
+most $(8+1+8+1)p\eps^2$. The multiplier $p$ on the far errors
+has been retained throughout. In the limit divide by $q$
+and average, obtaining
+\begin{equation}\label{eq:pbsigned}
+ |(\mu-\rho)f|\le27\eps^2 .
+\end{equation}
+
+\emph{An early cap for the high moment.}
+A sharp-length witness $S$ of diameter at most $2k$ exists
+with $r=2k+1\le C t^{-1/2}T$. This is the upper length
+bound from the axial input and the rough susceptibility estimate.
+Its exit weights, the free correlations inside $S$ times
+$\tanh\beta$, sum to at most $1/2$. For $|z|\le r$,
+\[
+ x_i^{32}\le \tfrac32(x_i-z_i)^{32}+101^{32}r^{32}.
+\]
+Use $|x_i-z_i|\ge100r$ and $(101/100)^{32}<3/2$,
+or $|x_i|\le101r$. Multiply the Simon--Lieb exit inequality
+by $x_i^{32}$ and sum outside $S$, bounding the inside by
+$r^{32}\chi$. Every exterior exit endpoint lies within $r$.
+After translation and extending each nonnegative sum to the
+whole lattice,
+\[
+ M_{32}\le r^{32}\chi+
+     \tfrac12\big(\tfrac32M_{32}+101^{32}r^{32}\chi\big).
+\]
+This is legitimate at each subcritical temperature by
+exponential decay. In particular $m_{32}\le(4+2\cdot101^{32})r^{32}$.
+
+For large $\chi$ the mass inside radius
+$\lfloor\sqrt{\chi/(162I)}\rfloor$ is at most $\chi/2$ by
+the shell bound. Summing the four second moments outside
+gives $\chi\le1296 I m_2$. Hence $r^2\lesssim T^2h$ and
+$\rho(V_i^{32})\le3^{32}(2m_{32}+1)\lesssim T^{32}h^{16}$.
+In \eqref{eq:pbaccurate} take
+$g(v)=\min(v_i^{16},L)/L$ with $L=T^{34}h^8$.
+Removing the upper cap costs at most
+$\rho(V_i^{32})/(qL)\lesssim T^{-1}h^8$, and the additive
+error costs $LT^{-34}=h^8$. Thus
+\begin{equation}\label{eq:pbonemoment}
+ \mu(V_i^{16})\le(10/9)\rho(V_i^{16})+C h^8 .
+\end{equation}
+Only bounded comparisons of the ordinary terminal rows have
+been used.
+
+\emph{Closing the two moments together.}
+There is an absolute $C_0$ with
+\[
+ (x-y-z)^{16}\le\tfrac54(x^{16}+y^{16})
+   +(x^{16}y^2+x^2 y^{16})/(10h)+C_0h^8
+ \quad (|z|\le1,\ h\ge1/4).
+\]
+Put $a=\max(|x|,|y|)$ and $b=\min(|x|,|y|)$.
+For $a^2\le10^{16}h$ use $C_0=(8\cdot10^{16}+8)^8$.
+Otherwise $a\ge256$, and for $b\le a/256$ use
+$(a+b+1)^{16}\le(129/128)^{16}a^{16}\le(5/4)a^{16}$.
+In the remaining case $b^2\ge10\cdot3^{16}h$, so the mixed
+term covers $(3a)^{16}$. By independence and $m_2\le h$,
+$\rho(V_i^{16})\le(27/10)m_{16}+C_0 h^8$. Thus with
+$K_0=(10/9)C_0+C+1$, whenever $m_{16}\ge K_0 h^8$,
+\eqref{eq:pbonemoment} implies
+$\dd M_{16}/\dd\chi=\mu(V_i^{16})\le4m_{16}$.
+There are arbitrarily late points with $m_{16}\le K_0h^8$.
+Otherwise $M_{16}/\chi^4$ is eventually nonincreasing,
+whereas $K_0 h^8/\chi^3\to\infty$ by $h\gtrsim\chi$.
+
+Whenever $m_{16}\le K_0h^8$ the product estimate and
+\eqref{eq:pbsigned} give
+\[
+ |d|:=\frac{|(\mu-\rho)(V_i^2)|}{h}
+ \le \frac{27L_2\eps^2}{h}
+     +\frac{\rho(V_i^{16})}{qhL_2^7}
+ \lesssim T^{-3/2}.
+\]
+Indeed the two discarded tails are nonnegative, both bounded
+by $\rho(V_i^{16})/(qL_2^7)$. The two exponents after division
+by $h$ are $3/8-198/100$ and $1-21/8$.
+Let $d$ have the sign of $(\mu-\rho)(V_i^2)$.
+Since $\rho(V_i^2)=2m_2+1/4$, \eqref{eq:dchi} gives
+$\chi\,\dd h/\dd\chi=h(1+d)$. At any sufficiently late equality
+$M_{16}=K_0\chi h^8$, the slope of the right side is
+$K_0h^8(9+8d)\ge5K_0h^8$, strictly greater than that of
+$M_{16}$. There is no exit after a sufficiently late entry.
+This proves $m_{16}=O(m_2^8)$ and $d=O(T^{-3/2})$ throughout
+a tail.
+
+Finally $\dd\log(h/\chi)/\dd\log\chi=d$ is absolutely
+integrable there, with tail $O(T^{-1/2})$. Its primitive
+therefore has a finite real limit, so $h/\chi$ tends to a
+strictly positive number $D_*$ at the same rate.
+Subtracting $1/(4\chi)$ gives the asserted $D$ estimate,
+and $M_4\le\chi^3+M_{16}/\chi^6$ completes \eqref{eq:pbmom}.
+\end{proof}

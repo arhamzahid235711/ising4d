@@ -1,0 +1,83 @@
+\subsection{A criterion using only subcritical comparisons}
+\label{sec:physicalflow}
+
+Here is a second way to finish the scale calculation. It isolates
+what would suffice for the susceptibility and length, without
+requiring an asymptotic for a critical current with a remote
+terminal. It also avoids a lower bound on every individual
+critical shell. The following is a conditional result. In
+particular the simultaneous loss estimate needed for a
+\emph{quadratic} increment error is stronger than a bound with an
+unspecified exponent $1+\gamma$.
+
+\begin{proposition}[Comparison of two temperatures]\label{prop:physicalflow}
+Write $B(t),g(t),q(t)$ for the full subcritical spin bubble,
+fourth response and $q_\infty$ at inverse temperature $\beta_c-t$.
+Assume $B(t)/T(t)\to b\in(0,\infty)$, where $T(t)=\log(1/t)$.
+For every sufficiently small $t>0$ and every $0<s\le t$ with
+$T(s)\le3T(t)/2$, put
+\[
+ d=\frac{B(s)}{B(t)}-1,\qquad
+ p=g(t)(B(s)-B(t)),\qquad E=d^2+B(t)^{-1/2}.
+\]
+Assume with one constant $C$ throughout this range that
+\begin{equation}\label{eq:physicalsteps}
+ \left|\frac{q(s)}{q(t)}-1+p\right|\le CE,\qquad
+ B(s)\left|g(s)-g(t)(1-3p)\right|\le CE.
+\end{equation}
+Then for some $Q\in(0,\infty)$,
+\[
+ B(t)g(t)=\tfrac13+O(B(t)^{-1/4}),\qquad
+ q(t)B(t)^{1/3}=Q+O(B(t)^{-1/4}).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $t_i$ with $B(t_i)=i^4$ for every sufficiently large
+integer $i$. Such a choice exists since the bubble is continuous
+below the threshold and diverges at the threshold. For continuity
+use domination by the summable squared correlations at any
+slightly larger subcritical inverse temperature. By monotonicity
+$t_i$ decreases to zero and the adjacent closed intervals cover
+a neighbourhood of zero on its right. Also
+$T(t_{i+1})/T(t_i)\to1$ by the assumed slope.
+
+Write $u(t)=B(t)g(t)$, $v(t)=q(t)$ and use subscripts for
+values at $t_i$. The bound \eqref{eq:gbound} and
+\eqref{eq:meanmeet} give $0\le u(t)\le4$ eventually.
+For $t=t_i$ and any $s\in[t_{i+1},t_i]$,
+\[
+ 0\le d\le d_i=(1+1/i)^4-1\le15/i,\qquad 4/i\le d_i .
+\]
+In particular $E\le226/i^2$ and $p=d u_i$. Multiplying out
+the second estimate of \eqref{eq:physicalsteps} gives
+\[
+ u(s)=u_i+d u_i(1-3u_i)+O(i^{-2}),\qquad
+ v(s)/v_i=1-d u_i+O(i^{-2}).
+\]
+At the next sample the errors are absolutely summable.
+The positive branch argument in \cref{thm:inbubble} applies
+directly. Indeed for $X_i=|u_i-1/3|$ the first identity
+gives $\sum_i d_i u_i X_i<\infty$ and convergence of $u_i$,
+by the same two inequalities on $X_{i+1}$ and $|u_{i+1}-u_i|$.
+If $u_i\to0$, \cref{prop:pivlower} forces $v_i\to0$,
+whereas then $\sum d_i u_i<\infty$ and the second identity
+gives a finite limit of $\log v_i$. This contradicts $v_i\to0$.
+Since $\sum d_i=\infty$, the positive limit of $u_i$ must be $1/3$.
+This application uses no approximation in the pivotal inequality.
+
+Eventually $u_i\ge1/6$. Hence
+$X_{i+1}\le(1-2/i)X_i+C'/i^2$, so $X_i\le K/i$
+by induction with $K\ge C'$ large enough for the initial value.
+For the incomplete step the factor $1-3d u_i$ lies in $[0,1]$,
+and the same calculation gives $|u(s)-1/3|=O(i^{-1})$.
+For $L(t)=\log(v(t)B(t)^{1/3})$ we have
+\[
+ L(s)-L(t_i)=d(1/3-u_i)+O(i^{-2})=O(i^{-2}).
+\]
+The complete steps have an absolutely convergent sum, with
+tail $O(i^{-1})$. The incomplete step obeys the displayed bound
+uniformly. Thus $L(s)$ approaches a finite number with error
+$O(B(s)^{-1/4})$ since $B(s)^{1/4}\le i+1$. Exponentiation
+gives the stated positive amplitude.
+\end{proof}

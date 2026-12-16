@@ -1874,3 +1874,182 @@ By injectivity and the dilation bound the weighted spin sum is
 at most $8T_s$. This last uniform constant, with no logarithmic
 loss, is the one needed to select a moment order comparable
 to the square root of the cap.
+
+## 10. A discrete proof route for the growing comparison
+
+The manuscript uses real logarithmic blocks. The following Lean route
+changes the internal bands and the fixed constant in the cap. The
+model, full-lattice terminal denominators and tested laws are unchanged.
+
+### Relative point errors and arbitrary real tilts
+
+[TerminalRatio](../formal/TerminalRatio.lean) uses the actual
+lattice gradient with constant
+$L=32\,\texttt{Sliding.unitCost}$. If $4|x|\le |z|$,
+$c\le G_\gamma(z)(1+|z|)^2 U$ and
+$UD|x|\le1+|z|$, then
+$$
+ \left|\frac{G_\gamma(z-x)}{G_\gamma(z)}-1\right|\le\frac{L}{cD}.
+$$
+For marks of radius at most $M$ use $U=\log(2+|z|)$ and the
+hypotheses $\log(2+M)\le D$ and $D^2|x|\le|z|$.
+For an arbitrarily distant point with $|z|\ge M$ and
+$U=\log(2+|z|)^a$ use
+$$
+ \log(2+|z|)^a(1+M)\le\log(2+M)^a(1+|z|)
+ \quad (0\le a\le\log(2+M)).
+$$
+This follows from $\log u\le u-1$ applied to the ratio of
+logarithms, and $(2+|z|)/(2+M)\le(1+|z|)/(1+M)$. It suffices
+that $\log(2+M)^a\le D$ and $D^2|x|\le M$.
+
+[UniformTerminal](../formal/UniformTerminal.lean) also gives the
+ordinary constant rule and the real tilted rule. For an additive
+functional $l$ with $M|l(x)|\le C_0|x|$, on $D|x|\le M$ the
+variation from one is at most $C_0 e^{C_0}/D$, and the local
+terminal weight at most $e^{C_0}/\chi$. In particular there is
+no comparison of the two denominators from above. The hypothesis
+$\|\lambda\|_2 M\le C_0$ implies the sup-norm version with
+$2C_0$ in dimension four by Cauchy–Schwarz.
+
+### The actual integer mesh
+
+Fix $K\ge1$, $D=2^K$, $k=K^3$. Choose
+$$
+ A=1+36Q+(\log2)^{-1},\qquad Q=8\,\texttt{Sliding.constant},
+ \qquad T=AK^2,\quad \alpha=T^{-1}.
+$$
+The band at level $i$ has inner cut $x=D^{4i}m$,
+detector $Dx$, marks $D^2x<|z-o|\le D^3x$ and outer cut $D^4x$.
+All choices are integers. The second mesh begins at
+$n=D^{4k}m$ with the same parameters. The room condition
+$D^{8k+2}m\le M$ leaves $D^2$ between the last outer cut and the
+tested exterior. In the second series the root may be any mark
+of the first, or any $b$ with $|b-o|\le n$. A label from any
+later band has radius at least $D^2$ times the shifted root radius
+of the current band.
+
+[Grid](../formal/Grid.lean) checks every scale and constructs
+the actual weights of Section 9. Its central discard test uses
+$J=D$ in that section. The requirement $328C\le cD$ holds
+eventually, with $C$ the critical infrared constant and $c$
+the coarse lower constant. [GridProfile](../formal/GridProfile.lean)
+constructs every terminal profile, using the same $\eta$ at
+all roots. [GridPlan](../formal/GridPlan.lean) selects the two
+series before any depleted graph and
+[GridComparison](../formal/GridComparison.lean) supplies the
+resulting uniform eventual finite comparison. Restricting the
+inner test or taking a more distant exterior preserves the
+comparison. The latter module also specialises to the ordinary
+joint law at root zero used by the Palm analysis.
+
+### Why exponential accuracy survives
+
+Suppose $(1+\log(2+M))^{16}\le D$ and $HM^2\le P$ with $H$
+the local bound on a single endpoint weight.
+For an inner radius $x>0$ and $Dx\le y\le M$ the product of
+the two eighth powers of the logarithms is at most $D$.
+[GridSeparation](../formal/GridSeparation.lean) thus bounds the
+gap cost by $N/D$ where $N=\texttt{neutralFactor}(B,C)$.
+Write $E=\texttt{hitExitFactor}(B,C)$ and
+$W=\texttt{windowFactor}(B)$, with $B$ the tail envelope
+constant. The cost of an exit including the entire marked
+weight is at most $256E/(cD)$, the return at most
+$288WC/D$, and the nearby endpoints at most $241CP/D$.
+These estimates use $1+\eta\le2$. The exit price uses
+the ninth combined logarithmic power after summing the marks.
+
+[GridPrices](../formal/GridPrices.lean) bounds the total
+single-step price through replacement of the earlier supplements
+by
+$$
+ 2T4^{-K}+\frac{1}{D}\left[
+ 5\frac{256E}{c}+2TN+
+ 4Q(241CP+288WC+4N)+2kNQ\right].
+$$
+Here the moment order is $K$, with $36K^2Q\le T$.
+By [GridDecay](../formal/GridDecay.lean) and
+[GridArithmetic](../formal/GridArithmetic.lean) this is at most
+$d=e^{-K/A}$ for all large $K$, simultaneously for all the
+radii in both meshes. The threshold depends only on the displayed
+fixed constants. This follows termwise by polynomial growth
+times a geometric ratio strictly below one, since
+$e^{-1/A}>1/2$. Also $N/D\le d$ and
+$L/(cD)\le d/2$. Take $\kappa=\eta=d/2$,
+$\epsilon=d$, $U=K^3+1$. Then $e^{-k\alpha}=d$ exactly.
+The resulting error from Section 9 is at most
+$121(K^3+1)^4 d\le e^{-K/(2A)}$ for all large $K$.
+
+[GridThermal](../formal/GridThermal.lean) obtains the actual
+near-critical estimates from $\texttt{DP13}$, using the
+coarse-spin cutoff of Section 9 at $M$. It also proves
+$M^2\le\chi(\beta_c-t)$ in this regime, so $P=1$ works for
+the ordinary rule and $P=e^{C_0}$ for the tilt.
+[GridGap](../formal/GridGap.lean) verifies that taking
+$K=\lfloor\delta^{1/4}/8\rfloor$ fits the two meshes for
+$\delta/2\le\log(M/m)$, and then
+$e^{-K/(2A)}\le e^{-\delta^{1/4}/(32A)}$ for
+$\delta^{1/4}\ge16$. For any fixed exponent $\epsilon>0$ and
+constant $a>0$, the condition
+$(\log M)^\epsilon\le a\delta$ implies that $K$ eventually
+exceeds every fixed threshold and that $D$ dominates every
+fixed power of $1+\log(2+M)$. This is precisely where the
+uniform lower bound on the logarithmic gap enters.
+
+At this checkpoint the remaining assembly is the theorem with
+the paper's logarithmic gap and terminal classes, the ordinary
+Palm projection, and passage to outer observations beyond fixed
+finite cylinders. The discrete calculation is an implication of
+the named spin theorem DP13. It does not formally prove that
+published input or the susceptibility conjecture.
+
+## 11. Uniform logarithmic scale theorem and Palm transfer
+
+[GridFit](../formal/GridFit.lean) takes
+$\delta=\min(\log M-\log m,(\log M)/2)$, $K$ as above,
+and replaces $m$ internally by $\max(m,m_0)$ if needed. For
+$\log M\ge 2\log m_0$ this retains at least $\delta/2$
+of logarithmic room and all observations from the original
+window. The threshold in $\log M$ is chosen before $t,m,M,o$
+and the tested modifications. In particular
+[GridPalm](../formal/GridPalm.lean) obtains the infinite
+ordinary Palm comparison on all finite windows from the
+uniform finite equality with its estimated error. The Lean
+input to the later Palm projection is
+`Grid.exp_arm dp_lattice dpStart_pos dpConstant_pos`. The three
+spin arguments are now theorems in [DPLattice](../formal/DPLattice.lean),
+so no spin estimate is left as a premise at this application.
+
+[GridTerminal](../formal/GridTerminal.lean) verifies all three
+terminal rules with common $P=e^{C_0}$. The tilt uses an additive
+real functional $l$ with $|l(z)|M\le C_0|z|_\infty$ and summable
+tilted spin mass. The fixed point may be arbitrarily distant.
+It requires the actual lower bound on its two-point function.
+No count on the number of removed bonds enters. For a second
+root at distance at most $n$ obeying
+$\log M-\log(1+n)\ge c_2\delta$, increasing the inner radius
+once more to $\max(m,n)$ retains a fraction $\min(1,c_2)$ of
+$\delta$. The admissible constant $a$ in Section 10 becomes
+$a/\min(1,c_2)$.
+
+[GridTransmission](../formal/GridTransmission.lean) supplies a
+single $J_0$ for any $a,\epsilon,c_0,c_2>0$ and $C_0\ge0$.
+For all sufficiently small $t>0$, $\gamma=\beta_c-t$ and
+$1\le m<M\le 1/(\sqrt{t}\,T^4)$ satisfying
+$J_0\le\log M$ and $(\log M)^\epsilon\le a\delta$, the full
+finite comparison in Section 10 holds at cost
+$$
+ Z\exp\left(-\frac{\min(1,c_2)^{1/4}}{32A}\delta^{1/4}\right)
+$$
+for each bound $Z$ on the absolute joint test. The theorem
+`Grid.transmission` uses no analytical premise apart from these
+parameter, terminal and scale restrictions. Its conclusion
+`Grid.Comparison` quantifies over all sufficiently large free
+finite volumes after the parameters are fixed. The quantifiers
+over the common test and the two-sided reductions are inside
+the volume quantifier. The cuts at this step refer to the first
+endpoint of the oriented representative of each bond. Remaining
+tasks for the paper formulation are passage to all measurable
+tests of arbitrary reduced infinite laws and the one-step margin
+for incident bonds. These distinctions matter for an exterior
+deletion that has infinitely many bonds.

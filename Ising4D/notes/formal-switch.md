@@ -309,3 +309,21 @@ Here is a short way to keep the split connected. Distinguish the $2p+2$ occurren
 4. Each terminal pairing gives an order independent of site assignments. Choose an order maximizing its weighted chain sum. This pays for every terminal pairing within the initial factorial budget. [PointwiseVisit.lean](../formal/PointwiseVisit.lean) implements this maximization. For a common one-site weight, [CJNAssignment.lean](../formal/CJNAssignment.lean), [CJNChain.lean](../formal/CJNChain.lean) and [ManyVisit.lean](../formal/ManyVisit.lean) identify the chain with the recursive ordered kernel directly.
 
 The coefficient hypotheses of the reduction are recorded in [CJNRules.lean](../formal/CJNRules.lean). The actual spin input comes from [CJNSplit.lean](../formal/CJNSplit.lean). The lower estimate there retains $2^p$. The simpler upper bound above uses only $2^p\ge1$.
+
+## Reflection with one current
+
+For the reflected-current estimate of Duminil-Copin and Panis (arXiv 2404.05700, §2), let $r$ be a reflection of a finite graph. Assume a specified involution of the edge labels, preservation of the nonnegative coupling profile, and no edge running directly between the two open half-spaces. Plane vertices are fixed. Parallel edges can be paired by the involution. Put $D(n)_e=n_e+n_{r e}$. Call a vertex wet if it connects to the plane in $D(n)$ and write $U(n)$ for the wet set. Let $W^A$ denote the current mass with boundary $A$ divided by the sourceless partition function. It has total mass $G(A)$.
+
+The first step is a tested switch. Under any bounded test of $D(n)$ supported on the event that $y$ is wet, the mass is unchanged when toggling the pair $yr y$ in the boundary, for $y$ on the nonnegative side. [FoldWeight.lean](../formal/FoldWeight.lean) and [FoldRaw.lean](../formal/FoldRaw.lean) add a zero-coupling auxiliary current and permute its counts with those on the negative side of the original. This moves both colours onto the nonnegative side. Plane bonds can stay in the first colour. Summing over the second boundary gives exactly the original mass. The first plane point accessible to $y$ is chosen using the uncoloured folded total. A path to it requires no plane bond. Switch to that point and reindex the second boundary. The two plane labels cancel because the point is fixed by $r$. The construction is in [FoldPaths.lean](../formal/FoldPaths.lean) and [FoldSwitch.lean](../formal/FoldSwitch.lean).
+
+For $a,x$ on the nonnegative side every original path from $a$ to $r x$ hits the plane. Thus [FoldTouch.lean](../formal/FoldTouch.lean) gives
+$$
+ W^0(y\in U)=G(y,r y),\qquad
+ W^{ax}(x\notin U)=G(a,x)-G(a,r x).
+$$
+[FoldExposure.lean](../formal/FoldExposure.lean) and [FoldComparison.lean](../formal/FoldComparison.lean) give the bondwise estimate for $a,x,y$ on this side,
+$$
+ \sum_n W^0(n)\,\mathbf 1_{\{y\in U(n)\}}G_{D\setminus U(n)}(a,x)
+ \ \le\ [G(a,x)-G(a,r x)]\,G(y,r y).
+$$
+Here $D\setminus U(n)$ denotes the original graph with the wet vertices deleted. Expose $U(n)$ to insert the two exterior sources $a,x$, using the zero convention when either is deleted. On the resulting event $x$ is dry and $y$ wet. Fix the union $K$ of the folded component of $x$ with its reflection. It contains $a,x$, avoids $y,r y$, and misses the plane. Switch $y,r y$ while preserving $K$ and all wet indicators. Now drop the indicator on $y$ and expose $K$. The exterior pair contributes $G_{D\setminus K}(y,r y)\le G(y,r y)$, while fixing $K$ still forces $x$ dry. Summing the dry mass gives the claimed difference. This reasoning never divides by the potentially small probability of a dry configuration. The finite statement and the choice of symmetric lattice volumes are separate steps.

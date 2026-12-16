@@ -564,3 +564,121 @@ $$
 [FiniteModification.lean](../formal/FiniteModification.lean) proves in `IsingLattice.Cylinder.Modified` existence of individual and joint cylinder limits for any two nonnegative profiles $\kappa,\nu$ on all unoriented edges, no summability required. The source bit patterns are arbitrary. On a finite edge window $H$, the one-current law acting on $f$ is the sum against factorial weights on $H$ times the free spin correlation for $A+\partial n_H$ with those bonds zeroed, divided by the sourceless sum with $f=1$. The denominator is at least one by the all-zero count. `tested_tendsto` allows uniformly bounded tests with pointwise limits. `joint_tendsto` treats every bounded joint test of the two counts, `tested_project` and `joint_project` give consistency, and `joint_const` recovers the original cylinder law. This proves the fixed-temperature limits alone. It gives no rate in the separation between two observations.
 
 [ChargeWindow.lean](../formal/ChargeWindow.lean), [ChargeEdge.lean](../formal/ChargeEdge.lean) and [ChargeDensity.lean](../formal/ChargeDensity.lean) put $p=0$, $0\le u\le\beta$ and delete arbitrary $F$. The height is the maximum norm. `windowTerm_tendsto` concerns the mass at $a,x,b,y$ with disconnection tested in $\Lambda_d$, and includes all four survival tests. The mass is at most $G(x-a)G(y-b)$, enabling the two sums for any bounded weights $h,k$. For $\sum G<\infty$ and $|h|\le M,|k|\le N$, `density_eq` and `density_tendsto` identify the local integrand of `eq:localcost` on any volume containing the incident edges and pass to the free current law. `incident_card` gives eight unoriented edges. `density_bound` gives $16MN\chi^2$, hence $16$ for two star weights. The finite identity retains both assignments even for bonds with zero as their right endpoint.
+
+[ChargeIntegral.lean](../formal/ChargeIntegral.lean) passes the detector integral through the free-volume limit by domination. `charge_le_cLocal` bounds the weighted true cost at $0\notin F$ by the local integral plus $h(0)/\chi$ for bounded nonnegative $h$ and second terminal $h^*$. Here
+$$
+ U(\beta,d,F)=c_{\rm loc}(F,d,h^*,h^*),\qquad
+ w(\beta,d,r)=\mathbb E_{\mu_0}U(\beta,d,P_{<0}\cap\Lambda_r).
+$$
+`U_bounds` gives $0\le U\le16\beta$. This $w$ uses the current $\beta$ throughout. A comparison with a different temperature costs the absolute difference of the prices times the bubble increment.
+
+## 13. Derivation of the ordered upper bounds from spin and Palm inputs
+
+### Arbitrary holes, two coupled tests
+
+[Held.lean](../formal/Held.lean) defines `Held` for every nonnegative function bounded by $t$ of one current on an indicated bond set. The endpoint-summed mass in the first graph is at most the corresponding mass in the second plus $t\delta$. `Held.joint` changes the first arm with the original second arm integrated into the test, then changes the second arm with the replacement first arm integrated into the test. It requires mass at most one only for these two integrated arms. In particular the original remote arm can have larger mass. `Held.localJ_le` applies this to the indicator of disconnection inside the detector, a test of both currents. [HeldGap.lean](../formal/HeldGap.lean) composes the single-arm restoration and product comparisons.
+
+[ChargeHeld.lean](../formal/ChargeHeld.lean) and [ChargePrice.lean](../formal/ChargePrice.lean) pay $\delta+\epsilon$ per orientation and incident edge before integration. For $0\notin F$, $x\ne0$, each $0\le u\le\beta$ and sufficiently large finite volumes containing the incident edges, the two comparisons in `Trial` are at all roots $|a|_1\le1$. The first changes the terminal $1_x/G(x)$ to $h^*$, the second keeps $h^*$. Both change holes $F$ to $F\cap\Lambda_r$ while continuing the interpolation at $u$. Every terminal carries its actual survival mask. The remote diagonal at zero vanishes. Uniform estimates therefore yield
+$$
+ D_x(F,0)\le G(x)\big[U(\beta,d,F\cap\Lambda_r)+\tau\big],
+ \qquad \tau\ge16\beta(\delta+\epsilon).
+$$
+The estimates in `Trial` are simultaneous for all $u$ in each sufficiently large volume. The volume threshold may depend on the fixed $\beta,x,F$.
+
+[ChargeRestore.lean](../formal/ChargeRestore.lean) and [ChargeAnnulus.lean](../formal/ChargeAnnulus.lean) derive `Trial` from annular spin profiles and a partition gap. The detector uses the box of radius $d$. The exterior deletion is beyond radius $r$, the first grid starts at $m\ge r+1$. For $0<\beta_0\le\beta\le\beta_c$, the moved-root cost is bounded by $C_0=\sum_{z\in\Lambda_1}1/G_{\beta_0}(z)$ using the ferromagnetic chain inequality. The restoration cost $\epsilon$ equals `gapError` at $d,r$. The remote cost is $\delta=C_0\epsilon+121 Z^4\rho$ from the two series with scalar rate $\rho$ and count bound $Z$. The exterior root in the product comparison is **zero** even when the inner root moves. Its full row has mass at most one. There is no division of the restoration error by $G(x)$ after shifting the root.
+
+### Explicit omitted ranges and the remote grid
+
+[PoleCut.lean](../formal/PoleCut.lean) and [PoleRetained.lean](../formal/PoleRetained.lean) use $R+P<|a|\le L,\ L+D\le W,\ r\le W,\ P,D>0,\ 1\le N\le2^n$, with $\xi\ge0$. Retain $R<|z|,|z-a|\le N$, requiring both distances in that interval, $G(a-z)(1+|a-z|)^2\ge\xi$, and excluding $W<|z|\le W+r$. Thus every retained mark in $\Lambda_{W+r}$ has its whole $r$-window there. Every finite subset of the complement has pole sum bounded by
+$$
+ d_*=\frac{2I^2(1+40R(R+1))}{P^2}+\frac{2I\chi}{N^2}
+   +1000rW^3(I/D^2)^2+\frac{\xi}{2}(81+625n+B).
+$$
+For the last bound use $2G(z)/(1+|z-a|)^2\le G(z)^2+(1+|z-a|)^{-4}$ and sum dyadic shells. The tail estimate here uses the infrared bound. If $N=t^{-1/2}T^{100}$ it is only the displayed polynomial error. Higher requested powers require increasing the cutoff or invoking the additional exponential decay estimate. The finite-volume comparison over all sufficiently large volumes is performed after choosing $N$.
+
+[ChargeGrid.lean](../formal/ChargeGrid.lean) states every grid input in `PriceGrid`. The two `Grid.Mesh` fields include a coarse spin lower bound, the temperature restriction, and partition bounds at the critical temperature. `Grid.Plan` supplies the scalar charges, tolerances and separations. If their exterior starts at $M\le R$, the weak point-terminal bound suffices whenever
+$$
+ 0\le e\le\log(2+M),\quad c\le\xi\log^e(2+M),\quad \log^e(2+M)\le D_{\rm grid}.
+$$
+`PriceGrid.terminal` applies the remote gradient comparison at the actual displacement, however far beyond $M$. `PriceGrid.profiles` instantiates both series, and `PriceGrid.retained` proves all of `Retained` with deletion cutoff $W+r$ and the error $d_*$. The inner observation of the Palm cluster is $\Lambda_r$, the exterior observation $\Lambda_N\setminus\Lambda_R$. No price, mixing or deletion comparison for currents is a field of `PriceGrid`.
+
+[OrderedGrid.lean](../formal/OrderedGrid.lean) proves `PriceGrid.upper_ordered` with the error in `11 specialized to $w'=w(\beta,d,r)+\tau$, the price bound $16\beta+\tau$ and $d=d_*$. The extra premises are the spin summability and infrared estimates, numerical cutoff inequalities, cap $C>0$, and the **joint** Palm product estimate `Split` with error $\Delta$ on the two observation sets. The three figures are the two ordered upper estimates and the omission upper estimate, with no assumption about symmetry of the depleted laws.
+
+### Matching now needs three lower estimates only
+
+[OrderedMatch.lean](../formal/OrderedMatch.lean) proves the following sharper implication in `signed_three`. Use a common leading term $p$, common deletion window $K$, and any $a,b$. Suppose both ordered means are at most $p+\epsilon$, the omission is at most $\epsilon$, and $P(z,0)\ge p-\delta$ for each $z\in\{a,b,a-b\}$. If $S_{xy}$ is the ordinary hit square with first arm rooted at $x$ and second at $y$, and $S$ the sum for the six ordered pairs, the error
+$$
+ E=\mathbb E_{\mu_0}J_{P_{<0}\setminus K}(a,b)-(1-3p)
+$$
+satisfies
+$$
+ -3\epsilon-\tfrac12(G(a-b)+S_{ab})
+ \le E\le 4\epsilon+5\delta+G(a)+G(b)+S+3S_{a0}+3S_{b0}.
+$$
+Indeed apply the exact ordered total at $a-b$ to obtain $P(a,b)\le p+\epsilon+(G(a-b)+S_{ab})/2$. Translation of both the ordinary hit square and the interaction is proved from the lattice laws. The mean retained deficit at $a$ is at most $p+\epsilon$ by positivity of the omission, and at least $p-2\delta-2\epsilon-G(a)-S_{a0}$ by the later upper bound and the matching subtraction. The same proof applies at $b$. Insert all three bounds in the exact mean identity for survival. Nonnegativity of the simultaneous loss gives the first inequality and the six-square upper bound with its two Palm corrections gives the second. Thus an upper price for the mutual interaction is redundant once the ordered proof is available at all three displacements. Establishing the separate lower prices and the smallness of the hit squares remains essential.
+
+
+## 14. Summing shifted lower costs, and using the same grid twice
+
+[PoleWeight.lean](../formal/PoleWeight.lean) fixes two roots $c,d$ and puts $F_c(z)=G(z-c)$, $p_z=F_c(z)F_d(z)$. Both $c-z$ and $d-z$ must satisfy the `eligible` test of `13. The sum of $p_z$ over any finite set of excluded marks is at most
+$$
+  D=2\left[\frac{I^2(1+40R(R+1))}{P^2}+\frac{I\chi}{N^2}
+    +\frac{\xi}2(81+625n+B)\right],
+ \qquad R+P<|c-d|,\quad 1\le N\le 2^n .
+$$
+[LossWeight.lean](../formal/LossWeight.lean) uses $R>0,\ 2R<|c-d|$. The lower comparison at one retained mark is allowed to pay the loss
+$$
+ L_s(z)=\sum_{u\notin\Lambda_s}G(u)^2
+       (F_c(z)+F_c(z+u))(F_d(z)+F_d(z+u)).
+$$
+For every finite set of retained marks the sum of these losses is at most
+$$
+ H_s=4(B-B_s)(B-B_R+A),\qquad
+ A=I^2(1+40R(R+1))/R^2.
+$$
+To verify this hold $u$ fixed. The unshifted product sums to at most $B-B_R$ by averaging the two squares. For either mixed product the unshifted factor is still far, so the other factor's near box costs at most $A$ by the infrared row bound. With both arguments shifted the two near boxes are disjoint. Their total costs at most $2A$. Thus the four costs add to $4(B-B_R)+4A$, including $u$ arbitrarily close to the separation. The outer summability follows from the pointwise majorant $4G(u)^2$. This proves the summed estimate used below `eq:Pratez` independently of the relative price paid at each mark.
+
+[PoleLower.lean](../formal/PoleLower.lean) gives the retained pole sum in volumes containing $d+\Lambda_N$. Use $|c-d|\le L$, $0<J\le N$, $4L\le J$. For any comparison bubble $b$ this sum is at least $B-b-E_{\rm pole}$ with
+$$
+ E_{\rm pole}=|B_J-b|+I\chi/N^2+
+      C_{\rm grad}LI(81+625n)/J+D .
+$$
+Here $C_{\rm grad}$ is `gradientCost` from the sliding estimate. Only on the band $J<|z-d|\le N$ compare $F_c(z)F_d(z)$ with $F_d(z)^2$. The error is bounded sitewise by $(C_{\rm grad} LI/J)(1+|z-d|)^{-4}$. Next pay the actual bubble tail at $N$, then remove all discarded marks.
+
+[InteractionLower.lean](../formal/InteractionLower.lean) proves `MarkRegion.interaction_lower`. Given $w_0,\alpha,\gamma\ge0$, the required `UniformLower` in [MarkComparison.lean](../formal/MarkComparison.lean) is, for every $u>0$, eventually in all large volumes and every retained $z$,
+$$
+ w_0p_z-\text{siteMass}(z)\le(\alpha+u)p_z+\gamma L_s(z).
+$$
+The two full endpoint weights are integrated in `siteMass`. Its exact sum is the actual finite interaction. The conclusion is
+$$
+ P(c,d)\ge w_0(B-b)-\delta,\qquad
+ \delta=w_0E_{\rm pole}+\alpha(B-B_R)+\gamma H_s .
+$$
+The thermodynamic limit precedes $u\downarrow0$. There is no upper marked price hypothesis in this deduction.
+
+[ThreeGrid.lean](../formal/ThreeGrid.lean) combines these bounds. The `PriceGrid` in `13 also supplies the single-arm comparison for the Palm component, using the constant terminal on both sides. Take detectors with `PathScales` at $(r,m)$ and `GapScale` at $(l,R)$ with $M<l$. These require the actual earlier crossing and partition budgets. The joint Palm price comparison costs
+$$
+  \Delta=242 Z^4\rho+4[K\,\text{pathProfile}(r,m)+\text{gapError}(l,R)].
+$$
+The excess from a further observation cutoff disappears at fixed temperature. `PriceGrid.three` then proves the signed conclusion in `13 with the stated $\delta$ and `gridError`, for a common grid, three pairs satisfying `UniformLower` and the listed scalar cutoffs. Establishing `UniformLower` from contacts, extending disconnection and adding the earlier holes is still separate.
+
+## 15. Temperature, finite marks and global coupling
+
+[ChargeTemp.lean](../formal/ChargeTemp.lean) proves integrability of the free detector density and compares temperatures by the proportional parametrization $u=\beta s$ with $0\le s\le1$. If every pair of masked star rows at $|a|_1,|b|_1\le1$ has local joint event masses differing by at most $\delta$ uniformly at the same $s$ on the same holes, then
+$$
+ |U(\beta,d,F)-U(\beta',d,F)|\le16\beta\delta+16|\beta-\beta'|.
+$$
+The last term accounts for the lengths of the integration intervals. [PriceTemp.lean](../formal/PriceTemp.lean) costs the change in the outer Palm law. Suppose the last price difference is at most $\eta$ on every $F\subseteq\Lambda_r$. Take `PathScales` at $(r,l)$ with $r\le l$ uniform at the two temperatures, and assume the two weighted-arm laws differ by at most $\epsilon$ on *joint* count tests bounded by one in $\Lambda_l$. Then
+$$
+ |w(\beta,d,r)-w(\beta',d,r)|\le
+   \eta+16\beta'[\epsilon+4K\,\text{pathProfile}(r,l)] .
+$$
+`inner_project` verifies equality of the local paths after projection to the smaller observation graph. The price comparison uses the detector miss bound separately at the two temperatures.
+
+[PriceShift.lean](../formal/PriceShift.lean) proves finite `localCost` invariance under graph isomorphisms respecting the masks, weights and radii. [MarkLimit.lean](../formal/MarkLimit.lean) verifies that the finite lexicographic earlier set in [MarkPrice.lean](../formal/MarkPrice.lean) becomes the true `earlier` set intersected with $\Lambda_r$ after the entire graph is centred at the mark. `markPrice_eventually` gives convergence to $w(\beta,d,r)$ simultaneously on any prescribed finite set of marks for fixed $\beta,d,r$. The set can depend on temperature, since exhaustion is performed first.
+
+[GlobalPrice.lean](../formal/GlobalPrice.lean) proves a direct upper bound under `GapScale` at $(d,r)$ and summable $G_\beta$. The same restoration argument applies to both star rows, each with mass at most one. Thus `U_restore` costs $32\beta\,\text{gapError}(d,r)$ for arbitrary exterior holes. The exact charge identity for $g$ and the bound on the global charge now give
+$$
+ g(\beta)\le w(\beta,d,r)+32\beta\,\text{gapError}(d,r)+\chi(\beta)^{-2}.
+$$
+Both star terminals at the deleted origin contribute the last term. The global lower bound requires further work.

@@ -4,6 +4,7 @@ This audit uses the labels of the source at `b8b55c9`. All temperature limits ar
 
 ## Scope and findings
 
+* The latest [bounded cut criterion](#a-bounded-cut-criterion-on-the-actual-lattice) obtains the positive spatial and bubble amplitudes from ordinary bounded tests. The Lean reduction supplies its own sharp-length, infrared and moment estimates. The remaining endpoint comparisons and the disconnection amplitude needed for the susceptibility are explicit hypotheses.
 * I checked the differentiation, moment induction, matching and inversion in [endpoint.tex](../proofs/endpoint.tex) from `eq:TVwave` and [spatial.tex](../proofs/spatial.tex). The original route to the moment bounds uses additional local comparisons listed below. The separate [cosine argument](spatial-bridge.tex) removes the need for them at this stage. It also weakens the required estimate to a family of bounded tests. It gives a positive limiting spatial amplitude and explicit power errors **conditionally**.
 * I checked the passage in [flow.tex](../proofs/flow.tex) from its stated inputs to the two scale changes, including the domains and errors in the short extensions, and from those scale changes to the continuous-temperature asymptotic. I did not find a coefficient or summability failure in these implications. The estimates on which they depend remain obligations, in particular the uniform switching estimates, inverse moment, retained survival and ordered loss bounds. The argument does not certify their hypotheses.
 * I obtain a permissible exponent $\gamma/4$ for the discrete convergence and its interpolation, where $\gamma\in(0,1)$ is the fixed exponent in the scale changes. With the draft's spatial rate, $\min(\gamma/4,1/100)$ works in [thermal.tex](../proofs/thermal.tex). Only the limiting discrete implication is present in [Flow.lean](../formal/Flow.lean). See the exact premise map below.
@@ -672,3 +673,31 @@ nice -n 10 lake build Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls \
   Mathlib.MeasureTheory.Integral.IntegralEqImproper Mathlib.Analysis.SpecialFunctions.Integrals
 ```
 It finished 2426/2426 with exit 0, using the existing package revisions and no extra binary cache download or local source patch. The shared 32 GiB filesystem had at least 26 GiB available before and after. The final module build completed 2584/2584 with exit 0. For the typesetting check a temporary copy of the manuscript inserted `\input{notes/spectral-reduction}` immediately after the spatial input. Two passes of `pdflatex -interaction=nonstopmode -halt-on-error` from the Ising4D directory into the untracked build directory exited 0, 136 pages, no overfull or unresolved-reference warnings. This check concerns only the temporary insertion build.
+
+## A bounded cut criterion on the actual lattice
+
+The entry point is [LatticeBubble.lean](../formal/LatticeBubble.lean), with the paper argument in [spectral-reduction.tex](spectral-reduction.tex), `prop:boundedcuts`. For a fixed direction index $i$ and fixed $K$, `RatioCuts.lattice_bubble` assumes just `RatioCuts i K`. The resulting positive $D_*$ and $B/T$ have the rates $1/2$ and $1/80$ above. The lattice proof of the axial inequality, `dp_lattice`, supplies the parameter previously required by `RatioCuts.bubble`. The infrared bound is supplied by `Sliding.infrared`. Neither a pointwise critical asymptotic nor a visit-bubble equivalence enters. The stronger conclusion `RatioCuts.lattice_main` additionally needs the positive disconnection amplitude with a power remainder displayed for PowerBubble. Both probabilistic inputs are open in this reduction.
+
+Here is the exact scope of the comparison hypothesis, matching [RatioCuts.lean](../formal/RatioCuts.lean). For every sufficiently small $t>0$ choose windows, roots $a,b$, and $T^{-1}\le\varepsilon\le K T^{-99/100}$. Use the same choices in all three tests. The radii satisfy
+$$
+ s\le n\le N_1<m<l<M<R\le N_2<m'<l'<M'<R'\le N_3,
+\qquad 1\le n,\quad T\le m,\quad\log(R'+2)\le T,\quad N_3^2 T^{40}\le\chi .
+$$
+The two detector windows have successive ratios at least $T^{50}$, with cross sections $2l,\lfloor M/2\rfloor$ and $2l',\lfloor M'/2\rfloor$. Both roots have maximum norm at most $n$, and $a_i=b_i$.
+
+1. The three single-current product estimates of `ProductsAt` with error $T^{-36}$ at $(n,N_1),(R,N_2),(R',N_3)$ for every root in the $n$-box. The finite domains exhaust the lattice at the given temperature. The inner and outer tests can be joint. The inner marginal is that of the chosen root, the outer marginal that of the origin, each with the full weight $1/\chi$.
+2. The early survival ratio $q_s(e)\le(1+\varepsilon/2)q$ for every signed unit direction.
+3. The bounds of `MarkedAt` for roots $a,b$, at $f(v)=\min(1,v_i^2/(h T^{3/8}))$, $h=m_2+1/4$. For each tolerance $\xi>0$ and all sufficiently large finite domains, every lexicographic mark has masses $\mathcal A_z(g)\le p_z\mathcal Rg+u_z$ for *both* $f$ and $1-f$. Here $\mathcal R$ uses independent origin terminals. In addition $p_z-\mathcal A_z(1)\le d_z$, $\sum d_z\ge0$, $\sum p_z+2\sum u_z\le\varepsilon/4+\xi$, $\sum(u_z+d_z)\le\varepsilon^2/2+\xi$. This is an absolute loss bound at the separated pair, before the earlier survival factor is applied.
+
+The following modules eliminate other assumptions in the previous criterion.
+
+| Files | Verified implication |
+|---|---|
+| SharpMoment, SharpEndpoint | For any sharp-length witness of diameter at most $2k$ containing zero, putting $r=2k+1$ and $(1+1/H)^p\le3/2$ with $H>0$, $p$ even, weighted first exit gives $M_p\le(4+2(H+1)^p)r^p\chi$. Taking $H=100,p=32$ and using $r^2\lesssim T^2h$ gives $\rho(V_i^{32})\lesssim T^{32} h^{16}$. |
+| CappedPower, FirstPower | Use $\min(V_i^{16},L)/L$ at $L=T^{34}h^8$. The unread row costs at most $481 I N_1^2/\chi\le T^{-36}$ eventually. Since $q^{-1}\le 48\,\mathrm{bubbleBudget}(I)T$, the error after division is at most $T^{-34}$. Removing the cap costs $\rho(V_i^{32})/(qL)=O(T^{-1}h^8)$. Thus ordinary bounded tests give $\mu(V_i^{16})\le(10/9)\rho(V_i^{16})+O(h^8)$. |
+| BoundedCuts, BoundedBubble | Pass the two signed square tests with absolute covariance cost at most $18p\varepsilon^2$ at early survival mass $p$, hence $27\varepsilon^2$ after conditioning. At the moment barrier $m_{16}\lesssim h^8$ the normalized discarded tails are bounded by $O(T^{1-21/8})$ and the bounded cost is $O(T^{3/8-198/100})$. Both are $O(T^{-3/2})$. The existing barrier and log derivative argument gives entry, no subsequent exit, a positive limit and the Fourier match. |
+| CutRatios, RatioCosts, RatioCuts | Uniformly in the indicated windows, the neutral crossing errors are $O(T^{-84})$, the single path errors $O(T^{-9})$. The combined path cost is at most $d=T^{-8}$ eventually. Then $64d\le q\varepsilon^2/2$ and $10d\le\varepsilon/2$. The same product comparison at $(n,N_1)$ supplies the high cap, since $q_n\le q_s$. |
+| LatticeBubble | Inserts the proved unit-lattice instances. The inputs still include all three tests and, for the main law only, the separate bubble-time amplitude bound. |
+| MarkPrice | Defines the finite price at an arbitrary mark and proves the mark cannot be one of its own earlier holes. The order is the lexicographic order used by the finite endpoint decomposition. Comparison of this price with the actual charge requires a further theorem. |
+
+The preceding eleven files compiled with the same pinned versions and commands as above. The LatticeBubble and MarkPrice builds completed 2674/2674 and 2478/2478. Fresh probes on 73 declarations, including full types and transitive axioms, exited 0 with no axioms beyond propext, Classical.choice and Quot.sound. The definitions of the window conditions and comparison properties were inspected separately. Two further passes of the temporary TeX insertion with the bounded criterion and the axial proposition exited 0, 144 pages without unresolved references or overfull boxes.

@@ -1,0 +1,134 @@
+\subsection{Reflected currents and the cost of a cut}\label{sec:drycuts}
+
+We prove \cref{prop:dplattice} by adapting
+\cite[Section 2]{dp}. The sharp-length criterion measures the
+cost of disconnecting the origin from the exterior. We will try
+to build a cheap set around the origin. At scales where no such
+set exists the spin correlations that pay for it must be large.
+The reason for reflecting a current is that the price of a cut
+then involves a \emph{difference} of two spin correlations. This
+difference vanishes at the face, where an undiscounted correlation
+would be too expensive.
+
+\paragraph{One plane.}
+Fix an integer axial plane $H$, its reflection $R$ and a finite
+$R$-invariant free volume $D$. The plane separates the two open
+halves of the graph. We work with coupling $\beta$ on all bonds.
+For one current $n$ double its counts by $N_f=n_f+n_{Rf}$.
+Call a vertex wet if it reaches $H$ in $N$ and let $U$ be the wet
+set. This is equivalent to folding both halves onto the chosen
+closed half. Along $H$ doubled bonds play no role in reaching $H$.
+
+For $y$ in that closed half, on any event of $N$ requiring $y$
+wet, the mass $\cW_D^A$ equals the mass with sources
+$A\triangle\{y,Ry\}$, with the pair read modulo two. Indeed,
+if $y\notin H$, take a path in the chosen half up to its first
+point on $H$. Fix all plane counts. On each orbit of two bonds
+label the units of the folded total and colour them by the half
+they came from. The factorial weights make the weight per
+colouring constant. Choose the path and one unit per path bond
+from the uncoloured labels. Changing the chosen colours toggles
+$y$ and $Ry$ in the original boundary. The two changes at the
+plane cancel. This is an involution and preserves the whole
+doubled configuration. For $y\in H$ the switch is empty.
+
+For $a,x,y$ on the chosen side, including the plane, this gives
+\begin{equation}\label{eq:wet}
+ \cW_D^\varnothing[y\in U]=G_D(y,Ry),\qquad
+ \cW_D^{ax}[x\notin U]=G_D(a,x)-G_D(a,Rx).
+\end{equation}
+In the first identity sources $y,Ry$ force a path to $H$.
+In the second use the switch on $\{x\in U\}$ and the forced
+contact for sources $a,Rx$. When a pair cancels, the relevant
+contact is automatic if its site is on the plane.
+
+\begin{lemma}[A directed exit at one plane]\label{lem:foldexit}
+Under these assumptions,
+\begin{equation}\label{eq:foldexit}
+ \cW_D^\varnothing\!\left[\ind_{\{y\in U\}}G_{D\setminus U}(a,x)\right]
+ \le [G_D(a,x)-G_D(a,Rx)]G_D(y,Ry).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expose the folded components meeting $H$, including both
+original counts on every incident bond orbit. All boundary
+counts are zero. Fixing $U$ and these counts leaves arbitrary
+sourceless counts on $D\setminus U$ with their original weights.
+Inserting $a,x$ there gives exactly the left side as
+\[
+       \cW_D^{ax}[a,x\notin U,\ y\in U].
+\]
+The zero convention when either site is erased is necessary
+even for $a=x$.
+
+Now partition this last mass by $K$, the union of the component
+of $x$ in $N$ with its reflected image. On the tested event $K$
+contains both $a,x$, misses the plane and excludes $y,Ry$.
+These conditions on $K$ persist when we switch $y,Ry$ using
+the wet event. After switching, discard the requirement that $y$
+be wet. The event specifying $K$ reads only incident counts,
+with zero boundary. Thus for this fixed $K$ the new mass is at
+most the original $\cW_D^{ax}$ mass specifying $K$ times
+$G_{D\setminus K}(y,Ry)\le G_D(y,Ry)$. Every retained $K$
+still forces $x$ dry. Sum and apply \eqref{eq:wet}.
+\end{proof}
+
+\paragraph{A minimisation before the free limit.}
+Put $B=\Lambda_N$ for $N\ge2$. Take $H$ through one face
+of $B$, choosing the half that contains $B$. Over sets
+$0\in A\subset B$ avoiding this plane minimise
+\[
+       C_B(A)=
+       \sum_{\substack{x\in A,\ y\in B\setminus A\\x\sim y}}G_A(0,x),
+       \qquad M_H=\min_A C_B(A).
+\]
+This is a finite problem in $B$. In a symmetric $D\supset B$
+test it with $A=B\setminus U$ when zero is dry. Every exit
+counted in $C_B(A)$ has $y$ wet, and by Griffiths
+$G_A(0,x)\le G_{D\setminus U}(0,x)$. Apply
+\eqref{eq:wet} and \eqref{eq:foldexit} and exhaust the lattice
+by symmetric $D$, at fixed $B$, to obtain
+\[
+ M_H(1-G(R0))\le
+ P_H:=\sum_{\substack{x,y\in B\\ x\sim y}}
+                 [G(x)-G(Rx)]G(Ry-y).
+\]
+The correlation limit is the free one since the union of any
+finite volume with its image is admissible. In particular no
+folded cluster has to be followed to infinity. For $N\ge n_0$
+we have $G(R0)\le I/(1+2N)^2\le1/2$.
+
+Choose one minimiser for each of the eight faces and intersect
+them to obtain $S$. Then $0\in S\subset\Lambda_{N-1}$. Every
+exit $x\in S$, $y\notin S$ has $y\in B$ and is counted by
+at least one minimiser $A$ for which $y\notin A$. We have
+$G_S(0,x)\le G_A(0,x)$. If no set of diameter at most
+$2(N-1)$ containing zero has exit sum below $1/2$, it follows that
+\begin{equation}\label{eq:faces}
+      \tfrac12 \le \beta\sum_H M_H\le 2\beta\sum_H P_H .
+\end{equation}
+The sets were chosen separately, so there is no joint
+probability of eight dry events to estimate. All $P_H$ are equal
+by the symmetries of the lattice. This proves \eqref{eq:DPinput}
+in its stated range for sufficiently large $N$.
+
+\begin{proof}[Proof of \cref{prop:dplattice}]
+Take $N=4n$. Write $s(x)$ for the signed coordinate towards the
+chosen face, so that $H$ is given by $s(x)=4n$. If $s(x)\le2n$,
+then $|Ry-y|\ge 4n-2\ge n$. These ordered pairs cost at most
+$8S_{4n}G(ne)$ by \eqref{eq:mms}. At the face itself the
+difference is zero. For $2n<s(x)<4n$ put $k+1=4n-s(x)$.
+The axial unit bound following \eqref{eq:grad} applies along
+the entire segment of length $2(k+1)$ from $x$ to $Rx$, giving
+\[
+       n[G(x)-G(Rx)]\le 15(k+1)G(ne).
+\]
+Since $4n-s(y)\ge k$, we also have $G(Ry-y)\le G(ke)$,
+including $k=0$. Each value of $k$ accounts for at most
+$8(8n+1)^3\le8\cdot729 n^3$ ordered pairs. Consequently
+\[
+ P_H\le 87480\,G(ne)
+       \left(S_{4n}+n^2\sum_{k=0}^{4n}(k+2)G(ke)\right).
+\]
+Insert this in \eqref{eq:faces} and use $32\cdot87480=2799360$.
+\end{proof}

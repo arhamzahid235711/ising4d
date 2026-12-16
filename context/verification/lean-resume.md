@@ -107,3 +107,17 @@ To reduce repetition in the declaration inventory, the audit additionally constr
 |---|---:|---:|---:|---:|
 | 4,001 public theorems | 53 | 18 | 75 | 3,855 |
 | 239 proof projections | 29 | 0 | 7 | 203 |
+
+The full direct comparison at `7ae40aa` used `python3 -B context/build/audit.py --trust-zero --indexed`. It exited 0 in 33m55s. All 4,240 individual `#check @name` and `#print axioms name` results matched the graph-based file byte for byte. The seven categories in the table above with nonzero counts are unchanged. The comparison was made before including any later modules.
+
+## Reflected cuts, intersection law and sampled physical flow
+
+* Pinned Lake targets `Ising4D.formal.DPLattice`, `DPHardy`, `PhysicalMain` and `PalmGamma` built successfully. The first two individual test drivers used `lake env lean .build/directDP.lean` and `lake env lean .build/directDPHardy.lean`. Each returned 0. The latter followed the improvement to the $4n-1$ cutoff and included direct types, printed definitions and six transitive axiom lists, namely `dp_lower`, `dp_lattice`, `annular_hardy`, `uniform_loglog`, `critical_loglog` and `sharp_envelope_lattice`.
+* `lake env lean .build/directPhysical.lean` returned 0. It included the individual declarations `IsingLattice.main_of_comparisons`, `IsingLattice.PalmEstimate.intersections`, `IsingLattice.Grid.transmission` and `IsingLattice.Temperature.tempTV`. Each of these ten transitive lists had exactly `propext`, `Classical.choice` and `Quot.sound`. The local probes were inspection files. The public types, their source and their lists are all reproduced by the inventory driver. The displayed fields of `Physical.Step` and the definition of `RatioCuts` show why the new main implication remains conditional.
+* During development there were failed single-module Lake runs for `FoldIntersection`, `DPFace`, `DPHardy`, `PhysicalMesh`, `PhysicalStep`, `PhysicalWindow` and `PhysicalLog`. The issues included dependent rewrite targets, casts, names in the pinned API, inference of a filter predicate and clearing positive denominators in inequalities. The strengthened versions all built with exit 0. Extra exploratory name queries for unavailable lemmas returned 1. No changes to the toolchain, dependency revisions or original five imports were required.
+* `python3 -B context/build/audit.py --trust-zero --indexed --shared-axioms --write` returned 0 in 1m58s for the 529-module project. The umbrella built, the kernel traversal covered 9,904 declarations, and all 5,187 public types and dependency sets were generated. Eighty-two lists were checked again by direct `#print axioms` during this run. This is a graph audit with a sample of direct comparisons. The previous complete direct comparison applies to the 400-module revision.
+
+| Declarations | None | `propext` | `propext` and `Quot.sound` | All three |
+|---|---:|---:|---:|---:|
+| 4,811 public theorems | 55 | 25 | 83 | 4,648 |
+| 376 proof projections | 29 | 0 | 7 | 340 |
